@@ -3853,11 +3853,11 @@
     "availability": "A pedido",
     "regularPrice": 100,
     "featured": true,
-    "image": "assets/products/dragon-ball-vegeta-nino-ssj3-daima-repisa.webp",
+    "image": "assets/products/dragon-ball-vegeta-ssj3-vista-frontal.webp",
     "gallery": [
+      "assets/products/dragon-ball-vegeta-ssj3-vista-frontal.webp",
       "assets/products/dragon-ball-vegeta-nino-ssj3-daima-repisa.webp",
-      "assets/products/dragon-ball-vegeta-nino-ssj3-daima-03.webp",
-      "assets/products/dragon-ball-vegeta-ssj3-vista-frontal.webp"
+      "assets/products/dragon-ball-vegeta-nino-ssj3-daima-03.webp"
     ],
     "imageAlt": "Vegeta mini Super Saiyajin 3 sobre fondo blanco",
     "description": "Vegeta mini de Dragon Ball Daima en transformación Super Saiyajin 3, con melena dorada, traje azul, armadura blanca y amarilla y brazos abiertos. La pose elevada se sostiene con el soporte unido a su base circular. Mide 23 cm de alto, incluida la base. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
@@ -4447,11 +4447,11 @@
     "availability": "A pedido",
     "regularPrice": 150,
     "featured": false,
-    "image": "assets/products/one-piece-zoro-rey-demonio-01.webp",
+    "image": "assets/products/one-piece-zoro-rey-demonio-03.webp",
     "gallery": [
+      "assets/products/one-piece-zoro-rey-demonio-03.webp",
       "assets/products/one-piece-zoro-rey-demonio-01.webp",
       "assets/products/one-piece-zoro-rey-demonio-02.webp",
-      "assets/products/one-piece-zoro-rey-demonio-03.webp",
       "assets/products/one-piece-zoro-rey-demonio-04.webp"
     ],
     "imageAlt": "Roronoa Zoro Rey Demonio sin fondo, figura de One Piece",
@@ -4815,11 +4815,11 @@
     "availability": "A pedido",
     "regularPrice": 55,
     "featured": false,
-    "image": "assets/products/tortugas-ninja-rafael-01.webp",
+    "image": "assets/products/tortugas-ninja-rafael-03.webp",
     "gallery": [
+      "assets/products/tortugas-ninja-rafael-03.webp",
       "assets/products/tortugas-ninja-rafael-01.webp",
-      "assets/products/tortugas-ninja-rafael-02.webp",
-      "assets/products/tortugas-ninja-rafael-03.webp"
+      "assets/products/tortugas-ninja-rafael-02.webp"
     ],
     "imageAlt": "Rafael sin fondo, figura de las Tortugas Ninja",
     "description": "Rafael, la tortuga ninja de la banda roja: sais en ambas manos, rodilleras y muñequeras rojas, cinturón con la «R» y postura de combate. Mide 14,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
@@ -4842,11 +4842,11 @@
     "availability": "A pedido",
     "regularPrice": 50,
     "featured": false,
-    "image": "assets/products/tortugas-ninja-donatello-01.webp",
+    "image": "assets/products/tortugas-ninja-donatello-03.webp",
     "gallery": [
+      "assets/products/tortugas-ninja-donatello-03.webp",
       "assets/products/tortugas-ninja-donatello-01.webp",
       "assets/products/tortugas-ninja-donatello-02.webp",
-      "assets/products/tortugas-ninja-donatello-03.webp",
       "assets/products/tortugas-ninja-donatello-04.webp"
     ],
     "imageAlt": "Donatello sin fondo, figura de las Tortugas Ninja",
@@ -5122,11 +5122,11 @@
     "availability": "A pedido",
     "regularPrice": 65,
     "featured": false,
-    "image": "assets/products/superheroes-superman-01.webp",
+    "image": "assets/products/superheroes-superman-03.webp",
     "gallery": [
+      "assets/products/superheroes-superman-03.webp",
       "assets/products/superheroes-superman-01.webp",
       "assets/products/superheroes-superman-02.webp",
-      "assets/products/superheroes-superman-03.webp",
       "assets/products/superheroes-superman-04.webp"
     ],
     "imageAlt": "Superman sin fondo, figura de superhéroe",
@@ -5150,11 +5150,11 @@
     "availability": "A pedido",
     "regularPrice": 90,
     "featured": false,
-    "image": "assets/products/superheroes-batman-en-accion-01.webp",
+    "image": "assets/products/superheroes-batman-en-accion-03.webp",
     "gallery": [
+      "assets/products/superheroes-batman-en-accion-03.webp",
       "assets/products/superheroes-batman-en-accion-01.webp",
       "assets/products/superheroes-batman-en-accion-02.webp",
-      "assets/products/superheroes-batman-en-accion-03.webp",
       "assets/products/superheroes-batman-en-accion-04.webp"
     ],
     "imageAlt": "Batman en acción sin fondo, figura de superhéroe",
@@ -5953,10 +5953,10 @@
     "availability": "A pedido",
     "regularPrice": 105,
     "featured": false,
-    "image": "assets/products/dragon-ball-trunks-del-futuro-chibi-01.webp",
+    "image": "assets/products/dragon-ball-trunks-del-futuro-chibi-02.webp",
     "gallery": [
-      "assets/products/dragon-ball-trunks-del-futuro-chibi-01.webp",
       "assets/products/dragon-ball-trunks-del-futuro-chibi-02.webp",
+      "assets/products/dragon-ball-trunks-del-futuro-chibi-01.webp",
       "assets/products/dragon-ball-trunks-del-futuro-chibi-03.webp",
       "assets/products/dragon-ball-trunks-del-futuro-chibi-04.webp"
     ],
@@ -6139,12 +6139,12 @@
     "availability": "A pedido",
     "regularPrice": 60,
     "featured": false,
-    "image": "assets/products/dragon-ball-vegeta-ssj-blue-chibi-01.webp",
+    "image": "assets/products/dragon-ball-vegeta-ssj-blue-chibi-04.webp",
     "gallery": [
+      "assets/products/dragon-ball-vegeta-ssj-blue-chibi-04.webp",
       "assets/products/dragon-ball-vegeta-ssj-blue-chibi-01.webp",
       "assets/products/dragon-ball-vegeta-ssj-blue-chibi-02.webp",
-      "assets/products/dragon-ball-vegeta-ssj-blue-chibi-03.webp",
-      "assets/products/dragon-ball-vegeta-ssj-blue-chibi-04.webp"
+      "assets/products/dragon-ball-vegeta-ssj-blue-chibi-03.webp"
     ],
     "imageAlt": "Vegeta Super Saiyajin Blue chibi sin fondo, figura de Dragon Ball",
     "description": "Vegeta Super Saiyajin Blue en versión chibi: cabello celeste en punta, armadura de batalla blanca y azul, guantes y botas blancos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
@@ -6166,12 +6166,12 @@
     "availability": "A pedido",
     "regularPrice": 115,
     "featured": false,
-    "image": "assets/products/dragon-ball-goku-ssj-blue-chibi-01.webp",
+    "image": "assets/products/dragon-ball-goku-ssj-blue-chibi-04.webp",
     "gallery": [
+      "assets/products/dragon-ball-goku-ssj-blue-chibi-04.webp",
       "assets/products/dragon-ball-goku-ssj-blue-chibi-01.webp",
       "assets/products/dragon-ball-goku-ssj-blue-chibi-02.webp",
-      "assets/products/dragon-ball-goku-ssj-blue-chibi-03.webp",
-      "assets/products/dragon-ball-goku-ssj-blue-chibi-04.webp"
+      "assets/products/dragon-ball-goku-ssj-blue-chibi-03.webp"
     ],
     "imageAlt": "Goku Super Saiyajin Blue chibi sin fondo, figura de Dragon Ball",
     "description": "Goku Super Saiyajin Blue en versión chibi: cabello celeste, uniforme naranja con muñequeras azules y botas azules. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
@@ -6273,10 +6273,10 @@
     "availability": "A pedido",
     "regularPrice": 45,
     "featured": false,
-    "image": "assets/products/dragon-ball-goku-ultra-instinto-01.webp",
+    "image": "assets/products/dragon-ball-goku-ultra-instinto-02.webp",
     "gallery": [
-      "assets/products/dragon-ball-goku-ultra-instinto-01.webp",
       "assets/products/dragon-ball-goku-ultra-instinto-02.webp",
+      "assets/products/dragon-ball-goku-ultra-instinto-01.webp",
       "assets/products/dragon-ball-goku-ultra-instinto-03.webp"
     ],
     "imageAlt": "Goku Ultra Instinto dominado sin fondo, figura de Dragon Ball",
@@ -6299,10 +6299,10 @@
     "availability": "A pedido",
     "regularPrice": 70,
     "featured": false,
-    "image": "assets/products/dragon-ball-androide-13-01.webp",
+    "image": "assets/products/dragon-ball-androide-13-02.webp",
     "gallery": [
-      "assets/products/dragon-ball-androide-13-01.webp",
       "assets/products/dragon-ball-androide-13-02.webp",
+      "assets/products/dragon-ball-androide-13-01.webp",
       "assets/products/dragon-ball-androide-13-03.webp"
     ],
     "imageAlt": "Androide 13 sin fondo, figura de Dragon Ball",
@@ -6663,11 +6663,11 @@
     "availability": "A pedido",
     "regularPrice": 180,
     "featured": false,
-    "image": "assets/products/dragon-ball-vegeta-ssj4-daima-01.webp",
+    "image": "assets/products/dragon-ball-vegeta-ssj4-daima-03.webp",
     "gallery": [
+      "assets/products/dragon-ball-vegeta-ssj4-daima-03.webp",
       "assets/products/dragon-ball-vegeta-ssj4-daima-01.webp",
       "assets/products/dragon-ball-vegeta-ssj4-daima-02.webp",
-      "assets/products/dragon-ball-vegeta-ssj4-daima-03.webp",
       "assets/products/dragon-ball-vegeta-ssj4-daima-04.webp"
     ],
     "imageAlt": "Vegeta Super Saiyajin 4 sin fondo, figura de Dragon Ball",
