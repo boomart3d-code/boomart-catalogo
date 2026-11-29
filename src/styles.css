@@ -894,7 +894,7 @@ h2 {
   padding: 0;
   overflow: hidden;
   border: 0;
-  background: #101010;
+  background: #fff;
   color: white;
   cursor: zoom-in;
 }
@@ -4216,7 +4216,7 @@ a.trust-item:hover strong {
   height: auto;
   aspect-ratio: 4 / 5;
   padding: 8px;
-  background: #101010;
+  background: #fff;
   object-fit: contain;
   transition: transform 300ms ease;
 }
@@ -6337,3 +6337,8 @@ body .pp-rating a {
 .catalog-sections { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
 .catalog-sections a { padding: 8px 14px; border: 1px solid #d9d1c2; border-radius: 999px; font-weight: 700; font-size: .85rem; color: inherit; text-decoration: none; background: #fff; }
 .catalog-section-head { scroll-margin-top: 96px; }
+
+/* Fondo blanco: sin marcos negros en tarjetas ni fotos (pedido de Adrian, 29/11/2026) */
+.collection-tile:not(.collection-tile-corporate):not(.collection-tile-text),.collections-grid .collection-tile:not(.collection-tile-corporate):not(.collection-tile-text),.collections-carousel .collection-tile:not(.collection-tile-corporate):not(.collection-tile-text){background:#fff;color:#111;border:1px solid #e6dccd}
+.collection-tile:not(.collection-tile-corporate):not(.collection-tile-text) img,.collections-grid .collection-tile:not(.collection-tile-corporate) img{background:#fff}
+.collection-tile:not(.collection-tile-corporate):not(.collection-tile-text)>span,.collection-tile:not(.collection-tile-corporate):not(.collection-tile-text)>strong{color:#111}

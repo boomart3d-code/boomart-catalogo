@@ -581,7 +581,7 @@ ${cards}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="src/styles.css?v=73">
+    <link rel="stylesheet" href="src/styles.css?v=74">
     <style>
       .ai-catalog { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
       .ai-catalog h1 { margin-bottom: 8px; }
@@ -1276,10 +1276,10 @@ const PRODUCT_PAGE_CSS = `
     .pp-crumbs a{text-decoration:none;color:inherit}
     .pp-crumbs a:hover{text-decoration:underline}
     .pp-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
-    .pp-main-img{width:100%;height:auto;aspect-ratio:4/5;max-height:80vh;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#101010;display:block}
+    .pp-main-img{width:100%;height:auto;aspect-ratio:4/5;max-height:80vh;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#fff;display:block}
     .pp[data-white] .pp-main-img,.pp[data-white] .pp-thumbs button,.pp-more-row a[href*="/one-piece-"] img,.pp-more-row a[href*="/tortugas-ninja-"] img,.pp-more-row a[href*="/superheroes-"] img,.pp-more-row a[href*="/dragon-ball-"] img{background:#fff}
     .pp-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-    .pp-thumbs button{padding:0;border:1px solid var(--line);border-radius:8px;background:#101010;cursor:pointer;width:62px;height:62px;overflow:hidden}
+    .pp-thumbs button{padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;width:62px;height:62px;overflow:hidden}
     .pp-thumbs button[aria-current="true"]{border-color:var(--red);border-width:2px}
     .pp-thumbs img{width:100%;height:100%;object-fit:contain;display:block}
     .pp-thumbs .pp-thumb-video{position:relative}
@@ -1309,18 +1309,18 @@ const PRODUCT_PAGE_CSS = `
     .pp-more-head a{font-size:.85rem;font-weight:700;color:#e1132f;text-decoration:none;white-space:nowrap}
     .pp-more-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;-webkit-overflow-scrolling:touch}
     .pp-more-row a{flex:0 0 128px;scroll-snap-align:start;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:block}
-    .pp-more-row img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#101010;display:block}
+    .pp-more-row img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#fff;display:block}
     .pp-more-row .n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:6px 8px 0;font-size:.78rem;font-weight:600;line-height:1.25}
     .pp-more-row .pr{display:block;padding:2px 8px 8px;font-size:.78rem;color:var(--muted)}
     .site-header{top:0}
     .pp-cats{margin:22px 0 0}
     .pp-cats .lbl{display:block;font-size:.98rem;font-weight:800;margin:0 0 10px}
     .pp-cat-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;-webkit-overflow-scrolling:touch}
-    .pp-cat-tile{flex:0 0 118px;scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:#fff;background:#0b0b0b;border-radius:12px;overflow:hidden}
-    .pp-cat-tile img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;padding:6px;background:#101010;transition:transform .3s ease}
+    .pp-cat-tile{flex:0 0 118px;scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:#111;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .pp-cat-tile img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;padding:6px;background:#fff;transition:transform .3s ease}
     .pp-cat-tile:hover img{transform:scale(1.04)}
     .pp-cat-tile span{padding:8px 9px 10px;font-size:.8rem;font-weight:800;line-height:1.15}
-    .pp-cat-all{justify-content:center;gap:8px;padding:12px;background:#e1132f}
+    .pp-cat-all{justify-content:center;gap:8px;padding:12px;background:#e1132f;color:#fff;border-color:#e1132f}
     .pp-cat-all span{padding:0;font-size:.9rem}
     .pp-cat-all b{font-size:1.4rem;line-height:1}
     @media(min-width:900px){.pp-cat-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));overflow:visible}.pp-cat-tile{flex:none}.pp-cat-all{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 18px}.pp-cat-all span{font-size:1rem}}
@@ -1328,7 +1328,7 @@ const PRODUCT_PAGE_CSS = `
     .pp-related h2{font-size:1.15rem;margin:0 0 14px}
     .pp-rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
     .pp-rel-grid a{text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:block}
-    .pp-rel-grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#101010;display:block}
+    .pp-rel-grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#fff;display:block}
     .pp-rel-grid span{display:block;padding:8px 10px;font-size:.85rem;font-weight:600}
     @media(max-width:760px){
       .pp{padding:12px 14px 44px}
@@ -1504,7 +1504,7 @@ function buildProductPage(p, all, ratingLd) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${rel}src/styles.css?v=73">
+    <link rel="stylesheet" href="${rel}src/styles.css?v=74">
     <style>${PRODUCT_PAGE_CSS}</style>${p.id === "skins-zelda-nintendo-switch-2" ? `\n    <link rel="stylesheet" href="${rel}src/product-skins.css?v=2"><script src="${rel}src/product-skins.js?v=2"></script>` : ""}
     <script type="application/ld+json">${JSON.stringify(productLd(p))}</script>
     <script type="application/ld+json">${JSON.stringify(breadcrumbLd(p))}</script>
@@ -1980,7 +1980,7 @@ const CATEGORY_PAGE_CSS = `
     .cat-section span{font-size:.8rem;font-weight:700;color:var(--muted);margin-left:8px}
     @media(min-width:560px){.cat-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
     .cat-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:rgba(255,255,255,.02)}
-    .cat-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#101010;display:block}
+    .cat-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#fff;display:block}
     .cat--navidad .cat-card img{background:#f2e1cc}
     .cat-card[href*="/one-piece-"] img,.cat-card[href*="/tortugas-ninja-"] img,.cat-card[href*="/superheroes-"] img,.cat-card[href*="/dragon-ball-"] img{background:#fff}
     .cat--navidad .cat-card[href$="/producto/bandeja-dulces-arbol-navideno/"] img{object-fit:cover}
@@ -2124,7 +2124,7 @@ ${items.map(cardHtml).join("\n")}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${rel}src/styles.css?v=73">
+    <link rel="stylesheet" href="${rel}src/styles.css?v=74">
     <style>${CATEGORY_PAGE_CSS}</style>
     <link rel="stylesheet" href="${rel}src/category-sharing.css?v=1">
     <script src="${rel}src/category-sharing.js?v=1" defer></script>
