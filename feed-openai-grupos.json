@@ -6,7 +6,7 @@
   "temas": [
     {
       "tema": "anime",
-      "productos": 86,
+      "productos": 103,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
@@ -96,7 +96,7 @@
   "categorias": [
     {
       "product_category": "Anime > Dragon Ball",
-      "productos": 46,
+      "productos": 63,
       "item_ids": [
         "dragon-ball-goku-nino-ssj3-daima",
         "dragon-ball-goku-adulto-ssj4-daima",
@@ -143,7 +143,24 @@
         "dragon-ball-broly-base",
         "dragon-ball-gohan-bestia",
         "dragon-ball-moro",
-        "dragon-ball-goku-ssj-blue"
+        "dragon-ball-goku-ssj-blue",
+        "dragon-ball-gogeta-ssj-blue",
+        "dragon-ball-vegeta-ssj4-daima",
+        "dragon-ball-goku-ssj4-gt",
+        "dragon-ball-broly-super-saiyajin-legendario",
+        "dragon-ball-androide-16",
+        "dragon-ball-vegeta-ultra-ego-gran-formato",
+        "dragon-ball-lord-beerus",
+        "dragon-ball-omega-shenron",
+        "dragon-ball-super-buu",
+        "dragon-ball-cooler-dorado",
+        "dragon-ball-cooler-forma-final",
+        "dragon-ball-freezer-negro-gran-formato",
+        "dragon-ball-golden-freezer",
+        "dragon-ball-perfect-cell",
+        "dragon-ball-jiren-gran-formato",
+        "dragon-ball-freezer-forma-final",
+        "dragon-ball-diorama-kame-house"
       ]
     },
     {
@@ -523,8 +540,8 @@
       "nombre": "Anime, Saint Seiya y Dragon Ball",
       "descripcion": "Figuras y combos de Dragon Ball, templos del Zodiaco, altares exhibidores, Pandora Box, cascos y tiaras de Saint Seiya.",
       "sugerenciaContexto": "Personas que buscan figuras, decoracion o regalos de Saint Seiya (Caballeros del Zodiaco) y anime clasico en Peru.",
-      "productos": 86,
-      "filas": 140,
+      "productos": 103,
+      "filas": 157,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -670,7 +687,24 @@
           "dragon-ball-broly-base",
           "dragon-ball-gohan-bestia",
           "dragon-ball-moro",
-          "dragon-ball-goku-ssj-blue"
+          "dragon-ball-goku-ssj-blue",
+          "dragon-ball-gogeta-ssj-blue",
+          "dragon-ball-vegeta-ssj4-daima",
+          "dragon-ball-goku-ssj4-gt",
+          "dragon-ball-broly-super-saiyajin-legendario",
+          "dragon-ball-androide-16",
+          "dragon-ball-vegeta-ultra-ego-gran-formato",
+          "dragon-ball-lord-beerus",
+          "dragon-ball-omega-shenron",
+          "dragon-ball-super-buu",
+          "dragon-ball-cooler-dorado",
+          "dragon-ball-cooler-forma-final",
+          "dragon-ball-freezer-negro-gran-formato",
+          "dragon-ball-golden-freezer",
+          "dragon-ball-perfect-cell",
+          "dragon-ball-jiren-gran-formato",
+          "dragon-ball-freezer-forma-final",
+          "dragon-ball-diorama-kame-house"
         ]
       },
       "productIds": [
@@ -759,7 +793,24 @@
         "dragon-ball-broly-base",
         "dragon-ball-gohan-bestia",
         "dragon-ball-moro",
-        "dragon-ball-goku-ssj-blue"
+        "dragon-ball-goku-ssj-blue",
+        "dragon-ball-gogeta-ssj-blue",
+        "dragon-ball-vegeta-ssj4-daima",
+        "dragon-ball-goku-ssj4-gt",
+        "dragon-ball-broly-super-saiyajin-legendario",
+        "dragon-ball-androide-16",
+        "dragon-ball-vegeta-ultra-ego-gran-formato",
+        "dragon-ball-lord-beerus",
+        "dragon-ball-omega-shenron",
+        "dragon-ball-super-buu",
+        "dragon-ball-cooler-dorado",
+        "dragon-ball-cooler-forma-final",
+        "dragon-ball-freezer-negro-gran-formato",
+        "dragon-ball-golden-freezer",
+        "dragon-ball-perfect-cell",
+        "dragon-ball-jiren-gran-formato",
+        "dragon-ball-freezer-forma-final",
+        "dragon-ball-diorama-kame-house"
       ]
     },
     {
@@ -992,8 +1043,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 160,
-      "filas": 209,
+      "productos": 177,
+      "filas": 226,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1208,7 +1259,24 @@
           "dragon-ball-broly-base",
           "dragon-ball-gohan-bestia",
           "dragon-ball-moro",
-          "dragon-ball-goku-ssj-blue"
+          "dragon-ball-goku-ssj-blue",
+          "dragon-ball-gogeta-ssj-blue",
+          "dragon-ball-vegeta-ssj4-daima",
+          "dragon-ball-goku-ssj4-gt",
+          "dragon-ball-broly-super-saiyajin-legendario",
+          "dragon-ball-androide-16",
+          "dragon-ball-vegeta-ultra-ego-gran-formato",
+          "dragon-ball-lord-beerus",
+          "dragon-ball-omega-shenron",
+          "dragon-ball-super-buu",
+          "dragon-ball-cooler-dorado",
+          "dragon-ball-cooler-forma-final",
+          "dragon-ball-freezer-negro-gran-formato",
+          "dragon-ball-golden-freezer",
+          "dragon-ball-perfect-cell",
+          "dragon-ball-jiren-gran-formato",
+          "dragon-ball-freezer-forma-final",
+          "dragon-ball-diorama-kame-house"
         ]
       },
       "productIds": [
@@ -1371,7 +1439,24 @@
         "dragon-ball-broly-base",
         "dragon-ball-gohan-bestia",
         "dragon-ball-moro",
-        "dragon-ball-goku-ssj-blue"
+        "dragon-ball-goku-ssj-blue",
+        "dragon-ball-gogeta-ssj-blue",
+        "dragon-ball-vegeta-ssj4-daima",
+        "dragon-ball-goku-ssj4-gt",
+        "dragon-ball-broly-super-saiyajin-legendario",
+        "dragon-ball-androide-16",
+        "dragon-ball-vegeta-ultra-ego-gran-formato",
+        "dragon-ball-lord-beerus",
+        "dragon-ball-omega-shenron",
+        "dragon-ball-super-buu",
+        "dragon-ball-cooler-dorado",
+        "dragon-ball-cooler-forma-final",
+        "dragon-ball-freezer-negro-gran-formato",
+        "dragon-ball-golden-freezer",
+        "dragon-ball-perfect-cell",
+        "dragon-ball-jiren-gran-formato",
+        "dragon-ball-freezer-forma-final",
+        "dragon-ball-diorama-kame-house"
       ]
     },
     {
@@ -1541,14 +1626,14 @@
           "dragon-ball-gohan-ssj2",
           "dragon-ball-majin-buu",
           "dragon-ball-goku-ssj-dios",
-          "dragon-ball-goku-ssj3",
           "dragon-ball-goku-black-rose",
           "dragon-ball-goku-gt",
           "dragon-ball-gohan-futuro-adulto",
           "dragon-ball-vegeta-ultra-ego",
           "dragon-ball-broly-base",
           "dragon-ball-gohan-bestia",
-          "dragon-ball-moro"
+          "dragon-ball-moro",
+          "dragon-ball-golden-freezer"
         ]
       },
       "productIds": [
@@ -1697,14 +1782,14 @@
         "dragon-ball-gohan-ssj2",
         "dragon-ball-majin-buu",
         "dragon-ball-goku-ssj-dios",
-        "dragon-ball-goku-ssj3",
         "dragon-ball-goku-black-rose",
         "dragon-ball-goku-gt",
         "dragon-ball-gohan-futuro-adulto",
         "dragon-ball-vegeta-ultra-ego",
         "dragon-ball-broly-base",
         "dragon-ball-gohan-bestia",
-        "dragon-ball-moro"
+        "dragon-ball-moro",
+        "dragon-ball-golden-freezer"
       ]
     },
     {
