@@ -23,7 +23,7 @@
       const compact=button.classList.contains('ambient-compact');
       button.querySelector('.ambient-action').textContent = loading ? (compact?'Cargando…':'Preparando música…') : playing ? (compact?'Pausar':'Pausar ambiente') : compact?'Ambiente':'Activar ambiente';
       const status = document.querySelector('#v2AudioStatus');
-      if (status) status.textContent = message || (playing ? 'Sonando · volumen suave' : 'Toca para escuchar y ver el efecto');
+      if (status) status.textContent = message || '';
     }
     dock.hidden = !playing;
     dock.querySelector('strong').textContent = current?.short || '';
@@ -167,7 +167,7 @@
   }
   function markup(theme) {
     if(!theme.audio)return '';
-    return `<div class="v2-ambient"><button type="button" data-ambient aria-pressed="false" aria-describedby="v2AudioStatus"><span class="ambient-play" aria-hidden="true">♫</span><span><strong class="ambient-action">Activar ambiente</strong><small>Música + efecto de 2 segundos</small></span><span class="ambient-button-spark" aria-hidden="true">✦</span></button><small class="ambient-track">${esc(theme.track)} · volumen suave</small><span role="status" id="v2AudioStatus">Toca para escuchar y ver el efecto</span></div>`;
+    return `<div class="v2-ambient"><button type="button" data-ambient aria-pressed="false" aria-describedby="v2AudioStatus"><span class="ambient-play" aria-hidden="true">♫</span><span><strong class="ambient-action">Activar ambiente</strong><small>${esc(String(theme.track||'').replace(/ · muestra$/,''))}</small></span><span class="ambient-button-spark" aria-hidden="true">✦</span></button><span role="status" id="v2AudioStatus"></span></div>`;
   }
   function toolbar(theme) {
     if(!theme.audio)return '';

@@ -37,3 +37,6 @@ Propuesta local del 3 de noviembre de 2026; pendiente de publicacion.
 - Pausa al cambiar categoria, volver al inicio, abrir carrito, esconder pestaña o salir. Cambio de categoria cancela tambien la animacion y reinicia el tiempo.
 - Movimiento reducido: no se muestra lluvia a pantalla completa; la musica puede iniciarse y se da una indicacion suave en el boton.
 - Error de audio: mensaje y reintento; los clics rapidos pueden cancelar una carga pendiente.
+
+## Ajuste del 29/11/2026
+- Las pistas de Dragon Ball, One Piece, Tortugas Ninja y Superheroes tenian al final el efecto de sonido de TikTok del video original; se recortaron justo antes (nuevas duraciones: 45,75 s, 59,95 s, 58,9 s y 31,4 s), con fundido de salida de 0,5 s.
