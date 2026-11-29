@@ -11,7 +11,7 @@
     "facebook": "https://www.facebook.com/boom.art.873521/",
     "tiktok": "https://www.tiktok.com/@boomart.3d"
   },
-  "count": 159,
+  "count": 168,
   "products": [
     {
       "id": "skins-zelda-nintendo-switch-2",
@@ -5803,6 +5803,312 @@
       ],
       "url": "https://boomart.pe/producto/one-piece-monsieur-pappag/",
       "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Monsieur%20Pappag%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "tortugas-ninja-leonardo",
+      "name": "Leonardo · Tortugas Ninja",
+      "category": "Tortugas Ninja",
+      "tags": [
+        "Tortugas Ninja",
+        "TMNT",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Leonardo"
+      ],
+      "description": "Leonardo, la tortuga ninja de la banda azul: dos katanas en las manos, rodilleras y muñequeras azules, cinturón con la «L» y caparazón con las fundas de las espadas a la espalda. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 55,
+      "pricing": [
+        "Precio: S/55"
+      ],
+      "image": "https://boomart.pe/assets/products/tortugas-ninja-leonardo-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/tortugas-ninja-leonardo-01.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-leonardo-02.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-leonardo-03.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-leonardo-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/tortugas-ninja-leonardo/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Leonardo%20%C2%B7%20Tortugas%20Ninja"
+    },
+    {
+      "id": "tortugas-ninja-rafael",
+      "name": "Rafael · Tortugas Ninja",
+      "category": "Tortugas Ninja",
+      "tags": [
+        "Tortugas Ninja",
+        "TMNT",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Rafael"
+      ],
+      "description": "Rafael, la tortuga ninja de la banda roja: sais en ambas manos, rodilleras y muñequeras rojas, cinturón con la «R» y postura de combate. Mide 14,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 55,
+      "pricing": [
+        "Precio: S/55"
+      ],
+      "image": "https://boomart.pe/assets/products/tortugas-ninja-rafael-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/tortugas-ninja-rafael-01.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-rafael-02.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-rafael-03.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-rafael-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/tortugas-ninja-rafael/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Rafael%20%C2%B7%20Tortugas%20Ninja"
+    },
+    {
+      "id": "tortugas-ninja-donatello",
+      "name": "Donatello · Tortugas Ninja",
+      "category": "Tortugas Ninja",
+      "tags": [
+        "Tortugas Ninja",
+        "TMNT",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Donatello"
+      ],
+      "description": "Donatello, la tortuga ninja de la banda morada: bastón bo en las manos, rodilleras y muñequeras moradas, cinturón con la «D» y caparazón marrón. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 50,
+      "pricing": [
+        "Precio: S/50"
+      ],
+      "image": "https://boomart.pe/assets/products/tortugas-ninja-donatello-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/tortugas-ninja-donatello-01.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-donatello-02.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-donatello-03.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-donatello-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/tortugas-ninja-donatello/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Donatello%20%C2%B7%20Tortugas%20Ninja"
+    },
+    {
+      "id": "tortugas-ninja-michelangelo",
+      "name": "Michelangelo · Tortugas Ninja",
+      "category": "Tortugas Ninja",
+      "tags": [
+        "Tortugas Ninja",
+        "TMNT",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Michelangelo"
+      ],
+      "description": "Michelangelo, la tortuga ninja de la banda naranja: nunchakus con cadena en las manos, rodilleras y muñequeras naranjas, cinturón con la «M» y sonrisa de siempre. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 60,
+      "pricing": [
+        "Precio: S/60"
+      ],
+      "image": "https://boomart.pe/assets/products/tortugas-ninja-michelangelo-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/tortugas-ninja-michelangelo-01.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-michelangelo-02.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-michelangelo-03.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-michelangelo-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/tortugas-ninja-michelangelo/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Michelangelo%20%C2%B7%20Tortugas%20Ninja"
+    },
+    {
+      "id": "tortugas-ninja-maestro-splinter",
+      "name": "Maestro Splinter · Tortugas Ninja",
+      "category": "Tortugas Ninja",
+      "tags": [
+        "Tortugas Ninja",
+        "TMNT",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Splinter"
+      ],
+      "description": "El maestro Splinter, sensei y padre adoptivo de las tortugas: kimono rojo con detalles dorados, bastón de madera y cola larga. Mide 13,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 40,
+      "pricing": [
+        "Precio: S/40"
+      ],
+      "image": "https://boomart.pe/assets/products/tortugas-ninja-maestro-splinter-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/tortugas-ninja-maestro-splinter-01.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-maestro-splinter-02.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-maestro-splinter-03.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-maestro-splinter-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/tortugas-ninja-maestro-splinter/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Maestro%20Splinter%20%C2%B7%20Tortugas%20Ninja"
+    },
+    {
+      "id": "tortugas-ninja-bebop",
+      "name": "Bebop · Tortugas Ninja",
+      "category": "Tortugas Ninja",
+      "tags": [
+        "Tortugas Ninja",
+        "TMNT",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Bebop"
+      ],
+      "description": "Bebop, el jabalí mutante punk: cresta morada, lentes oscuros, chaleco rojo, hombreras verdes, muñequeras con púas, zapatillas rojas y una cadena en la mano. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 95,
+      "pricing": [
+        "Precio: S/95"
+      ],
+      "image": "https://boomart.pe/assets/products/tortugas-ninja-bebop-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/tortugas-ninja-bebop-01.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-bebop-02.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-bebop-03.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-bebop-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/tortugas-ninja-bebop/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Bebop%20%C2%B7%20Tortugas%20Ninja"
+    },
+    {
+      "id": "tortugas-ninja-april-oneil",
+      "name": "April O'Neil · Tortugas Ninja",
+      "category": "Tortugas Ninja",
+      "tags": [
+        "Tortugas Ninja",
+        "TMNT",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "April O'Neil"
+      ],
+      "description": "April O'Neil, la reportera amiga de las tortugas: cabello rojo, overol amarillo claro, cinturón y botas blancas, con la cámara de video en una mano y el micrófono en la otra. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de bnl3d. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 25,
+      "pricing": [
+        "Precio: S/25"
+      ],
+      "image": "https://boomart.pe/assets/products/tortugas-ninja-april-oneil-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/tortugas-ninja-april-oneil-01.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-april-oneil-02.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-april-oneil-03.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-april-oneil-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/tortugas-ninja-april-oneil/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20April%20O'Neil%20%C2%B7%20Tortugas%20Ninja"
+    },
+    {
+      "id": "tortugas-ninja-krang-androide",
+      "name": "Krang con cuerpo androide · Tortugas Ninja",
+      "category": "Tortugas Ninja",
+      "tags": [
+        "Tortugas Ninja",
+        "TMNT",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Krang"
+      ],
+      "description": "Krang en su cuerpo androide: el cerebro rosado asoma del compartimento amarillo del pecho, con hombreras grises, lentes oscuros, puños rojos y calzoncillo guinda. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de bnl3d. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 30,
+      "pricing": [
+        "Precio: S/30"
+      ],
+      "image": "https://boomart.pe/assets/products/tortugas-ninja-krang-androide-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/tortugas-ninja-krang-androide-01.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-krang-androide-02.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-krang-androide-03.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-krang-androide-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/tortugas-ninja-krang-androide/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Krang%20con%20cuerpo%20androide%20%C2%B7%20Tortugas%20Ninja"
+    },
+    {
+      "id": "tortugas-ninja-shredder",
+      "name": "Shredder · Tortugas Ninja",
+      "category": "Tortugas Ninja",
+      "tags": [
+        "Tortugas Ninja",
+        "TMNT",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Shredder"
+      ],
+      "description": "Shredder, el archienemigo de las tortugas: armadura plateada con púas, casco con cuernos, garras en los antebrazos, brazos naranjas y cinturón negro con emblema rojo. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de bnl3d. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 25,
+      "pricing": [
+        "Precio: S/25"
+      ],
+      "image": "https://boomart.pe/assets/products/tortugas-ninja-shredder-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/tortugas-ninja-shredder-01.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-shredder-02.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-shredder-03.webp",
+        "https://boomart.pe/assets/products/tortugas-ninja-shredder-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/tortugas-ninja-shredder/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Shredder%20%C2%B7%20Tortugas%20Ninja"
     }
   ]
 }

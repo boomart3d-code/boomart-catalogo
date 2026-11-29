@@ -6323,6 +6323,10 @@ body .pp-rating a {
   .catalog-group-link { margin-left: 0; flex-basis: 100%; text-align: left; }
 }
 
-/* One Piece: fondo blanco en las tarjetas del catalogo */
+/* One Piece, Tortugas Ninja y Superheroes: fondo blanco en las tarjetas del catalogo */
 .card-media[href*="producto/one-piece-"],
-.design-v2 .card-media[href*="producto/one-piece-"] { background: #fff; }
+.card-media[href*="producto/tortugas-ninja-"],
+.card-media[href*="producto/superheroes-"],
+.design-v2 .card-media[href*="producto/one-piece-"],
+.design-v2 .card-media[href*="producto/tortugas-ninja-"],
+.design-v2 .card-media[href*="producto/superheroes-"] { background: #fff; }

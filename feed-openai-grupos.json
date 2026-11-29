@@ -16,6 +16,17 @@
       }
     },
     {
+      "tema": "otros",
+      "productos": 28,
+      "filtroEtiqueta": {
+        "field": "ads_metadata.custom_label_0",
+        "operator": "in",
+        "values": [
+          "otros"
+        ]
+      }
+    },
+    {
       "tema": "cosplay",
       "productos": 22,
       "filtroEtiqueta": {
@@ -34,17 +45,6 @@
         "operator": "in",
         "values": [
           "cine-y-series"
-        ]
-      }
-    },
-    {
-      "tema": "otros",
-      "productos": 19,
-      "filtroEtiqueta": {
-        "field": "ads_metadata.custom_label_0",
-        "operator": "in",
-        "values": [
-          "otros"
         ]
       }
     },
@@ -400,7 +400,7 @@
     },
     {
       "product_category": "Figuras y decoracion 3D",
-      "productos": 19,
+      "productos": 28,
       "item_ids": [
         "one-piece-luffy-pesadilla",
         "one-piece-rob-lucci-despertado",
@@ -420,7 +420,16 @@
         "one-piece-perona-fantasma-negativo",
         "one-piece-garp-heroe-de-la-marina",
         "one-piece-pandaman",
-        "one-piece-monsieur-pappag"
+        "one-piece-monsieur-pappag",
+        "tortugas-ninja-leonardo",
+        "tortugas-ninja-rafael",
+        "tortugas-ninja-donatello",
+        "tortugas-ninja-michelangelo",
+        "tortugas-ninja-maestro-splinter",
+        "tortugas-ninja-bebop",
+        "tortugas-ninja-april-oneil",
+        "tortugas-ninja-krang-androide",
+        "tortugas-ninja-shredder"
       ]
     },
     {
@@ -870,8 +879,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 92,
-      "filas": 141,
+      "productos": 101,
+      "filas": 150,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1018,7 +1027,16 @@
           "one-piece-perona-fantasma-negativo",
           "one-piece-garp-heroe-de-la-marina",
           "one-piece-pandaman",
-          "one-piece-monsieur-pappag"
+          "one-piece-monsieur-pappag",
+          "tortugas-ninja-leonardo",
+          "tortugas-ninja-rafael",
+          "tortugas-ninja-donatello",
+          "tortugas-ninja-michelangelo",
+          "tortugas-ninja-maestro-splinter",
+          "tortugas-ninja-bebop",
+          "tortugas-ninja-april-oneil",
+          "tortugas-ninja-krang-androide",
+          "tortugas-ninja-shredder"
         ]
       },
       "productIds": [
@@ -1113,7 +1131,16 @@
         "one-piece-perona-fantasma-negativo",
         "one-piece-garp-heroe-de-la-marina",
         "one-piece-pandaman",
-        "one-piece-monsieur-pappag"
+        "one-piece-monsieur-pappag",
+        "tortugas-ninja-leonardo",
+        "tortugas-ninja-rafael",
+        "tortugas-ninja-donatello",
+        "tortugas-ninja-michelangelo",
+        "tortugas-ninja-maestro-splinter",
+        "tortugas-ninja-bebop",
+        "tortugas-ninja-april-oneil",
+        "tortugas-ninja-krang-androide",
+        "tortugas-ninja-shredder"
       ]
     },
     {
@@ -1121,8 +1148,8 @@
       "nombre": "Ideas de regalo",
       "descripcion": "Piezas hasta S/100, toda la categoria Navidad y productos marcados como regalo.",
       "sugerenciaContexto": "Personas que buscan un regalo original para fans de anime, videojuegos, cine o decoracion.",
-      "productos": 89,
-      "filas": 98,
+      "productos": 98,
+      "filas": 107,
       "precioMinPEN": 20,
       "precioMaxPEN": 220,
       "filtroItemId": {
@@ -1226,7 +1253,16 @@
           "one-piece-perona-fantasma-negativo",
           "one-piece-garp-heroe-de-la-marina",
           "one-piece-pandaman",
-          "one-piece-monsieur-pappag"
+          "one-piece-monsieur-pappag",
+          "tortugas-ninja-leonardo",
+          "tortugas-ninja-rafael",
+          "tortugas-ninja-donatello",
+          "tortugas-ninja-michelangelo",
+          "tortugas-ninja-maestro-splinter",
+          "tortugas-ninja-bebop",
+          "tortugas-ninja-april-oneil",
+          "tortugas-ninja-krang-androide",
+          "tortugas-ninja-shredder"
         ]
       },
       "productIds": [
@@ -1318,7 +1354,16 @@
         "one-piece-perona-fantasma-negativo",
         "one-piece-garp-heroe-de-la-marina",
         "one-piece-pandaman",
-        "one-piece-monsieur-pappag"
+        "one-piece-monsieur-pappag",
+        "tortugas-ninja-leonardo",
+        "tortugas-ninja-rafael",
+        "tortugas-ninja-donatello",
+        "tortugas-ninja-michelangelo",
+        "tortugas-ninja-maestro-splinter",
+        "tortugas-ninja-bebop",
+        "tortugas-ninja-april-oneil",
+        "tortugas-ninja-krang-androide",
+        "tortugas-ninja-shredder"
       ]
     },
     {
@@ -1675,6 +1720,15 @@
     "one-piece-perona-fantasma-negativo",
     "one-piece-garp-heroe-de-la-marina",
     "one-piece-pandaman",
-    "one-piece-monsieur-pappag"
+    "one-piece-monsieur-pappag",
+    "tortugas-ninja-leonardo",
+    "tortugas-ninja-rafael",
+    "tortugas-ninja-donatello",
+    "tortugas-ninja-michelangelo",
+    "tortugas-ninja-maestro-splinter",
+    "tortugas-ninja-bebop",
+    "tortugas-ninja-april-oneil",
+    "tortugas-ninja-krang-androide",
+    "tortugas-ninja-shredder"
   ]
 }

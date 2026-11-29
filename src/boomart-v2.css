@@ -472,3 +472,8 @@ a.v2-hero-product {display:flex;align-items:center;justify-content:center;}
 #v2Category[data-tone="pirate"] { background: radial-gradient(ellipse at 74% 52%, #2b6f93, #173f5e 42%, #0d2338); color: #f4f0e8; }
 #v2Category[data-tone="pirate"]::before { background-image: url('../assets/hero/onepiece-atmosphere-v2.svg'); }
 #v2Category[data-tone="pirate"] h1 em, #v2Category[data-tone="pirate"] .v2-kicker { color: #f2c14e; }
+
+/* Tortugas Ninja: portada con ambiente de alcantarilla */
+#v2Category[data-tone="turtles"] { background: radial-gradient(ellipse at 74% 52%, #2f6a45, #17382a 42%, #0b1a14); color: #f4f0e8; }
+#v2Category[data-tone="turtles"]::before { background-image: url('../assets/hero/tortugas-atmosphere-v2.svg'); }
+#v2Category[data-tone="turtles"] h1 em, #v2Category[data-tone="turtles"] .v2-kicker { color: #9be15d; }

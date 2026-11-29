@@ -4771,5 +4771,257 @@
     "imageAlt": "Monsieur Pappag sin fondo, figura de One Piece",
     "description": "Monsieur Pappag, la elegante estrella de mar parlante: cuerpo naranja, sombrero con detalles rojos y verdes y base de agua azul. Mide 11 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
     "detailText": "Monsieur Pappag, la elegante estrella de mar parlante: cuerpo naranja, sombrero con detalles rojos y verdes y base de agua azul. Mide 11 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "tortugas-ninja-leonardo",
+    "name": "Leonardo · Tortugas Ninja",
+    "category": "Tortugas Ninja",
+    "tags": [
+      "Tortugas Ninja",
+      "TMNT",
+      "Anime",
+      "Figuras",
+      "Coleccionables",
+      "Leonardo"
+    ],
+    "height": "15 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 55,
+    "featured": false,
+    "image": "assets/products/tortugas-ninja-leonardo-01.webp",
+    "gallery": [
+      "assets/products/tortugas-ninja-leonardo-01.webp",
+      "assets/products/tortugas-ninja-leonardo-02.webp",
+      "assets/products/tortugas-ninja-leonardo-03.webp",
+      "assets/products/tortugas-ninja-leonardo-04.webp"
+    ],
+    "imageAlt": "Leonardo sin fondo, figura de las Tortugas Ninja",
+    "description": "Leonardo, la tortuga ninja de la banda azul: dos katanas en las manos, rodilleras y muñequeras azules, cinturón con la «L» y caparazón con las fundas de las espadas a la espalda. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Leonardo, la tortuga ninja de la banda azul: dos katanas en las manos, rodilleras y muñequeras azules, cinturón con la «L» y caparazón con las fundas de las espadas a la espalda. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "tortugas-ninja-rafael",
+    "name": "Rafael · Tortugas Ninja",
+    "category": "Tortugas Ninja",
+    "tags": [
+      "Tortugas Ninja",
+      "TMNT",
+      "Anime",
+      "Figuras",
+      "Coleccionables",
+      "Rafael"
+    ],
+    "height": "14,5 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 55,
+    "featured": false,
+    "image": "assets/products/tortugas-ninja-rafael-01.webp",
+    "gallery": [
+      "assets/products/tortugas-ninja-rafael-01.webp",
+      "assets/products/tortugas-ninja-rafael-02.webp",
+      "assets/products/tortugas-ninja-rafael-03.webp",
+      "assets/products/tortugas-ninja-rafael-04.webp"
+    ],
+    "imageAlt": "Rafael sin fondo, figura de las Tortugas Ninja",
+    "description": "Rafael, la tortuga ninja de la banda roja: sais en ambas manos, rodilleras y muñequeras rojas, cinturón con la «R» y postura de combate. Mide 14,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Rafael, la tortuga ninja de la banda roja: sais en ambas manos, rodilleras y muñequeras rojas, cinturón con la «R» y postura de combate. Mide 14,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "tortugas-ninja-donatello",
+    "name": "Donatello · Tortugas Ninja",
+    "category": "Tortugas Ninja",
+    "tags": [
+      "Tortugas Ninja",
+      "TMNT",
+      "Anime",
+      "Figuras",
+      "Coleccionables",
+      "Donatello"
+    ],
+    "height": "15 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/tortugas-ninja-donatello-01.webp",
+    "gallery": [
+      "assets/products/tortugas-ninja-donatello-01.webp",
+      "assets/products/tortugas-ninja-donatello-02.webp",
+      "assets/products/tortugas-ninja-donatello-03.webp",
+      "assets/products/tortugas-ninja-donatello-04.webp"
+    ],
+    "imageAlt": "Donatello sin fondo, figura de las Tortugas Ninja",
+    "description": "Donatello, la tortuga ninja de la banda morada: bastón bo en las manos, rodilleras y muñequeras moradas, cinturón con la «D» y caparazón marrón. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Donatello, la tortuga ninja de la banda morada: bastón bo en las manos, rodilleras y muñequeras moradas, cinturón con la «D» y caparazón marrón. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "tortugas-ninja-michelangelo",
+    "name": "Michelangelo · Tortugas Ninja",
+    "category": "Tortugas Ninja",
+    "tags": [
+      "Tortugas Ninja",
+      "TMNT",
+      "Anime",
+      "Figuras",
+      "Coleccionables",
+      "Michelangelo"
+    ],
+    "height": "15 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 60,
+    "featured": false,
+    "image": "assets/products/tortugas-ninja-michelangelo-01.webp",
+    "gallery": [
+      "assets/products/tortugas-ninja-michelangelo-01.webp",
+      "assets/products/tortugas-ninja-michelangelo-02.webp",
+      "assets/products/tortugas-ninja-michelangelo-03.webp",
+      "assets/products/tortugas-ninja-michelangelo-04.webp"
+    ],
+    "imageAlt": "Michelangelo sin fondo, figura de las Tortugas Ninja",
+    "description": "Michelangelo, la tortuga ninja de la banda naranja: nunchakus con cadena en las manos, rodilleras y muñequeras naranjas, cinturón con la «M» y sonrisa de siempre. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Michelangelo, la tortuga ninja de la banda naranja: nunchakus con cadena en las manos, rodilleras y muñequeras naranjas, cinturón con la «M» y sonrisa de siempre. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "tortugas-ninja-maestro-splinter",
+    "name": "Maestro Splinter · Tortugas Ninja",
+    "category": "Tortugas Ninja",
+    "tags": [
+      "Tortugas Ninja",
+      "TMNT",
+      "Anime",
+      "Figuras",
+      "Coleccionables",
+      "Splinter"
+    ],
+    "height": "13,5 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 40,
+    "featured": false,
+    "image": "assets/products/tortugas-ninja-maestro-splinter-01.webp",
+    "gallery": [
+      "assets/products/tortugas-ninja-maestro-splinter-01.webp",
+      "assets/products/tortugas-ninja-maestro-splinter-02.webp",
+      "assets/products/tortugas-ninja-maestro-splinter-03.webp",
+      "assets/products/tortugas-ninja-maestro-splinter-04.webp"
+    ],
+    "imageAlt": "Maestro Splinter sin fondo, figura de las Tortugas Ninja",
+    "description": "El maestro Splinter, sensei y padre adoptivo de las tortugas: kimono rojo con detalles dorados, bastón de madera y cola larga. Mide 13,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "El maestro Splinter, sensei y padre adoptivo de las tortugas: kimono rojo con detalles dorados, bastón de madera y cola larga. Mide 13,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "tortugas-ninja-bebop",
+    "name": "Bebop · Tortugas Ninja",
+    "category": "Tortugas Ninja",
+    "tags": [
+      "Tortugas Ninja",
+      "TMNT",
+      "Anime",
+      "Figuras",
+      "Coleccionables",
+      "Bebop"
+    ],
+    "height": "19 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 95,
+    "featured": false,
+    "image": "assets/products/tortugas-ninja-bebop-01.webp",
+    "gallery": [
+      "assets/products/tortugas-ninja-bebop-01.webp",
+      "assets/products/tortugas-ninja-bebop-02.webp",
+      "assets/products/tortugas-ninja-bebop-03.webp",
+      "assets/products/tortugas-ninja-bebop-04.webp"
+    ],
+    "imageAlt": "Bebop sin fondo, figura de las Tortugas Ninja",
+    "description": "Bebop, el jabalí mutante punk: cresta morada, lentes oscuros, chaleco rojo, hombreras verdes, muñequeras con púas, zapatillas rojas y una cadena en la mano. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Bebop, el jabalí mutante punk: cresta morada, lentes oscuros, chaleco rojo, hombreras verdes, muñequeras con púas, zapatillas rojas y una cadena en la mano. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de crystopher3d. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "tortugas-ninja-april-oneil",
+    "name": "April O'Neil · Tortugas Ninja",
+    "category": "Tortugas Ninja",
+    "tags": [
+      "Tortugas Ninja",
+      "TMNT",
+      "Anime",
+      "Figuras",
+      "Coleccionables",
+      "April O'Neil"
+    ],
+    "height": "19 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 25,
+    "featured": false,
+    "image": "assets/products/tortugas-ninja-april-oneil-01.webp",
+    "gallery": [
+      "assets/products/tortugas-ninja-april-oneil-01.webp",
+      "assets/products/tortugas-ninja-april-oneil-02.webp",
+      "assets/products/tortugas-ninja-april-oneil-03.webp",
+      "assets/products/tortugas-ninja-april-oneil-04.webp"
+    ],
+    "imageAlt": "April O'Neil sin fondo, figura de las Tortugas Ninja",
+    "description": "April O'Neil, la reportera amiga de las tortugas: cabello rojo, overol amarillo claro, cinturón y botas blancas, con la cámara de video en una mano y el micrófono en la otra. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de bnl3d. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "April O'Neil, la reportera amiga de las tortugas: cabello rojo, overol amarillo claro, cinturón y botas blancas, con la cámara de video en una mano y el micrófono en la otra. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de bnl3d. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "tortugas-ninja-krang-androide",
+    "name": "Krang con cuerpo androide · Tortugas Ninja",
+    "category": "Tortugas Ninja",
+    "tags": [
+      "Tortugas Ninja",
+      "TMNT",
+      "Anime",
+      "Figuras",
+      "Coleccionables",
+      "Krang"
+    ],
+    "height": "16 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 30,
+    "featured": false,
+    "image": "assets/products/tortugas-ninja-krang-androide-01.webp",
+    "gallery": [
+      "assets/products/tortugas-ninja-krang-androide-01.webp",
+      "assets/products/tortugas-ninja-krang-androide-02.webp",
+      "assets/products/tortugas-ninja-krang-androide-03.webp",
+      "assets/products/tortugas-ninja-krang-androide-04.webp"
+    ],
+    "imageAlt": "Krang con cuerpo androide sin fondo, figura de las Tortugas Ninja",
+    "description": "Krang en su cuerpo androide: el cerebro rosado asoma del compartimento amarillo del pecho, con hombreras grises, lentes oscuros, puños rojos y calzoncillo guinda. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de bnl3d. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Krang en su cuerpo androide: el cerebro rosado asoma del compartimento amarillo del pecho, con hombreras grises, lentes oscuros, puños rojos y calzoncillo guinda. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de bnl3d. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "tortugas-ninja-shredder",
+    "name": "Shredder · Tortugas Ninja",
+    "category": "Tortugas Ninja",
+    "tags": [
+      "Tortugas Ninja",
+      "TMNT",
+      "Anime",
+      "Figuras",
+      "Coleccionables",
+      "Shredder"
+    ],
+    "height": "16 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 25,
+    "featured": false,
+    "image": "assets/products/tortugas-ninja-shredder-01.webp",
+    "gallery": [
+      "assets/products/tortugas-ninja-shredder-01.webp",
+      "assets/products/tortugas-ninja-shredder-02.webp",
+      "assets/products/tortugas-ninja-shredder-03.webp",
+      "assets/products/tortugas-ninja-shredder-04.webp"
+    ],
+    "imageAlt": "Shredder sin fondo, figura de las Tortugas Ninja",
+    "description": "Shredder, el archienemigo de las tortugas: armadura plateada con púas, casco con cuernos, garras en los antebrazos, brazos naranjas y cinturón negro con emblema rojo. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de bnl3d. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Shredder, el archienemigo de las tortugas: armadura plateada con púas, casco con cuernos, garras en los antebrazos, brazos naranjas y cinturón negro con emblema rojo. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de bnl3d. Fotos referenciales. Envíos a todo el Perú."
   }
 ]
