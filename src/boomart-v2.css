@@ -482,3 +482,8 @@ a.v2-hero-product {display:flex;align-items:center;justify-content:center;}
 #v2Category[data-tone="super"] { background: radial-gradient(ellipse at 74% 52%, #2a4a86, #14264a 42%, #0b1428); color: #f4f0e8; }
 #v2Category[data-tone="super"]::before { background-image: url('../assets/hero/superheroes-atmosphere-v2.svg'); }
 #v2Category[data-tone="super"] h1 em, #v2Category[data-tone="super"] .v2-kicker { color: #ffd23f; }
+
+/* Dragon Ball: portada con cielo de atardecer y esferas del dragon */
+#v2Category[data-tone="dragon"] { background: radial-gradient(ellipse at 74% 52%, #e0702a, #8c3414 42%, #2a1109); color: #f7efe4; }
+#v2Category[data-tone="dragon"]::before { background-image: url('../assets/hero/dragon-ball-atmosphere-v2.svg'); }
+#v2Category[data-tone="dragon"] h1 em, #v2Category[data-tone="dragon"] .v2-kicker { color: #ffd23f; }
