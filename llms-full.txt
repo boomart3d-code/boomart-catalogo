@@ -1208,7 +1208,7 @@ Ilumina tu espacio con la magia de esta lámpara lunar de Hogwarts: un modelo ex
 ### Figura Chibi de Harry · Harry Potter
 
 - Categoria: Harry Potter
-- Precio: S/50
+- Precio: S/65
 - Material: PLA+
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1221,7 +1221,7 @@ Harry Potter en versión chibi, con cabello alborotado, gafas redondas, uniforme
 ### Figura Chibi de Severus Snape · Harry Potter
 
 - Categoria: Harry Potter
-- Precio: S/50
+- Precio: S/60
 - Material: PLA+
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1247,7 +1247,7 @@ Luna Lovegood en versión chibi, con sus llamativas gafas rosas, cabello rubio, 
 ### Figura Chibi de Minerva McGonagall · Harry Potter
 
 - Categoria: Harry Potter
-- Precio: S/50
+- Precio: S/55
 - Material: PLA+
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1260,7 +1260,7 @@ Minerva McGonagall en versión chibi, con su túnica verde, sombrero puntiagudo 
 ### Figura Chibi de Albus Dumbledore · Harry Potter
 
 - Categoria: Harry Potter
-- Precio: S/50
+- Precio: S/70
 - Material: PLA+
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1273,7 +1273,7 @@ Albus Dumbledore en versión chibi, con su larga barba blanca, cabello plateado,
 ### Figura Chibi de Rubeus Hagrid · Harry Potter
 
 - Categoria: Harry Potter
-- Precio: S/50
+- Precio: S/125
 - Material: PLA+
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1286,7 +1286,7 @@ Rubeus Hagrid en versión chibi, con su abundante cabello y barba, abrigo marró
 ### Figura Chibi de Draco Malfoy · Harry Potter
 
 - Categoria: Harry Potter
-- Precio: S/50
+- Precio: S/55
 - Material: PLA+
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1299,7 +1299,7 @@ Draco Malfoy en versión chibi, con cabello rubio, uniforme de Slytherin, corbat
 ### Figura Chibi de Hermione Granger · Harry Potter
 
 - Categoria: Harry Potter
-- Precio: S/50
+- Precio: S/65
 - Material: PLA+
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1312,7 +1312,7 @@ Hermione Granger en versión chibi, con su cabello castaño ondulado, uniforme d
 ### Figura Chibi de Ron Weasley · Harry Potter
 
 - Categoria: Harry Potter
-- Precio: S/50
+- Precio: S/60
 - Material: PLA+
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1325,7 +1325,7 @@ Ron Weasley en versión chibi, con su cabello pelirrojo, uniforme de Gryffindor 
 ### Figura Chibi de Voldemort · Harry Potter
 
 - Categoria: Harry Potter
-- Precio: S/50
+- Precio: S/70
 - Material: PLA+
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1351,7 +1351,7 @@ Dobby en versión chibi, con sus grandes orejas, ojos expresivos y túnica senci
 ### Figura Chibi de Sirius Black · Harry Potter
 
 - Categoria: Harry Potter
-- Precio: S/50
+- Precio: S/65
 - Material: PLA+
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1818,7 +1818,7 @@ Un nacimiento de cinco piezas con forma de casita que reúne la Sagrada Familia,
 ### Goku mini Super Saiyajin 3 · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/100
+- Precio: S/80
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1831,7 +1831,7 @@ Goku en su versión mini de Dragon Ball Daima y transformación Super Saiyajin 3
 ### Goku adulto Super Saiyajin 4 · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/100
+- Precio: S/145
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1844,7 +1844,7 @@ Goku adulto en su transformación Super Saiyajin 4 de Dragon Ball Daima, con cab
 ### Goku mini Super Saiyajin · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/100
+- Precio: S/60
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1857,7 +1857,7 @@ Goku mini de Dragon Ball Daima en versión Super Saiyajin, con cabello dorado, u
 ### Vegeta adulto · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/100
+- Precio: S/80
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1870,7 +1870,7 @@ Vegeta adulto de Dragon Ball Daima, con cabello negro, brazos cruzados, traje az
 ### Goku mini Super Saiyajin 4 · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/100
+- Precio: S/75
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1883,7 +1883,7 @@ Goku mini en su transformación Super Saiyajin 4 de Dragon Ball Daima, con cabel
 ### Vegeta mini Super Saiyajin 3 · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/100
+- Precio: S/60
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1896,7 +1896,7 @@ Vegeta mini de Dragon Ball Daima en transformación Super Saiyajin 3, con melena
 ### Majin Buu mini · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/100
+- Precio: S/110
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1909,7 +1909,7 @@ Majin Buu en su versión mini de Dragon Ball Daima: rostro sonriente, piel rosa,
 ### Piccolo mini · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/100
+- Precio: S/80
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1922,7 +1922,7 @@ Piccolo mini de Dragon Ball Daima, con brazos cruzados, piel verde, turbante y c
 ### Goku adulto · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/100
+- Precio: S/115
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1935,7 +1935,7 @@ Goku adulto de Dragon Ball Daima en su forma base, con cabello negro, uniforme n
 ### Vegeta mini · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/100
+- Precio: S/40
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1948,7 +1948,7 @@ Vegeta mini de Dragon Ball Daima en su forma base, con cabello negro, gesto deci
 ### Goku mini · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/100
+- Precio: S/65
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -1961,7 +1961,7 @@ Goku mini de Dragon Ball Daima en su forma base, con cabello negro, uniforme nar
 ### Combo Goku y Vegeta mini · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/180
+- Precio: S/100
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 3 a 5 días
@@ -1974,7 +1974,7 @@ Pack de colección de Dragon Ball Daima con Goku mini, Vegeta mini. Alturas de l
 ### Combo Goku adulto y mini · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/180
+- Precio: S/175
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 3 a 5 días
@@ -1987,7 +1987,7 @@ Pack de colección de Dragon Ball Daima con Goku adulto, Goku mini. Alturas de l
 ### Combo Goku y Vegeta adultos · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/180
+- Precio: S/195
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 3 a 5 días
@@ -2000,7 +2000,7 @@ Pack de colección de Dragon Ball Daima con Goku adulto, Vegeta adulto. Alturas 
 ### Combo Goku SSJ4 adulto y mini · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/180
+- Precio: S/215
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 3 a 5 días
@@ -2013,7 +2013,7 @@ Pack de colección de Dragon Ball Daima con Goku adulto Super Saiyajin 4, Goku m
 ### Combo trío Goku, Vegeta y Piccolo mini · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/270
+- Precio: S/175
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 3 a 5 días
@@ -2026,7 +2026,7 @@ Pack de colección de Dragon Ball Daima con Goku mini, Vegeta mini, Piccolo mini
 ### Combo Goku mini · 3 formas · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/270
+- Precio: S/195
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 3 a 5 días
@@ -2039,7 +2039,7 @@ Pack de colección de Dragon Ball Daima con Goku mini, Goku mini Super Saiyajin,
 ### Combo Goku, Vegeta, Piccolo y Majin Buu mini · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/360
+- Precio: S/285
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 3 a 5 días
@@ -2052,7 +2052,7 @@ Pack de colección de Dragon Ball Daima con Goku mini, Vegeta mini, Piccolo mini
 ### Combo Goku mini · 4 formas · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/360
+- Precio: S/275
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 3 a 5 días
