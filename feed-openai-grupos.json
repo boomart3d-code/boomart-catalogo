@@ -5,6 +5,17 @@
   "campos": "ads_metadata.custom_label_0 = tematica principal (cada tema trae su filtroEtiqueta: ads_metadata.custom_label_0 in [tema]); product_category = ruta (filtrable con 'in', texto exacto); filtroItemId = lista de item_id lista para pegar en un grupo de anuncios.",
   "temas": [
     {
+      "tema": "anime",
+      "productos": 87,
+      "filtroEtiqueta": {
+        "field": "ads_metadata.custom_label_0",
+        "operator": "in",
+        "values": [
+          "anime"
+        ]
+      }
+    },
+    {
       "tema": "otros",
       "productos": 60,
       "filtroEtiqueta": {
@@ -12,17 +23,6 @@
         "operator": "in",
         "values": [
           "otros"
-        ]
-      }
-    },
-    {
-      "tema": "anime",
-      "productos": 59,
-      "filtroEtiqueta": {
-        "field": "ads_metadata.custom_label_0",
-        "operator": "in",
-        "values": [
-          "anime"
         ]
       }
     },
@@ -96,7 +96,7 @@
   "categorias": [
     {
       "product_category": "Anime > Dragon Ball",
-      "productos": 19,
+      "productos": 47,
       "item_ids": [
         "dragon-ball-goku-nino-ssj3-daima",
         "dragon-ball-goku-adulto-ssj4-daima",
@@ -116,7 +116,35 @@
         "dragon-ball-combo-trio-goku-vegeta-piccolo",
         "dragon-ball-combo-goku-tres-formas",
         "dragon-ball-combo-cuatro-personajes-mini",
-        "dragon-ball-combo-goku-cuatro-formas"
+        "dragon-ball-combo-goku-cuatro-formas",
+        "dragon-ball-zamasu",
+        "dragon-ball-trunks-del-futuro-chibi",
+        "dragon-ball-super-buu-gohan",
+        "dragon-ball-freezer-chibi",
+        "dragon-ball-majin-buu-gymbro",
+        "dragon-ball-toppo-dios-de-la-destruccion",
+        "dragon-ball-toppo-pride-troopers",
+        "dragon-ball-mr-popo",
+        "dragon-ball-vegeta-ssj-blue-chibi",
+        "dragon-ball-goku-ssj-blue-chibi",
+        "dragon-ball-jiren",
+        "dragon-ball-freezer-negro",
+        "dragon-ball-androide-17",
+        "dragon-ball-goku-ultra-instinto",
+        "dragon-ball-androide-13",
+        "dragon-ball-gohan-ssj2",
+        "dragon-ball-majin-buu",
+        "dragon-ball-goku-ssj-dios",
+        "dragon-ball-goku-ssj3",
+        "dragon-ball-goku-de-nino",
+        "dragon-ball-goku-black-rose",
+        "dragon-ball-goku-gt",
+        "dragon-ball-gohan-futuro-adulto",
+        "dragon-ball-vegeta-ultra-ego",
+        "dragon-ball-broly-base",
+        "dragon-ball-gohan-bestia",
+        "dragon-ball-moro",
+        "dragon-ball-goku-ssj-blue"
       ]
     },
     {
@@ -496,8 +524,8 @@
       "nombre": "Anime, Saint Seiya y Dragon Ball",
       "descripcion": "Figuras y combos de Dragon Ball, templos del Zodiaco, altares exhibidores, Pandora Box, cascos y tiaras de Saint Seiya.",
       "sugerenciaContexto": "Personas que buscan figuras, decoracion o regalos de Saint Seiya (Caballeros del Zodiaco) y anime clasico en Peru.",
-      "productos": 59,
-      "filas": 113,
+      "productos": 87,
+      "filas": 141,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -616,7 +644,35 @@
           "dragon-ball-combo-trio-goku-vegeta-piccolo",
           "dragon-ball-combo-goku-tres-formas",
           "dragon-ball-combo-cuatro-personajes-mini",
-          "dragon-ball-combo-goku-cuatro-formas"
+          "dragon-ball-combo-goku-cuatro-formas",
+          "dragon-ball-zamasu",
+          "dragon-ball-trunks-del-futuro-chibi",
+          "dragon-ball-super-buu-gohan",
+          "dragon-ball-freezer-chibi",
+          "dragon-ball-majin-buu-gymbro",
+          "dragon-ball-toppo-dios-de-la-destruccion",
+          "dragon-ball-toppo-pride-troopers",
+          "dragon-ball-mr-popo",
+          "dragon-ball-vegeta-ssj-blue-chibi",
+          "dragon-ball-goku-ssj-blue-chibi",
+          "dragon-ball-jiren",
+          "dragon-ball-freezer-negro",
+          "dragon-ball-androide-17",
+          "dragon-ball-goku-ultra-instinto",
+          "dragon-ball-androide-13",
+          "dragon-ball-gohan-ssj2",
+          "dragon-ball-majin-buu",
+          "dragon-ball-goku-ssj-dios",
+          "dragon-ball-goku-ssj3",
+          "dragon-ball-goku-de-nino",
+          "dragon-ball-goku-black-rose",
+          "dragon-ball-goku-gt",
+          "dragon-ball-gohan-futuro-adulto",
+          "dragon-ball-vegeta-ultra-ego",
+          "dragon-ball-broly-base",
+          "dragon-ball-gohan-bestia",
+          "dragon-ball-moro",
+          "dragon-ball-goku-ssj-blue"
         ]
       },
       "productIds": [
@@ -678,7 +734,35 @@
         "dragon-ball-combo-trio-goku-vegeta-piccolo",
         "dragon-ball-combo-goku-tres-formas",
         "dragon-ball-combo-cuatro-personajes-mini",
-        "dragon-ball-combo-goku-cuatro-formas"
+        "dragon-ball-combo-goku-cuatro-formas",
+        "dragon-ball-zamasu",
+        "dragon-ball-trunks-del-futuro-chibi",
+        "dragon-ball-super-buu-gohan",
+        "dragon-ball-freezer-chibi",
+        "dragon-ball-majin-buu-gymbro",
+        "dragon-ball-toppo-dios-de-la-destruccion",
+        "dragon-ball-toppo-pride-troopers",
+        "dragon-ball-mr-popo",
+        "dragon-ball-vegeta-ssj-blue-chibi",
+        "dragon-ball-goku-ssj-blue-chibi",
+        "dragon-ball-jiren",
+        "dragon-ball-freezer-negro",
+        "dragon-ball-androide-17",
+        "dragon-ball-goku-ultra-instinto",
+        "dragon-ball-androide-13",
+        "dragon-ball-gohan-ssj2",
+        "dragon-ball-majin-buu",
+        "dragon-ball-goku-ssj-dios",
+        "dragon-ball-goku-ssj3",
+        "dragon-ball-goku-de-nino",
+        "dragon-ball-goku-black-rose",
+        "dragon-ball-goku-gt",
+        "dragon-ball-gohan-futuro-adulto",
+        "dragon-ball-vegeta-ultra-ego",
+        "dragon-ball-broly-base",
+        "dragon-ball-gohan-bestia",
+        "dragon-ball-moro",
+        "dragon-ball-goku-ssj-blue"
       ]
     },
     {
@@ -911,8 +995,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 133,
-      "filas": 182,
+      "productos": 161,
+      "filas": 210,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1100,7 +1184,35 @@
           "superheroes-correcaminos-flash",
           "superheroes-taz-flash",
           "superheroes-wolverine-kryptoniano",
-          "superheroes-sr-increible-jack-jack"
+          "superheroes-sr-increible-jack-jack",
+          "dragon-ball-zamasu",
+          "dragon-ball-trunks-del-futuro-chibi",
+          "dragon-ball-super-buu-gohan",
+          "dragon-ball-freezer-chibi",
+          "dragon-ball-majin-buu-gymbro",
+          "dragon-ball-toppo-dios-de-la-destruccion",
+          "dragon-ball-toppo-pride-troopers",
+          "dragon-ball-mr-popo",
+          "dragon-ball-vegeta-ssj-blue-chibi",
+          "dragon-ball-goku-ssj-blue-chibi",
+          "dragon-ball-jiren",
+          "dragon-ball-freezer-negro",
+          "dragon-ball-androide-17",
+          "dragon-ball-goku-ultra-instinto",
+          "dragon-ball-androide-13",
+          "dragon-ball-gohan-ssj2",
+          "dragon-ball-majin-buu",
+          "dragon-ball-goku-ssj-dios",
+          "dragon-ball-goku-ssj3",
+          "dragon-ball-goku-de-nino",
+          "dragon-ball-goku-black-rose",
+          "dragon-ball-goku-gt",
+          "dragon-ball-gohan-futuro-adulto",
+          "dragon-ball-vegeta-ultra-ego",
+          "dragon-ball-broly-base",
+          "dragon-ball-gohan-bestia",
+          "dragon-ball-moro",
+          "dragon-ball-goku-ssj-blue"
         ]
       },
       "productIds": [
@@ -1236,7 +1348,35 @@
         "superheroes-correcaminos-flash",
         "superheroes-taz-flash",
         "superheroes-wolverine-kryptoniano",
-        "superheroes-sr-increible-jack-jack"
+        "superheroes-sr-increible-jack-jack",
+        "dragon-ball-zamasu",
+        "dragon-ball-trunks-del-futuro-chibi",
+        "dragon-ball-super-buu-gohan",
+        "dragon-ball-freezer-chibi",
+        "dragon-ball-majin-buu-gymbro",
+        "dragon-ball-toppo-dios-de-la-destruccion",
+        "dragon-ball-toppo-pride-troopers",
+        "dragon-ball-mr-popo",
+        "dragon-ball-vegeta-ssj-blue-chibi",
+        "dragon-ball-goku-ssj-blue-chibi",
+        "dragon-ball-jiren",
+        "dragon-ball-freezer-negro",
+        "dragon-ball-androide-17",
+        "dragon-ball-goku-ultra-instinto",
+        "dragon-ball-androide-13",
+        "dragon-ball-gohan-ssj2",
+        "dragon-ball-majin-buu",
+        "dragon-ball-goku-ssj-dios",
+        "dragon-ball-goku-ssj3",
+        "dragon-ball-goku-de-nino",
+        "dragon-ball-goku-black-rose",
+        "dragon-ball-goku-gt",
+        "dragon-ball-gohan-futuro-adulto",
+        "dragon-ball-vegeta-ultra-ego",
+        "dragon-ball-broly-base",
+        "dragon-ball-gohan-bestia",
+        "dragon-ball-moro",
+        "dragon-ball-goku-ssj-blue"
       ]
     },
     {
@@ -1244,8 +1384,8 @@
       "nombre": "Ideas de regalo",
       "descripcion": "Piezas hasta S/100, toda la categoria Navidad y productos marcados como regalo.",
       "sugerenciaContexto": "Personas que buscan un regalo original para fans de anime, videojuegos, cine o decoracion.",
-      "productos": 129,
-      "filas": 138,
+      "productos": 153,
+      "filas": 162,
       "precioMinPEN": 20,
       "precioMaxPEN": 220,
       "filtroItemId": {
@@ -1389,7 +1529,31 @@
           "superheroes-correcaminos-flash",
           "superheroes-taz-flash",
           "superheroes-wolverine-kryptoniano",
-          "superheroes-sr-increible-jack-jack"
+          "superheroes-sr-increible-jack-jack",
+          "dragon-ball-zamasu",
+          "dragon-ball-super-buu-gohan",
+          "dragon-ball-freezer-chibi",
+          "dragon-ball-majin-buu-gymbro",
+          "dragon-ball-toppo-dios-de-la-destruccion",
+          "dragon-ball-toppo-pride-troopers",
+          "dragon-ball-mr-popo",
+          "dragon-ball-vegeta-ssj-blue-chibi",
+          "dragon-ball-jiren",
+          "dragon-ball-freezer-negro",
+          "dragon-ball-androide-17",
+          "dragon-ball-goku-ultra-instinto",
+          "dragon-ball-androide-13",
+          "dragon-ball-gohan-ssj2",
+          "dragon-ball-majin-buu",
+          "dragon-ball-goku-ssj-dios",
+          "dragon-ball-goku-ssj3",
+          "dragon-ball-goku-black-rose",
+          "dragon-ball-goku-gt",
+          "dragon-ball-gohan-futuro-adulto",
+          "dragon-ball-vegeta-ultra-ego",
+          "dragon-ball-broly-base",
+          "dragon-ball-gohan-bestia",
+          "dragon-ball-moro"
         ]
       },
       "productIds": [
@@ -1521,7 +1685,31 @@
         "superheroes-correcaminos-flash",
         "superheroes-taz-flash",
         "superheroes-wolverine-kryptoniano",
-        "superheroes-sr-increible-jack-jack"
+        "superheroes-sr-increible-jack-jack",
+        "dragon-ball-zamasu",
+        "dragon-ball-super-buu-gohan",
+        "dragon-ball-freezer-chibi",
+        "dragon-ball-majin-buu-gymbro",
+        "dragon-ball-toppo-dios-de-la-destruccion",
+        "dragon-ball-toppo-pride-troopers",
+        "dragon-ball-mr-popo",
+        "dragon-ball-vegeta-ssj-blue-chibi",
+        "dragon-ball-jiren",
+        "dragon-ball-freezer-negro",
+        "dragon-ball-androide-17",
+        "dragon-ball-goku-ultra-instinto",
+        "dragon-ball-androide-13",
+        "dragon-ball-gohan-ssj2",
+        "dragon-ball-majin-buu",
+        "dragon-ball-goku-ssj-dios",
+        "dragon-ball-goku-ssj3",
+        "dragon-ball-goku-black-rose",
+        "dragon-ball-goku-gt",
+        "dragon-ball-gohan-futuro-adulto",
+        "dragon-ball-vegeta-ultra-ego",
+        "dragon-ball-broly-base",
+        "dragon-ball-gohan-bestia",
+        "dragon-ball-moro"
       ]
     },
     {
