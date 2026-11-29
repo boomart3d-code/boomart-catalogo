@@ -460,3 +460,15 @@ a.v2-hero-product {display:flex;align-items:center;justify-content:center;}
   .home-radar-note img { height: 100%; min-height: 82px; }
   .home-radar-note div { padding: 10px; }
 }
+
+/* One Piece: portada con las figuras principales rotando como carrete */
+.v2-category-art.v2-reel { position: relative; height: 320px; }
+.v2-category-art.v2-reel img { position: absolute; inset: 0; margin: auto; opacity: 0; transform: translateY(8px) scale(.97); transition: opacity .7s ease, transform .7s ease; }
+.v2-category-art.v2-reel img.is-on { opacity: 1; transform: none; }
+@media (max-width: 720px) { .v2-category-art.v2-reel { height: 245px; } }
+@media (prefers-reduced-motion: reduce) { .v2-category-art.v2-reel img { transition: none; } }
+
+/* One Piece: portada con ambiente pirata */
+#v2Category[data-tone="pirate"] { background: radial-gradient(ellipse at 74% 52%, #2b6f93, #173f5e 42%, #0d2338); color: #f4f0e8; }
+#v2Category[data-tone="pirate"]::before { background-image: url('../assets/hero/onepiece-atmosphere-v2.svg'); }
+#v2Category[data-tone="pirate"] h1 em, #v2Category[data-tone="pirate"] .v2-kicker { color: #f2c14e; }

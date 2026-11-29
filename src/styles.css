@@ -6322,3 +6322,7 @@ body .pp-rating a {
   .catalog-group-head { margin-top: 18px; }
   .catalog-group-link { margin-left: 0; flex-basis: 100%; text-align: left; }
 }
+
+/* One Piece: fondo blanco en las tarjetas del catalogo */
+.card-media[href*="producto/one-piece-"],
+.design-v2 .card-media[href*="producto/one-piece-"] { background: #fff; }

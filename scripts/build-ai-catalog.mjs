@@ -581,7 +581,7 @@ ${cards}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="src/styles.css?v=69">
+    <link rel="stylesheet" href="src/styles.css?v=70">
     <style>
       .ai-catalog { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
       .ai-catalog h1 { margin-bottom: 8px; }
@@ -1108,6 +1108,7 @@ const CAT_CONTEXT = {
     "pieza decorativa para coleccionistas de Saint Seiya (Caballeros del Zodiaco)",
   "Harry Potter": "pieza decorativa para fans de Harry Potter y el mundo mágico",
   "Dragon Ball": "figura decorativa de Dragon Ball para fans del anime y coleccionistas",
+  "One Piece": "figura de colección de One Piece para fans del anime y coleccionistas",
   "Marvel & DC": "figura de colección del universo Marvel y DC",
   "Series y Peliculas": "figura de colección de cine y series",
   "Series y Películas": "figura de colección de cine y series",
@@ -1274,6 +1275,7 @@ const PRODUCT_PAGE_CSS = `
     .pp-crumbs a:hover{text-decoration:underline}
     .pp-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
     .pp-main-img{width:100%;height:auto;aspect-ratio:4/5;max-height:80vh;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#101010;display:block}
+    .pp[data-cat="one-piece"] .pp-main-img,.pp[data-cat="one-piece"] .pp-thumbs button,.pp-more-row a[href*="/one-piece-"] img{background:#fff}
     .pp-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
     .pp-thumbs button{padding:0;border:1px solid var(--line);border-radius:8px;background:#101010;cursor:pointer;width:62px;height:62px;overflow:hidden}
     .pp-thumbs button[aria-current="true"]{border-color:var(--red);border-width:2px}
@@ -1500,7 +1502,7 @@ function buildProductPage(p, all, ratingLd) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${rel}src/styles.css?v=69">
+    <link rel="stylesheet" href="${rel}src/styles.css?v=70">
     <style>${PRODUCT_PAGE_CSS}</style>${p.id === "skins-zelda-nintendo-switch-2" ? `\n    <link rel="stylesheet" href="${rel}src/product-skins.css?v=2"><script src="${rel}src/product-skins.js?v=2"></script>` : ""}
     <script type="application/ld+json">${JSON.stringify(productLd(p))}</script>
     <script type="application/ld+json">${JSON.stringify(breadcrumbLd(p))}</script>
@@ -1518,7 +1520,7 @@ function buildProductPage(p, all, ratingLd) {
       </nav>
     </header>
 
-    <main class="pp">
+    <main class="pp"${p.category === "One Piece" ? ' data-cat="one-piece"' : ""}>
       <nav class="pp-crumbs" aria-label="Ruta de navegación">
         <a href="${rel}index.html">Inicio</a> <span aria-hidden="true">&rsaquo;</span>
         <a href="${rel}categoria/${slug(p.category)}/">${esc(catClean)}</a> <span aria-hidden="true">&rsaquo;</span>
@@ -1815,6 +1817,15 @@ const CATEGORY_META = {
       "Piezas decorativas hechas a pedido en impresión 3D en PLA, con sus bases de modelo. Fabricadas en Perú, con envíos a todo el país.",
     ],
   },
+  "One Piece": {
+    h1: "Figuras de One Piece impresas en 3D",
+    title: "Figuras de One Piece impresas en 3D: Luffy, Zoro, Ace y más · Perú | BoomArt",
+    intro: [
+      "Figuras coleccionables de One Piece para tu repisa: Luffy en Gear 2, Luffy Pesadilla y Aura del Conquistador, Zoro, Ace, Shanks, Rob Lucci, Kuma, Sogeking, Chopper y otros personajes de los Sombrero de Paja y sus rivales.",
+      "Cada figura se imprime en 3D en PLA de colores, se arma y se hace a pedido. Hay desde piezas compactas de 11 cm hasta figuras de unos 30 cm de alto, y cada ficha indica la medida de la pieza.",
+      "Hechas en Lima y Callao, con envíos a todo el Perú. Escríbenos por WhatsApp para consultar disponibilidad y tiempos de entrega.",
+    ],
+  },
   "Harry Potter": {
     h1: "Figuras y decoración de Harry Potter en 3D",
     title: "Figuras de Harry Potter impresas en 3D · Perú | BoomArt",
@@ -1947,6 +1958,7 @@ const CATEGORY_PAGE_CSS = `
     .cat-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:rgba(255,255,255,.02)}
     .cat-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#101010;display:block}
     .cat--navidad .cat-card img{background:#f2e1cc}
+    .cat-card[href*="/one-piece-"] img{background:#fff}
     .cat--navidad .cat-card[href$="/producto/bandeja-dulces-arbol-navideno/"] img{object-fit:cover}
     .cat-card .b{padding:10px 12px;display:flex;flex-direction:column;gap:4px}
     .cat-card .n{font-weight:700;font-size:.92rem;line-height:1.25}
@@ -2073,7 +2085,7 @@ function buildCategoryPage(cat, list, all, ratingLd, options = {}) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${rel}src/styles.css?v=69">
+    <link rel="stylesheet" href="${rel}src/styles.css?v=70">
     <style>${CATEGORY_PAGE_CSS}</style>
     <link rel="stylesheet" href="${rel}src/category-sharing.css?v=1">
     <script src="${rel}src/category-sharing.js?v=1" defer></script>

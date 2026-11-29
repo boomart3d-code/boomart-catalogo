@@ -45,6 +45,7 @@
     football: ['#e9cc75','#75b09b','#e8eee5','#c78c65'],
     gaming: ['#a4d6bb','#d4b56a','#85a9db','#e2d3f2'],
     figures: ['#e4b76b','#cf7168','#83b0cc','#b8c88f'],
+    pirate: ['#f2c14e','#efe6cf','#e5604f','#7fc6d8'],
   };
   function shape(ctx, kind, size) {
     if (kind === 'wand') {
@@ -80,6 +81,20 @@
       ctx.fillRect(-size*.16,-size*.5,size*.32,size);
     } else if (kind === 'rupee') {
       ctx.beginPath();ctx.moveTo(0,-size);ctx.lineTo(size*.45,-size*.5);ctx.lineTo(size*.45,size*.5);ctx.lineTo(0,size);ctx.lineTo(-size*.45,size*.5);ctx.lineTo(-size*.45,-size*.5);ctx.closePath();ctx.stroke();
+    } else if (kind === 'strawhat') {
+      ctx.lineWidth=Math.max(1.6,size*.1);ctx.beginPath();ctx.ellipse(0,size*.3,size*.95,size*.28,0,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-size*.5,size*.25);ctx.bezierCurveTo(-size*.5,-size*.85,size*.5,-size*.85,size*.5,size*.25);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-size*.5,size*.02);ctx.quadraticCurveTo(0,size*.2,size*.5,size*.02);ctx.lineWidth=Math.max(3,size*.2);ctx.stroke();
+    } else if (kind === 'skull') {
+      ctx.lineWidth=Math.max(1.5,size*.09);ctx.beginPath();ctx.arc(0,-size*.1,size*.5,Math.PI*.82,Math.PI*.18,false);ctx.lineTo(size*.22,size*.62);ctx.lineTo(-size*.22,size*.62);ctx.closePath();ctx.stroke();
+      ctx.beginPath();ctx.arc(-size*.2,-size*.05,size*.11,0,Math.PI*2);ctx.arc(size*.2,-size*.05,size*.11,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.moveTo(-size*.8,size*.85);ctx.lineTo(size*.8,size*.3);ctx.moveTo(-size*.8,size*.3);ctx.lineTo(size*.8,size*.85);ctx.stroke();
+    } else if (kind === 'anchor') {
+      ctx.lineWidth=Math.max(1.6,size*.1);ctx.beginPath();ctx.arc(0,-size*.72,size*.14,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,-size*.58);ctx.lineTo(0,size*.72);ctx.moveTo(-size*.35,-size*.3);ctx.lineTo(size*.35,-size*.3);ctx.moveTo(-size*.75,size*.28);ctx.quadraticCurveTo(-size*.65,size*.82,0,size*.72);ctx.quadraticCurveTo(size*.65,size*.82,size*.75,size*.28);ctx.stroke();
+    } else if (kind === 'compass') {
+      ctx.lineWidth=Math.max(1.4,size*.08);ctx.beginPath();ctx.arc(0,0,size*.8,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,r=i%2?size*.2:size*.7;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.fill();
     } else if (kind === 'ball') {
       ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,size*.6,0,Math.PI*2);ctx.stroke();
       ctx.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI*2/5-Math.PI/2;const x=Math.cos(a)*size*.25,y=Math.sin(a)*size*.25;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
@@ -97,7 +112,7 @@
     const ratio=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
     document.body.append(canvas); const ctx=canvas.getContext('2d'); if(!ctx){clearEffect();return;}ctx.scale(ratio,ratio);
     const colors=palettes[tone]||palettes.figures;
-    const kinds=({magic:['wand','star','bolt','confetti','feather','star'],cosmos:['meteor','star','meteor','confetti'],hyrule:['triangle','rupee','leaf','star'],plants:['leaf','leaf','star'],football:['ball','star','confetti'],gaming:['controller','bolt','orb','star'],heroes:['shield','bolt','star','confetti'],christmas:['snow','star','confetti'],cosplay:['helmet','star','bolt'],figures:['coin','star','confetti']})[tone]||['star','confetti'];
+    const kinds=({magic:['wand','star','bolt','confetti','feather','star'],cosmos:['meteor','star','meteor','confetti'],hyrule:['triangle','rupee','leaf','star'],plants:['leaf','leaf','star'],football:['ball','star','confetti'],gaming:['controller','bolt','orb','star'],heroes:['shield','bolt','star','confetti'],christmas:['snow','star','confetti'],cosplay:['helmet','star','bolt'],figures:['coin','star','confetti'],pirate:['strawhat','star','skull','compass','anchor','star']})[tone]||['star','confetti'];
     const particles=Array.from({length:width<600?54:88},(_,i)=>{
       const side=i%3;return {color:colors[i%colors.length],kind:kinds[i%kinds.length],size:(i%5===0?15:6)+Math.random()*8,spin:(Math.random()-.5)*8,delay:Math.random()*.12,
         x1:origin.x+(Math.random()-.5)*width*1.7,y1:origin.y-height*(.25+Math.random()*.55),

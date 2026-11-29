@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generadoEl": "2026-11-28",
+  "generadoEl": "2026-11-29",
   "aviso": "Estos grupos solo ordenan el catalogo para que una campana elija productos. Que un producto coincida con un filtro NO garantiza impresiones ni apariciones: OpenAI decide la entrega segun la relevancia, la disponibilidad, la revision y el presupuesto.",
   "campos": "ads_metadata.custom_label_0 = tematica principal (cada tema trae su filtroEtiqueta: ads_metadata.custom_label_0 in [tema]); product_category = ruta (filtrable con 'in', texto exacto); filtroItemId = lista de item_id lista para pegar en un grupo de anuncios.",
   "temas": [
@@ -34,6 +34,17 @@
         "operator": "in",
         "values": [
           "cine-y-series"
+        ]
+      }
+    },
+    {
+      "tema": "otros",
+      "productos": 19,
+      "filtroEtiqueta": {
+        "field": "ads_metadata.custom_label_0",
+        "operator": "in",
+        "values": [
+          "otros"
         ]
       }
     },
@@ -385,6 +396,31 @@
         "botin-de-oro-del-mundial",
         "balon-de-oro-del-mundial",
         "caja-organizadora-figuritas-panini-2026"
+      ]
+    },
+    {
+      "product_category": "Figuras y decoracion 3D",
+      "productos": 19,
+      "item_ids": [
+        "one-piece-luffy-pesadilla",
+        "one-piece-rob-lucci-despertado",
+        "one-piece-ace-puno-de-fuego",
+        "one-piece-luffy-gear-2",
+        "one-piece-sogeking",
+        "one-piece-luffy-aura-del-conquistador",
+        "one-piece-zoro-rey-demonio",
+        "one-piece-kyros-soldado-del-trueno",
+        "one-piece-zeus-nube-de-nami",
+        "one-piece-chopper-punto-cuerno",
+        "one-piece-kuma-el-tirano",
+        "one-piece-shanks-el-pelirrojo",
+        "one-piece-luffy-falso",
+        "one-piece-gaimon-del-bosque",
+        "one-piece-bamboo-vergo",
+        "one-piece-perona-fantasma-negativo",
+        "one-piece-garp-heroe-de-la-marina",
+        "one-piece-pandaman",
+        "one-piece-monsieur-pappag"
       ]
     },
     {
@@ -834,8 +870,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 73,
-      "filas": 122,
+      "productos": 92,
+      "filas": 141,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -963,7 +999,26 @@
           "dragon-ball-combo-trio-goku-vegeta-piccolo",
           "dragon-ball-combo-goku-tres-formas",
           "dragon-ball-combo-cuatro-personajes-mini",
-          "dragon-ball-combo-goku-cuatro-formas"
+          "dragon-ball-combo-goku-cuatro-formas",
+          "one-piece-luffy-pesadilla",
+          "one-piece-rob-lucci-despertado",
+          "one-piece-ace-puno-de-fuego",
+          "one-piece-luffy-gear-2",
+          "one-piece-sogeking",
+          "one-piece-luffy-aura-del-conquistador",
+          "one-piece-zoro-rey-demonio",
+          "one-piece-kyros-soldado-del-trueno",
+          "one-piece-zeus-nube-de-nami",
+          "one-piece-chopper-punto-cuerno",
+          "one-piece-kuma-el-tirano",
+          "one-piece-shanks-el-pelirrojo",
+          "one-piece-luffy-falso",
+          "one-piece-gaimon-del-bosque",
+          "one-piece-bamboo-vergo",
+          "one-piece-perona-fantasma-negativo",
+          "one-piece-garp-heroe-de-la-marina",
+          "one-piece-pandaman",
+          "one-piece-monsieur-pappag"
         ]
       },
       "productIds": [
@@ -1039,7 +1094,26 @@
         "dragon-ball-combo-trio-goku-vegeta-piccolo",
         "dragon-ball-combo-goku-tres-formas",
         "dragon-ball-combo-cuatro-personajes-mini",
-        "dragon-ball-combo-goku-cuatro-formas"
+        "dragon-ball-combo-goku-cuatro-formas",
+        "one-piece-luffy-pesadilla",
+        "one-piece-rob-lucci-despertado",
+        "one-piece-ace-puno-de-fuego",
+        "one-piece-luffy-gear-2",
+        "one-piece-sogeking",
+        "one-piece-luffy-aura-del-conquistador",
+        "one-piece-zoro-rey-demonio",
+        "one-piece-kyros-soldado-del-trueno",
+        "one-piece-zeus-nube-de-nami",
+        "one-piece-chopper-punto-cuerno",
+        "one-piece-kuma-el-tirano",
+        "one-piece-shanks-el-pelirrojo",
+        "one-piece-luffy-falso",
+        "one-piece-gaimon-del-bosque",
+        "one-piece-bamboo-vergo",
+        "one-piece-perona-fantasma-negativo",
+        "one-piece-garp-heroe-de-la-marina",
+        "one-piece-pandaman",
+        "one-piece-monsieur-pappag"
       ]
     },
     {
@@ -1047,8 +1121,8 @@
       "nombre": "Ideas de regalo",
       "descripcion": "Piezas hasta S/100, toda la categoria Navidad y productos marcados como regalo.",
       "sugerenciaContexto": "Personas que buscan un regalo original para fans de anime, videojuegos, cine o decoracion.",
-      "productos": 80,
-      "filas": 89,
+      "productos": 89,
+      "filas": 98,
       "precioMinPEN": 20,
       "precioMaxPEN": 220,
       "filtroItemId": {
@@ -1143,7 +1217,16 @@
           "dragon-ball-piccolo-mini-daima",
           "dragon-ball-goku-adulto-daima",
           "dragon-ball-vegeta-mini-daima",
-          "dragon-ball-goku-mini-daima"
+          "dragon-ball-goku-mini-daima",
+          "one-piece-luffy-gear-2",
+          "one-piece-kyros-soldado-del-trueno",
+          "one-piece-zeus-nube-de-nami",
+          "one-piece-chopper-punto-cuerno",
+          "one-piece-gaimon-del-bosque",
+          "one-piece-perona-fantasma-negativo",
+          "one-piece-garp-heroe-de-la-marina",
+          "one-piece-pandaman",
+          "one-piece-monsieur-pappag"
         ]
       },
       "productIds": [
@@ -1226,7 +1309,16 @@
         "dragon-ball-piccolo-mini-daima",
         "dragon-ball-goku-adulto-daima",
         "dragon-ball-vegeta-mini-daima",
-        "dragon-ball-goku-mini-daima"
+        "dragon-ball-goku-mini-daima",
+        "one-piece-luffy-gear-2",
+        "one-piece-kyros-soldado-del-trueno",
+        "one-piece-zeus-nube-de-nami",
+        "one-piece-chopper-punto-cuerno",
+        "one-piece-gaimon-del-bosque",
+        "one-piece-perona-fantasma-negativo",
+        "one-piece-garp-heroe-de-la-marina",
+        "one-piece-pandaman",
+        "one-piece-monsieur-pappag"
       ]
     },
     {
@@ -1564,5 +1656,25 @@
     }
   ],
   "sinGrupo": [],
-  "sinTema": []
+  "sinTema": [
+    "one-piece-luffy-pesadilla",
+    "one-piece-rob-lucci-despertado",
+    "one-piece-ace-puno-de-fuego",
+    "one-piece-luffy-gear-2",
+    "one-piece-sogeking",
+    "one-piece-luffy-aura-del-conquistador",
+    "one-piece-zoro-rey-demonio",
+    "one-piece-kyros-soldado-del-trueno",
+    "one-piece-zeus-nube-de-nami",
+    "one-piece-chopper-punto-cuerno",
+    "one-piece-kuma-el-tirano",
+    "one-piece-shanks-el-pelirrojo",
+    "one-piece-luffy-falso",
+    "one-piece-gaimon-del-bosque",
+    "one-piece-bamboo-vergo",
+    "one-piece-perona-fantasma-negativo",
+    "one-piece-garp-heroe-de-la-marina",
+    "one-piece-pandaman",
+    "one-piece-monsieur-pappag"
+  ]
 }

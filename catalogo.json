@@ -3,7 +3,7 @@
   "url": "https://boomart.pe/",
   "description": "Figuras coleccionables y decoracion impresa en 3D, hechas a pedido en Lima y Callao, Peru. Envios a todo el pais.",
   "currency": "PEN",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "contact": {
     "whatsapp": "https://wa.me/51925666542",
     "email": "contacto@boomart.pe",
@@ -11,7 +11,7 @@
     "facebook": "https://www.facebook.com/boom.art.873521/",
     "tiktok": "https://www.tiktok.com/@boomart.3d"
   },
-  "count": 140,
+  "count": 159,
   "products": [
     {
       "id": "skins-zelda-nintendo-switch-2",
@@ -5179,6 +5179,630 @@
       ],
       "url": "https://boomart.pe/producto/dragon-ball-combo-goku-cuatro-formas/",
       "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Combo%20Goku%20mini%20%C2%B7%204%20formas%20%C2%B7%20Dragon%20Ball%20Daima"
+    },
+    {
+      "id": "one-piece-luffy-pesadilla",
+      "name": "Luffy Pesadilla · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Luffy"
+      ],
+      "description": "Luffy en su forma Pesadilla (Nightmare Luffy, «El poder de las 100 sombras»): cuerpo azul y musculoso, chaleco naranja, short rojo con pelaje blanco, sombrero de paja a la espalda y puño en alto en pose de combate. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 210,
+      "pricing": [
+        "Precio: S/210"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-luffy-pesadilla-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-luffy-pesadilla-01.webp",
+        "https://boomart.pe/assets/products/one-piece-luffy-pesadilla-02.webp",
+        "https://boomart.pe/assets/products/one-piece-luffy-pesadilla-03.webp",
+        "https://boomart.pe/assets/products/one-piece-luffy-pesadilla-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-luffy-pesadilla/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Luffy%20Pesadilla%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-rob-lucci-despertado",
+      "name": "Rob Lucci despertado · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Rob Lucci"
+      ],
+      "description": "Rob Lucci en su forma Zoan despertada de leopardo: pelaje amarillo, pantalón blanco y el humo oscuro de tonos morados que rodea la figura. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 130,
+      "pricing": [
+        "Precio: S/130"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-rob-lucci-despertado-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-rob-lucci-despertado-01.webp",
+        "https://boomart.pe/assets/products/one-piece-rob-lucci-despertado-02.webp",
+        "https://boomart.pe/assets/products/one-piece-rob-lucci-despertado-03.webp",
+        "https://boomart.pe/assets/products/one-piece-rob-lucci-despertado-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-rob-lucci-despertado/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Rob%20Lucci%20despertado%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-ace-puno-de-fuego",
+      "name": "Portgas D. Ace Puño de Fuego · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Ace"
+      ],
+      "description": "Portgas D. Ace con su Puño de Fuego: pose señalando con el brazo extendido, collar rojo, cinturón naranja y una base de llamas rojas que sube por la figura. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 125,
+      "pricing": [
+        "Precio: S/125"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-ace-puno-de-fuego-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-ace-puno-de-fuego-01.webp",
+        "https://boomart.pe/assets/products/one-piece-ace-puno-de-fuego-02.webp",
+        "https://boomart.pe/assets/products/one-piece-ace-puno-de-fuego-03.webp",
+        "https://boomart.pe/assets/products/one-piece-ace-puno-de-fuego-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-ace-puno-de-fuego/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Portgas%20D.%20Ace%20Pu%C3%B1o%20de%20Fuego%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-luffy-gear-2",
+      "name": "Luffy Gear 2 · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Luffy"
+      ],
+      "description": "Monkey D. Luffy en su icónica pose de Gear 2: en cuclillas, con sombrero de paja, chaleco rojo y el vapor blanco que sale de sus piernas. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 50,
+      "pricing": [
+        "Precio: S/50"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-luffy-gear-2-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-luffy-gear-2-01.webp",
+        "https://boomart.pe/assets/products/one-piece-luffy-gear-2-02.webp",
+        "https://boomart.pe/assets/products/one-piece-luffy-gear-2-03.webp",
+        "https://boomart.pe/assets/products/one-piece-luffy-gear-2-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-luffy-gear-2/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Luffy%20Gear%202%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-sogeking",
+      "name": "Sogeking, el Rey de los Francotiradores · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Sogeking"
+      ],
+      "description": "Sogeking, el Rey de los Francotiradores: máscara amarilla en forma de sol, larga capa roja y bastón verde con su honda. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 115,
+      "pricing": [
+        "Precio: S/115"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-sogeking-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-sogeking-01.webp",
+        "https://boomart.pe/assets/products/one-piece-sogeking-02.webp",
+        "https://boomart.pe/assets/products/one-piece-sogeking-03.webp",
+        "https://boomart.pe/assets/products/one-piece-sogeking-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-sogeking/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Sogeking%2C%20el%20Rey%20de%20los%20Francotiradores%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-luffy-aura-del-conquistador",
+      "name": "Luffy Aura del Conquistador · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Luffy"
+      ],
+      "description": "Monkey D. Luffy con el Haki del Conquistador: chaqueta roja, pantalón naranja con pelaje blanco, faja morada, sombrero de paja en la mano y el aura oscura con rayos rojos a su alrededor. Mide 30 cm de alto (36 cm con la capa). Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 175,
+      "pricing": [
+        "Precio: S/175"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-luffy-aura-del-conquistador-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-luffy-aura-del-conquistador-01.webp",
+        "https://boomart.pe/assets/products/one-piece-luffy-aura-del-conquistador-02.webp",
+        "https://boomart.pe/assets/products/one-piece-luffy-aura-del-conquistador-03.webp",
+        "https://boomart.pe/assets/products/one-piece-luffy-aura-del-conquistador-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-luffy-aura-del-conquistador/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Luffy%20Aura%20del%20Conquistador%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-zoro-rey-demonio",
+      "name": "Roronoa Zoro Rey Demonio · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Zoro"
+      ],
+      "description": "Roronoa Zoro como Rey Demonio: torso al descubierto, haramaki verde, las tres espadas a la cintura y un relámpago rojo que cruza la base. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 150,
+      "pricing": [
+        "Precio: S/150"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-zoro-rey-demonio-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-zoro-rey-demonio-01.webp",
+        "https://boomart.pe/assets/products/one-piece-zoro-rey-demonio-02.webp",
+        "https://boomart.pe/assets/products/one-piece-zoro-rey-demonio-03.webp",
+        "https://boomart.pe/assets/products/one-piece-zoro-rey-demonio-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-zoro-rey-demonio/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Roronoa%20Zoro%20Rey%20Demonio%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-kyros-soldado-del-trueno",
+      "name": "Kyros, Soldado del Trueno · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Kyros"
+      ],
+      "description": "Kyros como Soldado del Trueno: soldado de juguete con uniforme rojo de botones dorados, alto sombrero negro con borde dorado y llave de cuerda en la espalda. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 65,
+      "pricing": [
+        "Precio: S/65"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-kyros-soldado-del-trueno-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-kyros-soldado-del-trueno-01.webp",
+        "https://boomart.pe/assets/products/one-piece-kyros-soldado-del-trueno-02.webp",
+        "https://boomart.pe/assets/products/one-piece-kyros-soldado-del-trueno-03.webp",
+        "https://boomart.pe/assets/products/one-piece-kyros-soldado-del-trueno-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-kyros-soldado-del-trueno/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Kyros%2C%20Soldado%20del%20Trueno%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-zeus-nube-de-nami",
+      "name": "Zeus, la Nube de Nami · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Zeus"
+      ],
+      "description": "Zeus, la nube de trueno de Nami: nube negra con ojo, dientes y rayos dorados que se encajan en la pieza. Mide 15 × 10 × 10,8 cm aprox.. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 25,
+      "pricing": [
+        "Precio: S/25"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-zeus-nube-de-nami-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-zeus-nube-de-nami-01.webp",
+        "https://boomart.pe/assets/products/one-piece-zeus-nube-de-nami-02.webp",
+        "https://boomart.pe/assets/products/one-piece-zeus-nube-de-nami-03.webp",
+        "https://boomart.pe/assets/products/one-piece-zeus-nube-de-nami-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-zeus-nube-de-nami/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Zeus%2C%20la%20Nube%20de%20Nami%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-chopper-punto-cuerno",
+      "name": "Tony Tony Chopper Punto Cuerno · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Chopper"
+      ],
+      "description": "Tony Tony Chopper en su Punto Cuerno: forma de reno apoyado en sus cuatro extremidades, con grandes cuernos, pelaje marrón y su sombrero rojo. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 65,
+      "pricing": [
+        "Precio: S/65"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-chopper-punto-cuerno-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-chopper-punto-cuerno-01.webp",
+        "https://boomart.pe/assets/products/one-piece-chopper-punto-cuerno-02.webp",
+        "https://boomart.pe/assets/products/one-piece-chopper-punto-cuerno-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-chopper-punto-cuerno/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Tony%20Tony%20Chopper%20Punto%20Cuerno%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-kuma-el-tirano",
+      "name": "Bartholomew Kuma, el Tirano · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Kuma"
+      ],
+      "description": "Bartholomew Kuma, el Tirano: chaqueta negra con cruz y detalles dorados, y su mano de almohadilla rosada extendida al frente. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 140,
+      "pricing": [
+        "Precio: S/140"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-kuma-el-tirano-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-kuma-el-tirano-01.webp",
+        "https://boomart.pe/assets/products/one-piece-kuma-el-tirano-02.webp",
+        "https://boomart.pe/assets/products/one-piece-kuma-el-tirano-03.webp",
+        "https://boomart.pe/assets/products/one-piece-kuma-el-tirano-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-kuma-el-tirano/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Bartholomew%20Kuma%2C%20el%20Tirano%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-shanks-el-pelirrojo",
+      "name": "Shanks el Pelirrojo · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Shanks"
+      ],
+      "description": "Shanks el Pelirrojo: cabello rojo, camisa blanca abierta, faja roja, capa negra y su espada a un costado. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 130,
+      "pricing": [
+        "Precio: S/130"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-shanks-el-pelirrojo-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-shanks-el-pelirrojo-01.webp",
+        "https://boomart.pe/assets/products/one-piece-shanks-el-pelirrojo-02.webp",
+        "https://boomart.pe/assets/products/one-piece-shanks-el-pelirrojo-03.webp",
+        "https://boomart.pe/assets/products/one-piece-shanks-el-pelirrojo-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-shanks-el-pelirrojo/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Shanks%20el%20Pelirrojo%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-luffy-falso",
+      "name": "Luffy Falso · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Luffy Falso"
+      ],
+      "description": "Luffy Falso, el «verdadero» capitán de los Sombrero de Paja: figura regordeta con sombrero de paja, chaleco rojo, short azul y una pistola en la mano. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 180,
+      "pricing": [
+        "Precio: S/180"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-luffy-falso-02.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-luffy-falso-02.webp",
+        "https://boomart.pe/assets/products/one-piece-luffy-falso-03.webp",
+        "https://boomart.pe/assets/products/one-piece-luffy-falso-04.webp",
+        "https://boomart.pe/assets/products/one-piece-luffy-falso-01.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-luffy-falso/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Luffy%20Falso%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-gaimon-del-bosque",
+      "name": "Gaimon del Bosque · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Gaimon"
+      ],
+      "description": "Gaimon del Bosque: el enorme arbusto verde, el rostro expresivo y su cofre del tesoro, en un modelo de exhibición compacto. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 75,
+      "pricing": [
+        "Precio: S/75"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-gaimon-del-bosque-04.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-gaimon-del-bosque-04.webp",
+        "https://boomart.pe/assets/products/one-piece-gaimon-del-bosque-02.webp",
+        "https://boomart.pe/assets/products/one-piece-gaimon-del-bosque-03.webp",
+        "https://boomart.pe/assets/products/one-piece-gaimon-del-bosque-01.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-gaimon-del-bosque/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Gaimon%20del%20Bosque%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-bamboo-vergo",
+      "name": "Bamboo Vergo Haki de cuerpo completo · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Vergo"
+      ],
+      "description": "Vergo con el Haki de armadura en todo el cuerpo: piel morada brillante, pantalón claro, zapatos amarillos y su vara de bambú verde. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 105,
+      "pricing": [
+        "Precio: S/105"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-bamboo-vergo-02.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-bamboo-vergo-02.webp",
+        "https://boomart.pe/assets/products/one-piece-bamboo-vergo-03.webp",
+        "https://boomart.pe/assets/products/one-piece-bamboo-vergo-01.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-bamboo-vergo/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Bamboo%20Vergo%20Haki%20de%20cuerpo%20completo%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-perona-fantasma-negativo",
+      "name": "Perona Fantasma Negativo · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Perona"
+      ],
+      "description": "Fantasma Negativo (Hollow) de Perona: fantasma blanco con ojos negros y una amplia sonrisa rosada. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 25,
+      "pricing": [
+        "Precio: S/25"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-perona-fantasma-negativo-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-perona-fantasma-negativo-01.webp",
+        "https://boomart.pe/assets/products/one-piece-perona-fantasma-negativo-02.webp",
+        "https://boomart.pe/assets/products/one-piece-perona-fantasma-negativo-03.webp",
+        "https://boomart.pe/assets/products/one-piece-perona-fantasma-negativo-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-perona-fantasma-negativo/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Perona%20Fantasma%20Negativo%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-garp-heroe-de-la-marina",
+      "name": "Garp, Héroe de la Marina · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Garp"
+      ],
+      "description": "Garp, Héroe de la Marina: brazos cruzados, abrigo blanco con la palabra «justicia» en la espalda, hombreras doradas y corbata amarilla. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 60,
+      "pricing": [
+        "Precio: S/60"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-garp-heroe-de-la-marina-02.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-garp-heroe-de-la-marina-02.webp",
+        "https://boomart.pe/assets/products/one-piece-garp-heroe-de-la-marina-03.webp",
+        "https://boomart.pe/assets/products/one-piece-garp-heroe-de-la-marina-01.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-garp-heroe-de-la-marina/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Garp%2C%20H%C3%A9roe%20de%20la%20Marina%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-pandaman",
+      "name": "Pandaman · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Pandaman"
+      ],
+      "description": "Pandaman, la leyenda esquiva: máscara de panda, corazones rosados en el pecho, pantalón negro, botas altas y detalles verdes. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 40,
+      "pricing": [
+        "Precio: S/40"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-pandaman-04.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-pandaman-04.webp",
+        "https://boomart.pe/assets/products/one-piece-pandaman-01.webp",
+        "https://boomart.pe/assets/products/one-piece-pandaman-02.webp",
+        "https://boomart.pe/assets/products/one-piece-pandaman-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-pandaman/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Pandaman%20%C2%B7%20One%20Piece"
+    },
+    {
+      "id": "one-piece-monsieur-pappag",
+      "name": "Monsieur Pappag · One Piece",
+      "category": "One Piece",
+      "tags": [
+        "One Piece",
+        "Anime",
+        "Figuras",
+        "Coleccionables",
+        "Pappag"
+      ],
+      "description": "Monsieur Pappag, la elegante estrella de mar parlante: cuerpo naranja, sombrero con detalles rojos y verdes y base de agua azul. Mide 11 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Chizey. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 45,
+      "pricing": [
+        "Precio: S/45"
+      ],
+      "image": "https://boomart.pe/assets/products/one-piece-monsieur-pappag-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/one-piece-monsieur-pappag-01.webp",
+        "https://boomart.pe/assets/products/one-piece-monsieur-pappag-02.webp",
+        "https://boomart.pe/assets/products/one-piece-monsieur-pappag-03.webp",
+        "https://boomart.pe/assets/products/one-piece-monsieur-pappag-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/one-piece-monsieur-pappag/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Monsieur%20Pappag%20%C2%B7%20One%20Piece"
     }
   ]
 }
