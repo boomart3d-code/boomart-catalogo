@@ -225,6 +225,42 @@
           "titulo": "Polo extendido · Espalda",
           "ancho": 1084,
           "alto": 1451
+        },
+        {
+          "archivo": "img/harry-potter/gryffindor/07-frente-hombre.webp",
+          "titulo": "Frente — Hombre",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/gryffindor/08-espalda-hombre.webp",
+          "titulo": "Espalda — Hombre",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/gryffindor/09-plano-espalda-hombre.webp",
+          "titulo": "Polo tendido espalda — Hombre",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/gryffindor/10-frente-mujer.webp",
+          "titulo": "Frente — Mujer",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/gryffindor/11-espalda-mujer.webp",
+          "titulo": "Espalda — Mujer",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/gryffindor/12-plano-espalda-mujer.webp",
+          "titulo": "Polo tendido espalda — Mujer",
+          "ancho": 1100,
+          "alto": 1375
         }
       ],
       "vista360": {
@@ -267,6 +303,42 @@
           "titulo": "Polo extendido · Espalda",
           "ancho": 1084,
           "alto": 1451
+        },
+        {
+          "archivo": "img/harry-potter/slytherin/07-frente-hombre.webp",
+          "titulo": "Frente — Hombre",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/slytherin/08-espalda-hombre.webp",
+          "titulo": "Espalda — Hombre",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/slytherin/09-plano-espalda-hombre.webp",
+          "titulo": "Polo tendido espalda — Hombre",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/slytherin/10-frente-mujer.webp",
+          "titulo": "Frente — Mujer",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/slytherin/11-espalda-mujer.webp",
+          "titulo": "Espalda — Mujer",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/slytherin/12-plano-espalda-mujer.webp",
+          "titulo": "Polo tendido espalda — Mujer",
+          "ancho": 1100,
+          "alto": 1375
         }
       ],
       "vista360": {
@@ -315,6 +387,42 @@
           "titulo": "Polo extendido · Espalda",
           "ancho": 1536,
           "alto": 1024
+        },
+        {
+          "archivo": "img/harry-potter/hufflepuff/08-frente-hombre.webp",
+          "titulo": "Frente — Hombre",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/hufflepuff/09-espalda-hombre.webp",
+          "titulo": "Espalda — Hombre",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/hufflepuff/10-plano-espalda-hombre.webp",
+          "titulo": "Polo tendido espalda — Hombre",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/hufflepuff/11-frente-mujer.webp",
+          "titulo": "Frente — Mujer",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/hufflepuff/12-espalda-mujer.webp",
+          "titulo": "Espalda — Mujer",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/hufflepuff/13-plano-espalda-mujer.webp",
+          "titulo": "Polo tendido espalda — Mujer",
+          "ancho": 1100,
+          "alto": 1375
         }
       ],
       "vista360": {
@@ -387,6 +495,30 @@
           "titulo": "Polo extendido · Espalda",
           "ancho": 1199,
           "alto": 1312
+        },
+        {
+          "archivo": "img/harry-potter/ravenclaw/07-frente-hombre.webp",
+          "titulo": "Frente — Hombre",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/ravenclaw/08-espalda-hombre.webp",
+          "titulo": "Espalda — Hombre",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/ravenclaw/09-frente-mujer.webp",
+          "titulo": "Frente — Mujer",
+          "ancho": 1100,
+          "alto": 1375
+        },
+        {
+          "archivo": "img/harry-potter/ravenclaw/10-espalda-mujer.webp",
+          "titulo": "Espalda — Mujer",
+          "ancho": 1100,
+          "alto": 1375
         }
       ],
       "vista360": {

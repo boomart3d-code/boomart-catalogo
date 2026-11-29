@@ -301,6 +301,90 @@
       "img/responsive/25780b0c4fcc04d0-720w.webp"
     ]
   ],
+  "img/harry-potter/gryffindor/07-frente-hombre.webp": [
+    [
+      180,
+      "img/responsive/cf1f3be9766d91f0-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/cf1f3be9766d91f0-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/cf1f3be9766d91f0-720w.webp"
+    ]
+  ],
+  "img/harry-potter/gryffindor/08-espalda-hombre.webp": [
+    [
+      180,
+      "img/responsive/abe4fb6bdde9f4cb-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/abe4fb6bdde9f4cb-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/abe4fb6bdde9f4cb-720w.webp"
+    ]
+  ],
+  "img/harry-potter/gryffindor/09-plano-espalda-hombre.webp": [
+    [
+      180,
+      "img/responsive/4fc6b6d0df4375e6-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/4fc6b6d0df4375e6-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/4fc6b6d0df4375e6-720w.webp"
+    ]
+  ],
+  "img/harry-potter/gryffindor/10-frente-mujer.webp": [
+    [
+      180,
+      "img/responsive/dae17d07fec51a0b-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/dae17d07fec51a0b-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/dae17d07fec51a0b-720w.webp"
+    ]
+  ],
+  "img/harry-potter/gryffindor/11-espalda-mujer.webp": [
+    [
+      180,
+      "img/responsive/930c957658d68566-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/930c957658d68566-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/930c957658d68566-720w.webp"
+    ]
+  ],
+  "img/harry-potter/gryffindor/12-plano-espalda-mujer.webp": [
+    [
+      180,
+      "img/responsive/73e940c6dead1dbc-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/73e940c6dead1dbc-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/73e940c6dead1dbc-720w.webp"
+    ]
+  ],
   "img/harry-potter/slytherin/06-detalle-espalda.webp": [
     [
       180,
@@ -323,6 +407,90 @@
     [
       720,
       "img/responsive/432ab9b318e2556f-720w.webp"
+    ]
+  ],
+  "img/harry-potter/slytherin/07-frente-hombre.webp": [
+    [
+      180,
+      "img/responsive/e8ef9a135e29f938-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/e8ef9a135e29f938-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/e8ef9a135e29f938-720w.webp"
+    ]
+  ],
+  "img/harry-potter/slytherin/08-espalda-hombre.webp": [
+    [
+      180,
+      "img/responsive/0a5160c04d2c7e5f-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/0a5160c04d2c7e5f-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/0a5160c04d2c7e5f-720w.webp"
+    ]
+  ],
+  "img/harry-potter/slytherin/09-plano-espalda-hombre.webp": [
+    [
+      180,
+      "img/responsive/5bf874e7946c77ed-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/5bf874e7946c77ed-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/5bf874e7946c77ed-720w.webp"
+    ]
+  ],
+  "img/harry-potter/slytherin/10-frente-mujer.webp": [
+    [
+      180,
+      "img/responsive/58cb125fcd3ae00d-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/58cb125fcd3ae00d-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/58cb125fcd3ae00d-720w.webp"
+    ]
+  ],
+  "img/harry-potter/slytherin/11-espalda-mujer.webp": [
+    [
+      180,
+      "img/responsive/8fbdf273a0a7af24-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/8fbdf273a0a7af24-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/8fbdf273a0a7af24-720w.webp"
+    ]
+  ],
+  "img/harry-potter/slytherin/12-plano-espalda-mujer.webp": [
+    [
+      180,
+      "img/responsive/30ae5af9a59765b9-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/30ae5af9a59765b9-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/30ae5af9a59765b9-720w.webp"
     ]
   ],
   "img/harry-potter/hufflepuff/03-espalda-en-escalon.webp": [
@@ -357,6 +525,90 @@
     [
       720,
       "img/responsive/356e17bd00b9334c-720w.webp"
+    ]
+  ],
+  "img/harry-potter/hufflepuff/08-frente-hombre.webp": [
+    [
+      180,
+      "img/responsive/ba0fed5f22444f9a-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/ba0fed5f22444f9a-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/ba0fed5f22444f9a-720w.webp"
+    ]
+  ],
+  "img/harry-potter/hufflepuff/09-espalda-hombre.webp": [
+    [
+      180,
+      "img/responsive/cd34dcf42145050c-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/cd34dcf42145050c-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/cd34dcf42145050c-720w.webp"
+    ]
+  ],
+  "img/harry-potter/hufflepuff/10-plano-espalda-hombre.webp": [
+    [
+      180,
+      "img/responsive/1be9e480a554d02a-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/1be9e480a554d02a-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/1be9e480a554d02a-720w.webp"
+    ]
+  ],
+  "img/harry-potter/hufflepuff/11-frente-mujer.webp": [
+    [
+      180,
+      "img/responsive/17ab17a4dd025b53-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/17ab17a4dd025b53-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/17ab17a4dd025b53-720w.webp"
+    ]
+  ],
+  "img/harry-potter/hufflepuff/12-espalda-mujer.webp": [
+    [
+      180,
+      "img/responsive/869768238b45ceb7-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/869768238b45ceb7-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/869768238b45ceb7-720w.webp"
+    ]
+  ],
+  "img/harry-potter/hufflepuff/13-plano-espalda-mujer.webp": [
+    [
+      180,
+      "img/responsive/046a46d23d46eefc-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/046a46d23d46eefc-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/046a46d23d46eefc-720w.webp"
     ]
   ],
   "img/harry-potter/ravenclaw/01-espalda-baranda.webp": [
@@ -439,6 +691,62 @@
     [
       720,
       "img/responsive/a166aa04a64c5e33-720w.webp"
+    ]
+  ],
+  "img/harry-potter/ravenclaw/07-frente-hombre.webp": [
+    [
+      180,
+      "img/responsive/8886498099f8878c-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/8886498099f8878c-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/8886498099f8878c-720w.webp"
+    ]
+  ],
+  "img/harry-potter/ravenclaw/08-espalda-hombre.webp": [
+    [
+      180,
+      "img/responsive/4c8f6a76e059101f-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/4c8f6a76e059101f-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/4c8f6a76e059101f-720w.webp"
+    ]
+  ],
+  "img/harry-potter/ravenclaw/09-frente-mujer.webp": [
+    [
+      180,
+      "img/responsive/37eb20914f05bfac-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/37eb20914f05bfac-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/37eb20914f05bfac-720w.webp"
+    ]
+  ],
+  "img/harry-potter/ravenclaw/10-espalda-mujer.webp": [
+    [
+      180,
+      "img/responsive/13a25656b189a94b-180w.webp"
+    ],
+    [
+      360,
+      "img/responsive/13a25656b189a94b-360w.webp"
+    ],
+    [
+      720,
+      "img/responsive/13a25656b189a94b-720w.webp"
     ]
   ],
   "img/harry-potter/hogwarts-blanco/01-frente-consola.webp": [
