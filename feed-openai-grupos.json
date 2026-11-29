@@ -6,7 +6,7 @@
   "temas": [
     {
       "tema": "anime",
-      "productos": 87,
+      "productos": 86,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
@@ -96,7 +96,7 @@
   "categorias": [
     {
       "product_category": "Anime > Dragon Ball",
-      "productos": 47,
+      "productos": 46,
       "item_ids": [
         "dragon-ball-goku-nino-ssj3-daima",
         "dragon-ball-goku-adulto-ssj4-daima",
@@ -136,7 +136,6 @@
         "dragon-ball-majin-buu",
         "dragon-ball-goku-ssj-dios",
         "dragon-ball-goku-ssj3",
-        "dragon-ball-goku-de-nino",
         "dragon-ball-goku-black-rose",
         "dragon-ball-goku-gt",
         "dragon-ball-gohan-futuro-adulto",
@@ -524,8 +523,8 @@
       "nombre": "Anime, Saint Seiya y Dragon Ball",
       "descripcion": "Figuras y combos de Dragon Ball, templos del Zodiaco, altares exhibidores, Pandora Box, cascos y tiaras de Saint Seiya.",
       "sugerenciaContexto": "Personas que buscan figuras, decoracion o regalos de Saint Seiya (Caballeros del Zodiaco) y anime clasico en Peru.",
-      "productos": 87,
-      "filas": 141,
+      "productos": 86,
+      "filas": 140,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -664,7 +663,6 @@
           "dragon-ball-majin-buu",
           "dragon-ball-goku-ssj-dios",
           "dragon-ball-goku-ssj3",
-          "dragon-ball-goku-de-nino",
           "dragon-ball-goku-black-rose",
           "dragon-ball-goku-gt",
           "dragon-ball-gohan-futuro-adulto",
@@ -754,7 +752,6 @@
         "dragon-ball-majin-buu",
         "dragon-ball-goku-ssj-dios",
         "dragon-ball-goku-ssj3",
-        "dragon-ball-goku-de-nino",
         "dragon-ball-goku-black-rose",
         "dragon-ball-goku-gt",
         "dragon-ball-gohan-futuro-adulto",
@@ -995,8 +992,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 161,
-      "filas": 210,
+      "productos": 160,
+      "filas": 209,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1204,7 +1201,6 @@
           "dragon-ball-majin-buu",
           "dragon-ball-goku-ssj-dios",
           "dragon-ball-goku-ssj3",
-          "dragon-ball-goku-de-nino",
           "dragon-ball-goku-black-rose",
           "dragon-ball-goku-gt",
           "dragon-ball-gohan-futuro-adulto",
@@ -1368,7 +1364,6 @@
         "dragon-ball-majin-buu",
         "dragon-ball-goku-ssj-dios",
         "dragon-ball-goku-ssj3",
-        "dragon-ball-goku-de-nino",
         "dragon-ball-goku-black-rose",
         "dragon-ball-goku-gt",
         "dragon-ball-gohan-futuro-adulto",

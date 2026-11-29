@@ -4,7 +4,7 @@ Figuras coleccionables y decoracion impresa en 3D, hechas a pedido en Lima y Cal
 Envios a todo el pais. Precios en soles peruanos (S/). Fabricacion bajo pedido: 24 a 48 horas en las piezas sencillas y 3 a 5 días en las elaboradas
 (cada pieza indica el suyo), desde la validacion del adelanto (50%). Pedidos por WhatsApp: https://wa.me/51925666542
 
-Total de piezas: 228
+Total de piezas: 227
 Actualizado: 2026-11-29
 Fuente estructurada: https://boomart.pe/catalogo.json
 
@@ -2308,19 +2308,6 @@ Goku Super Saiyajin Dios: cabello rojo en punta, uniforme naranja con camiseta a
 - Ficha: https://boomart.pe/producto/dragon-ball-goku-ssj3/
 
 Goku Super Saiyajin 3: larguísima cabellera dorada, uniforme naranja y botas azules. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de pekeo85. Fotos referenciales. Envíos a todo el Perú.
-
-### Goku de niño · Dragon Ball
-
-- Categoria: Dragon Ball
-- Precio: S/175
-- Material: PLA
-- Disponibilidad: A pedido
-- Fabricación bajo pedido: 3 a 5 días
-- Etiquetas: Dragon Ball, Anime, Figuras, Coleccionables, Goku
-- Imagen: https://boomart.pe/assets/products/dragon-ball-goku-de-nino-01.webp
-- Ficha: https://boomart.pe/producto/dragon-ball-goku-de-nino/
-
-Goku de niño: cabello negro puntiagudo, uniforme naranja con faja azul, cola de mono y pose de combate. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de pekeo85. Fotos referenciales. Envíos a todo el Perú.
 
 ### Goku Black Rosé · Dragon Ball Super
 
