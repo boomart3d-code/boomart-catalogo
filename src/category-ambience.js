@@ -48,6 +48,7 @@
     pirate: ['#f2c14e','#efe6cf','#e5604f','#7fc6d8'],
     turtles: ['#5aa0ff','#ff6a5c','#a984ff','#ffab40','#9be15d'],
     dragon: ['#f08a24','#e8552b','#f5c842','#3d7fd6'],
+    super: ['#ff4a3d','#ffd23f','#4aa3ff','#f5f5f5'],
   };
   function shape(ctx, kind, size) {
     if (kind === 'wand') {
@@ -83,6 +84,8 @@
       ctx.fillRect(-size*.16,-size*.5,size*.32,size);
     } else if (kind === 'rupee') {
       ctx.beginPath();ctx.moveTo(0,-size);ctx.lineTo(size*.45,-size*.5);ctx.lineTo(size*.45,size*.5);ctx.lineTo(0,size);ctx.lineTo(-size*.45,size*.5);ctx.lineTo(-size*.45,-size*.5);ctx.closePath();ctx.stroke();
+    } else if (kind === 'burst') {
+      ctx.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,r=i%2?size*.5:size;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.fill();
     } else if (kind === 'dragonball') {
       ctx.lineWidth=Math.max(1.6,size*.1);ctx.beginPath();ctx.arc(0,0,size*.8,0,Math.PI*2);ctx.stroke();
       for(const [x,y] of [[0,0],[-.32,-.22],[.32,-.22],[-.2,.3],[.2,.3]]){ctx.beginPath();ctx.arc(x*size,y*size,size*.1,0,Math.PI*2);ctx.fill();}
@@ -125,7 +128,7 @@
     const ratio=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
     document.body.append(canvas); const ctx=canvas.getContext('2d'); if(!ctx){clearEffect();return;}ctx.scale(ratio,ratio);
     const colors=palettes[tone]||palettes.figures;
-    const kinds=({magic:['wand','star','bolt','confetti','feather','star'],cosmos:['meteor','star','meteor','confetti'],hyrule:['triangle','rupee','leaf','star'],plants:['leaf','leaf','star'],football:['ball','star','confetti'],gaming:['controller','bolt','orb','star'],heroes:['shield','bolt','star','confetti'],christmas:['snow','star','confetti'],cosplay:['helmet','star','bolt'],figures:['coin','star','confetti'],pirate:['strawhat','star','skull','compass','anchor','star'],turtles:['pizza','shuriken','shell','star','shuriken'],dragon:['dragonball','bolt','star','dragonball','confetti']})[tone]||['star','confetti'];
+    const kinds=({magic:['wand','star','bolt','confetti','feather','star'],cosmos:['meteor','star','meteor','confetti'],hyrule:['triangle','rupee','leaf','star'],plants:['leaf','leaf','star'],football:['ball','star','confetti'],gaming:['controller','bolt','orb','star'],heroes:['shield','bolt','star','confetti'],christmas:['snow','star','confetti'],cosplay:['helmet','star','bolt'],figures:['coin','star','confetti'],pirate:['strawhat','star','skull','compass','anchor','star'],turtles:['pizza','shuriken','shell','star','shuriken'],dragon:['dragonball','bolt','star','dragonball','confetti'],super:['bolt','shield','star','burst','star']})[tone]||['star','confetti'];
     const particles=Array.from({length:width<600?54:88},(_,i)=>{
       const side=i%3;return {color:colors[i%colors.length],kind:kinds[i%kinds.length],size:(i%5===0?15:6)+Math.random()*8,spin:(Math.random()-.5)*8,delay:Math.random()*.12,
         x1:origin.x+(Math.random()-.5)*width*1.7,y1:origin.y-height*(.25+Math.random()*.55),

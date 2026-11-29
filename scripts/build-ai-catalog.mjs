@@ -581,7 +581,7 @@ ${cards}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="src/styles.css?v=71">
+    <link rel="stylesheet" href="src/styles.css?v=72">
     <style>
       .ai-catalog { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
       .ai-catalog h1 { margin-bottom: 8px; }
@@ -1110,6 +1110,7 @@ const CAT_CONTEXT = {
   "Dragon Ball": "figura decorativa de Dragon Ball para fans del anime y coleccionistas",
   "One Piece": "figura de colección de One Piece para fans del anime y coleccionistas",
   "Tortugas Ninja": "figura de colección de las Tortugas Ninja (TMNT) para fans y coleccionistas",
+  "Superhéroes": "figura de colección de superhéroes de DC, Marvel y más",
   "Marvel & DC": "figura de colección del universo Marvel y DC",
   "Series y Peliculas": "figura de colección de cine y series",
   "Series y Películas": "figura de colección de cine y series",
@@ -1503,7 +1504,7 @@ function buildProductPage(p, all, ratingLd) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${rel}src/styles.css?v=71">
+    <link rel="stylesheet" href="${rel}src/styles.css?v=72">
     <style>${PRODUCT_PAGE_CSS}</style>${p.id === "skins-zelda-nintendo-switch-2" ? `\n    <link rel="stylesheet" href="${rel}src/product-skins.css?v=2"><script src="${rel}src/product-skins.js?v=2"></script>` : ""}
     <script type="application/ld+json">${JSON.stringify(productLd(p))}</script>
     <script type="application/ld+json">${JSON.stringify(breadcrumbLd(p))}</script>
@@ -1827,6 +1828,15 @@ const CATEGORY_META = {
       "Hechas en Lima y Callao, con envíos a todo el Perú. Escríbenos por WhatsApp para consultar disponibilidad y tiempos de entrega.",
     ],
   },
+  "Superhéroes": {
+    h1: "Figuras de superhéroes impresas en 3D",
+    title: "Figuras de superhéroes DC y Marvel impresas en 3D · Perú | BoomArt",
+    intro: [
+      "Superhéroes de DC y Marvel en figuras de colección: Batman, Superman, Flash, Linterna Verde y Aquaman por el lado de DC; Spider-Man, Iron Man, Hulk, Thor, Capitán América, Wolverine y los X-Men por el de Marvel. También hay cruces y parodias con el Pato Lucas, Bugs Bunny, Pikachu y más.",
+      "Cada figura se imprime en 3D en PLA de colores, se arma y se hace a pedido. Las hay desde 14 hasta 30 cm de alto, en versión clásica o chibi, y cada ficha indica la medida de la pieza.",
+      "Hechas en Lima y Callao, con envíos a todo el Perú. Escríbenos por WhatsApp para consultar disponibilidad y tiempos de entrega.",
+    ],
+  },
   "Tortugas Ninja": {
     h1: "Figuras de las Tortugas Ninja impresas en 3D",
     title: "Figuras de las Tortugas Ninja (TMNT) impresas en 3D · Perú | BoomArt",
@@ -1964,6 +1974,10 @@ const CATEGORY_PAGE_CSS = `
     .cat-intro p{margin:0 0 12px}
     .cat-count{font-size:.85rem;color:var(--muted);font-weight:700;margin:20px 0 12px}
     .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+    .cat-sections{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+    .cat-sections a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:.85rem;text-decoration:none;color:inherit;background:#fff}
+    .cat-section{font-size:1.25rem;margin:28px 0 12px;scroll-margin-top:90px}
+    .cat-section span{font-size:.8rem;font-weight:700;color:var(--muted);margin-left:8px}
     @media(min-width:560px){.cat-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
     .cat-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:rgba(255,255,255,.02)}
     .cat-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#101010;display:block}
@@ -2018,8 +2032,7 @@ function buildCategoryPage(cat, list, all, ratingLd, options = {}) {
     : "";
   const desc = clampWords(meta.intro[0], 155);
 
-  const cards = list
-    .map((p) => {
+  const cardHtml = (p) => {
       const price = priceInfo(p);
       const set = p.id === "pandora-box-santos-de-bronce"
         ? p.modelOptions?.find((model) => model.id === "set")
@@ -2033,8 +2046,24 @@ function buildCategoryPage(cat, list, all, ratingLd, options = {}) {
           <img src="${esc(toWebp(img))}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="240" height="240">
           <span class="b"><span class="n">${esc(p.name)}</span><span class="p">${esc(pr)}</span></span>
         </a>`;
-    })
-    .join("\n");
+  };
+  // Categorias con secciones internas (campo opcional "section"): DC, Marvel, etc.
+  const SECTION_ORDER = ["DC Comics", "Marvel", "Cruces y parodias", "Otros héroes"];
+  const sectionRank = (n) => (SECTION_ORDER.indexOf(n) < 0 ? 99 : SECTION_ORDER.indexOf(n));
+  const sectionNames = [...new Set(list.map((p) => p.section).filter(Boolean))].sort((a, b) => sectionRank(a) - sectionRank(b));
+  const sectionId = (name) => slug(name);
+  const cards = sectionNames.length
+    ? sectionNames.map((name) => {
+        const items = list.filter((p) => p.section === name);
+        return `      <h2 class="cat-section" id="${sectionId(name)}">${esc(name)} <span>${items.length} ${items.length === 1 ? "pieza" : "piezas"}</span></h2>
+      <div class="cat-grid">
+${items.map(cardHtml).join("\n")}
+      </div>`;
+      }).join("\n")
+    : list.map(cardHtml).join("\n");
+  const sectionNav = sectionNames.length
+    ? `<nav class="cat-sections" aria-label="Secciones">${sectionNames.map((name) => `<a href="#${sectionId(name)}">${esc(name)}</a>`).join("")}</nav>`
+    : "";
 
   const itemListLd = {
     "@context": "https://schema.org",
@@ -2095,7 +2124,7 @@ function buildCategoryPage(cat, list, all, ratingLd, options = {}) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="${rel}src/styles.css?v=71">
+    <link rel="stylesheet" href="${rel}src/styles.css?v=72">
     <style>${CATEGORY_PAGE_CSS}</style>
     <link rel="stylesheet" href="${rel}src/category-sharing.css?v=1">
     <script src="${rel}src/category-sharing.js?v=1" defer></script>
@@ -2135,9 +2164,10 @@ function buildCategoryPage(cat, list, all, ratingLd, options = {}) {
       </div>
 
       <p class="cat-count">${list.length} ${list.length === 1 ? "pieza" : "piezas"} en ${esc(clean)}</p>
-      <div class="cat-grid">
+      ${sectionNav}
+${sectionNames.length ? cards : `      <div class="cat-grid">
 ${cards}
-      </div>
+      </div>`}
 
       <p class="cat-more"><a href="${rel}catalogo.html">Ver el catálogo completo</a> &middot; <a href="${esc(wa)}" target="_blank" rel="noreferrer nofollow">Consultar por WhatsApp</a></p>
     </main>

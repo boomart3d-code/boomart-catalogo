@@ -11,7 +11,7 @@
     "facebook": "https://www.facebook.com/boom.art.873521/",
     "tiktok": "https://www.tiktok.com/@boomart.3d"
   },
-  "count": 168,
+  "count": 200,
   "products": [
     {
       "id": "skins-zelda-nintendo-switch-2",
@@ -6109,6 +6109,1062 @@
       ],
       "url": "https://boomart.pe/producto/tortugas-ninja-shredder/",
       "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Shredder%20%C2%B7%20Tortugas%20Ninja"
+    },
+    {
+      "id": "superheroes-batgirl",
+      "name": "Batgirl · DC Comics",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "DC Comics",
+        "Figuras",
+        "Coleccionables",
+        "Batgirl"
+      ],
+      "description": "Batgirl con su traje azul oscuro, capa larga, cinturón de utilidades y una katana apoyada sobre el hombro. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 55,
+      "pricing": [
+        "Precio: S/55"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-batgirl-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-batgirl-01.webp",
+        "https://boomart.pe/assets/products/superheroes-batgirl-02.webp",
+        "https://boomart.pe/assets/products/superheroes-batgirl-03.webp",
+        "https://boomart.pe/assets/products/superheroes-batgirl-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-batgirl/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Batgirl%20%C2%B7%20DC%20Comics"
+    },
+    {
+      "id": "superheroes-robin",
+      "name": "Robin · DC Comics",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "DC Comics",
+        "Figuras",
+        "Coleccionables",
+        "Robin"
+      ],
+      "description": "Robin, el compañero de Batman, con su chaleco rojo, capa amarilla, guantes verdes y antifaz. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 65,
+      "pricing": [
+        "Precio: S/65"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-robin-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-robin-01.webp",
+        "https://boomart.pe/assets/products/superheroes-robin-02.webp",
+        "https://boomart.pe/assets/products/superheroes-robin-03.webp",
+        "https://boomart.pe/assets/products/superheroes-robin-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-robin/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Robin%20%C2%B7%20DC%20Comics"
+    },
+    {
+      "id": "superheroes-linterna-verde",
+      "name": "Linterna Verde · DC Comics",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "DC Comics",
+        "Figuras",
+        "Coleccionables",
+        "Linterna Verde"
+      ],
+      "description": "Linterna Verde con su traje verde y negro, el emblema del anillo en el pecho y los puños blancos. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 20,
+      "pricing": [
+        "Precio: S/20"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-linterna-verde-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-linterna-verde-01.webp",
+        "https://boomart.pe/assets/products/superheroes-linterna-verde-02.webp",
+        "https://boomart.pe/assets/products/superheroes-linterna-verde-03.webp",
+        "https://boomart.pe/assets/products/superheroes-linterna-verde-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-linterna-verde/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Linterna%20Verde%20%C2%B7%20DC%20Comics"
+    },
+    {
+      "id": "superheroes-superman",
+      "name": "Superman · DC Comics",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "DC Comics",
+        "Figuras",
+        "Coleccionables",
+        "Superman"
+      ],
+      "description": "Superman con traje azul, capa roja ondulante, botas rojas y el emblema de la «S» en el pecho. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 65,
+      "pricing": [
+        "Precio: S/65"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-superman-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-superman-01.webp",
+        "https://boomart.pe/assets/products/superheroes-superman-02.webp",
+        "https://boomart.pe/assets/products/superheroes-superman-03.webp",
+        "https://boomart.pe/assets/products/superheroes-superman-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-superman/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Superman%20%C2%B7%20DC%20Comics"
+    },
+    {
+      "id": "superheroes-batman-en-accion",
+      "name": "Batman en acción · DC Comics",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "DC Comics",
+        "Figuras",
+        "Coleccionables",
+        "Batman"
+      ],
+      "description": "Batman en pose de combate: traje gris y negro, capa amplia, cinturón de utilidades y el emblema del murciélago en el pecho. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 90,
+      "pricing": [
+        "Precio: S/90"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-batman-en-accion-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-batman-en-accion-01.webp",
+        "https://boomart.pe/assets/products/superheroes-batman-en-accion-02.webp",
+        "https://boomart.pe/assets/products/superheroes-batman-en-accion-03.webp",
+        "https://boomart.pe/assets/products/superheroes-batman-en-accion-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-batman-en-accion/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Batman%20en%20acci%C3%B3n%20%C2%B7%20DC%20Comics"
+    },
+    {
+      "id": "superheroes-batman-de-pie",
+      "name": "Batman de pie · DC Comics",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "DC Comics",
+        "Figuras",
+        "Coleccionables",
+        "Batman"
+      ],
+      "description": "Batman de pie con la capa abierta: traje gris y negro, cinturón de utilidades y el emblema del murciélago. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 45,
+      "pricing": [
+        "Precio: S/45"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-batman-de-pie-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-batman-de-pie-01.webp",
+        "https://boomart.pe/assets/products/superheroes-batman-de-pie-02.webp",
+        "https://boomart.pe/assets/products/superheroes-batman-de-pie-03.webp",
+        "https://boomart.pe/assets/products/superheroes-batman-de-pie-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-batman-de-pie/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Batman%20de%20pie%20%C2%B7%20DC%20Comics"
+    },
+    {
+      "id": "superheroes-flash",
+      "name": "Flash · DC Comics",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "DC Comics",
+        "Figuras",
+        "Coleccionables",
+        "Flash"
+      ],
+      "description": "Flash, el hombre más rápido del mundo: traje rojo con detalles dorados, botas amarillas y el rayo en el pecho. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 40,
+      "pricing": [
+        "Precio: S/40"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-flash-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-flash-01.webp",
+        "https://boomart.pe/assets/products/superheroes-flash-02.webp",
+        "https://boomart.pe/assets/products/superheroes-flash-03.webp",
+        "https://boomart.pe/assets/products/superheroes-flash-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-flash/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Flash%20%C2%B7%20DC%20Comics"
+    },
+    {
+      "id": "superheroes-aquaman-chibi",
+      "name": "Aquaman chibi · DC Comics",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "DC Comics",
+        "Figuras",
+        "Coleccionables",
+        "Aquaman"
+      ],
+      "description": "Aquaman en versión chibi: traje dorado y verde, cabello largo ondulado, barba y su tridente. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 35,
+      "pricing": [
+        "Precio: S/35"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-aquaman-chibi-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-aquaman-chibi-01.webp",
+        "https://boomart.pe/assets/products/superheroes-aquaman-chibi-02.webp",
+        "https://boomart.pe/assets/products/superheroes-aquaman-chibi-03.webp",
+        "https://boomart.pe/assets/products/superheroes-aquaman-chibi-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-aquaman-chibi/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Aquaman%20chibi%20%C2%B7%20DC%20Comics"
+    },
+    {
+      "id": "superheroes-batman-chibi",
+      "name": "Batman chibi · DC Comics",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "DC Comics",
+        "Figuras",
+        "Coleccionables",
+        "Batman"
+      ],
+      "description": "Batman en versión chibi: cabeza grande, capucha con orejas, traje gris, cinturón amarillo y capa. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 30,
+      "pricing": [
+        "Precio: S/30"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-batman-chibi-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-batman-chibi-01.webp",
+        "https://boomart.pe/assets/products/superheroes-batman-chibi-02.webp",
+        "https://boomart.pe/assets/products/superheroes-batman-chibi-03.webp",
+        "https://boomart.pe/assets/products/superheroes-batman-chibi-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-batman-chibi/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Batman%20chibi%20%C2%B7%20DC%20Comics"
+    },
+    {
+      "id": "superheroes-superman-chibi",
+      "name": "Superman chibi · DC Comics",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "DC Comics",
+        "Figuras",
+        "Coleccionables",
+        "Superman"
+      ],
+      "description": "Superman en versión chibi: cabeza grande, traje azul, capa roja y el emblema de la «S» en el pecho. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 30,
+      "pricing": [
+        "Precio: S/30"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-superman-chibi-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-superman-chibi-01.webp",
+        "https://boomart.pe/assets/products/superheroes-superman-chibi-02.webp",
+        "https://boomart.pe/assets/products/superheroes-superman-chibi-03.webp",
+        "https://boomart.pe/assets/products/superheroes-superman-chibi-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-superman-chibi/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Superman%20chibi%20%C2%B7%20DC%20Comics"
+    },
+    {
+      "id": "superheroes-coloso",
+      "name": "Coloso · Marvel X-Men",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Marvel",
+        "Figuras",
+        "Coleccionables",
+        "Coloso"
+      ],
+      "description": "Coloso de los X-Men en su forma de acero: cuerpo metálico gris, traje amarillo y rojo con el emblema X en el cinturón. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 40,
+      "pricing": [
+        "Precio: S/40"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-coloso-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-coloso-01.webp",
+        "https://boomart.pe/assets/products/superheroes-coloso-02.webp",
+        "https://boomart.pe/assets/products/superheroes-coloso-03.webp",
+        "https://boomart.pe/assets/products/superheroes-coloso-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-coloso/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Coloso%20%C2%B7%20Marvel%20X-Men"
+    },
+    {
+      "id": "superheroes-bestia",
+      "name": "Bestia · Marvel X-Men",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Marvel",
+        "Figuras",
+        "Coleccionables",
+        "Bestia"
+      ],
+      "description": "Bestia de los X-Men en pose de combate: pelaje azul, garras, pantalón negro y cinturón amarillo con el emblema X. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 60,
+      "pricing": [
+        "Precio: S/60"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-bestia-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-bestia-01.webp",
+        "https://boomart.pe/assets/products/superheroes-bestia-02.webp",
+        "https://boomart.pe/assets/products/superheroes-bestia-03.webp",
+        "https://boomart.pe/assets/products/superheroes-bestia-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-bestia/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Bestia%20%C2%B7%20Marvel%20X-Men"
+    },
+    {
+      "id": "superheroes-thanos",
+      "name": "Thanos · Marvel",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Marvel",
+        "Figuras",
+        "Coleccionables",
+        "Thanos"
+      ],
+      "description": "Thanos, el Titán loco: piel morada, armadura azul y dorada, botas pesadas y el Guantelete del Infinito con las gemas en la mano alzada. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 55,
+      "pricing": [
+        "Precio: S/55"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-thanos-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-thanos-01.webp",
+        "https://boomart.pe/assets/products/superheroes-thanos-02.webp",
+        "https://boomart.pe/assets/products/superheroes-thanos-03.webp",
+        "https://boomart.pe/assets/products/superheroes-thanos-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-thanos/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Thanos%20%C2%B7%20Marvel"
+    },
+    {
+      "id": "superheroes-capitan-america",
+      "name": "Capitán América · Marvel",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Marvel",
+        "Figuras",
+        "Coleccionables",
+        "Capitán América"
+      ],
+      "description": "Capitán América con su traje azul, la estrella blanca en el pecho, botas rojas y el escudo circular al brazo. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 60,
+      "pricing": [
+        "Precio: S/60"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-capitan-america-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-capitan-america-01.webp",
+        "https://boomart.pe/assets/products/superheroes-capitan-america-02.webp",
+        "https://boomart.pe/assets/products/superheroes-capitan-america-03.webp",
+        "https://boomart.pe/assets/products/superheroes-capitan-america-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-capitan-america/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Capit%C3%A1n%20Am%C3%A9rica%20%C2%B7%20Marvel"
+    },
+    {
+      "id": "superheroes-thor",
+      "name": "Thor · Marvel",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Marvel",
+        "Figuras",
+        "Coleccionables",
+        "Thor"
+      ],
+      "description": "Thor con el martillo en alto: casco alado, cabello rubio, armadura con discos, capa roja y botas. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 70,
+      "pricing": [
+        "Precio: S/70"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-thor-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-thor-01.webp",
+        "https://boomart.pe/assets/products/superheroes-thor-02.webp",
+        "https://boomart.pe/assets/products/superheroes-thor-03.webp",
+        "https://boomart.pe/assets/products/superheroes-thor-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-thor/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Thor%20%C2%B7%20Marvel"
+    },
+    {
+      "id": "superheroes-wolverine",
+      "name": "Wolverine · Marvel",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Marvel",
+        "Figuras",
+        "Coleccionables",
+        "Wolverine"
+      ],
+      "description": "Wolverine en pose de ataque, con las garras fuera: traje amarillo y azul, máscara con orejas y botas negras. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 75,
+      "pricing": [
+        "Precio: S/75"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-wolverine-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-wolverine-01.webp",
+        "https://boomart.pe/assets/products/superheroes-wolverine-02.webp",
+        "https://boomart.pe/assets/products/superheroes-wolverine-03.webp",
+        "https://boomart.pe/assets/products/superheroes-wolverine-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-wolverine/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Wolverine%20%C2%B7%20Marvel"
+    },
+    {
+      "id": "superheroes-iron-man",
+      "name": "Iron Man · Marvel",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Marvel",
+        "Figuras",
+        "Coleccionables",
+        "Iron Man"
+      ],
+      "description": "Iron Man en su pose de aterrizaje: armadura roja y dorada, rodilla en el suelo, brazo extendido con la palma lista para disparar. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 65,
+      "pricing": [
+        "Precio: S/65"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-iron-man-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-iron-man-01.webp",
+        "https://boomart.pe/assets/products/superheroes-iron-man-02.webp",
+        "https://boomart.pe/assets/products/superheroes-iron-man-03.webp",
+        "https://boomart.pe/assets/products/superheroes-iron-man-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-iron-man/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Iron%20Man%20%C2%B7%20Marvel"
+    },
+    {
+      "id": "superheroes-hulk",
+      "name": "Hulk · Marvel",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Marvel",
+        "Figuras",
+        "Coleccionables",
+        "Hulk"
+      ],
+      "description": "Hulk con la musculatura marcada, piel verde, cabello negro y el pantalón morado roto. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 65,
+      "pricing": [
+        "Precio: S/65"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-hulk-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-hulk-01.webp",
+        "https://boomart.pe/assets/products/superheroes-hulk-02.webp",
+        "https://boomart.pe/assets/products/superheroes-hulk-03.webp",
+        "https://boomart.pe/assets/products/superheroes-hulk-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-hulk/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Hulk%20%C2%B7%20Marvel"
+    },
+    {
+      "id": "superheroes-spider-man",
+      "name": "Spider-Man · Marvel",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Marvel",
+        "Figuras",
+        "Coleccionables",
+        "Spider-Man"
+      ],
+      "description": "Spider-Man agazapado en su clásica pose de trepador: traje rojo y azul con telarañas y el emblema de la araña. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 55,
+      "pricing": [
+        "Precio: S/55"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-spider-man-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-spider-man-01.webp",
+        "https://boomart.pe/assets/products/superheroes-spider-man-02.webp",
+        "https://boomart.pe/assets/products/superheroes-spider-man-03.webp",
+        "https://boomart.pe/assets/products/superheroes-spider-man-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-spider-man/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Spider-Man%20%C2%B7%20Marvel"
+    },
+    {
+      "id": "superheroes-viuda-negra-chibi",
+      "name": "Viuda Negra chibi · Marvel",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Marvel",
+        "Figuras",
+        "Coleccionables",
+        "Viuda Negra"
+      ],
+      "description": "La Viuda Negra en versión chibi: cabeza grande, cabello castaño rizado, traje táctico negro y armas en las manos. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 25,
+      "pricing": [
+        "Precio: S/25"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-viuda-negra-chibi-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-viuda-negra-chibi-01.webp",
+        "https://boomart.pe/assets/products/superheroes-viuda-negra-chibi-02.webp",
+        "https://boomart.pe/assets/products/superheroes-viuda-negra-chibi-03.webp",
+        "https://boomart.pe/assets/products/superheroes-viuda-negra-chibi-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-viuda-negra-chibi/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Viuda%20Negra%20chibi%20%C2%B7%20Marvel"
+    },
+    {
+      "id": "superheroes-hulk-chibi",
+      "name": "Hulk chibi · Marvel",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Marvel",
+        "Figuras",
+        "Coleccionables",
+        "Hulk"
+      ],
+      "description": "Hulk furioso en versión chibi: cabeza grande, piel verde, cabello oscuro, gesto enojado y pantalón morado. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 40,
+      "pricing": [
+        "Precio: S/40"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-hulk-chibi-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-hulk-chibi-01.webp",
+        "https://boomart.pe/assets/products/superheroes-hulk-chibi-02.webp",
+        "https://boomart.pe/assets/products/superheroes-hulk-chibi-03.webp",
+        "https://boomart.pe/assets/products/superheroes-hulk-chibi-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-hulk-chibi/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Hulk%20chibi%20%C2%B7%20Marvel"
+    },
+    {
+      "id": "superheroes-spider-man-chibi",
+      "name": "Spider-Man chibi · Marvel",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Marvel",
+        "Figuras",
+        "Coleccionables",
+        "Spider-Man"
+      ],
+      "description": "Spider-Man lanzando telaraña en versión chibi: traje rojo y azul, postura baja y el hilo blanco saliendo de la mano. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 55,
+      "pricing": [
+        "Precio: S/55"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-spider-man-chibi-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-spider-man-chibi-01.webp",
+        "https://boomart.pe/assets/products/superheroes-spider-man-chibi-02.webp",
+        "https://boomart.pe/assets/products/superheroes-spider-man-chibi-03.webp",
+        "https://boomart.pe/assets/products/superheroes-spider-man-chibi-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-spider-man-chibi/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Spider-Man%20chibi%20%C2%B7%20Marvel"
+    },
+    {
+      "id": "superheroes-pato-lucas-batman",
+      "name": "Pato Lucas como Batman",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Cruces y parodias",
+        "Figuras",
+        "Coleccionables",
+        "Pato Lucas"
+      ],
+      "description": "El Pato Lucas disfrazado de Batman: capucha negra, traje gris con el emblema del murciélago, cinturón naranja, capa y su pico y patas naranjas. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 80,
+      "pricing": [
+        "Precio: S/80"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-pato-lucas-batman-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-pato-lucas-batman-01.webp",
+        "https://boomart.pe/assets/products/superheroes-pato-lucas-batman-02.webp",
+        "https://boomart.pe/assets/products/superheroes-pato-lucas-batman-03.webp",
+        "https://boomart.pe/assets/products/superheroes-pato-lucas-batman-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-pato-lucas-batman/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Pato%20Lucas%20como%20Batman"
+    },
+    {
+      "id": "superheroes-pato-lucas-superman",
+      "name": "Pato Lucas como Superman",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Cruces y parodias",
+        "Figuras",
+        "Coleccionables",
+        "Pato Lucas"
+      ],
+      "description": "El Pato Lucas como Superman: traje azul con la «S», capa roja, botas rojas y el brazo en alto en pose de vuelo. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 90,
+      "pricing": [
+        "Precio: S/90"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-pato-lucas-superman-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-pato-lucas-superman-01.webp",
+        "https://boomart.pe/assets/products/superheroes-pato-lucas-superman-02.webp",
+        "https://boomart.pe/assets/products/superheroes-pato-lucas-superman-03.webp",
+        "https://boomart.pe/assets/products/superheroes-pato-lucas-superman-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-pato-lucas-superman/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Pato%20Lucas%20como%20Superman"
+    },
+    {
+      "id": "superheroes-pato-lucas-hulk",
+      "name": "Pato Lucas como Hulk",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Cruces y parodias",
+        "Figuras",
+        "Coleccionables",
+        "Pato Lucas"
+      ],
+      "description": "El Pato Lucas como Hulk: cuerpo verde y musculoso, pantalón morado y el pico naranja. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 70,
+      "pricing": [
+        "Precio: S/70"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-pato-lucas-hulk-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-pato-lucas-hulk-01.webp",
+        "https://boomart.pe/assets/products/superheroes-pato-lucas-hulk-02.webp",
+        "https://boomart.pe/assets/products/superheroes-pato-lucas-hulk-03.webp",
+        "https://boomart.pe/assets/products/superheroes-pato-lucas-hulk-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-pato-lucas-hulk/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Pato%20Lucas%20como%20Hulk"
+    },
+    {
+      "id": "superheroes-coyote-batman",
+      "name": "Coyote como Batman",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Cruces y parodias",
+        "Figuras",
+        "Coleccionables",
+        "Coyote"
+      ],
+      "description": "Wile E. Coyote disfrazado de Batman: orejas largas con capucha negra, cinturón amarillo, guantes y capa. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 60,
+      "pricing": [
+        "Precio: S/60"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-coyote-batman-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-coyote-batman-01.webp",
+        "https://boomart.pe/assets/products/superheroes-coyote-batman-02.webp",
+        "https://boomart.pe/assets/products/superheroes-coyote-batman-03.webp",
+        "https://boomart.pe/assets/products/superheroes-coyote-batman-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-coyote-batman/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Coyote%20como%20Batman"
+    },
+    {
+      "id": "superheroes-bugs-bunny-batman",
+      "name": "Bugs Bunny como Batman",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Cruces y parodias",
+        "Figuras",
+        "Coleccionables",
+        "Bugs Bunny"
+      ],
+      "description": "Bugs Bunny como Batman: orejas largas, traje gris con el emblema del murciélago, cinturón naranja y capa negra. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 50,
+      "pricing": [
+        "Precio: S/50"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-bugs-bunny-batman-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-bugs-bunny-batman-01.webp",
+        "https://boomart.pe/assets/products/superheroes-bugs-bunny-batman-02.webp",
+        "https://boomart.pe/assets/products/superheroes-bugs-bunny-batman-03.webp",
+        "https://boomart.pe/assets/products/superheroes-bugs-bunny-batman-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-bugs-bunny-batman/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Bugs%20Bunny%20como%20Batman"
+    },
+    {
+      "id": "superheroes-pikachu-batman",
+      "name": "Pikachu como Batman",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Cruces y parodias",
+        "Figuras",
+        "Coleccionables",
+        "Pikachu"
+      ],
+      "description": "Pikachu disfrazado de Batman: capucha con orejas, mejillas rojas, traje gris, cinturón amarillo, capa negra y la cola de rayo. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 130,
+      "pricing": [
+        "Precio: S/130"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-pikachu-batman-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-pikachu-batman-01.webp",
+        "https://boomart.pe/assets/products/superheroes-pikachu-batman-02.webp",
+        "https://boomart.pe/assets/products/superheroes-pikachu-batman-03.webp",
+        "https://boomart.pe/assets/products/superheroes-pikachu-batman-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-pikachu-batman/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Pikachu%20como%20Batman"
+    },
+    {
+      "id": "superheroes-correcaminos-flash",
+      "name": "Correcaminos como Flash",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Cruces y parodias",
+        "Figuras",
+        "Coleccionables",
+        "Correcaminos"
+      ],
+      "description": "El Correcaminos como Flash: cabeza roja con el rayo, plumas azules, emblema en el pecho y patas naranjas. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 45,
+      "pricing": [
+        "Precio: S/45"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-correcaminos-flash-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-correcaminos-flash-01.webp",
+        "https://boomart.pe/assets/products/superheroes-correcaminos-flash-02.webp",
+        "https://boomart.pe/assets/products/superheroes-correcaminos-flash-03.webp",
+        "https://boomart.pe/assets/products/superheroes-correcaminos-flash-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-correcaminos-flash/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Correcaminos%20como%20Flash"
+    },
+    {
+      "id": "superheroes-taz-flash",
+      "name": "Taz como Flash",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Cruces y parodias",
+        "Figuras",
+        "Coleccionables",
+        "Taz"
+      ],
+      "description": "El Demonio de Tasmania como Flash: traje rojo con el rayo dorado en el pecho y en la cabeza, puños cerrados y gesto de carrera. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 65,
+      "pricing": [
+        "Precio: S/65"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-taz-flash-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-taz-flash-01.webp",
+        "https://boomart.pe/assets/products/superheroes-taz-flash-02.webp",
+        "https://boomart.pe/assets/products/superheroes-taz-flash-03.webp",
+        "https://boomart.pe/assets/products/superheroes-taz-flash-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-taz-flash/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Taz%20como%20Flash"
+    },
+    {
+      "id": "superheroes-wolverine-kryptoniano",
+      "name": "Wolverine kryptoniano · Cruce",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Cruces y parodias",
+        "Figuras",
+        "Coleccionables",
+        "Wolverine"
+      ],
+      "description": "Cruce creativo entre Wolverine y Superman en versión chibi: traje azul con la «S», capa roja y garras de Wolverine. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 40,
+      "pricing": [
+        "Precio: S/40"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-wolverine-kryptoniano-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-wolverine-kryptoniano-01.webp",
+        "https://boomart.pe/assets/products/superheroes-wolverine-kryptoniano-02.webp",
+        "https://boomart.pe/assets/products/superheroes-wolverine-kryptoniano-03.webp",
+        "https://boomart.pe/assets/products/superheroes-wolverine-kryptoniano-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-wolverine-kryptoniano/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Wolverine%20kryptoniano%20%C2%B7%20Cruce"
+    },
+    {
+      "id": "superheroes-sr-increible-jack-jack",
+      "name": "Sr. Increíble y Jack-Jack · Los Increíbles",
+      "category": "Superhéroes",
+      "tags": [
+        "Superhéroes",
+        "Otros héroes",
+        "Figuras",
+        "Coleccionables",
+        "Sr. Increíble"
+      ],
+      "description": "El Sr. Increíble con su traje rojo y negro, puños en la cintura y el pequeño Jack-Jack sobre el hombro. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 55,
+      "pricing": [
+        "Precio: S/55"
+      ],
+      "image": "https://boomart.pe/assets/products/superheroes-sr-increible-jack-jack-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/superheroes-sr-increible-jack-jack-01.webp",
+        "https://boomart.pe/assets/products/superheroes-sr-increible-jack-jack-02.webp",
+        "https://boomart.pe/assets/products/superheroes-sr-increible-jack-jack-03.webp",
+        "https://boomart.pe/assets/products/superheroes-sr-increible-jack-jack-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/superheroes-sr-increible-jack-jack/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Sr.%20Incre%C3%ADble%20y%20Jack-Jack%20%C2%B7%20Los%20Incre%C3%ADbles"
     }
   ]
 }

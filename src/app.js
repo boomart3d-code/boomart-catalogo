@@ -478,7 +478,7 @@ const SEASON_LABEL = "🎃 Halloween";
 // se agrega sola al final. CATEGORY_LABELS cambia solo el nombre que se ve (el valor
 // interno y los enlaces /categoria/<slug>/ no cambian).
 const CATEGORY_ORDER = [
-  "Saint Seiya", "Dragon Ball", "One Piece", "Tortugas Ninja", "Harry Potter", "Marvel & DC", "Navidad", "🎃 Halloween", "Mundial de Fútbol",
+  "Saint Seiya", "Dragon Ball", "One Piece", "Tortugas Ninja", "Superhéroes", "Harry Potter", "Marvel & DC", "Navidad", "🎃 Halloween", "Mundial de Fútbol",
   "Macetas", "Soportes de Mandos", "Figuras Coleccionables", "Zelda",
 ];
 const CATEGORY_LABELS = { "🎃 Halloween": "Cascos, Máscaras y Cosplay" };
@@ -671,7 +671,16 @@ const renderProducts = () => {
       })
       .join("");
   } else {
-    productGrid.innerHTML = visible.map(productCard).join("");
+    // Categorias con secciones internas (campo opcional "section"): un titulo por seccion.
+    const SECTION_ORDER = ["DC Comics", "Marvel", "Cruces y parodias", "Otros héroes"];
+    const sectionNames = [...new Set(visible.map((product) => product.section).filter(Boolean))]
+      .sort((a, b) => (SECTION_ORDER.indexOf(a) < 0 ? 99 : SECTION_ORDER.indexOf(a)) - (SECTION_ORDER.indexOf(b) < 0 ? 99 : SECTION_ORDER.indexOf(b)));
+    productGrid.innerHTML = sectionNames.length && !activeCollection
+      ? `<div class="catalog-sections" role="navigation" aria-label="Secciones">${sectionNames.map((name) => `<a href="#sec-${slugifyCategory(name)}">${name}</a>`).join("")}</div>` + sectionNames.map((name) => {
+          const items = visible.filter((product) => product.section === name);
+          return `<div class="catalog-group-head catalog-section-head" id="sec-${slugifyCategory(name)}"><h3>${name}</h3><span>${items.length} producto${items.length === 1 ? "" : "s"}</span></div>${items.map(productCard).join("")}`;
+        }).join("")
+      : visible.map(productCard).join("");
   }
 
   resultCount.textContent = showcase ? "Una selección de cada colección" : activeCollection

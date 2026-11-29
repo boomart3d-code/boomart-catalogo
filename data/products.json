@@ -5023,5 +5023,901 @@
     "imageAlt": "Shredder sin fondo, figura de las Tortugas Ninja",
     "description": "Shredder, el archienemigo de las tortugas: armadura plateada con púas, casco con cuernos, garras en los antebrazos, brazos naranjas y cinturón negro con emblema rojo. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de bnl3d. Fotos referenciales. Envíos a todo el Perú.",
     "detailText": "Shredder, el archienemigo de las tortugas: armadura plateada con púas, casco con cuernos, garras en los antebrazos, brazos naranjas y cinturón negro con emblema rojo. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de bnl3d. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-batgirl",
+    "name": "Batgirl · DC Comics",
+    "category": "Superhéroes",
+    "section": "DC Comics",
+    "tags": [
+      "Superhéroes",
+      "DC Comics",
+      "Figuras",
+      "Coleccionables",
+      "Batgirl"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 55,
+    "featured": false,
+    "image": "assets/products/superheroes-batgirl-01.webp",
+    "gallery": [
+      "assets/products/superheroes-batgirl-01.webp",
+      "assets/products/superheroes-batgirl-02.webp",
+      "assets/products/superheroes-batgirl-03.webp",
+      "assets/products/superheroes-batgirl-04.webp"
+    ],
+    "imageAlt": "Batgirl sin fondo, figura de superhéroe",
+    "description": "Batgirl con su traje azul oscuro, capa larga, cinturón de utilidades y una katana apoyada sobre el hombro. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Batgirl con su traje azul oscuro, capa larga, cinturón de utilidades y una katana apoyada sobre el hombro. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-robin",
+    "name": "Robin · DC Comics",
+    "category": "Superhéroes",
+    "section": "DC Comics",
+    "tags": [
+      "Superhéroes",
+      "DC Comics",
+      "Figuras",
+      "Coleccionables",
+      "Robin"
+    ],
+    "height": "24 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 65,
+    "featured": false,
+    "image": "assets/products/superheroes-robin-01.webp",
+    "gallery": [
+      "assets/products/superheroes-robin-01.webp",
+      "assets/products/superheroes-robin-02.webp",
+      "assets/products/superheroes-robin-03.webp",
+      "assets/products/superheroes-robin-04.webp"
+    ],
+    "imageAlt": "Robin sin fondo, figura de superhéroe",
+    "description": "Robin, el compañero de Batman, con su chaleco rojo, capa amarilla, guantes verdes y antifaz. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Robin, el compañero de Batman, con su chaleco rojo, capa amarilla, guantes verdes y antifaz. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-linterna-verde",
+    "name": "Linterna Verde · DC Comics",
+    "category": "Superhéroes",
+    "section": "DC Comics",
+    "tags": [
+      "Superhéroes",
+      "DC Comics",
+      "Figuras",
+      "Coleccionables",
+      "Linterna Verde"
+    ],
+    "height": "20 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 20,
+    "featured": false,
+    "image": "assets/products/superheroes-linterna-verde-01.webp",
+    "gallery": [
+      "assets/products/superheroes-linterna-verde-01.webp",
+      "assets/products/superheroes-linterna-verde-02.webp",
+      "assets/products/superheroes-linterna-verde-03.webp",
+      "assets/products/superheroes-linterna-verde-04.webp"
+    ],
+    "imageAlt": "Linterna Verde sin fondo, figura de superhéroe",
+    "description": "Linterna Verde con su traje verde y negro, el emblema del anillo en el pecho y los puños blancos. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Linterna Verde con su traje verde y negro, el emblema del anillo en el pecho y los puños blancos. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-superman",
+    "name": "Superman · DC Comics",
+    "category": "Superhéroes",
+    "section": "DC Comics",
+    "tags": [
+      "Superhéroes",
+      "DC Comics",
+      "Figuras",
+      "Coleccionables",
+      "Superman"
+    ],
+    "height": "20 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 65,
+    "featured": false,
+    "image": "assets/products/superheroes-superman-01.webp",
+    "gallery": [
+      "assets/products/superheroes-superman-01.webp",
+      "assets/products/superheroes-superman-02.webp",
+      "assets/products/superheroes-superman-03.webp",
+      "assets/products/superheroes-superman-04.webp"
+    ],
+    "imageAlt": "Superman sin fondo, figura de superhéroe",
+    "description": "Superman con traje azul, capa roja ondulante, botas rojas y el emblema de la «S» en el pecho. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Superman con traje azul, capa roja ondulante, botas rojas y el emblema de la «S» en el pecho. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-batman-en-accion",
+    "name": "Batman en acción · DC Comics",
+    "category": "Superhéroes",
+    "section": "DC Comics",
+    "tags": [
+      "Superhéroes",
+      "DC Comics",
+      "Figuras",
+      "Coleccionables",
+      "Batman"
+    ],
+    "height": "20 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 90,
+    "featured": false,
+    "image": "assets/products/superheroes-batman-en-accion-01.webp",
+    "gallery": [
+      "assets/products/superheroes-batman-en-accion-01.webp",
+      "assets/products/superheroes-batman-en-accion-02.webp",
+      "assets/products/superheroes-batman-en-accion-03.webp",
+      "assets/products/superheroes-batman-en-accion-04.webp"
+    ],
+    "imageAlt": "Batman en acción sin fondo, figura de superhéroe",
+    "description": "Batman en pose de combate: traje gris y negro, capa amplia, cinturón de utilidades y el emblema del murciélago en el pecho. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Batman en pose de combate: traje gris y negro, capa amplia, cinturón de utilidades y el emblema del murciélago en el pecho. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-batman-de-pie",
+    "name": "Batman de pie · DC Comics",
+    "category": "Superhéroes",
+    "section": "DC Comics",
+    "tags": [
+      "Superhéroes",
+      "DC Comics",
+      "Figuras",
+      "Coleccionables",
+      "Batman"
+    ],
+    "height": "19 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 45,
+    "featured": false,
+    "image": "assets/products/superheroes-batman-de-pie-01.webp",
+    "gallery": [
+      "assets/products/superheroes-batman-de-pie-01.webp",
+      "assets/products/superheroes-batman-de-pie-02.webp",
+      "assets/products/superheroes-batman-de-pie-03.webp",
+      "assets/products/superheroes-batman-de-pie-04.webp"
+    ],
+    "imageAlt": "Batman de pie sin fondo, figura de superhéroe",
+    "description": "Batman de pie con la capa abierta: traje gris y negro, cinturón de utilidades y el emblema del murciélago. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Batman de pie con la capa abierta: traje gris y negro, cinturón de utilidades y el emblema del murciélago. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-flash",
+    "name": "Flash · DC Comics",
+    "category": "Superhéroes",
+    "section": "DC Comics",
+    "tags": [
+      "Superhéroes",
+      "DC Comics",
+      "Figuras",
+      "Coleccionables",
+      "Flash"
+    ],
+    "height": "26 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 40,
+    "featured": false,
+    "image": "assets/products/superheroes-flash-01.webp",
+    "gallery": [
+      "assets/products/superheroes-flash-01.webp",
+      "assets/products/superheroes-flash-02.webp",
+      "assets/products/superheroes-flash-03.webp",
+      "assets/products/superheroes-flash-04.webp"
+    ],
+    "imageAlt": "Flash sin fondo, figura de superhéroe",
+    "description": "Flash, el hombre más rápido del mundo: traje rojo con detalles dorados, botas amarillas y el rayo en el pecho. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Flash, el hombre más rápido del mundo: traje rojo con detalles dorados, botas amarillas y el rayo en el pecho. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-aquaman-chibi",
+    "name": "Aquaman chibi · DC Comics",
+    "category": "Superhéroes",
+    "section": "DC Comics",
+    "tags": [
+      "Superhéroes",
+      "DC Comics",
+      "Figuras",
+      "Coleccionables",
+      "Aquaman"
+    ],
+    "height": "18 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 35,
+    "featured": false,
+    "image": "assets/products/superheroes-aquaman-chibi-01.webp",
+    "gallery": [
+      "assets/products/superheroes-aquaman-chibi-01.webp",
+      "assets/products/superheroes-aquaman-chibi-02.webp",
+      "assets/products/superheroes-aquaman-chibi-03.webp",
+      "assets/products/superheroes-aquaman-chibi-04.webp"
+    ],
+    "imageAlt": "Aquaman chibi sin fondo, figura de superhéroe",
+    "description": "Aquaman en versión chibi: traje dorado y verde, cabello largo ondulado, barba y su tridente. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Aquaman en versión chibi: traje dorado y verde, cabello largo ondulado, barba y su tridente. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-batman-chibi",
+    "name": "Batman chibi · DC Comics",
+    "category": "Superhéroes",
+    "section": "DC Comics",
+    "tags": [
+      "Superhéroes",
+      "DC Comics",
+      "Figuras",
+      "Coleccionables",
+      "Batman"
+    ],
+    "height": "18 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 30,
+    "featured": false,
+    "image": "assets/products/superheroes-batman-chibi-01.webp",
+    "gallery": [
+      "assets/products/superheroes-batman-chibi-01.webp",
+      "assets/products/superheroes-batman-chibi-02.webp",
+      "assets/products/superheroes-batman-chibi-03.webp",
+      "assets/products/superheroes-batman-chibi-04.webp"
+    ],
+    "imageAlt": "Batman chibi sin fondo, figura de superhéroe",
+    "description": "Batman en versión chibi: cabeza grande, capucha con orejas, traje gris, cinturón amarillo y capa. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Batman en versión chibi: cabeza grande, capucha con orejas, traje gris, cinturón amarillo y capa. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-superman-chibi",
+    "name": "Superman chibi · DC Comics",
+    "category": "Superhéroes",
+    "section": "DC Comics",
+    "tags": [
+      "Superhéroes",
+      "DC Comics",
+      "Figuras",
+      "Coleccionables",
+      "Superman"
+    ],
+    "height": "18 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 30,
+    "featured": false,
+    "image": "assets/products/superheroes-superman-chibi-01.webp",
+    "gallery": [
+      "assets/products/superheroes-superman-chibi-01.webp",
+      "assets/products/superheroes-superman-chibi-02.webp",
+      "assets/products/superheroes-superman-chibi-03.webp",
+      "assets/products/superheroes-superman-chibi-04.webp"
+    ],
+    "imageAlt": "Superman chibi sin fondo, figura de superhéroe",
+    "description": "Superman en versión chibi: cabeza grande, traje azul, capa roja y el emblema de la «S» en el pecho. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Superman en versión chibi: cabeza grande, traje azul, capa roja y el emblema de la «S» en el pecho. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-coloso",
+    "name": "Coloso · Marvel X-Men",
+    "category": "Superhéroes",
+    "section": "Marvel",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Coloso"
+    ],
+    "height": "22 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 40,
+    "featured": false,
+    "image": "assets/products/superheroes-coloso-01.webp",
+    "gallery": [
+      "assets/products/superheroes-coloso-01.webp",
+      "assets/products/superheroes-coloso-02.webp",
+      "assets/products/superheroes-coloso-03.webp",
+      "assets/products/superheroes-coloso-04.webp"
+    ],
+    "imageAlt": "Coloso sin fondo, figura de superhéroe",
+    "description": "Coloso de los X-Men en su forma de acero: cuerpo metálico gris, traje amarillo y rojo con el emblema X en el cinturón. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Coloso de los X-Men en su forma de acero: cuerpo metálico gris, traje amarillo y rojo con el emblema X en el cinturón. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-bestia",
+    "name": "Bestia · Marvel X-Men",
+    "category": "Superhéroes",
+    "section": "Marvel",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Bestia"
+    ],
+    "height": "22 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 60,
+    "featured": false,
+    "image": "assets/products/superheroes-bestia-01.webp",
+    "gallery": [
+      "assets/products/superheroes-bestia-01.webp",
+      "assets/products/superheroes-bestia-02.webp",
+      "assets/products/superheroes-bestia-03.webp",
+      "assets/products/superheroes-bestia-04.webp"
+    ],
+    "imageAlt": "Bestia sin fondo, figura de superhéroe",
+    "description": "Bestia de los X-Men en pose de combate: pelaje azul, garras, pantalón negro y cinturón amarillo con el emblema X. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Bestia de los X-Men en pose de combate: pelaje azul, garras, pantalón negro y cinturón amarillo con el emblema X. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-thanos",
+    "name": "Thanos · Marvel",
+    "category": "Superhéroes",
+    "section": "Marvel",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Thanos"
+    ],
+    "height": "24 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 55,
+    "featured": false,
+    "image": "assets/products/superheroes-thanos-01.webp",
+    "gallery": [
+      "assets/products/superheroes-thanos-01.webp",
+      "assets/products/superheroes-thanos-02.webp",
+      "assets/products/superheroes-thanos-03.webp",
+      "assets/products/superheroes-thanos-04.webp"
+    ],
+    "imageAlt": "Thanos sin fondo, figura de superhéroe",
+    "description": "Thanos, el Titán loco: piel morada, armadura azul y dorada, botas pesadas y el Guantelete del Infinito con las gemas en la mano alzada. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Thanos, el Titán loco: piel morada, armadura azul y dorada, botas pesadas y el Guantelete del Infinito con las gemas en la mano alzada. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-capitan-america",
+    "name": "Capitán América · Marvel",
+    "category": "Superhéroes",
+    "section": "Marvel",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Capitán América"
+    ],
+    "height": "22 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 60,
+    "featured": false,
+    "image": "assets/products/superheroes-capitan-america-01.webp",
+    "gallery": [
+      "assets/products/superheroes-capitan-america-01.webp",
+      "assets/products/superheroes-capitan-america-02.webp",
+      "assets/products/superheroes-capitan-america-03.webp",
+      "assets/products/superheroes-capitan-america-04.webp"
+    ],
+    "imageAlt": "Capitán América sin fondo, figura de superhéroe",
+    "description": "Capitán América con su traje azul, la estrella blanca en el pecho, botas rojas y el escudo circular al brazo. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Capitán América con su traje azul, la estrella blanca en el pecho, botas rojas y el escudo circular al brazo. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-thor",
+    "name": "Thor · Marvel",
+    "category": "Superhéroes",
+    "section": "Marvel",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Thor"
+    ],
+    "height": "28 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 70,
+    "featured": false,
+    "image": "assets/products/superheroes-thor-01.webp",
+    "gallery": [
+      "assets/products/superheroes-thor-01.webp",
+      "assets/products/superheroes-thor-02.webp",
+      "assets/products/superheroes-thor-03.webp",
+      "assets/products/superheroes-thor-04.webp"
+    ],
+    "imageAlt": "Thor sin fondo, figura de superhéroe",
+    "description": "Thor con el martillo en alto: casco alado, cabello rubio, armadura con discos, capa roja y botas. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Thor con el martillo en alto: casco alado, cabello rubio, armadura con discos, capa roja y botas. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-wolverine",
+    "name": "Wolverine · Marvel",
+    "category": "Superhéroes",
+    "section": "Marvel",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Wolverine"
+    ],
+    "height": "21 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 75,
+    "featured": false,
+    "image": "assets/products/superheroes-wolverine-01.webp",
+    "gallery": [
+      "assets/products/superheroes-wolverine-01.webp",
+      "assets/products/superheroes-wolverine-02.webp",
+      "assets/products/superheroes-wolverine-03.webp",
+      "assets/products/superheroes-wolverine-04.webp"
+    ],
+    "imageAlt": "Wolverine sin fondo, figura de superhéroe",
+    "description": "Wolverine en pose de ataque, con las garras fuera: traje amarillo y azul, máscara con orejas y botas negras. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Wolverine en pose de ataque, con las garras fuera: traje amarillo y azul, máscara con orejas y botas negras. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-iron-man",
+    "name": "Iron Man · Marvel",
+    "category": "Superhéroes",
+    "section": "Marvel",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Iron Man"
+    ],
+    "height": "21 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 65,
+    "featured": false,
+    "image": "assets/products/superheroes-iron-man-01.webp",
+    "gallery": [
+      "assets/products/superheroes-iron-man-01.webp",
+      "assets/products/superheroes-iron-man-02.webp",
+      "assets/products/superheroes-iron-man-03.webp",
+      "assets/products/superheroes-iron-man-04.webp"
+    ],
+    "imageAlt": "Iron Man sin fondo, figura de superhéroe",
+    "description": "Iron Man en su pose de aterrizaje: armadura roja y dorada, rodilla en el suelo, brazo extendido con la palma lista para disparar. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Iron Man en su pose de aterrizaje: armadura roja y dorada, rodilla en el suelo, brazo extendido con la palma lista para disparar. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-hulk",
+    "name": "Hulk · Marvel",
+    "category": "Superhéroes",
+    "section": "Marvel",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Hulk"
+    ],
+    "height": "24 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 65,
+    "featured": false,
+    "image": "assets/products/superheroes-hulk-01.webp",
+    "gallery": [
+      "assets/products/superheroes-hulk-01.webp",
+      "assets/products/superheroes-hulk-02.webp",
+      "assets/products/superheroes-hulk-03.webp",
+      "assets/products/superheroes-hulk-04.webp"
+    ],
+    "imageAlt": "Hulk sin fondo, figura de superhéroe",
+    "description": "Hulk con la musculatura marcada, piel verde, cabello negro y el pantalón morado roto. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Hulk con la musculatura marcada, piel verde, cabello negro y el pantalón morado roto. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-spider-man",
+    "name": "Spider-Man · Marvel",
+    "category": "Superhéroes",
+    "section": "Marvel",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Spider-Man"
+    ],
+    "height": "23 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 55,
+    "featured": false,
+    "image": "assets/products/superheroes-spider-man-01.webp",
+    "gallery": [
+      "assets/products/superheroes-spider-man-01.webp",
+      "assets/products/superheroes-spider-man-02.webp",
+      "assets/products/superheroes-spider-man-03.webp",
+      "assets/products/superheroes-spider-man-04.webp"
+    ],
+    "imageAlt": "Spider-Man sin fondo, figura de superhéroe",
+    "description": "Spider-Man agazapado en su clásica pose de trepador: traje rojo y azul con telarañas y el emblema de la araña. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Spider-Man agazapado en su clásica pose de trepador: traje rojo y azul con telarañas y el emblema de la araña. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-viuda-negra-chibi",
+    "name": "Viuda Negra chibi · Marvel",
+    "category": "Superhéroes",
+    "section": "Marvel",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Viuda Negra"
+    ],
+    "height": "18 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 25,
+    "featured": false,
+    "image": "assets/products/superheroes-viuda-negra-chibi-01.webp",
+    "gallery": [
+      "assets/products/superheroes-viuda-negra-chibi-01.webp",
+      "assets/products/superheroes-viuda-negra-chibi-02.webp",
+      "assets/products/superheroes-viuda-negra-chibi-03.webp",
+      "assets/products/superheroes-viuda-negra-chibi-04.webp"
+    ],
+    "imageAlt": "Viuda Negra chibi sin fondo, figura de superhéroe",
+    "description": "La Viuda Negra en versión chibi: cabeza grande, cabello castaño rizado, traje táctico negro y armas en las manos. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "La Viuda Negra en versión chibi: cabeza grande, cabello castaño rizado, traje táctico negro y armas en las manos. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-hulk-chibi",
+    "name": "Hulk chibi · Marvel",
+    "category": "Superhéroes",
+    "section": "Marvel",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Hulk"
+    ],
+    "height": "18 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 40,
+    "featured": false,
+    "image": "assets/products/superheroes-hulk-chibi-01.webp",
+    "gallery": [
+      "assets/products/superheroes-hulk-chibi-01.webp",
+      "assets/products/superheroes-hulk-chibi-02.webp",
+      "assets/products/superheroes-hulk-chibi-03.webp",
+      "assets/products/superheroes-hulk-chibi-04.webp"
+    ],
+    "imageAlt": "Hulk chibi sin fondo, figura de superhéroe",
+    "description": "Hulk furioso en versión chibi: cabeza grande, piel verde, cabello oscuro, gesto enojado y pantalón morado. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Hulk furioso en versión chibi: cabeza grande, piel verde, cabello oscuro, gesto enojado y pantalón morado. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-spider-man-chibi",
+    "name": "Spider-Man chibi · Marvel",
+    "category": "Superhéroes",
+    "section": "Marvel",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Spider-Man"
+    ],
+    "height": "20 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 55,
+    "featured": false,
+    "image": "assets/products/superheroes-spider-man-chibi-01.webp",
+    "gallery": [
+      "assets/products/superheroes-spider-man-chibi-01.webp",
+      "assets/products/superheroes-spider-man-chibi-02.webp",
+      "assets/products/superheroes-spider-man-chibi-03.webp",
+      "assets/products/superheroes-spider-man-chibi-04.webp"
+    ],
+    "imageAlt": "Spider-Man chibi sin fondo, figura de superhéroe",
+    "description": "Spider-Man lanzando telaraña en versión chibi: traje rojo y azul, postura baja y el hilo blanco saliendo de la mano. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Spider-Man lanzando telaraña en versión chibi: traje rojo y azul, postura baja y el hilo blanco saliendo de la mano. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-pato-lucas-batman",
+    "name": "Pato Lucas como Batman",
+    "category": "Superhéroes",
+    "section": "Cruces y parodias",
+    "tags": [
+      "Superhéroes",
+      "Cruces y parodias",
+      "Figuras",
+      "Coleccionables",
+      "Pato Lucas"
+    ],
+    "height": "24 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 80,
+    "featured": false,
+    "image": "assets/products/superheroes-pato-lucas-batman-01.webp",
+    "gallery": [
+      "assets/products/superheroes-pato-lucas-batman-01.webp",
+      "assets/products/superheroes-pato-lucas-batman-02.webp",
+      "assets/products/superheroes-pato-lucas-batman-03.webp",
+      "assets/products/superheroes-pato-lucas-batman-04.webp"
+    ],
+    "imageAlt": "Pato Lucas como Batman sin fondo, figura de superhéroe",
+    "description": "El Pato Lucas disfrazado de Batman: capucha negra, traje gris con el emblema del murciélago, cinturón naranja, capa y su pico y patas naranjas. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "El Pato Lucas disfrazado de Batman: capucha negra, traje gris con el emblema del murciélago, cinturón naranja, capa y su pico y patas naranjas. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-pato-lucas-superman",
+    "name": "Pato Lucas como Superman",
+    "category": "Superhéroes",
+    "section": "Cruces y parodias",
+    "tags": [
+      "Superhéroes",
+      "Cruces y parodias",
+      "Figuras",
+      "Coleccionables",
+      "Pato Lucas"
+    ],
+    "height": "30 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 90,
+    "featured": false,
+    "image": "assets/products/superheroes-pato-lucas-superman-01.webp",
+    "gallery": [
+      "assets/products/superheroes-pato-lucas-superman-01.webp",
+      "assets/products/superheroes-pato-lucas-superman-02.webp",
+      "assets/products/superheroes-pato-lucas-superman-03.webp",
+      "assets/products/superheroes-pato-lucas-superman-04.webp"
+    ],
+    "imageAlt": "Pato Lucas como Superman sin fondo, figura de superhéroe",
+    "description": "El Pato Lucas como Superman: traje azul con la «S», capa roja, botas rojas y el brazo en alto en pose de vuelo. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "El Pato Lucas como Superman: traje azul con la «S», capa roja, botas rojas y el brazo en alto en pose de vuelo. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-pato-lucas-hulk",
+    "name": "Pato Lucas como Hulk",
+    "category": "Superhéroes",
+    "section": "Cruces y parodias",
+    "tags": [
+      "Superhéroes",
+      "Cruces y parodias",
+      "Figuras",
+      "Coleccionables",
+      "Pato Lucas"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 70,
+    "featured": false,
+    "image": "assets/products/superheroes-pato-lucas-hulk-01.webp",
+    "gallery": [
+      "assets/products/superheroes-pato-lucas-hulk-01.webp",
+      "assets/products/superheroes-pato-lucas-hulk-02.webp",
+      "assets/products/superheroes-pato-lucas-hulk-03.webp",
+      "assets/products/superheroes-pato-lucas-hulk-04.webp"
+    ],
+    "imageAlt": "Pato Lucas como Hulk sin fondo, figura de superhéroe",
+    "description": "El Pato Lucas como Hulk: cuerpo verde y musculoso, pantalón morado y el pico naranja. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "El Pato Lucas como Hulk: cuerpo verde y musculoso, pantalón morado y el pico naranja. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-coyote-batman",
+    "name": "Coyote como Batman",
+    "category": "Superhéroes",
+    "section": "Cruces y parodias",
+    "tags": [
+      "Superhéroes",
+      "Cruces y parodias",
+      "Figuras",
+      "Coleccionables",
+      "Coyote"
+    ],
+    "height": "30 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 60,
+    "featured": false,
+    "image": "assets/products/superheroes-coyote-batman-01.webp",
+    "gallery": [
+      "assets/products/superheroes-coyote-batman-01.webp",
+      "assets/products/superheroes-coyote-batman-02.webp",
+      "assets/products/superheroes-coyote-batman-03.webp",
+      "assets/products/superheroes-coyote-batman-04.webp"
+    ],
+    "imageAlt": "Coyote como Batman sin fondo, figura de superhéroe",
+    "description": "Wile E. Coyote disfrazado de Batman: orejas largas con capucha negra, cinturón amarillo, guantes y capa. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Wile E. Coyote disfrazado de Batman: orejas largas con capucha negra, cinturón amarillo, guantes y capa. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-bugs-bunny-batman",
+    "name": "Bugs Bunny como Batman",
+    "category": "Superhéroes",
+    "section": "Cruces y parodias",
+    "tags": [
+      "Superhéroes",
+      "Cruces y parodias",
+      "Figuras",
+      "Coleccionables",
+      "Bugs Bunny"
+    ],
+    "height": "27 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/superheroes-bugs-bunny-batman-01.webp",
+    "gallery": [
+      "assets/products/superheroes-bugs-bunny-batman-01.webp",
+      "assets/products/superheroes-bugs-bunny-batman-02.webp",
+      "assets/products/superheroes-bugs-bunny-batman-03.webp",
+      "assets/products/superheroes-bugs-bunny-batman-04.webp"
+    ],
+    "imageAlt": "Bugs Bunny como Batman sin fondo, figura de superhéroe",
+    "description": "Bugs Bunny como Batman: orejas largas, traje gris con el emblema del murciélago, cinturón naranja y capa negra. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Bugs Bunny como Batman: orejas largas, traje gris con el emblema del murciélago, cinturón naranja y capa negra. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-pikachu-batman",
+    "name": "Pikachu como Batman",
+    "category": "Superhéroes",
+    "section": "Cruces y parodias",
+    "tags": [
+      "Superhéroes",
+      "Cruces y parodias",
+      "Figuras",
+      "Coleccionables",
+      "Pikachu"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 130,
+    "featured": false,
+    "image": "assets/products/superheroes-pikachu-batman-01.webp",
+    "gallery": [
+      "assets/products/superheroes-pikachu-batman-01.webp",
+      "assets/products/superheroes-pikachu-batman-02.webp",
+      "assets/products/superheroes-pikachu-batman-03.webp",
+      "assets/products/superheroes-pikachu-batman-04.webp"
+    ],
+    "imageAlt": "Pikachu como Batman sin fondo, figura de superhéroe",
+    "description": "Pikachu disfrazado de Batman: capucha con orejas, mejillas rojas, traje gris, cinturón amarillo, capa negra y la cola de rayo. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Pikachu disfrazado de Batman: capucha con orejas, mejillas rojas, traje gris, cinturón amarillo, capa negra y la cola de rayo. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-correcaminos-flash",
+    "name": "Correcaminos como Flash",
+    "category": "Superhéroes",
+    "section": "Cruces y parodias",
+    "tags": [
+      "Superhéroes",
+      "Cruces y parodias",
+      "Figuras",
+      "Coleccionables",
+      "Correcaminos"
+    ],
+    "height": "27 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 45,
+    "featured": false,
+    "image": "assets/products/superheroes-correcaminos-flash-01.webp",
+    "gallery": [
+      "assets/products/superheroes-correcaminos-flash-01.webp",
+      "assets/products/superheroes-correcaminos-flash-02.webp",
+      "assets/products/superheroes-correcaminos-flash-03.webp",
+      "assets/products/superheroes-correcaminos-flash-04.webp"
+    ],
+    "imageAlt": "Correcaminos como Flash sin fondo, figura de superhéroe",
+    "description": "El Correcaminos como Flash: cabeza roja con el rayo, plumas azules, emblema en el pecho y patas naranjas. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "El Correcaminos como Flash: cabeza roja con el rayo, plumas azules, emblema en el pecho y patas naranjas. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-taz-flash",
+    "name": "Taz como Flash",
+    "category": "Superhéroes",
+    "section": "Cruces y parodias",
+    "tags": [
+      "Superhéroes",
+      "Cruces y parodias",
+      "Figuras",
+      "Coleccionables",
+      "Taz"
+    ],
+    "height": "14 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 65,
+    "featured": false,
+    "image": "assets/products/superheroes-taz-flash-01.webp",
+    "gallery": [
+      "assets/products/superheroes-taz-flash-01.webp",
+      "assets/products/superheroes-taz-flash-02.webp",
+      "assets/products/superheroes-taz-flash-03.webp",
+      "assets/products/superheroes-taz-flash-04.webp"
+    ],
+    "imageAlt": "Taz como Flash sin fondo, figura de superhéroe",
+    "description": "El Demonio de Tasmania como Flash: traje rojo con el rayo dorado en el pecho y en la cabeza, puños cerrados y gesto de carrera. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "El Demonio de Tasmania como Flash: traje rojo con el rayo dorado en el pecho y en la cabeza, puños cerrados y gesto de carrera. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-wolverine-kryptoniano",
+    "name": "Wolverine kryptoniano · Cruce",
+    "category": "Superhéroes",
+    "section": "Cruces y parodias",
+    "tags": [
+      "Superhéroes",
+      "Cruces y parodias",
+      "Figuras",
+      "Coleccionables",
+      "Wolverine"
+    ],
+    "height": "18 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 40,
+    "featured": false,
+    "image": "assets/products/superheroes-wolverine-kryptoniano-01.webp",
+    "gallery": [
+      "assets/products/superheroes-wolverine-kryptoniano-01.webp",
+      "assets/products/superheroes-wolverine-kryptoniano-02.webp",
+      "assets/products/superheroes-wolverine-kryptoniano-03.webp",
+      "assets/products/superheroes-wolverine-kryptoniano-04.webp"
+    ],
+    "imageAlt": "Wolverine kryptoniano sin fondo, figura de superhéroe",
+    "description": "Cruce creativo entre Wolverine y Superman en versión chibi: traje azul con la «S», capa roja y garras de Wolverine. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Cruce creativo entre Wolverine y Superman en versión chibi: traje azul con la «S», capa roja y garras de Wolverine. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de Carson (@laocang). Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "superheroes-sr-increible-jack-jack",
+    "name": "Sr. Increíble y Jack-Jack · Los Increíbles",
+    "category": "Superhéroes",
+    "section": "Otros héroes",
+    "tags": [
+      "Superhéroes",
+      "Otros héroes",
+      "Figuras",
+      "Coleccionables",
+      "Sr. Increíble"
+    ],
+    "height": "24 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 55,
+    "featured": false,
+    "image": "assets/products/superheroes-sr-increible-jack-jack-01.webp",
+    "gallery": [
+      "assets/products/superheroes-sr-increible-jack-jack-01.webp",
+      "assets/products/superheroes-sr-increible-jack-jack-02.webp",
+      "assets/products/superheroes-sr-increible-jack-jack-03.webp",
+      "assets/products/superheroes-sr-increible-jack-jack-04.webp"
+    ],
+    "imageAlt": "Sr. Increíble y Jack-Jack sin fondo, figura de superhéroe",
+    "description": "El Sr. Increíble con su traje rojo y negro, puños en la cintura y el pequeño Jack-Jack sobre el hombro. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "El Sr. Increíble con su traje rojo y negro, puños en la cintura y el pequeño Jack-Jack sobre el hombro. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Diseño fanart de model lover. Fotos referenciales. Envíos a todo el Perú."
   }
 ]

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" fill="none">
+  <defs>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop stop-color="#ff4a3d" stop-opacity=".22"/><stop offset=".6" stop-color="#4aa3ff" stop-opacity=".07"/><stop offset="1" stop-color="#4aa3ff" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#9cc8ff"/></pattern>
+    <linearGradient id="fade" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="m"><rect width="1600" height="800" fill="url(#fade)"/></mask>
+    <symbol id="bolt" viewBox="-30 -40 60 80"><path d="M10-38-24 4h18L-10 38 26-8H8Z"/></symbol>
+    <symbol id="star5" viewBox="-30 -30 60 60"><path d="m0-26 7.6 15.7 17.2 2.4-12.5 12 3 17.1L0 13l-15.3 8.2 3-17.1-12.5-12 17.2-2.4Z"/></symbol>
+    <symbol id="burst" viewBox="-44 -44 88 88"><path d="m0-40 8 16 16-10 2 18 18 2-10 16 16 8-16 8 10 16-18 2-2 18-16-10-8 16-8-16-16 10-2-18-18-2 10-16-16-8 16-8-10-16 18-2 2-18 16 10Z"/></symbol>
+    <symbol id="shield" viewBox="-34 -40 68 80"><path d="M-28-30H28V4C28 22 12 32 0 38-12 32-28 22-28 4Z"/><path d="M0-18 5-6 18-4 8 5 11 18 0 11-11 18-8 5-18-4-5-6Z"/></symbol>
+    <symbol id="mask" viewBox="-50 -26 100 52"><path d="M-44-6C-28-20 28-20 44-6L36 14C22 6 10 8 0 14-10 8-22 6-36 14Z"/><ellipse cx="-17" cy="-1" rx="11" ry="6"/><ellipse cx="17" cy="-1" rx="11" ry="6"/></symbol>
+    <symbol id="cape" viewBox="-40 -40 80 80"><path d="M-12-34h24c14 12 26 38 30 70-16-12-28-8-42 4-14-12-26-16-42-4 4-32 16-58 30-70Z" transform="scale(.8) translate(0 -2)"/></symbol>
+  </defs>
+  <circle cx="1180" cy="400" r="440" fill="url(#glow)"/>
+  <rect width="1600" height="800" fill="url(#dots)" opacity=".12" mask="url(#m)"/>
+  <g stroke="#9cc8ff" stroke-width="2" opacity=".14" stroke-linecap="round"><path d="M0 700 520 420M0 760 640 470M120 800 760 520M0 640 420 380"/></g>
+  <g stroke="#ffe08a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".34">
+    <use href="#bolt" x="1448" y="84" width="60" height="80" transform="rotate(12 1478 124)"/>
+    <use href="#bolt" x="196" y="648" width="46" height="62" transform="rotate(-10 219 679)"/>
+    <use href="#shield" x="1332" y="596" width="68" height="78"/>
+    <use href="#shield" x="62" y="100" width="50" height="58" transform="rotate(-8 87 129)"/>
+    <use href="#burst" x="1016" y="640" width="78" height="78" transform="rotate(10 1055 679)"/>
+    <use href="#burst" x="548" y="56" width="56" height="56"/>
+    <use href="#mask" x="1498" y="396" width="64" height="34"/>
+    <use href="#mask" x="22" y="428" width="56" height="30" transform="rotate(-6 50 443)"/>
+    <use href="#cape" x="880" y="680" width="62" height="62"/>
+    <use href="#star5" x="830" y="48" width="38" height="38"/>
+  </g>
+  <g fill="#ffd23f" opacity=".5">
+    <use href="#star5" x="1296" y="248" width="22" height="22"/>
+    <use href="#star5" x="396" y="440" width="16" height="16"/>
+    <use href="#star5" x="720" y="612" width="18" height="18"/>
+    <use href="#star5" x="1118" y="108" width="15" height="15"/>
+    <use href="#star5" x="1558" y="680" width="20" height="20"/>
+    <circle cx="470" cy="236" r="2"/><circle cx="1420" cy="460" r="2"/><circle cx="860" cy="250" r="1.6"/><circle cx="130" cy="560" r="2"/>
+  </g>
+</svg>

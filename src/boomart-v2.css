@@ -477,3 +477,8 @@ a.v2-hero-product {display:flex;align-items:center;justify-content:center;}
 #v2Category[data-tone="turtles"] { background: radial-gradient(ellipse at 74% 52%, #2f6a45, #17382a 42%, #0b1a14); color: #f4f0e8; }
 #v2Category[data-tone="turtles"]::before { background-image: url('../assets/hero/tortugas-atmosphere-v2.svg'); }
 #v2Category[data-tone="turtles"] h1 em, #v2Category[data-tone="turtles"] .v2-kicker { color: #9be15d; }
+
+/* Superheroes: portada estilo comic */
+#v2Category[data-tone="super"] { background: radial-gradient(ellipse at 74% 52%, #2a4a86, #14264a 42%, #0b1428); color: #f4f0e8; }
+#v2Category[data-tone="super"]::before { background-image: url('../assets/hero/superheroes-atmosphere-v2.svg'); }
+#v2Category[data-tone="super"] h1 em, #v2Category[data-tone="super"] .v2-kicker { color: #ffd23f; }
