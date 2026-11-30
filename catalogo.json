@@ -3,7 +3,7 @@
   "url": "https://boomart.pe/",
   "description": "Figuras coleccionables y decoracion impresa en 3D, hechas a pedido en Lima y Callao, Peru. Envios a todo el pais.",
   "currency": "PEN",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "contact": {
     "whatsapp": "https://wa.me/51925666542",
     "email": "contacto@boomart.pe",
@@ -11,7 +11,7 @@
     "facebook": "https://www.facebook.com/boom.art.873521/",
     "tiktok": "https://www.tiktok.com/@boomart.3d"
   },
-  "count": 244,
+  "count": 245,
   "products": [
     {
       "id": "skins-zelda-nintendo-switch-2",
@@ -3143,6 +3143,39 @@
       ],
       "url": "https://boomart.pe/producto/caja-organizadora-figuritas-panini-2026/",
       "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Caja%20Organizadora%20de%20Figuritas%20%C2%B7%20Panini%20Mundial%202026"
+    },
+    {
+      "id": "mundial-figura-cr7",
+      "name": "Figura CR7 · Mundial de Fútbol",
+      "category": "Mundial de Fútbol",
+      "tags": [
+        "Futbol",
+        "Mundial",
+        "CR7",
+        "Figuras",
+        "Coleccionables"
+      ],
+      "description": "Figura de colección de CR7 en su pose de celebración: camiseta blanca con el número 7, botines dorados y base verde de cancha con la inscripción CR7. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 120,
+      "pricing": [
+        "Precio: S/120"
+      ],
+      "image": "https://boomart.pe/assets/products/mundial-figura-cr7-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/mundial-figura-cr7-01.webp",
+        "https://boomart.pe/assets/products/mundial-figura-cr7-02.webp",
+        "https://boomart.pe/assets/products/mundial-figura-cr7-03.webp",
+        "https://boomart.pe/assets/products/mundial-figura-cr7-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/mundial-figura-cr7/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Figura%20CR7%20%C2%B7%20Mundial%20de%20F%C3%BAtbol"
     },
     {
       "id": "maceta-groot",

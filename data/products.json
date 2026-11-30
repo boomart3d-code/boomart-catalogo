@@ -2515,6 +2515,33 @@
     "description": "Organiza y protege tus figuritas repetidas del álbum Panini Mundial 2026 con esta caja coleccionadora impresa en 3D. Se acabó tenerlas sueltas."
   },
   {
+    "id": "mundial-figura-cr7",
+    "name": "Figura CR7 · Mundial de Fútbol",
+    "category": "Mundial de Fútbol",
+    "tags": [
+      "Futbol",
+      "Mundial",
+      "CR7",
+      "Figuras",
+      "Coleccionables"
+    ],
+    "height": "30 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 120,
+    "featured": false,
+    "image": "assets/products/mundial-figura-cr7-01.webp",
+    "gallery": [
+      "assets/products/mundial-figura-cr7-01.webp",
+      "assets/products/mundial-figura-cr7-02.webp",
+      "assets/products/mundial-figura-cr7-03.webp",
+      "assets/products/mundial-figura-cr7-04.webp"
+    ],
+    "imageAlt": "Figura CR7 de 30 cm sin fondo, vista de frente",
+    "description": "Figura de colección de CR7 en su pose de celebración: camiseta blanca con el número 7, botines dorados y base verde de cancha con la inscripción CR7. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Figura de colección de CR7 en su pose de celebración: camiseta blanca con el número 7, botines dorados y base verde de cancha con la inscripción CR7. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
     "id": "maceta-groot",
     "name": "Maceta Groot · Guardianes de la Galaxia",
     "category": "Macetas",

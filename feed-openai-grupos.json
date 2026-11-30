@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generadoEl": "2026-11-29",
+  "generadoEl": "2026-11-30",
   "aviso": "Estos grupos solo ordenan el catalogo para que una campana elija productos. Que un producto coincida con un filtro NO garantiza impresiones ni apariciones: OpenAI decide la entrega segun la relevancia, la disponibilidad, la revision y el presupuesto.",
   "campos": "ads_metadata.custom_label_0 = tematica principal (cada tema trae su filtroEtiqueta: ads_metadata.custom_label_0 in [tema]); product_category = ruta (filtrable con 'in', texto exacto); filtroItemId = lista de item_id lista para pegar en un grupo de anuncios.",
   "temas": [
@@ -83,7 +83,7 @@
     },
     {
       "tema": "deportes",
-      "productos": 4,
+      "productos": 5,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
@@ -434,12 +434,13 @@
     },
     {
       "product_category": "Deportes > Mundial de Futbol",
-      "productos": 4,
+      "productos": 5,
       "item_ids": [
         "replica-copa-del-mundo-tamano-real",
         "botin-de-oro-del-mundial",
         "balon-de-oro-del-mundial",
-        "caja-organizadora-figuritas-panini-2026"
+        "caja-organizadora-figuritas-panini-2026",
+        "mundial-figura-cr7"
       ]
     },
     {
@@ -1043,8 +1044,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 177,
-      "filas": 226,
+      "productos": 178,
+      "filas": 227,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1141,6 +1142,7 @@
           "mario-billy-saw",
           "zkull-urban",
           "pato-lucas-kratos-god-of-war",
+          "mundial-figura-cr7",
           "ocarina-zelda",
           "figura-chibi-harry-potter",
           "figura-chibi-severus-snape",
@@ -1321,6 +1323,7 @@
         "mario-billy-saw",
         "zkull-urban",
         "pato-lucas-kratos-god-of-war",
+        "mundial-figura-cr7",
         "ocarina-zelda",
         "figura-chibi-harry-potter",
         "figura-chibi-severus-snape",
@@ -1990,8 +1993,8 @@
       "nombre": "Deportes",
       "descripcion": "Piezas del Mundial de Futbol.",
       "sugerenciaContexto": "Aficionados al futbol que buscan piezas de coleccion del Mundial.",
-      "productos": 4,
-      "filas": 4,
+      "productos": 5,
+      "filas": 5,
       "precioMinPEN": 30,
       "precioMaxPEN": 200,
       "filtroItemId": {
@@ -2001,14 +2004,16 @@
           "replica-copa-del-mundo-tamano-real",
           "botin-de-oro-del-mundial",
           "balon-de-oro-del-mundial",
-          "caja-organizadora-figuritas-panini-2026"
+          "caja-organizadora-figuritas-panini-2026",
+          "mundial-figura-cr7"
         ]
       },
       "productIds": [
         "replica-copa-del-mundo-tamano-real",
         "botin-de-oro-del-mundial",
         "balon-de-oro-del-mundial",
-        "caja-organizadora-figuritas-panini-2026"
+        "caja-organizadora-figuritas-panini-2026",
+        "mundial-figura-cr7"
       ]
     },
     {
@@ -2124,8 +2129,8 @@
       "nombre": "Temporada: Mundial de Futbol",
       "descripcion": "Toda la categoria Mundial de Futbol.",
       "sugerenciaContexto": "Aficionados que se preparan para el Mundial.",
-      "productos": 4,
-      "filas": 4,
+      "productos": 5,
+      "filas": 5,
       "precioMinPEN": 30,
       "precioMaxPEN": 200,
       "filtroItemId": {
@@ -2135,14 +2140,16 @@
           "replica-copa-del-mundo-tamano-real",
           "botin-de-oro-del-mundial",
           "balon-de-oro-del-mundial",
-          "caja-organizadora-figuritas-panini-2026"
+          "caja-organizadora-figuritas-panini-2026",
+          "mundial-figura-cr7"
         ]
       },
       "productIds": [
         "replica-copa-del-mundo-tamano-real",
         "botin-de-oro-del-mundial",
         "balon-de-oro-del-mundial",
-        "caja-organizadora-figuritas-panini-2026"
+        "caja-organizadora-figuritas-panini-2026",
+        "mundial-figura-cr7"
       ]
     }
   ],

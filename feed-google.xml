@@ -3,7 +3,7 @@
   <channel>
     <title>BoomArt - Catalogo de productos</title>
     <link>https://boomart.pe/</link>
-    <description>Figuras coleccionables y decoracion impresa en 3D, hechas a pedido en Peru. Actualizado 2026-11-29.</description>
+    <description>Figuras coleccionables y decoracion impresa en 3D, hechas a pedido en Peru. Actualizado 2026-11-30.</description>
     <item>
       <g:id>skins-zelda-nintendo-switch-2</g:id>
       <g:title>Skins 3D Zelda para base de carga Nintendo Switch 2 · Colección Hyrule</g:title>
@@ -1362,6 +1362,23 @@
       <g:additional_image_link>https://boomart.pe/assets/products/caja-organizadora-figuritas-panini-2026.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>30.00 PEN</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>BoomArt</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Arts &amp; Entertainment &gt; Hobbies &amp; Creative Arts &gt; Collectibles</g:google_product_category>
+      <g:product_type>Mundial de Fútbol</g:product_type>
+    </item>
+    <item>
+      <g:id>mundial-figura-cr7</g:id>
+      <g:title>Figura CR7 · Mundial de Fútbol</g:title>
+      <g:description>Figura de colección de CR7 en su pose de celebración: camiseta blanca con el número 7, botines dorados y base verde de cancha con la inscripción CR7. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú. Fabricado bajo pedido en impresión 3D (PLA). Fabricacion: 24 a 48 horas. Envíos a todo el Perú.</g:description>
+      <g:link>https://boomart.pe/producto/mundial-figura-cr7/</g:link>
+      <g:image_link>https://boomart.pe/assets/products/mundial-figura-cr7-01.webp</g:image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/mundial-figura-cr7-02.webp</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/mundial-figura-cr7-03.webp</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/mundial-figura-cr7-04.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>120.00 PEN</g:price>
       <g:condition>new</g:condition>
       <g:brand>BoomArt</g:brand>
       <g:identifier_exists>no</g:identifier_exists>

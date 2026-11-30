@@ -4,8 +4,8 @@ Figuras coleccionables y decoracion impresa en 3D, hechas a pedido en Lima y Cal
 Envios a todo el pais. Precios en soles peruanos (S/). Fabricacion bajo pedido: 24 a 48 horas en las piezas sencillas y 3 a 5 días en las elaboradas
 (cada pieza indica el suyo), desde la validacion del adelanto (50%). Pedidos por WhatsApp: https://wa.me/51925666542
 
-Total de piezas: 244
-Actualizado: 2026-11-29
+Total de piezas: 245
+Actualizado: 2026-11-30
 Fuente estructurada: https://boomart.pe/catalogo.json
 
 ---
@@ -1706,6 +1706,19 @@ El Balón de Oro, máximo galardón individual del fútbol, en réplica decorati
 - Ficha: https://boomart.pe/producto/caja-organizadora-figuritas-panini-2026/
 
 Organiza y protege tus figuritas repetidas del álbum Panini Mundial 2026 con esta caja coleccionadora impresa en 3D. Se acabó tenerlas sueltas.
+
+### Figura CR7 · Mundial de Fútbol
+
+- Categoria: Mundial de Fútbol
+- Precio: S/120
+- Material: PLA
+- Disponibilidad: A pedido
+- Fabricación bajo pedido: 24 a 48 horas
+- Etiquetas: Futbol, Mundial, CR7, Figuras, Coleccionables
+- Imagen: https://boomart.pe/assets/products/mundial-figura-cr7-01.webp
+- Ficha: https://boomart.pe/producto/mundial-figura-cr7/
+
+Figura de colección de CR7 en su pose de celebración: camiseta blanca con el número 7, botines dorados y base verde de cancha con la inscripción CR7. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.
 
 ## Navidad
 
