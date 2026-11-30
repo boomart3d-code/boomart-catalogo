@@ -11,7 +11,7 @@
     "facebook": "https://www.facebook.com/boom.art.873521/",
     "tiktok": "https://www.tiktok.com/@boomart.3d"
   },
-  "count": 245,
+  "count": 262,
   "products": [
     {
       "id": "skins-zelda-nintendo-switch-2",
@@ -4178,6 +4178,567 @@
       ],
       "url": "https://boomart.pe/producto/nacimiento-en-relieve/",
       "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Nacimiento%20en%20Relieve%20%C2%B7%205%20piezas"
+    },
+    {
+      "id": "navidad-sra-claus",
+      "name": "Sra. Claus · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "La Sra. Claus de Navidad: cabello gris, gorro rojo y blanco, vestido rojo con ribete blanco, delantal blanco y las manos juntas. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 95,
+      "pricing": [
+        "Precio: S/95"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-sra-claus-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-sra-claus-01.webp",
+        "https://boomart.pe/assets/products/navidad-sra-claus-02.webp",
+        "https://boomart.pe/assets/products/navidad-sra-claus-03.webp",
+        "https://boomart.pe/assets/products/navidad-sra-claus-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-sra-claus/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Sra.%20Claus%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-muneco-de-nieve",
+      "name": "Muñeco de nieve · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Muñeco de nieve navideño: sombrero de copa negro con nieve, nariz de zanahoria, bufanda y guantes rojos y botones negros. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 60,
+      "pricing": [
+        "Precio: S/60"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-muneco-de-nieve-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-muneco-de-nieve-01.webp",
+        "https://boomart.pe/assets/products/navidad-muneco-de-nieve-02.webp",
+        "https://boomart.pe/assets/products/navidad-muneco-de-nieve-03.webp",
+        "https://boomart.pe/assets/products/navidad-muneco-de-nieve-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-muneco-de-nieve/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Mu%C3%B1eco%20de%20nieve%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-arbol-dibujo-animado",
+      "name": "Árbol de Navidad de dibujo animado",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Árbol de Navidad de dibujo animado: cara sonriente, esferas de colores, estrellas amarillas, estrella dorada en la punta y base de madera. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 80,
+      "pricing": [
+        "Precio: S/80"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-arbol-dibujo-animado-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-arbol-dibujo-animado-01.webp",
+        "https://boomart.pe/assets/products/navidad-arbol-dibujo-animado-02.webp",
+        "https://boomart.pe/assets/products/navidad-arbol-dibujo-animado-03.webp",
+        "https://boomart.pe/assets/products/navidad-arbol-dibujo-animado-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-arbol-dibujo-animado/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20%C3%81rbol%20de%20Navidad%20de%20dibujo%20animado"
+    },
+    {
+      "id": "navidad-cascanueces-25cm",
+      "name": "Cascanueces de Navidad · 25 cm",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Cascanueces de Navidad: soldado con uniforme rojo, charreteras doradas, sombrero alto rojo, pantalón azul, barba blanca y botas negras. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 50,
+      "pricing": [
+        "Precio: S/50"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-cascanueces-25cm-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-cascanueces-25cm-01.webp",
+        "https://boomart.pe/assets/products/navidad-cascanueces-25cm-02.webp",
+        "https://boomart.pe/assets/products/navidad-cascanueces-25cm-03.webp",
+        "https://boomart.pe/assets/products/navidad-cascanueces-25cm-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-cascanueces-25cm/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Cascanueces%20de%20Navidad%20%C2%B7%2025%20cm"
+    },
+    {
+      "id": "navidad-rudolph",
+      "name": "Rudolph, el reno de nariz roja · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Rudolph, el reno de nariz roja, con gorro de Papá Noel, bufanda roja y manchas blancas en el lomo. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 70,
+      "pricing": [
+        "Precio: S/70"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-rudolph-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-rudolph-01.webp",
+        "https://boomart.pe/assets/products/navidad-rudolph-02.webp",
+        "https://boomart.pe/assets/products/navidad-rudolph-03.webp",
+        "https://boomart.pe/assets/products/navidad-rudolph-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-rudolph/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Rudolph%2C%20el%20reno%20de%20nariz%20roja%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-papa-noel",
+      "name": "Papá Noel · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Papá Noel saludando: traje rojo con ribetes blancos, barba blanca, cinturón negro con hebilla dorada y botas negras. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 90,
+      "pricing": [
+        "Precio: S/90"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-papa-noel-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-papa-noel-01.webp",
+        "https://boomart.pe/assets/products/navidad-papa-noel-02.webp",
+        "https://boomart.pe/assets/products/navidad-papa-noel-03.webp",
+        "https://boomart.pe/assets/products/navidad-papa-noel-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-papa-noel/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Pap%C3%A1%20Noel%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-grinch",
+      "name": "Grinch navideño · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "El Grinch vestido de Papá Noel: piel verde, gorro y traje rojo con ribetes blancos, y los brazos cruzados. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 60,
+      "pricing": [
+        "Precio: S/60"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-grinch-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-grinch-01.webp",
+        "https://boomart.pe/assets/products/navidad-grinch-02.webp",
+        "https://boomart.pe/assets/products/navidad-grinch-03.webp",
+        "https://boomart.pe/assets/products/navidad-grinch-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-grinch/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Grinch%20navide%C3%B1o%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-santa-mario",
+      "name": "Santa Mario · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Mario con gorro de Papá Noel, overol rojo y botas marrones, saludando con una mano y con un regalo en la otra. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 100,
+      "pricing": [
+        "Precio: S/100"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-santa-mario-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-santa-mario-01.webp",
+        "https://boomart.pe/assets/products/navidad-santa-mario-02.webp",
+        "https://boomart.pe/assets/products/navidad-santa-mario-03.webp",
+        "https://boomart.pe/assets/products/navidad-santa-mario-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-santa-mario/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Santa%20Mario%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-grogu",
+      "name": "Grogu navideño · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Grogu con gorro de Papá Noel, túnica color arena y una bola de nieve entre las manos. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 100,
+      "pricing": [
+        "Precio: S/100"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-grogu-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-grogu-01.webp",
+        "https://boomart.pe/assets/products/navidad-grogu-02.webp",
+        "https://boomart.pe/assets/products/navidad-grogu-03.webp",
+        "https://boomart.pe/assets/products/navidad-grogu-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-grogu/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Grogu%20navide%C3%B1o%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-jack-skellington",
+      "name": "Jack Skellington navideño · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Jack Skellington con traje navideño rojo y blanco, gorro de Papá Noel, dedos largos y moño negro. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 55,
+      "pricing": [
+        "Precio: S/55"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-jack-skellington-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-jack-skellington-01.webp",
+        "https://boomart.pe/assets/products/navidad-jack-skellington-02.webp",
+        "https://boomart.pe/assets/products/navidad-jack-skellington-03.webp",
+        "https://boomart.pe/assets/products/navidad-jack-skellington-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-jack-skellington/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Jack%20Skellington%20navide%C3%B1o%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-snoopy",
+      "name": "Feliz Navidad de Snoopy · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Snoopy con gorro de Papá Noel, bufanda roja y un cartel que dice Merry Christmas. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 65,
+      "pricing": [
+        "Precio: S/65"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-snoopy-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-snoopy-01.webp",
+        "https://boomart.pe/assets/products/navidad-snoopy-02.webp",
+        "https://boomart.pe/assets/products/navidad-snoopy-03.webp",
+        "https://boomart.pe/assets/products/navidad-snoopy-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-snoopy/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Feliz%20Navidad%20de%20Snoopy%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-grito",
+      "name": "Grito navideño · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Ghostface con disfraz de Papá Noel: capa roja con capucha y ribetes blancos, cinturón negro y una esfera navideña roja en la mano. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 85,
+      "pricing": [
+        "Precio: S/85"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-grito-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-grito-01.webp",
+        "https://boomart.pe/assets/products/navidad-grito-02.webp",
+        "https://boomart.pe/assets/products/navidad-grito-03.webp",
+        "https://boomart.pe/assets/products/navidad-grito-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-grito/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Grito%20navide%C3%B1o%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-gengar",
+      "name": "Gengar navideño · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Gengar morado con gorro de Papá Noel, sonrisa gigante y un saco rojo de regalos. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 60,
+      "pricing": [
+        "Precio: S/60"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-gengar-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-gengar-01.webp",
+        "https://boomart.pe/assets/products/navidad-gengar-02.webp",
+        "https://boomart.pe/assets/products/navidad-gengar-03.webp",
+        "https://boomart.pe/assets/products/navidad-gengar-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-gengar/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Gengar%20navide%C3%B1o%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-garfield-odie",
+      "name": "Garfield y Odie navideños · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Garfield y Odie navideños, dos figuras: Garfield con traje y gorro de Papá Noel, y Odie con gorro, guantes rojos y zapatillas azules. Garfield mide 21 cm de alto y Odie 17 cm. Figuras decorativas impresas en 3D en PLA de colores, armadas y hechas a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 135,
+      "pricing": [
+        "Precio: S/135"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-garfield-odie-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-garfield-odie-01.webp",
+        "https://boomart.pe/assets/products/navidad-garfield-odie-02.webp",
+        "https://boomart.pe/assets/products/navidad-garfield-odie-03.webp",
+        "https://boomart.pe/assets/products/navidad-garfield-odie-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-garfield-odie/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Garfield%20y%20Odie%20navide%C3%B1os%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-sonic",
+      "name": "Sonic navideño · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Sonic con gorro y traje de Papá Noel, pulgar arriba y un regalo con moño dorado en la mano. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 100,
+      "pricing": [
+        "Precio: S/100"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-sonic-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-sonic-01.webp",
+        "https://boomart.pe/assets/products/navidad-sonic-02.webp",
+        "https://boomart.pe/assets/products/navidad-sonic-03.webp",
+        "https://boomart.pe/assets/products/navidad-sonic-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-sonic/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Sonic%20navide%C3%B1o%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-gargamel",
+      "name": "Gargamel navideño · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Gargamel con traje y gorro de Papá Noel, botas marrones y un regalo verde en la mano. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 80,
+      "pricing": [
+        "Precio: S/80"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-gargamel-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-gargamel-01.webp",
+        "https://boomart.pe/assets/products/navidad-gargamel-02.webp",
+        "https://boomart.pe/assets/products/navidad-gargamel-03.webp",
+        "https://boomart.pe/assets/products/navidad-gargamel-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-gargamel/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Gargamel%20navide%C3%B1o%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-azrael",
+      "name": "Azrael navideño · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos"
+      ],
+      "description": "Azrael, el gato, con gorro de Papá Noel y bufanda roja, sentado y con el ceño fruncido. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 35,
+      "pricing": [
+        "Precio: S/35"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-azrael-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-azrael-01.webp",
+        "https://boomart.pe/assets/products/navidad-azrael-02.webp",
+        "https://boomart.pe/assets/products/navidad-azrael-03.webp",
+        "https://boomart.pe/assets/products/navidad-azrael-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-azrael/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Azrael%20navide%C3%B1o%20%C2%B7%20Navidad"
     },
     {
       "id": "figura-chibi-severus-snape",
