@@ -276,4 +276,190 @@ do $$ declare r jsonb; s public.customer_profile_submissions; n int; begin
                'los permisos de las funciones no cambian');
 end $$;
 
+\echo '== 9. Comprador y destinatario separados (migración 202611300001)'
+-- Antes de la migración las claves nuevas se ignoran: el registro se comporta como siempre.
+do $$ declare r jsonb; begin
+  set local role anon;
+  r := public.registro_cliente_guardar(repeat('A', 32), t.datos('{"ship_to_other":true,"recipient_name":"Ignorado"}'), true);
+  reset role;
+  perform t.ok(r ->> 'status' = 'complete', 'antes de la migración, un registro con claves de destinatario se completa como antes');
+end $$;
+
+\i /tmp/202611300001_registro_destinatario.sql
+\i /tmp/202611300001_registro_destinatario.sql
+
+create or replace function t.dest(p jsonb default '{}') returns jsonb language sql immutable as $$
+  select t.datos('{"ship_to_other":true,"recipient_name":"Luis Quispe Rojas","recipient_phone":"944333222","recipient_document_type":"dni","recipient_document_number":"87654321"}'::jsonb || p);
+$$;
+grant execute on function t.dest(jsonb) to anon, authenticated, service_role;
+
+do $$ declare r jsonb; s public.customer_profile_submissions; begin
+  set local role anon;
+  r := public.registro_cliente_guardar(repeat('B', 32), t.datos(
+    '{"ship_to_other":true,"recipient_name":"Luis Quispe Rojas","recipient_phone":"+51 944 333 222","recipient_document_type":"dni","recipient_document_number":"87654321","recipient_email":"Luis@Ejemplo.com"}'), true);
+  reset role;
+  perform t.ok(r ->> 'status' = 'complete' and (r ->> 'import_code') like 'BA-%', 'comprador + destinatario válidos: se completa y recibe código');
+  select * into s from public.customer_profile_submissions where import_code = r ->> 'import_code';
+  perform t.ok(s.ship_to_other and s.recipient_name = 'Luis Quispe Rojas' and s.recipient_phone = '944333222'
+               and s.recipient_document_type = 'dni' and s.recipient_document_number = '87654321' and s.recipient_email = 'luis@ejemplo.com',
+               'se guardan los datos de quien recibe normalizados (teléfono 9 dígitos, correo en minúsculas)');
+  perform t.ok(s.full_name = 'María Pérez López' and s.document_number = '12345678' and s.phone = '987721954',
+               'los datos del comprador no se mezclan con los del destinatario');
+end $$;
+
+do $$ begin
+  set local role anon;
+  perform t.ok(t.error_guardar(repeat('C', 32), t.dest(), true) is null, 'el correo de quien recibe es opcional');
+  perform t.ok(t.error_guardar(repeat('D', 32), t.dest('{"recipient_name":""}'), true) like '%nombre completo de quien recibe%', 'sin nombre del destinatario se rechaza');
+  perform t.ok(t.error_guardar(repeat('E', 32), t.dest('{"recipient_phone":""}'), true) like '%teléfono válido de quien recibe%', 'sin teléfono del destinatario se rechaza');
+  perform t.ok(t.error_guardar(repeat('F', 32), t.dest('{"recipient_document_number":"1234567"}'), true) like '%DNI de quien recibe%8 dígitos%', 'DNI de 7 dígitos del destinatario se rechaza');
+  perform t.ok(t.error_guardar(repeat('G', 32), t.dest('{"recipient_document_type":""}'), true) like '%tipo de documento de quien recibe%', 'sin tipo de documento del destinatario se rechaza');
+  perform t.ok(t.error_guardar(repeat('H', 32), t.dest('{"recipient_document_type":"ce","recipient_document_number":"12345"}'), true) like '%carné de extranjería de quien recibe%', 'carné corto del destinatario se rechaza');
+  perform t.ok(t.error_guardar(repeat('I', 32), t.dest('{"recipient_document_type":"pasaporte","recipient_document_number":"ab123456"}'), true) is null, 'pasaporte válido del destinatario se acepta');
+  perform t.ok(t.error_guardar(repeat('J', 32), t.dest('{"recipient_email":"a@b.c"}'), true) like '%correo válido de quien recibe%', 'correo inválido del destinatario se rechaza');
+  perform t.ok(t.error_guardar(repeat('K', 32), t.dest('{"recipient_document_type":"xx"}'), true) = 'Datos no válidos', 'tipo de documento desconocido del destinatario se rechaza');
+  perform t.ok(t.error_guardar(repeat('L', 32), t.dest('{"document_number":"1234567"}'), true) like '%8 dígitos%'
+               and t.error_guardar(repeat('L', 32), t.dest('{"document_number":"1234567"}'), true) not like '%quien recibe%',
+               'el comprador sigue validándose con su propio mensaje');
+  perform t.ok(t.error_guardar(repeat('M', 32), t.dest('{"delivery_method":"shalom","shalom_name":"Terminal","shalom_address":"Av. X 1","shalom_department":"La Libertad","shalom_province":"Trujillo","shalom_district":"Trujillo"}'), true) is null, 'Shalom con destinatario se acepta');
+  perform t.ok(t.error_guardar(repeat('N', 32), t.dest('{"delivery_method":"olva","shalom_name":"TIENDA TRUJILLO","shalom_address":"JR. X 1","shalom_department":"La Libertad","shalom_province":"Trujillo","shalom_district":"Trujillo"}'), true) is null, 'Olva con destinatario se acepta');
+  perform t.ok(t.error_guardar(repeat('O', 32), t.dest('{"delivery_method":"shalom","shalom_name":"Terminal","shalom_address":"Av. X 1","shalom_province":"Trujillo"}'), true) = 'Elige tu agencia Shalom de la lista', 'Shalom incompleto sigue rechazándose aunque haya destinatario');
+  reset role;
+end $$;
+
+do $$ declare r jsonb; s public.customer_profile_submissions; begin
+  -- recojo: no hay destinatario
+  set local role anon;
+  r := public.registro_cliente_guardar(repeat('P', 32), t.dest('{"delivery_method":"pickup"}'), true);
+  reset role;
+  select * into s from public.customer_profile_submissions where import_code = r ->> 'import_code';
+  perform t.ok(r ->> 'status' = 'complete' and s.ship_to_other is false and s.recipient_name = '' and s.recipient_phone = '' and s.recipient_document_number = '',
+               'con recojo ship_to_other se fuerza a false y se limpian los datos del destinatario');
+  set local role anon;
+  perform t.ok(t.error_guardar(repeat('Q', 32), t.datos('{"delivery_method":"pickup","ship_to_other":true}'), true) is null, 'recojo con casilla marcada y sin datos de destinatario se completa');
+  -- sin marcar la casilla: se ignoran y se limpian los datos del destinatario
+  r := public.registro_cliente_guardar(repeat('R', 32), t.datos('{"ship_to_other":false,"recipient_name":"Fantasma","recipient_phone":"944333222"}'), true);
+  reset role;
+  select * into s from public.customer_profile_submissions where import_code = r ->> 'import_code';
+  perform t.ok(s.ship_to_other is false and s.recipient_name = '' and s.recipient_phone = '', 'sin casilla marcada se ignoran los datos del destinatario');
+  set local role anon;
+  r := public.registro_cliente_guardar(repeat('S', 32), t.datos(), true);
+  reset role;
+  select * into s from public.customer_profile_submissions where import_code = r ->> 'import_code';
+  perform t.ok(s.ship_to_other is false and s.recipient_name = '' and s.recipient_email = '', 'claves ausentes = comportamiento anterior (sin destinatario)');
+  perform t.ok((select array_agg(k order by k) from jsonb_object_keys(r) k) = array['draft_ref','import_code','kept','status','updated_at'],
+               'la respuesta mantiene su forma de siempre');
+end $$;
+
+\echo '   -- borradores, correcciones y registros ya completos'
+do $$ declare r jsonb; r2 jsonb; s public.customer_profile_submissions; begin
+  set local role anon;
+  -- borrador con destinatario a medias: se guarda tal cual, sin código
+  r := public.registro_cliente_guardar(repeat('T', 32), t.datos('{"ship_to_other":true,"recipient_name":"Lu"}'), false);
+  reset role;
+  select * into s from public.customer_profile_submissions where draft_ref = r ->> 'draft_ref';
+  perform t.ok(r ->> 'status' = 'draft' and r ->> 'import_code' is null and s.ship_to_other and s.recipient_name = 'Lu',
+               'un borrador con destinatario a medias se guarda sin código');
+  -- se completa agregando lo que faltaba
+  set local role anon;
+  r2 := public.registro_cliente_guardar(repeat('T', 32), t.dest(), true);
+  reset role;
+  select * into s from public.customer_profile_submissions where draft_ref = r ->> 'draft_ref';
+  perform t.ok(r2 ->> 'status' = 'complete' and s.recipient_name = 'Luis Quispe Rojas' and s.recipient_document_number = '87654321',
+               'el borrador se completa con los datos del destinatario');
+  -- un autoguardado con el destinatario a medias NO degrada el registro completo
+  set local role anon;
+  r2 := public.registro_cliente_guardar(repeat('T', 32), t.dest('{"recipient_name":"Lu","full_name":"Otro Nombre Distinto"}'), false);
+  reset role;
+  select * into s from public.customer_profile_submissions where draft_ref = r ->> 'draft_ref';
+  perform t.ok((r2 ->> 'kept')::boolean and r2 ->> 'status' = 'complete' and s.recipient_name = 'Luis Quispe Rojas' and s.full_name = 'María Pérez López',
+               'un autoguardado con el destinatario incompleto no degrada un registro completo');
+  -- una corrección completa y válida sí se acepta
+  set local role anon;
+  r2 := public.registro_cliente_guardar(repeat('T', 32), t.dest('{"recipient_name":"Rosa Vega Díaz","recipient_phone":"955111000"}'), true);
+  reset role;
+  select * into s from public.customer_profile_submissions where draft_ref = r ->> 'draft_ref';
+  perform t.ok(s.recipient_name = 'Rosa Vega Díaz' and s.recipient_phone = '955111000' and s.import_code is not null and s.status = 'complete',
+               'una corrección completa cambia al destinatario y conserva el código');
+  -- desmarcar la casilla limpia al destinatario
+  set local role anon;
+  r2 := public.registro_cliente_guardar(repeat('T', 32), t.datos('{"ship_to_other":false}'), true);
+  reset role;
+  select * into s from public.customer_profile_submissions where draft_ref = r ->> 'draft_ref';
+  perform t.ok(s.ship_to_other is false and s.recipient_name = '' and s.recipient_document_number = '' and s.import_code is not null,
+               'desmarcar "envío para otra persona" limpia los datos del destinatario');
+  -- cambiar a recojo también lo limpia
+  set local role anon;
+  r2 := public.registro_cliente_guardar(repeat('T', 32), t.dest(), true);
+  r2 := public.registro_cliente_guardar(repeat('T', 32), t.dest('{"delivery_method":"pickup"}'), true);
+  reset role;
+  select * into s from public.customer_profile_submissions where draft_ref = r ->> 'draft_ref';
+  perform t.ok(s.delivery_method = 'pickup' and s.ship_to_other is false and s.recipient_name = '', 'pasar a recojo limpia los datos del destinatario');
+end $$;
+
+\echo '   -- bandeja del portal, estado importado y permisos'
+do $$ declare m text; row_ record; r jsonb; v_id uuid; ok1 boolean; begin
+  set local role authenticated;
+  perform set_config('request.jwt.claims', '{"role":"authenticated","email":"cliente@ejemplo.com"}', true);
+  begin perform * from public.registro_clientes_admin('', '', 5); m := null; exception when others then m := sqlerrm; end;
+  perform t.ok(m = 'No autorizado', 'un usuario cualquiera sigue sin ver la bandeja');
+  reset role;
+  set local role authenticated;
+  perform set_config('request.jwt.claims', '{"role":"authenticated","email":"boomart.3d@gmail.com"}', true);
+  select * into row_ from public.registro_clientes_admin('complete', 'Quispe', 50) limit 1;
+  perform t.ok(row_.ship_to_other is true and row_.recipient_name like 'Luis Quispe%', 'la bandeja devuelve y busca por los datos del destinatario');
+  perform t.ok((select count(*) from public.registro_clientes_admin('', '', 250)) >= 5, 'la bandeja sigue listando registros');
+  reset role;
+  -- Studio (clave de servicio) lee la tabla con select=* y marca importado
+  set local role service_role;
+  select id into v_id from public.customer_profile_submissions where recipient_name like 'Luis Quispe%' and status = 'complete' limit 1;
+  select count(*) filter (where recipient_phone <> '') > 0 into ok1 from public.customer_profile_submissions where id = v_id;
+  perform t.ok(ok1, 'Studio puede leer los campos del destinatario con la clave de servicio');
+  perform t.ok(public.registro_cliente_marcar_importado(v_id, 'Prueba') is true, 'marcar importado sigue funcionando con destinatario');
+  reset role;
+  -- un registro importado ya no se puede modificar
+  set local role anon;
+  perform t.ok(t.error_guardar(repeat('B', 32), t.dest(), true) like '%ya no se puede modificar%', 'un registro importado no admite cambios de destinatario');
+  -- permisos
+  perform t.ok(t.error_guardar(repeat('U', 32), t.dest(), true) is null, 'anon puede guardar vía la RPC pública');
+  reset role;
+  perform t.ok(not has_function_privilege('anon', 'public._registro_cliente_guardar_base(text,jsonb,boolean)', 'execute')
+               and not has_function_privilege('authenticated', 'public._registro_cliente_guardar_base(text,jsonb,boolean)', 'execute')
+               and has_function_privilege('anon', 'public.registro_cliente_guardar(text,jsonb,boolean)', 'execute')
+               and not has_function_privilege('anon', 'public._registro_cliente_destinatario_error(text,text,text,text,text)', 'execute'),
+               'la función base y el validador no son públicos; la RPC pública sí');
+  perform t.ok((select count(*) from pg_proc p join pg_namespace ns on ns.oid = p.pronamespace
+                 where ns.nspname = 'public' and p.proname in ('registro_cliente_guardar', '_registro_cliente_guardar_base', '_registro_cliente_destinatario_error', 'registro_clientes_admin')) = 4,
+               'aplicar la migración dos veces no duplica funciones');
+  perform t.ok(not has_table_privilege('anon', 'public.customer_profile_submissions', 'select'), 'anon sigue sin acceso directo a la tabla');
+  begin
+    update public.customer_profile_submissions set recipient_document_type = 'xx' where id = v_id;
+    perform t.ok(false, 'la tabla no debe aceptar un tipo de documento de destinatario desconocido');
+  exception when check_violation then
+    perform t.ok(true, 'la tabla rechaza un tipo de documento de destinatario desconocido');
+  end;
+end $$;
+
+\echo '   -- limpieza por plazos con destinatario'
+do $$ declare r jsonb; begin
+  delete from public.customer_profile_submissions;
+  insert into public.customer_profile_submissions(draft_ref, edit_token_hash, consent_at, status, full_name, phone, email, document_type, document_number, import_code,
+      completed_at, updated_at, ship_to_other, recipient_name, recipient_document_type, recipient_document_number, recipient_phone, recipient_email) values
+   ('BOR-DEST1', 'd1', now(), 'complete', 'Comprador Viejo', '987000011', 'a@b.pe', 'dni', '11111111', 'BA-DDDD-EEEE',
+      now() - interval '31 days', now() - interval '31 days', true, 'Destinatario Viejo', 'dni', '99999999', '944000011', 'dest@b.pe'),
+   ('BOR-DEST2', 'd2', now(), 'complete', 'Comprador Nuevo', '987000012', 'c@d.pe', 'dni', '22222222', 'BA-FFFF-GGGG',
+      now() - interval '3 days', now() - interval '3 days', true, 'Destinatario Nuevo', 'dni', '88888888', '944000012', '');
+  set local role service_role;
+  r := public.registro_clientes_depurar();
+  reset role;
+  perform t.ok((r ->> 'vencidos')::int = 1, 'se vence el registro completo de 31 días');
+  perform t.ok(exists (select 1 from public.customer_profile_submissions where draft_ref = 'BOR-DEST1' and status = 'expired'
+                        and full_name = '' and ship_to_other is false and recipient_name = '' and recipient_document_type = ''
+                        and recipient_document_number = '' and recipient_phone = '' and recipient_email = '' and import_code = 'BA-DDDD-EEEE'),
+               'el vencido pierde también los datos personales del destinatario');
+  perform t.ok(exists (select 1 from public.customer_profile_submissions where draft_ref = 'BOR-DEST2' and status = 'complete'
+                        and recipient_name = 'Destinatario Nuevo' and recipient_document_number = '88888888'),
+               'el registro reciente conserva al destinatario intacto');
+end $$;
+
 \echo '== TODAS LAS PRUEBAS PASARON =='
