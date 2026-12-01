@@ -22589,6 +22589,25 @@
       ]
     ]
   },
+  "assets/hero/tile-figuras.webp": {
+    "w": 800,
+    "h": 1000,
+    "src": "assets/hero/tile-figuras.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/hero/tile-figuras-e5740079264d-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/hero/tile-figuras-e5740079264d-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/hero/tile-figuras-e5740079264d-720w.webp"
+      ]
+    ]
+  },
   "assets/hero/tile-halloween.webp": {
     "w": 800,
     "h": 1000,
