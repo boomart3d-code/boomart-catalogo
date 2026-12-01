@@ -17,6 +17,16 @@ checkout, el registro, los pagos, la tienda de polos y BoomArt Studio siguen igu
 - Al enviar el pedido con el descuento, el giro queda usado y la siguiente compra puede girar.
 - Sin verificación del teléfono por SMS/WhatsApp (solo si aparece abuso real).
 
+## Estética (temporada navideña, pedido de Adrián del 1 de diciembre de 2026)
+- Tarjeta verde pino con nieve, guirnalda de luces y copos; aro dorado con focos que titilan;
+  segmentos rojo, verde y crema. La vigencia («hasta fin de diciembre») va en la publicidad, no en la web.
+- Varillas doradas en cada división del disco y una paleta roja con acebo que se levanta al pasar
+  cada varilla, con un «clic» por varilla (Web Audio, sin archivos; botón para silenciar, recordado
+  en el navegador). El giro dura unos 5,6 s y frena suave.
+- Al ganar un descuento: cartel «¡Ganaste! X% de descuento», confeti navideño, tres fuegos
+  artificiales y fanfarria con campanitas. Sin premio o «Inténtalo otra vez» no celebran.
+- Con «reducir movimiento» del sistema: sin animaciones (la rueda se ubica directo en el resultado).
+
 ## Dónde está
 - Servidor: `supabase/migrations/202612010001_ruleta_descuento.sql` (tabla `ruleta_giros`,
   funciones `ruleta_estado` y `ruleta_girar`, y `registro_web_pedido_enviar` con el bloque del

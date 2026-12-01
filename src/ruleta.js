@@ -24,15 +24,17 @@
   const DEVICE_COOKIE = "boomart_disp";
 
   // Orden de los segmentos en la rueda (en sentido horario desde arriba).
+  // Estética navideña (pedido de Adrián, 2026-12-01): rojo, verde pino y crema.
   const SEGMENTS = [
-    { id: "pct10", lines: ["10%"], fill: "#E1132F", ink: "#FFFFFF" },
-    { id: "sin_premio", lines: ["Suerte para", "la próxima"], fill: "#F4F0E8", ink: "#0B0B0B" },
-    { id: "pct5", lines: ["5%"], fill: "#0B0B0B", ink: "#F4F0E8" },
-    { id: "pct20", lines: ["20%"], fill: "#E1132F", ink: "#FFFFFF" },
-    { id: "otra_vez", lines: ["Inténtalo", "otra vez"], fill: "#F4F0E8", ink: "#0B0B0B" },
-    { id: "pct15", lines: ["15%"], fill: "#0B0B0B", ink: "#F4F0E8" }
+    { id: "pct10", lines: ["10%"], fill: "#C8102E", ink: "#FFF6E0" },
+    { id: "sin_premio", lines: ["Suerte para", "la próxima"], fill: "#FFF6E0", ink: "#14532F" },
+    { id: "pct5", lines: ["5%"], fill: "#1B6B3A", ink: "#FFF6E0" },
+    { id: "pct20", lines: ["20%"], fill: "#C8102E", ink: "#FFF6E0" },
+    { id: "otra_vez", lines: ["Inténtalo", "otra vez"], fill: "#FFF6E0", ink: "#14532F" },
+    { id: "pct15", lines: ["15%"], fill: "#1B6B3A", ink: "#FFF6E0" }
   ];
-  const SPIN_MS = 4400;
+  const SPIN_MS = 5600;
+  const SOUND_KEY = "boomart_ruleta_sonido";
   const reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 
   let state = null; // { estado, premio, porcentaje, expira_en, ultimo }
@@ -40,6 +42,42 @@
   let loading = false;
   let rotation = 0;
   let ui = null;
+
+  // ---------- Sonido "clic" de la paleta (Web Audio, sin archivos) ----------
+
+  let muted = false;
+  try { muted = window.localStorage.getItem(SOUND_KEY) === "0"; } catch (err) {}
+  let audioCtx = null;
+  function audio() {
+    if (muted) return null;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      audioCtx = audioCtx || new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    } catch (err) {
+      return null;
+    }
+  }
+  function clickSound() {
+    const ctx = audio();
+    if (!ctx) return;
+    try {
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(2000, t);
+      osc.frequency.exponentialRampToValueAtTime(850, t + 0.025);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.09, t + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.04);
+    } catch (err) {}
+  }
 
   function vigente() {
     return Boolean(state && state.estado === "fijo" && state.porcentaje > 0
@@ -117,19 +155,234 @@
 
   // ---------- Rueda (SVG) ----------
 
+  const pt = (radius, deg) => {
+    const a = (deg * Math.PI) / 180;
+    return [(radius * Math.sin(a)).toFixed(2), (-radius * Math.cos(a)).toFixed(2)];
+  };
+
+  // Disco que gira: segmentos, divisiones doradas y una varilla (pin) en cada división.
   function wheelSvg() {
-    const r = 96;
-    const x = (r * Math.sin(Math.PI / 6)).toFixed(2);
-    const y = (-r * Math.cos(Math.PI / 6)).toFixed(2);
+    const r = 100;
+    const [x, y] = pt(r, 30);
     const slices = SEGMENTS.map((s, i) => {
       const big = s.lines.length === 1;
       const text = big
-        ? `<text x="0" y="-58" text-anchor="middle" font-size="21" font-weight="800" fill="${s.ink}">${s.lines[0]}</text>`
-        : `<text text-anchor="middle" font-size="9.6" font-weight="700" fill="${s.ink}"><tspan x="0" y="-66">${s.lines[0]}</tspan><tspan x="0" y="-54">${s.lines[1]}</tspan></text>`;
-      return `<g transform="rotate(${i * 60})"><path d="M0 0 L${-x} ${y} A${r} ${r} 0 0 1 ${x} ${y} Z" fill="${s.fill}" stroke="#D8D2C9" stroke-width="0.8"/>${text}</g>`;
+        ? `<text x="0" y="-60" text-anchor="middle" font-size="22" font-weight="800" fill="${s.ink}">${s.lines[0]}</text>`
+        : `<text text-anchor="middle" font-size="10" font-weight="700" fill="${s.ink}"><tspan x="0" y="-69">${s.lines[0]}</tspan><tspan x="0" y="-56">${s.lines[1]}</tspan></text>`;
+      const flake = s.fill === "#FFF6E0" ? "" : `<text x="0" y="-30" text-anchor="middle" font-size="11" fill="${s.ink}" opacity=".55">❄</text>`;
+      return `<g transform="rotate(${i * 60})"><path d="M0 0 L${-x} ${y} A${r} ${r} 0 0 1 ${x} ${y} Z" fill="${s.fill}"/>${text}${flake}</g>`;
     }).join("");
-    return `<svg class="ruleta-wheel" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
-      <circle r="99" fill="#0B0B0B"/>${slices}<circle r="96" fill="none" stroke="#0B0B0B" stroke-width="2"/></svg>`;
+    const dividers = SEGMENTS.map((_, i) => {
+      const [ex, ey] = pt(r, i * 60 + 30);
+      return `<line x1="0" y1="0" x2="${ex}" y2="${ey}" stroke="#D4A23A" stroke-width="1.8"/>`;
+    }).join("");
+    const pegs = SEGMENTS.map((_, i) => {
+      const [px, py] = pt(91, i * 60 + 30);
+      return `<circle cx="${px}" cy="${py}" r="4.6" fill="url(#ruletaPin)" stroke="#5A3B0A" stroke-width="1"/>`;
+    }).join("");
+    return `<svg class="ruleta-wheel" viewBox="-102 -102 204 204" aria-hidden="true" focusable="false">
+      <defs><radialGradient id="ruletaPin" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".55" stop-color="#E9B949"/><stop offset="1" stop-color="#9C6B12"/></radialGradient></defs>
+      <circle r="101.5" fill="#0B2E1B"/>${slices}${dividers}<circle r="100" fill="none" stroke="#D4A23A" stroke-width="3"/>${pegs}</svg>`;
+  }
+
+  // Aro fijo con luces navideñas alrededor del disco.
+  function frameSvg() {
+    const colors = ["#E1132F", "#F2C94C", "#2E9E5B", "#FFF6E0"];
+    const bulbs = Array.from({ length: 20 }, (_, i) => {
+      const [bx, by] = pt(105, i * 18 + 9);
+      return `<circle class="ruleta-foco" cx="${bx}" cy="${by}" r="3.4" fill="${colors[i % 4]}" style="animation-delay:${(i % 4) * 0.35}s"/>`;
+    }).join("");
+    return `<svg class="ruleta-frame" viewBox="-112 -112 224 224" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="ruletaAro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D77A"/><stop offset=".5" stop-color="#C8922E"/><stop offset="1" stop-color="#8A5A12"/></linearGradient></defs>
+      <circle r="111" fill="url(#ruletaAro)"/><circle r="99.5" fill="#0B2E1B"/>${bulbs}</svg>`;
+  }
+
+  // Paleta: indicador rojo con eje dorado y acebo; se levanta al chocar con cada varilla.
+  function flapperSvg() {
+    return `<svg class="ruleta-paleta" viewBox="0 0 36 58" aria-hidden="true" focusable="false">
+      <defs><radialGradient id="ruletaEje" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".6" stop-color="#E0AC3A"/><stop offset="1" stop-color="#8A5A12"/></radialGradient></defs>
+      <path d="M18 7 C29 7 31 19 27 28 L18 55 L9 28 C5 19 7 7 18 7 Z" fill="#E1132F" stroke="#7A0A18" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M13.5 16 C12.8 22 13.8 27 15.6 32" stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="10.5" cy="7" rx="6.6" ry="2.8" fill="#1F7A45" stroke="#0E4626" stroke-width=".8" transform="rotate(-28 10.5 7)"/>
+      <ellipse cx="25.5" cy="7" rx="6.6" ry="2.8" fill="#1F7A45" stroke="#0E4626" stroke-width=".8" transform="rotate(28 25.5 7)"/>
+      <circle cx="18" cy="13.5" r="6.4" fill="url(#ruletaEje)" stroke="#5A3B0A" stroke-width="1"/>
+      <circle cx="15.6" cy="5.6" r="2.3" fill="#E1132F" stroke="#7A0A18" stroke-width=".6"/>
+      <circle cx="20.4" cy="5" r="2.3" fill="#E1132F" stroke="#7A0A18" stroke-width=".6"/></svg>`;
+  }
+
+  // ---------- Celebración al ganar: fanfarria, confeti y fuegos artificiales ----------
+
+  function fanfare() {
+    const ctx = audio();
+    if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime + 0.02;
+      const out = ctx.createGain();
+      out.gain.value = 0.16;
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 2600;
+      lp.connect(out).connect(ctx.destination);
+      // "Ta-ta-ta-taaan": Do, Mi, Sol y acorde final de Do mayor.
+      const notes = [[523.25, 0, 0.13], [659.25, 0.14, 0.13], [783.99, 0.28, 0.13],
+                     [1046.5, 0.44, 0.9], [783.99, 0.44, 0.9], [659.25, 0.44, 0.9], [523.25, 0.44, 0.9]];
+      notes.forEach(([freq, at, dur]) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, t0 + at);
+        g.gain.setValueAtTime(0.0001, t0 + at);
+        g.gain.exponentialRampToValueAtTime(0.5, t0 + at + 0.02);
+        g.gain.setValueAtTime(0.5, t0 + at + dur * 0.6);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
+        osc.connect(g).connect(lp);
+        osc.start(t0 + at);
+        osc.stop(t0 + at + dur + 0.05);
+      });
+      // Campanitas navideñas encima del acorde.
+      [1567.98, 2093, 2637, 3135.96].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const at = t0 + 0.5 + i * 0.09;
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, at);
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(0.25, at + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + 0.6);
+        osc.connect(g).connect(out);
+        osc.start(at);
+        osc.stop(at + 0.65);
+      });
+      // Estallidos suaves de los fuegos artificiales.
+      [0.55, 0.95, 1.35].forEach((at) => {
+        const len = Math.floor(ctx.sampleRate * 0.25);
+        const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < len; i += 1) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+        const src = ctx.createBufferSource();
+        const g = ctx.createGain();
+        const bp = ctx.createBiquadFilter();
+        bp.type = "lowpass";
+        bp.frequency.value = 900;
+        g.gain.value = 0.5;
+        src.buffer = buffer;
+        src.connect(bp).connect(g).connect(out);
+        src.start(t0 + at);
+      });
+    } catch (err) {}
+  }
+
+  function confetti() {
+    const host = document.querySelector("#checkoutDialog") || document.body;
+    const canvas = document.createElement("canvas");
+    canvas.className = "ruleta-confeti";
+    canvas.setAttribute("aria-hidden", "true");
+    host.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) { canvas.remove(); return; }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    const colors = ["#E1132F", "#F2C94C", "#2E9E5B", "#FFF6E0", "#FFFFFF", "#D4A23A"];
+    const pick = () => colors[Math.floor(Math.random() * colors.length)];
+    const parts = [];
+    // Lluvia de confeti desde la rueda hacia arriba y a los lados.
+    const stage = ui && ui.wheel.getBoundingClientRect();
+    const cx = stage ? stage.left + stage.width / 2 : w / 2;
+    const cy = stage ? stage.top + stage.height / 2 : h / 2;
+    for (let i = 0; i < 160; i += 1) {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
+      const v = 7 + Math.random() * 9;
+      parts.push({ kind: Math.random() < 0.18 ? "star" : "paper", x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        size: 6 + Math.random() * 6, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, color: pick(), life: 1, delay: 0 });
+    }
+    // Tres fuegos artificiales en la parte alta, escalonados.
+    [[0.25, 0.22, 330], [0.75, 0.18, 720], [0.5, 0.12, 1100]].forEach(([fx, fy, delay]) => {
+      const color = pick();
+      for (let i = 0; i < 48; i += 1) {
+        const a = (i / 48) * Math.PI * 2;
+        const v = 2.5 + Math.random() * 3.5;
+        parts.push({ kind: "spark", x: w * fx, y: h * fy, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+          size: 2.4, rot: 0, vr: 0, color: Math.random() < 0.7 ? color : pick(), life: 1, delay });
+      }
+    });
+    const t0 = performance.now();
+    let last = t0;
+    const star = (x, y, r) => {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const rr = i % 2 ? r * 0.45 : r;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+      }
+      ctx.closePath();
+      ctx.fill();
+    };
+    const frame = (now) => {
+      const dt = Math.min(2, (now - last) / 16.7);
+      last = now;
+      const elapsed = now - t0;
+      ctx.clearRect(0, 0, w, h);
+      let alive = 0;
+      for (const p of parts) {
+        if (elapsed < p.delay || p.life <= 0) { if (p.life > 0) alive += 1; continue; }
+        if (p.kind === "spark") {
+          p.vx *= 0.96; p.vy = p.vy * 0.96 + 0.06 * dt; p.life -= 0.012 * dt;
+        } else {
+          p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.22 * dt; p.rot += p.vr * dt;
+          if (elapsed > 2200) p.life -= 0.02 * dt;
+        }
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.y > h + 20) p.life = 0;
+        if (p.life <= 0) continue;
+        alive += 1;
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        ctx.fillStyle = p.color;
+        if (p.kind === "spark") {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === "star") {
+          star(p.x, p.y, p.size * 0.8);
+        } else {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+          ctx.restore();
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (alive > 0 && elapsed < 4500) requestAnimationFrame(frame);
+      else canvas.remove();
+    };
+    requestAnimationFrame(frame);
+    setTimeout(() => canvas.remove(), 6000);
+  }
+
+  function celebrate(pct) {
+    const u = buildUi();
+    const badge = document.createElement("span");
+    badge.className = "ruleta-premio";
+    badge.setAttribute("aria-hidden", "true");
+    badge.innerHTML = `<small>¡Ganaste!</small><strong>${pct}%</strong><small>de descuento</small>`;
+    u.wheel.parentNode.appendChild(badge);
+    setTimeout(() => badge.remove(), 3200);
+    fanfare();
+    if (!reducedMotion.matches) confetti();
+  }
+
+  function setRotation(deg) {
+    rotation = deg;
+    if (ui) ui.wheel.style.transform = `rotate(${deg}deg)`;
+  }
+
+  function soundIcon() {
+    return muted ? "🔇" : "🔊";
   }
 
   function buildUi() {
@@ -138,20 +391,25 @@
       const link = document.createElement("link");
       link.id = "ruleta-style";
       link.rel = "stylesheet";
-      link.href = "/src/ruleta.css?v=1";
+      link.href = "/src/ruleta.css?v=3";
       document.head.appendChild(link);
     }
     const section = document.createElement("section");
     section.className = "ruleta";
     section.setAttribute("aria-labelledby", "ruletaTitle");
     section.innerHTML = `
-      <p class="eyebrow">Ruleta BoomArt</p>
+      <span class="ruleta-guirnalda" aria-hidden="true"></span>
+      <span class="ruleta-copo c1" aria-hidden="true">❄</span><span class="ruleta-copo c2" aria-hidden="true">❅</span>
+      <span class="ruleta-copo c3" aria-hidden="true">❆</span><span class="ruleta-copo c4" aria-hidden="true">❄</span>
+      <button type="button" class="ruleta-sonido" aria-pressed="${muted}" aria-label="${muted ? "Activar sonido de la ruleta" : "Silenciar sonido de la ruleta"}">${soundIcon()}</button>
+      <p class="eyebrow">🎄 Ruleta navideña BoomArt</p>
       <h3 id="ruletaTitle">Gira y gana un descuento en esta compra</h3>
       <p class="ruleta-hint">Un giro por compra. El descuento se aplica al total de tus productos pagando con Yape, Plin o transferencia.</p>
       <div class="ruleta-stage">
-        <span class="ruleta-pointer" aria-hidden="true"></span>
+        ${frameSvg()}
         ${wheelSvg()}
         <span class="ruleta-hub" aria-hidden="true"><img src="/assets/brand/boomart-icon-asistente.png?v=1" alt=""></span>
+        ${flapperSvg()}
       </div>
       <button type="button" class="button primary ruleta-spin">Girar la ruleta</button>
       <p class="ruleta-result" role="status" aria-live="polite"></p>`;
@@ -161,10 +419,20 @@
     ui = {
       section,
       wheel: section.querySelector(".ruleta-wheel"),
+      flapper: section.querySelector(".ruleta-paleta"),
       button: section.querySelector(".ruleta-spin"),
+      sound: section.querySelector(".ruleta-sonido"),
       result: section.querySelector(".ruleta-result")
     };
     ui.button.addEventListener("click", spin);
+    ui.sound.addEventListener("click", () => {
+      muted = !muted;
+      try { window.localStorage.setItem(SOUND_KEY, muted ? "0" : "1"); } catch (err) {}
+      ui.sound.textContent = soundIcon();
+      ui.sound.setAttribute("aria-pressed", String(muted));
+      ui.sound.setAttribute("aria-label", muted ? "Activar sonido de la ruleta" : "Silenciar sonido de la ruleta");
+      if (!muted) clickSound();
+    });
     ui.wheel.style.transform = `rotate(${rotation}deg)`;
     return ui;
   }
@@ -178,19 +446,54 @@
     return target;
   }
 
+  // Giro cuadro a cuadro: frena suave y, cada vez que una varilla pasa bajo la paleta,
+  // la paleta se levanta y suena un clic. Las varillas están en las divisiones
+  // (30°, 90°, 150°…): con la rueda girada R grados, una pasa arriba cuando R ≡ 30 (mód 60).
   function placeAt(id, animate) {
     if (!id || !SEGMENTS.some((s) => s.id === id)) return Promise.resolve();
     const u = buildUi();
-    const move = animate && !reducedMotion.matches;
-    rotation = move ? targetRotation(id, 5) : ((360 - SEGMENTS.findIndex((s) => s.id === id) * 60) % 360);
-    u.wheel.classList.toggle("sin-animacion", !move);
-    u.wheel.style.transform = `rotate(${rotation}deg)`;
-    if (!move) return Promise.resolve();
+    if (!animate || reducedMotion.matches) {
+      setRotation(animate ? targetRotation(id, 0) : ((360 - SEGMENTS.findIndex((s) => s.id === id) * 60) % 360));
+      return Promise.resolve();
+    }
+    const start = rotation;
+    const target = targetRotation(id, 6);
+    const pegIndex = (deg) => Math.floor((deg - 30) / 60);
     return new Promise((resolve) => {
+      const t0 = performance.now();
+      let lastPeg = pegIndex(start);
+      let flap = 0;
+      let lastClick = 0;
       let done = false;
-      const finish = () => { if (!done) { done = true; resolve(); } };
-      u.wheel.addEventListener("transitionend", finish, { once: true });
-      setTimeout(finish, SPIN_MS + 300);
+      u.flapper.style.transition = "none";
+      const finish = () => {
+        if (done) return;
+        done = true;
+        setRotation(target);
+        u.flapper.style.transition = "transform .35s cubic-bezier(.3,1.6,.5,1)";
+        u.flapper.style.transform = "rotate(0deg)";
+        resolve();
+      };
+      const frame = (now) => {
+        if (done) return;
+        const p = Math.min(1, (now - t0) / SPIN_MS);
+        const eased = 1 - Math.pow(1 - p, 4);
+        const deg = start + (target - start) * eased;
+        setRotation(deg);
+        const peg = pegIndex(deg);
+        if (peg !== lastPeg) {
+          lastPeg = peg;
+          flap = -30; // la varilla empuja la punta hacia la derecha (la rueda gira en sentido horario)
+          if (now - lastClick > 30) { clickSound(); lastClick = now; }
+        }
+        flap += (0 - flap) * 0.2;
+        u.flapper.style.transform = `rotate(${flap.toFixed(2)}deg)`;
+        if (p < 1) requestAnimationFrame(frame);
+        else finish();
+      };
+      requestAnimationFrame(frame);
+      // Si la pestaña queda oculta (sin cuadros), igual termina en el resultado.
+      setTimeout(finish, SPIN_MS + 1500);
     });
   }
 
@@ -202,6 +505,7 @@
     u.button.disabled = !canSpin;
     u.button.textContent = loading ? "Cargando…" : spinning ? "Girando…" : s.estado === "regiro" ? "Girar otra vez" : "Girar la ruleta";
     u.result.classList.toggle("is-win", vigente());
+    u.section.classList.toggle("is-win", vigente());
     let msg = "";
     if (spinning || loading) msg = "";
     else if (s.estado === "regiro") msg = "¡Inténtalo otra vez! Tienes un giro más.";
@@ -217,6 +521,7 @@
     if (spinning || loading) return;
     const lines = window.BoomartCart ? window.BoomartCart.getState().lines : [];
     if (!lines.length) return;
+    audio(); // el audio se habilita en el mismo toque del botón (requisito de iPhone/Safari)
     spinning = true;
     render();
     const data = await rpc("ruleta_girar", {
@@ -237,6 +542,7 @@
               expira_en: data.expira_en || null, ultimo: data.ultimo || "" };
     spinning = false;
     notify();
+    if (!data.repetido && vigente()) celebrate(state.porcentaje);
   }
 
   // Al mostrarse el paso final se consulta el estado real en el servidor.
