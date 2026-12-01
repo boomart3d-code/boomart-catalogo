@@ -681,7 +681,7 @@ ${socialFooterHtml()}
       </div>
     </footer>
     <script src="src/track.js?v=6" defer></script>
-    <script src="src/shopping-assistant.js?v=13" defer></script>
+    <script src="src/shopping-assistant.js?v=14" defer></script>
   </body>
 </html>
 `;
@@ -1124,6 +1124,7 @@ const CAT_CONTEXT = {
   Macetas: "maceta decorativa impresa en 3D",
   "Soportes de Mandos": "soporte de mando para tu setup gamer",
   "Figuras Coleccionables": "figura coleccionable decorativa impresa en 3D",
+  Videojuegos: "pieza de videojuegos para gamers y coleccionistas",
   "Mundial de Futbol": "pieza de colección para fanáticos del fútbol",
   "Mundial de Fútbol": "pieza de colección para fanáticos del fútbol",
   Navidad: "tazón de galletas navideño impreso en 3D",
@@ -1444,7 +1445,8 @@ function buildProductPage(p, all, ratingLd) {
     ["marvel-dc", "tile-marvel-dc.webp?v=2"],
     ["harry-potter", "tile-harry-potter.webp?v=2"],
     ["soportes-de-mandos", "tile-soportes-mandos.webp"],
-    ["figuras-coleccionables", "tile-series-peliculas.webp"],
+    ["videojuegos", "tile-series-peliculas.webp"],
+    ["figuras-coleccionables", "tile-figuras.webp"],
     ["macetas", "tile-macetas.webp"],
     ["mundial-de-futbol", "tile-mundial.webp"],
   ];
@@ -1753,7 +1755,7 @@ ${p.modelOptions?.length ? `<script>
       })();
     </script>` : ''}
     <script src="${rel}src/track.js?v=6" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=13" defer></script>${temaBody(rel)}
+    <script src="${rel}src/shopping-assistant.js?v=14" defer></script>${temaBody(rel)}
   </body>
 </html>
 `;
@@ -1794,10 +1796,18 @@ async function writeProductPages(products, ratingLd) {
 const CATEGORY_META = {
   "Figuras Coleccionables": {
     h1: "Figuras coleccionables impresas en 3D",
-    title: "Figuras coleccionables y decorativas impresas en 3D · Perú | BoomArt",
+    title: "Figuras coleccionables de anime, superhéroes y más en 3D · Perú | BoomArt",
     intro: [
-      "Figuras coleccionables y decorativas con personajes de cine, series y videojuegos: el Pato Lucas Kratos (God of War), Mario Billy de Saw y ZKULL Urban, para tu escritorio, repisa o colección.",
-      "Hechas a pedido en Lima y Callao, con envíos a todo el Perú. Escríbenos por WhatsApp para consultar.",
+      "Todas nuestras figuras coleccionables en un solo lugar: Dragon Ball, One Piece, Tortugas Ninja, superhéroes de DC y Marvel, los chibis de Harry Potter, personajes navideños y piezas de autor como ZKULL Urban.",
+      "Cada figura se imprime en 3D y se pinta a pedido para tu escritorio, repisa o vitrina. Hechas en Lima y Callao, con envíos a todo el Perú. Escríbenos por WhatsApp para consultar.",
+    ],
+  },
+  Videojuegos: {
+    h1: "Piezas de videojuegos impresas en 3D",
+    title: "Figuras, palomeras y soportes de videojuegos en 3D · Perú | BoomArt",
+    intro: [
+      "Para gamers y coleccionistas: palomeras de Yoshi y Bowser de Super Mario, el Pato Lucas Kratos de God of War, Mario Billy de Saw, piezas de Zelda y soportes para tu mando de PlayStation o Xbox.",
+      "Hechas a pedido en impresión 3D en Lima y Callao, con envíos a todo el Perú. Escríbenos por WhatsApp para consultar.",
     ],
   },
   "Soportes de Mandos": {
@@ -2207,7 +2217,7 @@ ${socialFooterHtml()}
       </span>
     </a>
     <script src="${rel}src/track.js?v=6" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=13" defer></script>${temaBody(rel)}
+    <script src="${rel}src/shopping-assistant.js?v=14" defer></script>${temaBody(rel)}
   </body>
 </html>
 `;

@@ -479,7 +479,7 @@ const SEASON_LABEL = "🎃 Halloween";
 // interno y los enlaces /categoria/<slug>/ no cambian).
 const CATEGORY_ORDER = [
   "Saint Seiya", "Dragon Ball", "One Piece", "Tortugas Ninja", "Superhéroes", "Harry Potter", "Marvel & DC", "Navidad", "🎃 Halloween", "Mundial de Fútbol",
-  "Macetas", "Soportes de Mandos", "Figuras Coleccionables", "Zelda",
+  "Macetas", "Soportes de Mandos", "Videojuegos", "Figuras Coleccionables", "Zelda",
 ];
 const CATEGORY_LABELS = { "🎃 Halloween": "Cascos, Máscaras y Cosplay" };
 const categoryLabel = (category) => window.BoomV2?.label(category) || CATEGORY_LABELS[category] || category;
@@ -671,6 +671,18 @@ const renderProducts = () => {
       })
       .join("");
   } else {
+    // Vitrinas transversales (2026-12-01): Figuras Coleccionables y Videojuegos reúnen productos de
+    // otras categorías. Se agrupan por franquicia (primero los propios) para no perder ninguno.
+    const VITRINAS = ["Figuras Coleccionables", "Videojuegos"];
+    if (VITRINAS.includes(activeFilter) && !activeCollection) {
+      const propios = visible.filter((product) => product.category === activeFilter);
+      const otras = orderedCategories([...new Set(visible.filter((product) => product.category !== activeFilter).map((product) => product.category))]);
+      const grupos = [...(propios.length ? [[activeFilter, propios]] : []), ...otras.map((category) => [category, visible.filter((product) => product.category === category)])];
+      productGrid.innerHTML = grupos.length > 1
+        ? `<div class="catalog-sections" role="navigation" aria-label="Secciones">${grupos.map(([category]) => `<a href="#sec-${slugifyCategory(category)}">${categoryLabel(category)}</a>`).join("")}</div>` + grupos.map(([category, items]) =>
+          `<div class="catalog-group-head catalog-section-head" id="sec-${slugifyCategory(category)}"><h3>${categoryLabel(category)}</h3><span>${items.length} producto${items.length === 1 ? "" : "s"}</span></div>${items.map(productCard).join("")}`).join("")
+        : visible.map(productCard).join("");
+    } else {
     // Categorias con secciones internas (campo opcional "section"): un titulo por seccion.
     const SECTION_ORDER = ["DC Comics", "Marvel", "Cruces y parodias", "Otros héroes"];
     const sectionNames = [...new Set(visible.map((product) => product.section).filter(Boolean))]
@@ -681,6 +693,7 @@ const renderProducts = () => {
           return `<div class="catalog-group-head catalog-section-head" id="sec-${slugifyCategory(name)}"><h3>${name}</h3><span>${items.length} producto${items.length === 1 ? "" : "s"}</span></div>${items.map(productCard).join("")}`;
         }).join("")
       : visible.map(productCard).join("");
+    }
   }
 
   resultCount.textContent = showcase ? "Una selección de cada colección" : activeCollection

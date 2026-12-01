@@ -5,7 +5,8 @@
     "category": "Soportes de Mandos",
     "extraCategories": [
       "Series y Películas",
-      "Zelda"
+      "Zelda",
+      "Videojuegos"
     ],
     "tags": [
       "Zelda",
@@ -1519,7 +1520,10 @@
       "assets/products/fawkes-fenix-de-dumbledore-4.jpg",
       "assets/products/fawkes-fenix-de-dumbledore-5.jpg"
     ],
-    "description": "Fawkes es el fiel fénix de Albus Dumbledore: una criatura mágica conocida por su plumaje rojo y dorado, su lealtad, sus lágrimas curativas y su capacidad de renacer de las cenizas. Esta pieza decorativa inspirada en el mundo de Harry Potter está impresa en 3D y pintada a mano, con una base de exhibición dorada que realza su presencia. Fabricada en PLA+, con detalles en PLA Silk dorado y PLA Silk plata en las patas. Mide aproximadamente entre 40 y 45 cm desde la cola hasta la cresta. Hecha a pedido, con envíos a todo el Perú."
+    "description": "Fawkes es el fiel fénix de Albus Dumbledore: una criatura mágica conocida por su plumaje rojo y dorado, su lealtad, sus lágrimas curativas y su capacidad de renacer de las cenizas. Esta pieza decorativa inspirada en el mundo de Harry Potter está impresa en 3D y pintada a mano, con una base de exhibición dorada que realza su presencia. Fabricada en PLA+, con detalles en PLA Silk dorado y PLA Silk plata en las patas. Mide aproximadamente entre 40 y 45 cm desde la cola hasta la cresta. Hecha a pedido, con envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "castillo-de-hogwarts",
@@ -1743,7 +1747,7 @@
   {
     "id": "palomera-yoshi-super-mario",
     "name": "Palomera de Yoshi · Super Mario",
-    "category": "Figuras Coleccionables",
+    "category": "Videojuegos",
     "tags": [
       "Super Mario",
       "Mario Bros",
@@ -1767,7 +1771,7 @@
   {
     "id": "palomera-koopa-bowser-super-mario",
     "name": "Palomera de Koopa/Bowser · Super Mario",
-    "category": "Figuras Coleccionables",
+    "category": "Videojuegos",
     "tags": [
       "Super Mario",
       "Mario Bros",
@@ -1794,7 +1798,7 @@
   {
     "id": "mario-billy-saw",
     "name": "Mario Billy · Saw (El Juego del Miedo)",
-    "category": "Figuras Coleccionables",
+    "category": "Videojuegos",
     "tags": [
       "Mario",
       "Saw",
@@ -1811,7 +1815,11 @@
       "assets/products/mario-billy-saw-1.jpg",
       "assets/products/mario-billy-saw-2.jpg"
     ],
-    "description": "🎃 Edición Halloween. El crossover más retorcido de tu colección: Mario convertido en Billy, el muñeco de Saw (El Juego del Miedo), con el rostro pálido, las espirales rojas en las mejillas, smoking con moño y su inconfundible triciclo rojo. Impresa en 3D y pintada a mano, sobre pedestal negro. El detalle perfecto para decorar en Halloween o para el fan del terror todo el año. Hecha a pedido, con envíos a todo el Perú."
+    "description": "🎃 Edición Halloween. El crossover más retorcido de tu colección: Mario convertido en Billy, el muñeco de Saw (El Juego del Miedo), con el rostro pálido, las espirales rojas en las mejillas, smoking con moño y su inconfundible triciclo rojo. Impresa en 3D y pintada a mano, sobre pedestal negro. El detalle perfecto para decorar en Halloween o para el fan del terror todo el año. Hecha a pedido, con envíos a todo el Perú.",
+    "extraCategories": [
+      "Series y Películas",
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "mascara-calavera",
@@ -2402,7 +2410,7 @@
   {
     "id": "pato-lucas-kratos-god-of-war",
     "name": "Pato Lucas Kratos · God of War",
-    "category": "Figuras Coleccionables",
+    "category": "Videojuegos",
     "tags": [
       "God of War",
       "Videojuegos"
@@ -2416,7 +2424,10 @@
       "assets/products/pato-lucas-kratos-god-of-war-hero-v2.png",
       "assets/products/pato-lucas-kratos-god-of-war.jpg"
     ],
-    "description": "El clásico y temperamental Pato Lucas se fusiona con la furia de Kratos de God of War: barba, tatuaje espartano y mirada de pocos amigos. Una figura decorativa única."
+    "description": "El clásico y temperamental Pato Lucas se fusiona con la furia de Kratos de God of War: barba, tatuaje espartano y mirada de pocos amigos. Una figura decorativa única.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "maceta-pikachu",
@@ -2539,7 +2550,10 @@
     ],
     "imageAlt": "Figura CR7 de 30 cm sin fondo, vista de frente",
     "description": "Figura de colección de CR7 en su pose de celebración: camiseta blanca con el número 7, botines dorados y base verde de cancha con la inscripción CR7. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Figura de colección de CR7 en su pose de celebración: camiseta blanca con el número 7, botines dorados y base verde de cancha con la inscripción CR7. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Figura de colección de CR7 en su pose de celebración: camiseta blanca con el número 7, botines dorados y base verde de cancha con la inscripción CR7. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "maceta-groot",
@@ -2701,7 +2715,10 @@
       "src": "assets/products/videos/soporte-mando-wolverine.mp4",
       "poster": "assets/products/videos/soporte-mando-wolverine.jpg",
       "uploadDate": "2026-10-18"
-    }
+    },
+    "extraCategories": [
+      "Videojuegos"
+    ]
   },
   {
     "id": "soporte-mando-deadpool",
@@ -2732,7 +2749,10 @@
       "src": "assets/products/videos/soporte-mando-deadpool.mp4",
       "poster": "assets/products/videos/soporte-mando-deadpool.jpg",
       "uploadDate": "2026-10-18"
-    }
+    },
+    "extraCategories": [
+      "Videojuegos"
+    ]
   },
   {
     "id": "soporte-mando-picoro",
@@ -2765,7 +2785,10 @@
       "src": "assets/products/videos/soporte-mando-picoro.mp4",
       "poster": "assets/products/videos/soporte-mando-picoro.jpg",
       "uploadDate": "2026-10-18"
-    }
+    },
+    "extraCategories": [
+      "Videojuegos"
+    ]
   },
   {
     "id": "soporte-mando-majin-buu",
@@ -2799,7 +2822,10 @@
       "src": "assets/products/videos/soporte-mando-majin-buu.mp4",
       "poster": "assets/products/videos/soporte-mando-majin-buu.jpg",
       "uploadDate": "2026-10-19"
-    }
+    },
+    "extraCategories": [
+      "Videojuegos"
+    ]
   },
   {
     "id": "soporte-mando-gta-vi",
@@ -2827,7 +2853,10 @@
       "assets/products/soporte-mando-gta-vi-2.jpg",
       "assets/products/soporte-mando-gta-vi-3.jpg"
     ],
-    "description": "Soporte de mando universal inspirado en GTA VI, con el logo de Grand Theft Auto, palmeras y placa «Wanted»: sostiene tu control de PlayStation, Xbox u otras consolas y lo convierte en una pieza de exhibición para tu setup gamer. No incluye el mando: solo se vende el soporte. Fabricado en PLA+ para mayor resistencia y durabilidad. Hecho a pedido, con envíos a todo el Perú."
+    "description": "Soporte de mando universal inspirado en GTA VI, con el logo de Grand Theft Auto, palmeras y placa «Wanted»: sostiene tu control de PlayStation, Xbox u otras consolas y lo convierte en una pieza de exhibición para tu setup gamer. No incluye el mando: solo se vende el soporte. Fabricado en PLA+ para mayor resistencia y durabilidad. Hecho a pedido, con envíos a todo el Perú.",
+    "extraCategories": [
+      "Videojuegos"
+    ]
   },
   {
     "id": "soporte-mando-the-last-of-us",
@@ -2857,7 +2886,10 @@
       "assets/products/soporte-mando-the-last-of-us-4.jpg"
     ],
     "notice": "No incluye el mando ni los audífonos: solo se vende el soporte.",
-    "description": "Soporte para mando y audífonos inspirado en The Last of Us, con el símbolo de las Luciérnagas y el arco con helecho grabado: sostiene tu control de PlayStation, Xbox u otras consolas y tus audífonos en una sola pieza para tu setup gamer. No incluye el mando ni los audífonos: solo se vende el soporte. Fabricado en PLA+ para mayor resistencia y durabilidad. Hecho a pedido, con envíos a todo el Perú."
+    "description": "Soporte para mando y audífonos inspirado en The Last of Us, con el símbolo de las Luciérnagas y el arco con helecho grabado: sostiene tu control de PlayStation, Xbox u otras consolas y tus audífonos en una sola pieza para tu setup gamer. No incluye el mando ni los audífonos: solo se vende el soporte. Fabricado en PLA+ para mayor resistencia y durabilidad. Hecho a pedido, con envíos a todo el Perú.",
+    "extraCategories": [
+      "Videojuegos"
+    ]
   },
   {
     "id": "mando-the-last-of-us-muro",
@@ -2886,7 +2918,10 @@
       "assets/products/mando-the-last-of-us-muro-4.jpg"
     ],
     "notice": "No incluye el mando: solo se vende el soporte.",
-    "description": "Soporte de mando inspirado en The Last of Us, con un muro en ruinas, el emblema de las Luciérnagas y una escena de supervivencia al atardecer. Sostiene tu control de PlayStation, Xbox u otras consolas y lo convierte en una pieza de exhibición para tu setup gamer. No incluye el mando: solo se vende el soporte. Fabricado en PLA+ para mayor resistencia y durabilidad. Hecho a pedido, con envíos a todo el Perú."
+    "description": "Soporte de mando inspirado en The Last of Us, con un muro en ruinas, el emblema de las Luciérnagas y una escena de supervivencia al atardecer. Sostiene tu control de PlayStation, Xbox u otras consolas y lo convierte en una pieza de exhibición para tu setup gamer. No incluye el mando: solo se vende el soporte. Fabricado en PLA+ para mayor resistencia y durabilidad. Hecho a pedido, con envíos a todo el Perú.",
+    "extraCategories": [
+      "Videojuegos"
+    ]
   },
   {
     "id": "mascara-de-john-wick",
@@ -2945,7 +2980,8 @@
     "category": "Zelda",
     "extraCategories": [
       "🎃 Halloween",
-      "Series y Películas"
+      "Series y Películas",
+      "Videojuegos"
     ],
     "tags": [
       "Zelda",
@@ -2976,7 +3012,8 @@
     "category": "Zelda",
     "extraCategories": [
       "🎃 Halloween",
-      "Series y Películas"
+      "Series y Películas",
+      "Videojuegos"
     ],
     "tags": [
       "Zelda",
@@ -3007,7 +3044,8 @@
     "category": "Zelda",
     "extraCategories": [
       "🎃 Halloween",
-      "Series y Películas"
+      "Series y Películas",
+      "Videojuegos"
     ],
     "tags": [
       "Zelda",
@@ -3038,7 +3076,8 @@
     "category": "Zelda",
     "extraCategories": [
       "🎃 Halloween",
-      "Series y Películas"
+      "Series y Películas",
+      "Videojuegos"
     ],
     "tags": [
       "Zelda",
@@ -3299,7 +3338,10 @@
     ],
     "imageAlt": "Figura chibi de Harry Potter en una repisa exhibidora de madera",
     "detailText": "Harry Potter en versión chibi, con cabello alborotado, gafas redondas, uniforme de Gryffindor y varita en posición de hechizo. Una figura decorativa para llevar la magia de Hogwarts a tu escritorio o repisa. Mide 22 cm de alto. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú.",
-    "description": "Harry Potter en versión chibi, con cabello alborotado, gafas redondas, uniforme de Gryffindor y varita en posición de hechizo. Una figura decorativa para llevar la magia de Hogwarts a tu escritorio o repisa. Mide 22 cm de alto. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú."
+    "description": "Harry Potter en versión chibi, con cabello alborotado, gafas redondas, uniforme de Gryffindor y varita en posición de hechizo. Una figura decorativa para llevar la magia de Hogwarts a tu escritorio o repisa. Mide 22 cm de alto. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "nacimiento-minimalista",
@@ -3391,7 +3433,10 @@
     ],
     "imageAlt": "Sra. Claus, figura navideña sin fondo",
     "description": "La Sra. Claus de Navidad: cabello gris, gorro rojo y blanco, vestido rojo con ribete blanco, delantal blanco y las manos juntas. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "La Sra. Claus de Navidad: cabello gris, gorro rojo y blanco, vestido rojo con ribete blanco, delantal blanco y las manos juntas. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "La Sra. Claus de Navidad: cabello gris, gorro rojo y blanco, vestido rojo con ribete blanco, delantal blanco y las manos juntas. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-muneco-de-nieve",
@@ -3418,7 +3463,10 @@
     ],
     "imageAlt": "Muñeco de nieve, figura navideña sin fondo",
     "description": "Muñeco de nieve navideño: sombrero de copa negro con nieve, nariz de zanahoria, bufanda y guantes rojos y botones negros. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Muñeco de nieve navideño: sombrero de copa negro con nieve, nariz de zanahoria, bufanda y guantes rojos y botones negros. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Muñeco de nieve navideño: sombrero de copa negro con nieve, nariz de zanahoria, bufanda y guantes rojos y botones negros. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-arbol-dibujo-animado",
@@ -3445,7 +3493,10 @@
     ],
     "imageAlt": "Árbol de Navidad de dibujo animado, figura navideña sin fondo",
     "description": "Árbol de Navidad de dibujo animado: cara sonriente, esferas de colores, estrellas amarillas, estrella dorada en la punta y base de madera. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Árbol de Navidad de dibujo animado: cara sonriente, esferas de colores, estrellas amarillas, estrella dorada en la punta y base de madera. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Árbol de Navidad de dibujo animado: cara sonriente, esferas de colores, estrellas amarillas, estrella dorada en la punta y base de madera. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-cascanueces-25cm",
@@ -3472,7 +3523,10 @@
     ],
     "imageAlt": "Cascanueces de Navidad, figura navideña sin fondo",
     "description": "Cascanueces de Navidad: soldado con uniforme rojo, charreteras doradas, sombrero alto rojo, pantalón azul, barba blanca y botas negras. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Cascanueces de Navidad: soldado con uniforme rojo, charreteras doradas, sombrero alto rojo, pantalón azul, barba blanca y botas negras. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Cascanueces de Navidad: soldado con uniforme rojo, charreteras doradas, sombrero alto rojo, pantalón azul, barba blanca y botas negras. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-rudolph",
@@ -3499,7 +3553,10 @@
     ],
     "imageAlt": "Rudolph, el reno de nariz roja, figura navideña sin fondo",
     "description": "Rudolph, el reno de nariz roja, con gorro de Papá Noel, bufanda roja y manchas blancas en el lomo. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Rudolph, el reno de nariz roja, con gorro de Papá Noel, bufanda roja y manchas blancas en el lomo. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Rudolph, el reno de nariz roja, con gorro de Papá Noel, bufanda roja y manchas blancas en el lomo. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-papa-noel",
@@ -3526,7 +3583,10 @@
     ],
     "imageAlt": "Papá Noel, figura navideña sin fondo",
     "description": "Papá Noel saludando: traje rojo con ribetes blancos, barba blanca, cinturón negro con hebilla dorada y botas negras. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Papá Noel saludando: traje rojo con ribetes blancos, barba blanca, cinturón negro con hebilla dorada y botas negras. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Papá Noel saludando: traje rojo con ribetes blancos, barba blanca, cinturón negro con hebilla dorada y botas negras. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-grinch",
@@ -3553,7 +3613,10 @@
     ],
     "imageAlt": "Grinch navideño, figura navideña sin fondo",
     "description": "El Grinch vestido de Papá Noel: piel verde, gorro y traje rojo con ribetes blancos, y los brazos cruzados. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "El Grinch vestido de Papá Noel: piel verde, gorro y traje rojo con ribetes blancos, y los brazos cruzados. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "El Grinch vestido de Papá Noel: piel verde, gorro y traje rojo con ribetes blancos, y los brazos cruzados. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-santa-mario",
@@ -3580,7 +3643,11 @@
     ],
     "imageAlt": "Santa Mario, figura navideña sin fondo",
     "description": "Mario con gorro de Papá Noel, overol rojo y botas marrones, saludando con una mano y con un regalo en la otra. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Mario con gorro de Papá Noel, overol rojo y botas marrones, saludando con una mano y con un regalo en la otra. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Mario con gorro de Papá Noel, overol rojo y botas marrones, saludando con una mano y con un regalo en la otra. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
   },
   {
     "id": "navidad-grogu",
@@ -3607,7 +3674,10 @@
     ],
     "imageAlt": "Grogu navideño, figura navideña sin fondo",
     "description": "Grogu con gorro de Papá Noel, túnica color arena y una bola de nieve entre las manos. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Grogu con gorro de Papá Noel, túnica color arena y una bola de nieve entre las manos. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Grogu con gorro de Papá Noel, túnica color arena y una bola de nieve entre las manos. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-jack-skellington",
@@ -3634,7 +3704,10 @@
     ],
     "imageAlt": "Jack Skellington navideño, figura navideña sin fondo",
     "description": "Jack Skellington con traje navideño rojo y blanco, gorro de Papá Noel, dedos largos y moño negro. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Jack Skellington con traje navideño rojo y blanco, gorro de Papá Noel, dedos largos y moño negro. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Jack Skellington con traje navideño rojo y blanco, gorro de Papá Noel, dedos largos y moño negro. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-snoopy",
@@ -3661,7 +3734,10 @@
     ],
     "imageAlt": "Feliz Navidad de Snoopy, figura navideña sin fondo",
     "description": "Snoopy con gorro de Papá Noel, bufanda roja y un cartel que dice Merry Christmas. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Snoopy con gorro de Papá Noel, bufanda roja y un cartel que dice Merry Christmas. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Snoopy con gorro de Papá Noel, bufanda roja y un cartel que dice Merry Christmas. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-grito",
@@ -3688,7 +3764,10 @@
     ],
     "imageAlt": "Grito navideño, figura navideña sin fondo",
     "description": "Ghostface con disfraz de Papá Noel: capa roja con capucha y ribetes blancos, cinturón negro y una esfera navideña roja en la mano. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Ghostface con disfraz de Papá Noel: capa roja con capucha y ribetes blancos, cinturón negro y una esfera navideña roja en la mano. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Ghostface con disfraz de Papá Noel: capa roja con capucha y ribetes blancos, cinturón negro y una esfera navideña roja en la mano. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-gengar",
@@ -3715,7 +3794,11 @@
     ],
     "imageAlt": "Gengar navideño, figura navideña sin fondo",
     "description": "Gengar morado con gorro de Papá Noel, sonrisa gigante y un saco rojo de regalos. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Gengar morado con gorro de Papá Noel, sonrisa gigante y un saco rojo de regalos. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Gengar morado con gorro de Papá Noel, sonrisa gigante y un saco rojo de regalos. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
   },
   {
     "id": "navidad-garfield-odie",
@@ -3742,7 +3825,10 @@
     ],
     "imageAlt": "Garfield y Odie navideños, figura navideña sin fondo",
     "description": "Garfield y Odie navideños, dos figuras: Garfield con traje y gorro de Papá Noel, y Odie con gorro, guantes rojos y zapatillas azules. Garfield mide 21 cm de alto y Odie 17 cm. Figuras decorativas impresas en 3D en PLA de colores, armadas y hechas a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Garfield y Odie navideños, dos figuras: Garfield con traje y gorro de Papá Noel, y Odie con gorro, guantes rojos y zapatillas azules. Garfield mide 21 cm de alto y Odie 17 cm. Figuras decorativas impresas en 3D en PLA de colores, armadas y hechas a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Garfield y Odie navideños, dos figuras: Garfield con traje y gorro de Papá Noel, y Odie con gorro, guantes rojos y zapatillas azules. Garfield mide 21 cm de alto y Odie 17 cm. Figuras decorativas impresas en 3D en PLA de colores, armadas y hechas a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-sonic",
@@ -3769,7 +3855,11 @@
     ],
     "imageAlt": "Sonic navideño, figura navideña sin fondo",
     "description": "Sonic con gorro y traje de Papá Noel, pulgar arriba y un regalo con moño dorado en la mano. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Sonic con gorro y traje de Papá Noel, pulgar arriba y un regalo con moño dorado en la mano. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Sonic con gorro y traje de Papá Noel, pulgar arriba y un regalo con moño dorado en la mano. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
   },
   {
     "id": "navidad-gargamel",
@@ -3796,7 +3886,10 @@
     ],
     "imageAlt": "Gargamel navideño, figura navideña sin fondo",
     "description": "Gargamel con traje y gorro de Papá Noel, botas marrones y un regalo verde en la mano. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Gargamel con traje y gorro de Papá Noel, botas marrones y un regalo verde en la mano. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Gargamel con traje y gorro de Papá Noel, botas marrones y un regalo verde en la mano. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "navidad-azrael",
@@ -3823,7 +3916,10 @@
     ],
     "imageAlt": "Azrael navideño, figura navideña sin fondo",
     "description": "Azrael, el gato, con gorro de Papá Noel y bufanda roja, sentado y con el ceño fruncido. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Azrael, el gato, con gorro de Papá Noel y bufanda roja, sentado y con el ceño fruncido. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Azrael, el gato, con gorro de Papá Noel y bufanda roja, sentado y con el ceño fruncido. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "figura-chibi-severus-snape",
@@ -3859,7 +3955,10 @@
       "title": "Severus Snape · Figura chibi de Harry Potter",
       "description": "Vista de la figura chibi de Severus Snape.",
       "uploadDate": "2026-11-27"
-    }
+    },
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "figura-chibi-luna-lovegood",
@@ -3895,7 +3994,10 @@
       "title": "Luna Lovegood · Figura chibi de Harry Potter",
       "description": "Vista de la figura chibi de Luna Lovegood.",
       "uploadDate": "2026-11-27"
-    }
+    },
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "figura-chibi-minerva-mcgonagall",
@@ -3932,7 +4034,10 @@
       "title": "Minerva McGonagall · Figura chibi de Harry Potter",
       "description": "Vista de la figura chibi de Minerva McGonagall.",
       "uploadDate": "2026-11-27"
-    }
+    },
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "figura-chibi-albus-dumbledore",
@@ -3968,7 +4073,10 @@
       "title": "Albus Dumbledore · Figura chibi de Harry Potter",
       "description": "Vista de la figura chibi de Albus Dumbledore.",
       "uploadDate": "2026-11-27"
-    }
+    },
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "figura-chibi-rubeus-hagrid",
@@ -4004,7 +4112,10 @@
       "title": "Rubeus Hagrid · Figura chibi de Harry Potter",
       "description": "Vista de la figura chibi de Rubeus Hagrid.",
       "uploadDate": "2026-11-27"
-    }
+    },
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "figura-chibi-draco-malfoy",
@@ -4033,7 +4144,10 @@
     ],
     "imageAlt": "Figura chibi de Draco Malfoy en una repisa exhibidora de madera",
     "detailText": "Draco Malfoy en versión chibi, con cabello rubio, uniforme de Slytherin, corbata verde y varita. Una figura decorativa para quienes quieren reunir a los personajes de Hogwarts en su repisa. Mide 22 cm de alto aproximadamente. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú.",
-    "description": "Draco Malfoy en versión chibi, con cabello rubio, uniforme de Slytherin, corbata verde y varita. Una figura decorativa para quienes quieren reunir a los personajes de Hogwarts en su repisa. Mide 22 cm de alto aproximadamente. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú."
+    "description": "Draco Malfoy en versión chibi, con cabello rubio, uniforme de Slytherin, corbata verde y varita. Una figura decorativa para quienes quieren reunir a los personajes de Hogwarts en su repisa. Mide 22 cm de alto aproximadamente. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "figura-chibi-hermione-granger",
@@ -4062,7 +4176,10 @@
     ],
     "imageAlt": "Figura chibi de Hermione Granger en una repisa exhibidora de madera",
     "detailText": "Hermione Granger en versión chibi, con su cabello castaño ondulado, uniforme de Gryffindor y varita. Una figura decorativa para sumar a la inseparable amiga de Harry y Ron a tu colección. Mide 22 cm de alto. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú.",
-    "description": "Hermione Granger en versión chibi, con su cabello castaño ondulado, uniforme de Gryffindor y varita. Una figura decorativa para sumar a la inseparable amiga de Harry y Ron a tu colección. Mide 22 cm de alto. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú."
+    "description": "Hermione Granger en versión chibi, con su cabello castaño ondulado, uniforme de Gryffindor y varita. Una figura decorativa para sumar a la inseparable amiga de Harry y Ron a tu colección. Mide 22 cm de alto. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "figura-chibi-ron-weasley",
@@ -4091,7 +4208,10 @@
     ],
     "imageAlt": "Figura chibi de Ron Weasley en una repisa exhibidora de madera",
     "detailText": "Ron Weasley en versión chibi, con su cabello pelirrojo, uniforme de Gryffindor y varita. Una figura decorativa para reunir al trío de amigos de Hogwarts o regalar a un fan del mundo mágico. Mide 22 cm de alto aproximadamente. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú.",
-    "description": "Ron Weasley en versión chibi, con su cabello pelirrojo, uniforme de Gryffindor y varita. Una figura decorativa para reunir al trío de amigos de Hogwarts o regalar a un fan del mundo mágico. Mide 22 cm de alto aproximadamente. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú."
+    "description": "Ron Weasley en versión chibi, con su cabello pelirrojo, uniforme de Gryffindor y varita. Una figura decorativa para reunir al trío de amigos de Hogwarts o regalar a un fan del mundo mágico. Mide 22 cm de alto aproximadamente. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "figura-chibi-voldemort",
@@ -4120,7 +4240,10 @@
     ],
     "imageAlt": "Figura chibi de Voldemort en una repisa exhibidora de madera",
     "detailText": "Voldemort en versión chibi, con su rostro inconfundible, túnica negra y varita. Una figura decorativa del villano del mundo mágico para completar tu colección de Harry Potter. Mide 22 cm de alto. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú.",
-    "description": "Voldemort en versión chibi, con su rostro inconfundible, túnica negra y varita. Una figura decorativa del villano del mundo mágico para completar tu colección de Harry Potter. Mide 22 cm de alto. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú."
+    "description": "Voldemort en versión chibi, con su rostro inconfundible, túnica negra y varita. Una figura decorativa del villano del mundo mágico para completar tu colección de Harry Potter. Mide 22 cm de alto. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "figura-chibi-dobby",
@@ -4149,7 +4272,10 @@
     ],
     "imageAlt": "Figura chibi de Dobby en una repisa exhibidora de madera",
     "detailText": "Dobby en versión chibi, con sus grandes orejas, ojos expresivos y túnica sencilla. Una figura decorativa del querido elfo doméstico para sumar a tu colección del mundo mágico. Mide 20 cm de alto. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú.",
-    "description": "Dobby en versión chibi, con sus grandes orejas, ojos expresivos y túnica sencilla. Una figura decorativa del querido elfo doméstico para sumar a tu colección del mundo mágico. Mide 20 cm de alto. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú."
+    "description": "Dobby en versión chibi, con sus grandes orejas, ojos expresivos y túnica sencilla. Una figura decorativa del querido elfo doméstico para sumar a tu colección del mundo mágico. Mide 20 cm de alto. Impresa en 3D en PLA+ y hecha a pedido. Precio por una figura individual. Fotos referenciales del modelo. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "figura-chibi-sirius-black",
@@ -4185,7 +4311,10 @@
       "title": "Sirius Black · Figura chibi de Harry Potter",
       "description": "Vista de la figura chibi de Sirius Black.",
       "uploadDate": "2026-11-27"
-    }
+    },
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-nino-ssj3-daima",
@@ -4212,7 +4341,10 @@
     ],
     "imageAlt": "Goku mini Super Saiyajin 3 sobre fondo blanco",
     "description": "Goku en su versión mini de Dragon Ball Daima y transformación Super Saiyajin 3: larga melena dorada, uniforme naranja, cinturón y botas azules. Presentado sobre la base circular del modelo. Mide 20 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Goku en su versión mini de Dragon Ball Daima y transformación Super Saiyajin 3: larga melena dorada, uniforme naranja, cinturón y botas azules. Presentado sobre la base circular del modelo. Mide 20 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Goku en su versión mini de Dragon Ball Daima y transformación Super Saiyajin 3: larga melena dorada, uniforme naranja, cinturón y botas azules. Presentado sobre la base circular del modelo. Mide 20 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-adulto-ssj4-daima",
@@ -4239,7 +4371,10 @@
     ],
     "imageAlt": "Goku adulto Super Saiyajin 4 sobre fondo blanco",
     "description": "Goku adulto en su transformación Super Saiyajin 4 de Dragon Ball Daima, con cabello y pelaje rojo oscuro, cola, pantalón naranja y botas azules. Pose de combate con el puño levantado y base circular. Mide 36 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Goku adulto en su transformación Super Saiyajin 4 de Dragon Ball Daima, con cabello y pelaje rojo oscuro, cola, pantalón naranja y botas azules. Pose de combate con el puño levantado y base circular. Mide 36 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Goku adulto en su transformación Super Saiyajin 4 de Dragon Ball Daima, con cabello y pelaje rojo oscuro, cola, pantalón naranja y botas azules. Pose de combate con el puño levantado y base circular. Mide 36 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-nino-super-saiyajin-daima",
@@ -4266,7 +4401,10 @@
     ],
     "imageAlt": "Goku mini Super Saiyajin sobre fondo blanco",
     "description": "Goku mini de Dragon Ball Daima en versión Super Saiyajin, con cabello dorado, uniforme naranja y azul y su báculo sujeto a la espalda. Figura en pose de acción con base circular. Mide 19 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Goku mini de Dragon Ball Daima en versión Super Saiyajin, con cabello dorado, uniforme naranja y azul y su báculo sujeto a la espalda. Figura en pose de acción con base circular. Mide 19 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Goku mini de Dragon Ball Daima en versión Super Saiyajin, con cabello dorado, uniforme naranja y azul y su báculo sujeto a la espalda. Figura en pose de acción con base circular. Mide 19 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-vegeta-adulto-daima",
@@ -4293,7 +4431,10 @@
     ],
     "imageAlt": "Vegeta adulto sobre fondo blanco",
     "description": "Vegeta adulto de Dragon Ball Daima, con cabello negro, brazos cruzados, traje azul y armadura blanca con detalles amarillos. Incluye la base circular del modelo. La altura final se confirma al coordinar el pedido; la ficha original no indica una medida. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Vegeta adulto de Dragon Ball Daima, con cabello negro, brazos cruzados, traje azul y armadura blanca con detalles amarillos. Incluye la base circular del modelo. La altura final se confirma al coordinar el pedido; la ficha original no indica una medida. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Vegeta adulto de Dragon Ball Daima, con cabello negro, brazos cruzados, traje azul y armadura blanca con detalles amarillos. Incluye la base circular del modelo. La altura final se confirma al coordinar el pedido; la ficha original no indica una medida. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-nino-ssj4-daima",
@@ -4320,7 +4461,10 @@
     ],
     "imageAlt": "Goku mini Super Saiyajin 4 sobre fondo blanco",
     "description": "Goku mini en su transformación Super Saiyajin 4 de Dragon Ball Daima, con cabello y pelaje rojo oscuro, cola, pantalón naranja y base circular. La altura final se confirma al coordinar el pedido; la ficha original no indica una medida. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú. Algunas vistas muestran la figura sin montar sobre su base, que está incluida.",
-    "detailText": "Goku mini en su transformación Super Saiyajin 4 de Dragon Ball Daima, con cabello y pelaje rojo oscuro, cola, pantalón naranja y base circular. La altura final se confirma al coordinar el pedido; la ficha original no indica una medida. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú. Algunas vistas muestran la figura sin montar sobre su base, que está incluida."
+    "detailText": "Goku mini en su transformación Super Saiyajin 4 de Dragon Ball Daima, con cabello y pelaje rojo oscuro, cola, pantalón naranja y base circular. La altura final se confirma al coordinar el pedido; la ficha original no indica una medida. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú. Algunas vistas muestran la figura sin montar sobre su base, que está incluida.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-vegeta-nino-ssj3-daima",
@@ -4347,7 +4491,10 @@
     ],
     "imageAlt": "Vegeta mini Super Saiyajin 3 sobre fondo blanco",
     "description": "Vegeta mini de Dragon Ball Daima en transformación Super Saiyajin 3, con melena dorada, traje azul, armadura blanca y amarilla y brazos abiertos. La pose elevada se sostiene con el soporte unido a su base circular. Mide 23 cm de alto, incluida la base. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Vegeta mini de Dragon Ball Daima en transformación Super Saiyajin 3, con melena dorada, traje azul, armadura blanca y amarilla y brazos abiertos. La pose elevada se sostiene con el soporte unido a su base circular. Mide 23 cm de alto, incluida la base. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Vegeta mini de Dragon Ball Daima en transformación Super Saiyajin 3, con melena dorada, traje azul, armadura blanca y amarilla y brazos abiertos. La pose elevada se sostiene con el soporte unido a su base circular. Mide 23 cm de alto, incluida la base. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-majin-buu-mini-daima",
@@ -4374,7 +4521,10 @@
     ],
     "imageAlt": "Majin Buu mini sobre fondo blanco",
     "description": "Majin Buu en su versión mini de Dragon Ball Daima: rostro sonriente, piel rosa, chaleco negro con detalles dorados, capa morada, pantalón blanco y botas amarillas. Incluye su base circular. Mide 20 cm de alto, incluida la base. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Majin Buu en su versión mini de Dragon Ball Daima: rostro sonriente, piel rosa, chaleco negro con detalles dorados, capa morada, pantalón blanco y botas amarillas. Incluye su base circular. Mide 20 cm de alto, incluida la base. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Majin Buu en su versión mini de Dragon Ball Daima: rostro sonriente, piel rosa, chaleco negro con detalles dorados, capa morada, pantalón blanco y botas amarillas. Incluye su base circular. Mide 20 cm de alto, incluida la base. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-piccolo-mini-daima",
@@ -4401,7 +4551,10 @@
     ],
     "imageAlt": "Piccolo mini sobre fondo blanco",
     "description": "Piccolo mini de Dragon Ball Daima, con brazos cruzados, piel verde, turbante y capa blancos, uniforme morado y botas marrones. Incluye la base circular del modelo. La altura final se confirma al coordinar el pedido; la ficha original no indica una medida. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Piccolo mini de Dragon Ball Daima, con brazos cruzados, piel verde, turbante y capa blancos, uniforme morado y botas marrones. Incluye la base circular del modelo. La altura final se confirma al coordinar el pedido; la ficha original no indica una medida. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Piccolo mini de Dragon Ball Daima, con brazos cruzados, piel verde, turbante y capa blancos, uniforme morado y botas marrones. Incluye la base circular del modelo. La altura final se confirma al coordinar el pedido; la ficha original no indica una medida. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-adulto-daima",
@@ -4428,7 +4581,10 @@
     ],
     "imageAlt": "Goku adulto sobre fondo blanco",
     "description": "Goku adulto de Dragon Ball Daima en su forma base, con cabello negro, uniforme naranja y azul y puños a los lados. Figura de exhibición con base circular. Mide 32 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú. Algunas vistas muestran la figura sin montar sobre su base, que está incluida.",
-    "detailText": "Goku adulto de Dragon Ball Daima en su forma base, con cabello negro, uniforme naranja y azul y puños a los lados. Figura de exhibición con base circular. Mide 32 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú. Algunas vistas muestran la figura sin montar sobre su base, que está incluida."
+    "detailText": "Goku adulto de Dragon Ball Daima en su forma base, con cabello negro, uniforme naranja y azul y puños a los lados. Figura de exhibición con base circular. Mide 32 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú. Algunas vistas muestran la figura sin montar sobre su base, que está incluida.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-vegeta-mini-daima",
@@ -4455,7 +4611,10 @@
     ],
     "imageAlt": "Vegeta mini sobre fondo blanco",
     "description": "Vegeta mini de Dragon Ball Daima en su forma base, con cabello negro, gesto decidido, traje azul, guantes blancos y armadura blanca y amarilla. Pose con las manos en la cintura y base circular. Mide 19 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Vegeta mini de Dragon Ball Daima en su forma base, con cabello negro, gesto decidido, traje azul, guantes blancos y armadura blanca y amarilla. Pose con las manos en la cintura y base circular. Mide 19 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Vegeta mini de Dragon Ball Daima en su forma base, con cabello negro, gesto decidido, traje azul, guantes blancos y armadura blanca y amarilla. Pose con las manos en la cintura y base circular. Mide 19 cm de alto. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-mini-daima",
@@ -4482,7 +4641,10 @@
     ],
     "imageAlt": "Goku mini sobre fondo blanco",
     "description": "Goku mini de Dragon Ball Daima en su forma base, con cabello negro, uniforme naranja y azul, báculo rojo en la mano y su funda a la espalda. Incluye la base circular del modelo. Mide 19 cm de alto, incluida la base. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Goku mini de Dragon Ball Daima en su forma base, con cabello negro, uniforme naranja y azul, báculo rojo en la mano y su funda a la espalda. Incluye la base circular del modelo. Mide 19 cm de alto, incluida la base. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Goku mini de Dragon Ball Daima en su forma base, con cabello negro, uniforme naranja y azul, báculo rojo en la mano y su funda a la espalda. Incluye la base circular del modelo. Mide 19 cm de alto, incluida la base. Precio por una figura individual: S/100. Figuras decorativas impresas en 3D en PLA, montadas y hechas a pedido. Incluyen sus bases de modelo. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-combo-goku-vegeta-mini",
@@ -4515,6 +4677,9 @@
     "comboContents": [
       "dragon-ball-goku-mini-daima",
       "dragon-ball-vegeta-mini-daima"
+    ],
+    "extraCategories": [
+      "Figuras Coleccionables"
     ]
   },
   {
@@ -4547,6 +4712,9 @@
     "comboContents": [
       "dragon-ball-goku-adulto-daima",
       "dragon-ball-goku-mini-daima"
+    ],
+    "extraCategories": [
+      "Figuras Coleccionables"
     ]
   },
   {
@@ -4580,6 +4748,9 @@
     "comboContents": [
       "dragon-ball-goku-adulto-daima",
       "dragon-ball-vegeta-adulto-daima"
+    ],
+    "extraCategories": [
+      "Figuras Coleccionables"
     ]
   },
   {
@@ -4612,6 +4783,9 @@
     "comboContents": [
       "dragon-ball-goku-adulto-ssj4-daima",
       "dragon-ball-goku-nino-ssj4-daima"
+    ],
+    "extraCategories": [
+      "Figuras Coleccionables"
     ]
   },
   {
@@ -4648,6 +4822,9 @@
       "dragon-ball-goku-mini-daima",
       "dragon-ball-vegeta-mini-daima",
       "dragon-ball-piccolo-mini-daima"
+    ],
+    "extraCategories": [
+      "Figuras Coleccionables"
     ]
   },
   {
@@ -4682,6 +4859,9 @@
       "dragon-ball-goku-mini-daima",
       "dragon-ball-goku-nino-super-saiyajin-daima",
       "dragon-ball-goku-nino-ssj4-daima"
+    ],
+    "extraCategories": [
+      "Figuras Coleccionables"
     ]
   },
   {
@@ -4721,6 +4901,9 @@
       "dragon-ball-vegeta-mini-daima",
       "dragon-ball-piccolo-mini-daima",
       "dragon-ball-majin-buu-mini-daima"
+    ],
+    "extraCategories": [
+      "Figuras Coleccionables"
     ]
   },
   {
@@ -4757,6 +4940,9 @@
       "dragon-ball-goku-nino-super-saiyajin-daima",
       "dragon-ball-goku-nino-ssj3-daima",
       "dragon-ball-goku-nino-ssj4-daima"
+    ],
+    "extraCategories": [
+      "Figuras Coleccionables"
     ]
   },
   {
@@ -4783,7 +4969,10 @@
     ],
     "imageAlt": "Luffy Pesadilla sin fondo, figura de One Piece",
     "description": "Luffy en su forma Pesadilla (Nightmare Luffy, «El poder de las 100 sombras»): cuerpo azul y musculoso, chaleco naranja, short rojo con pelaje blanco, sombrero de paja a la espalda y puño en alto en pose de combate. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Luffy en su forma Pesadilla (Nightmare Luffy, «El poder de las 100 sombras»): cuerpo azul y musculoso, chaleco naranja, short rojo con pelaje blanco, sombrero de paja a la espalda y puño en alto en pose de combate. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Luffy en su forma Pesadilla (Nightmare Luffy, «El poder de las 100 sombras»): cuerpo azul y musculoso, chaleco naranja, short rojo con pelaje blanco, sombrero de paja a la espalda y puño en alto en pose de combate. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-rob-lucci-despertado",
@@ -4810,7 +4999,10 @@
     ],
     "imageAlt": "Rob Lucci despertado sin fondo, figura de One Piece",
     "description": "Rob Lucci en su forma Zoan despertada de leopardo: pelaje amarillo, pantalón blanco y el humo oscuro de tonos morados que rodea la figura. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Rob Lucci en su forma Zoan despertada de leopardo: pelaje amarillo, pantalón blanco y el humo oscuro de tonos morados que rodea la figura. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Rob Lucci en su forma Zoan despertada de leopardo: pelaje amarillo, pantalón blanco y el humo oscuro de tonos morados que rodea la figura. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-ace-puno-de-fuego",
@@ -4836,7 +5028,10 @@
     ],
     "imageAlt": "Portgas D. Ace Puño de Fuego sin fondo, figura de One Piece",
     "description": "Portgas D. Ace con su Puño de Fuego: pose señalando con el brazo extendido, collar rojo, cinturón naranja y una base de llamas rojas que sube por la figura. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Portgas D. Ace con su Puño de Fuego: pose señalando con el brazo extendido, collar rojo, cinturón naranja y una base de llamas rojas que sube por la figura. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Portgas D. Ace con su Puño de Fuego: pose señalando con el brazo extendido, collar rojo, cinturón naranja y una base de llamas rojas que sube por la figura. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-luffy-gear-2",
@@ -4863,7 +5058,10 @@
     ],
     "imageAlt": "Luffy Gear 2 sin fondo, figura de One Piece",
     "description": "Monkey D. Luffy en su icónica pose de Gear 2: en cuclillas, con sombrero de paja, chaleco rojo y el vapor blanco que sale de sus piernas. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Monkey D. Luffy en su icónica pose de Gear 2: en cuclillas, con sombrero de paja, chaleco rojo y el vapor blanco que sale de sus piernas. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Monkey D. Luffy en su icónica pose de Gear 2: en cuclillas, con sombrero de paja, chaleco rojo y el vapor blanco que sale de sus piernas. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-sogeking",
@@ -4889,7 +5087,10 @@
     ],
     "imageAlt": "Sogeking, el Rey de los Francotiradores sin fondo, figura de One Piece",
     "description": "Sogeking, el Rey de los Francotiradores: máscara amarilla en forma de sol, larga capa roja y bastón verde con su honda. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Sogeking, el Rey de los Francotiradores: máscara amarilla en forma de sol, larga capa roja y bastón verde con su honda. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Sogeking, el Rey de los Francotiradores: máscara amarilla en forma de sol, larga capa roja y bastón verde con su honda. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-luffy-aura-del-conquistador",
@@ -4916,7 +5117,10 @@
     ],
     "imageAlt": "Luffy Aura del Conquistador sin fondo, figura de One Piece",
     "description": "Monkey D. Luffy con el Haki del Conquistador: chaqueta roja, pantalón naranja con pelaje blanco, faja morada, sombrero de paja en la mano y el aura oscura con rayos rojos a su alrededor. Mide 30 cm de alto (36 cm con la capa). Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Monkey D. Luffy con el Haki del Conquistador: chaqueta roja, pantalón naranja con pelaje blanco, faja morada, sombrero de paja en la mano y el aura oscura con rayos rojos a su alrededor. Mide 30 cm de alto (36 cm con la capa). Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Monkey D. Luffy con el Haki del Conquistador: chaqueta roja, pantalón naranja con pelaje blanco, faja morada, sombrero de paja en la mano y el aura oscura con rayos rojos a su alrededor. Mide 30 cm de alto (36 cm con la capa). Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-zoro-rey-demonio",
@@ -4942,7 +5146,10 @@
     ],
     "imageAlt": "Roronoa Zoro Rey Demonio sin fondo, figura de One Piece",
     "description": "Roronoa Zoro como Rey Demonio: torso al descubierto, haramaki verde, las tres espadas a la cintura y un relámpago rojo que cruza la base. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Roronoa Zoro como Rey Demonio: torso al descubierto, haramaki verde, las tres espadas a la cintura y un relámpago rojo que cruza la base. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Roronoa Zoro como Rey Demonio: torso al descubierto, haramaki verde, las tres espadas a la cintura y un relámpago rojo que cruza la base. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-kyros-soldado-del-trueno",
@@ -4968,7 +5175,10 @@
     ],
     "imageAlt": "Kyros, Soldado del Trueno sin fondo, figura de One Piece",
     "description": "Kyros como Soldado del Trueno: soldado de juguete con uniforme rojo de botones dorados, alto sombrero negro con borde dorado y llave de cuerda en la espalda. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Kyros como Soldado del Trueno: soldado de juguete con uniforme rojo de botones dorados, alto sombrero negro con borde dorado y llave de cuerda en la espalda. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Kyros como Soldado del Trueno: soldado de juguete con uniforme rojo de botones dorados, alto sombrero negro con borde dorado y llave de cuerda en la espalda. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-zeus-nube-de-nami",
@@ -4994,7 +5204,10 @@
     ],
     "imageAlt": "Zeus, la Nube de Nami sin fondo, figura de One Piece",
     "description": "Zeus, la nube de trueno de Nami: nube negra con ojo, dientes y rayos dorados que se encajan en la pieza. Mide 15 × 10 × 10,8 cm aprox.. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Zeus, la nube de trueno de Nami: nube negra con ojo, dientes y rayos dorados que se encajan en la pieza. Mide 15 × 10 × 10,8 cm aprox.. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Zeus, la nube de trueno de Nami: nube negra con ojo, dientes y rayos dorados que se encajan en la pieza. Mide 15 × 10 × 10,8 cm aprox.. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-chopper-punto-cuerno",
@@ -5019,7 +5232,10 @@
     ],
     "imageAlt": "Tony Tony Chopper Punto Cuerno sin fondo, figura de One Piece",
     "description": "Tony Tony Chopper en su Punto Cuerno: forma de reno apoyado en sus cuatro extremidades, con grandes cuernos, pelaje marrón y su sombrero rojo. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Tony Tony Chopper en su Punto Cuerno: forma de reno apoyado en sus cuatro extremidades, con grandes cuernos, pelaje marrón y su sombrero rojo. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Tony Tony Chopper en su Punto Cuerno: forma de reno apoyado en sus cuatro extremidades, con grandes cuernos, pelaje marrón y su sombrero rojo. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-kuma-el-tirano",
@@ -5045,7 +5261,10 @@
     ],
     "imageAlt": "Bartholomew Kuma, el Tirano sin fondo, figura de One Piece",
     "description": "Bartholomew Kuma, el Tirano: chaqueta negra con cruz y detalles dorados, y su mano de almohadilla rosada extendida al frente. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Bartholomew Kuma, el Tirano: chaqueta negra con cruz y detalles dorados, y su mano de almohadilla rosada extendida al frente. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Bartholomew Kuma, el Tirano: chaqueta negra con cruz y detalles dorados, y su mano de almohadilla rosada extendida al frente. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-shanks-el-pelirrojo",
@@ -5071,7 +5290,10 @@
     ],
     "imageAlt": "Shanks el Pelirrojo sin fondo, figura de One Piece",
     "description": "Shanks el Pelirrojo: cabello rojo, camisa blanca abierta, faja roja, capa negra y su espada a un costado. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Shanks el Pelirrojo: cabello rojo, camisa blanca abierta, faja roja, capa negra y su espada a un costado. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Shanks el Pelirrojo: cabello rojo, camisa blanca abierta, faja roja, capa negra y su espada a un costado. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-luffy-falso",
@@ -5097,7 +5319,10 @@
     ],
     "imageAlt": "Luffy Falso sin fondo, figura de One Piece",
     "description": "Luffy Falso, el «verdadero» capitán de los Sombrero de Paja: figura regordeta con sombrero de paja, chaleco rojo, short azul y una pistola en la mano. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Luffy Falso, el «verdadero» capitán de los Sombrero de Paja: figura regordeta con sombrero de paja, chaleco rojo, short azul y una pistola en la mano. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Luffy Falso, el «verdadero» capitán de los Sombrero de Paja: figura regordeta con sombrero de paja, chaleco rojo, short azul y una pistola en la mano. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-gaimon-del-bosque",
@@ -5124,7 +5349,10 @@
     ],
     "imageAlt": "Gaimon del Bosque sin fondo, figura de One Piece",
     "description": "Gaimon del Bosque: el enorme arbusto verde, el rostro expresivo y su cofre del tesoro, en un modelo de exhibición compacto. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Gaimon del Bosque: el enorme arbusto verde, el rostro expresivo y su cofre del tesoro, en un modelo de exhibición compacto. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Gaimon del Bosque: el enorme arbusto verde, el rostro expresivo y su cofre del tesoro, en un modelo de exhibición compacto. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-bamboo-vergo",
@@ -5150,7 +5378,10 @@
     ],
     "imageAlt": "Bamboo Vergo Haki de cuerpo completo sin fondo, figura de One Piece",
     "description": "Vergo con el Haki de armadura en todo el cuerpo: piel morada brillante, pantalón claro, zapatos amarillos y su vara de bambú verde. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Vergo con el Haki de armadura en todo el cuerpo: piel morada brillante, pantalón claro, zapatos amarillos y su vara de bambú verde. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Vergo con el Haki de armadura en todo el cuerpo: piel morada brillante, pantalón claro, zapatos amarillos y su vara de bambú verde. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-perona-fantasma-negativo",
@@ -5175,7 +5406,10 @@
     ],
     "imageAlt": "Perona Fantasma Negativo sin fondo, figura de One Piece",
     "description": "Fantasma Negativo (Hollow) de Perona: fantasma blanco con ojos negros y una amplia sonrisa rosada. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Fantasma Negativo (Hollow) de Perona: fantasma blanco con ojos negros y una amplia sonrisa rosada. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Fantasma Negativo (Hollow) de Perona: fantasma blanco con ojos negros y una amplia sonrisa rosada. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-garp-heroe-de-la-marina",
@@ -5201,7 +5435,10 @@
     ],
     "imageAlt": "Garp, Héroe de la Marina sin fondo, figura de One Piece",
     "description": "Garp, Héroe de la Marina: brazos cruzados, abrigo blanco con la palabra «justicia» en la espalda, hombreras doradas y corbata amarilla. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Garp, Héroe de la Marina: brazos cruzados, abrigo blanco con la palabra «justicia» en la espalda, hombreras doradas y corbata amarilla. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Garp, Héroe de la Marina: brazos cruzados, abrigo blanco con la palabra «justicia» en la espalda, hombreras doradas y corbata amarilla. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-pandaman",
@@ -5227,7 +5464,10 @@
     ],
     "imageAlt": "Pandaman sin fondo, figura de One Piece",
     "description": "Pandaman, la leyenda esquiva: máscara de panda, corazones rosados en el pecho, pantalón negro, botas altas y detalles verdes. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Pandaman, la leyenda esquiva: máscara de panda, corazones rosados en el pecho, pantalón negro, botas altas y detalles verdes. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Pandaman, la leyenda esquiva: máscara de panda, corazones rosados en el pecho, pantalón negro, botas altas y detalles verdes. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "one-piece-monsieur-pappag",
@@ -5254,7 +5494,10 @@
     ],
     "imageAlt": "Monsieur Pappag sin fondo, figura de One Piece",
     "description": "Monsieur Pappag, la elegante estrella de mar parlante: cuerpo naranja, sombrero con detalles rojos y verdes y base de agua azul. Mide 11 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Monsieur Pappag, la elegante estrella de mar parlante: cuerpo naranja, sombrero con detalles rojos y verdes y base de agua azul. Mide 11 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Monsieur Pappag, la elegante estrella de mar parlante: cuerpo naranja, sombrero con detalles rojos y verdes y base de agua azul. Mide 11 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "tortugas-ninja-leonardo",
@@ -5282,7 +5525,10 @@
     ],
     "imageAlt": "Leonardo sin fondo, figura de las Tortugas Ninja",
     "description": "Leonardo, la tortuga ninja de la banda azul: dos katanas en las manos, rodilleras y muñequeras azules, cinturón con la «L» y caparazón con las fundas de las espadas a la espalda. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Leonardo, la tortuga ninja de la banda azul: dos katanas en las manos, rodilleras y muñequeras azules, cinturón con la «L» y caparazón con las fundas de las espadas a la espalda. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Leonardo, la tortuga ninja de la banda azul: dos katanas en las manos, rodilleras y muñequeras azules, cinturón con la «L» y caparazón con las fundas de las espadas a la espalda. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "tortugas-ninja-rafael",
@@ -5309,7 +5555,10 @@
     ],
     "imageAlt": "Rafael sin fondo, figura de las Tortugas Ninja",
     "description": "Rafael, la tortuga ninja de la banda roja: sais en ambas manos, rodilleras y muñequeras rojas, cinturón con la «R» y postura de combate. Mide 14,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Rafael, la tortuga ninja de la banda roja: sais en ambas manos, rodilleras y muñequeras rojas, cinturón con la «R» y postura de combate. Mide 14,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Rafael, la tortuga ninja de la banda roja: sais en ambas manos, rodilleras y muñequeras rojas, cinturón con la «R» y postura de combate. Mide 14,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "tortugas-ninja-donatello",
@@ -5337,7 +5586,10 @@
     ],
     "imageAlt": "Donatello sin fondo, figura de las Tortugas Ninja",
     "description": "Donatello, la tortuga ninja de la banda morada: bastón bo en las manos, rodilleras y muñequeras moradas, cinturón con la «D» y caparazón marrón. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Donatello, la tortuga ninja de la banda morada: bastón bo en las manos, rodilleras y muñequeras moradas, cinturón con la «D» y caparazón marrón. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Donatello, la tortuga ninja de la banda morada: bastón bo en las manos, rodilleras y muñequeras moradas, cinturón con la «D» y caparazón marrón. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "tortugas-ninja-michelangelo",
@@ -5365,7 +5617,10 @@
     ],
     "imageAlt": "Michelangelo sin fondo, figura de las Tortugas Ninja",
     "description": "Michelangelo, la tortuga ninja de la banda naranja: nunchakus con cadena en las manos, rodilleras y muñequeras naranjas, cinturón con la «M» y sonrisa de siempre. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Michelangelo, la tortuga ninja de la banda naranja: nunchakus con cadena en las manos, rodilleras y muñequeras naranjas, cinturón con la «M» y sonrisa de siempre. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Michelangelo, la tortuga ninja de la banda naranja: nunchakus con cadena en las manos, rodilleras y muñequeras naranjas, cinturón con la «M» y sonrisa de siempre. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "tortugas-ninja-maestro-splinter",
@@ -5393,7 +5648,10 @@
     ],
     "imageAlt": "Maestro Splinter sin fondo, figura de las Tortugas Ninja",
     "description": "El maestro Splinter, sensei y padre adoptivo de las tortugas: kimono rojo con detalles dorados, bastón de madera y cola larga. Mide 13,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "El maestro Splinter, sensei y padre adoptivo de las tortugas: kimono rojo con detalles dorados, bastón de madera y cola larga. Mide 13,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "El maestro Splinter, sensei y padre adoptivo de las tortugas: kimono rojo con detalles dorados, bastón de madera y cola larga. Mide 13,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "tortugas-ninja-bebop",
@@ -5421,7 +5679,10 @@
     ],
     "imageAlt": "Bebop sin fondo, figura de las Tortugas Ninja",
     "description": "Bebop, el jabalí mutante punk: cresta morada, lentes oscuros, chaleco rojo, hombreras verdes, muñequeras con púas, zapatillas rojas y una cadena en la mano. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Bebop, el jabalí mutante punk: cresta morada, lentes oscuros, chaleco rojo, hombreras verdes, muñequeras con púas, zapatillas rojas y una cadena en la mano. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Bebop, el jabalí mutante punk: cresta morada, lentes oscuros, chaleco rojo, hombreras verdes, muñequeras con púas, zapatillas rojas y una cadena en la mano. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "tortugas-ninja-april-oneil",
@@ -5449,7 +5710,10 @@
     ],
     "imageAlt": "April O'Neil sin fondo, figura de las Tortugas Ninja",
     "description": "April O'Neil, la reportera amiga de las tortugas: cabello rojo, overol amarillo claro, cinturón y botas blancas, con la cámara de video en una mano y el micrófono en la otra. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "April O'Neil, la reportera amiga de las tortugas: cabello rojo, overol amarillo claro, cinturón y botas blancas, con la cámara de video en una mano y el micrófono en la otra. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "April O'Neil, la reportera amiga de las tortugas: cabello rojo, overol amarillo claro, cinturón y botas blancas, con la cámara de video en una mano y el micrófono en la otra. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "tortugas-ninja-krang-androide",
@@ -5477,7 +5741,10 @@
     ],
     "imageAlt": "Krang con cuerpo androide sin fondo, figura de las Tortugas Ninja",
     "description": "Krang en su cuerpo androide: el cerebro rosado asoma del compartimento amarillo del pecho, con hombreras grises, lentes oscuros, puños rojos y calzoncillo guinda. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Krang en su cuerpo androide: el cerebro rosado asoma del compartimento amarillo del pecho, con hombreras grises, lentes oscuros, puños rojos y calzoncillo guinda. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Krang en su cuerpo androide: el cerebro rosado asoma del compartimento amarillo del pecho, con hombreras grises, lentes oscuros, puños rojos y calzoncillo guinda. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "tortugas-ninja-shredder",
@@ -5505,7 +5772,10 @@
     ],
     "imageAlt": "Shredder sin fondo, figura de las Tortugas Ninja",
     "description": "Shredder, el archienemigo de las tortugas: armadura plateada con púas, casco con cuernos, garras en los antebrazos, brazos naranjas y cinturón negro con emblema rojo. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Shredder, el archienemigo de las tortugas: armadura plateada con púas, casco con cuernos, garras en los antebrazos, brazos naranjas y cinturón negro con emblema rojo. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Shredder, el archienemigo de las tortugas: armadura plateada con púas, casco con cuernos, garras en los antebrazos, brazos naranjas y cinturón negro con emblema rojo. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-batgirl",
@@ -5533,7 +5803,10 @@
     ],
     "imageAlt": "Batgirl sin fondo, figura de superhéroe",
     "description": "Batgirl con su traje azul oscuro, capa larga, cinturón de utilidades y una katana apoyada sobre el hombro. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Batgirl con su traje azul oscuro, capa larga, cinturón de utilidades y una katana apoyada sobre el hombro. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Batgirl con su traje azul oscuro, capa larga, cinturón de utilidades y una katana apoyada sobre el hombro. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-robin",
@@ -5561,7 +5834,10 @@
     ],
     "imageAlt": "Robin sin fondo, figura de superhéroe",
     "description": "Robin, el compañero de Batman, con su chaleco rojo, capa amarilla, guantes verdes y antifaz. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Robin, el compañero de Batman, con su chaleco rojo, capa amarilla, guantes verdes y antifaz. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Robin, el compañero de Batman, con su chaleco rojo, capa amarilla, guantes verdes y antifaz. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-linterna-verde",
@@ -5589,7 +5865,10 @@
     ],
     "imageAlt": "Linterna Verde sin fondo, figura de superhéroe",
     "description": "Linterna Verde con su traje verde y negro, el emblema del anillo en el pecho y los puños blancos. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Linterna Verde con su traje verde y negro, el emblema del anillo en el pecho y los puños blancos. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Linterna Verde con su traje verde y negro, el emblema del anillo en el pecho y los puños blancos. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-superman",
@@ -5617,7 +5896,10 @@
     ],
     "imageAlt": "Superman sin fondo, figura de superhéroe",
     "description": "Superman con traje azul, capa roja ondulante, botas rojas y el emblema de la «S» en el pecho. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Superman con traje azul, capa roja ondulante, botas rojas y el emblema de la «S» en el pecho. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Superman con traje azul, capa roja ondulante, botas rojas y el emblema de la «S» en el pecho. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-batman-en-accion",
@@ -5645,7 +5927,10 @@
     ],
     "imageAlt": "Batman en acción sin fondo, figura de superhéroe",
     "description": "Batman en pose de combate: traje gris y negro, capa amplia, cinturón de utilidades y el emblema del murciélago en el pecho. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Batman en pose de combate: traje gris y negro, capa amplia, cinturón de utilidades y el emblema del murciélago en el pecho. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Batman en pose de combate: traje gris y negro, capa amplia, cinturón de utilidades y el emblema del murciélago en el pecho. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-batman-de-pie",
@@ -5673,7 +5958,10 @@
     ],
     "imageAlt": "Batman de pie sin fondo, figura de superhéroe",
     "description": "Batman de pie con la capa abierta: traje gris y negro, cinturón de utilidades y el emblema del murciélago. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Batman de pie con la capa abierta: traje gris y negro, cinturón de utilidades y el emblema del murciélago. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Batman de pie con la capa abierta: traje gris y negro, cinturón de utilidades y el emblema del murciélago. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-flash",
@@ -5701,7 +5989,10 @@
     ],
     "imageAlt": "Flash sin fondo, figura de superhéroe",
     "description": "Flash, el hombre más rápido del mundo: traje rojo con detalles dorados, botas amarillas y el rayo en el pecho. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Flash, el hombre más rápido del mundo: traje rojo con detalles dorados, botas amarillas y el rayo en el pecho. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Flash, el hombre más rápido del mundo: traje rojo con detalles dorados, botas amarillas y el rayo en el pecho. Mide 26 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-aquaman-chibi",
@@ -5728,7 +6019,10 @@
     ],
     "imageAlt": "Aquaman chibi sin fondo, figura de superhéroe",
     "description": "Aquaman en versión chibi: traje dorado y verde, cabello largo ondulado, barba y su tridente. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Aquaman en versión chibi: traje dorado y verde, cabello largo ondulado, barba y su tridente. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Aquaman en versión chibi: traje dorado y verde, cabello largo ondulado, barba y su tridente. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-batman-chibi",
@@ -5755,7 +6049,10 @@
     ],
     "imageAlt": "Batman chibi sin fondo, figura de superhéroe",
     "description": "Batman en versión chibi: cabeza grande, capucha con orejas, traje gris, cinturón amarillo y capa. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Batman en versión chibi: cabeza grande, capucha con orejas, traje gris, cinturón amarillo y capa. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Batman en versión chibi: cabeza grande, capucha con orejas, traje gris, cinturón amarillo y capa. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-superman-chibi",
@@ -5782,7 +6079,10 @@
     ],
     "imageAlt": "Superman chibi sin fondo, figura de superhéroe",
     "description": "Superman en versión chibi: cabeza grande, traje azul, capa roja y el emblema de la «S» en el pecho. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Superman en versión chibi: cabeza grande, traje azul, capa roja y el emblema de la «S» en el pecho. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Superman en versión chibi: cabeza grande, traje azul, capa roja y el emblema de la «S» en el pecho. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-coloso",
@@ -5810,7 +6110,10 @@
     ],
     "imageAlt": "Coloso sin fondo, figura de superhéroe",
     "description": "Coloso de los X-Men en su forma de acero: cuerpo metálico gris, traje amarillo y rojo con el emblema X en el cinturón. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Coloso de los X-Men en su forma de acero: cuerpo metálico gris, traje amarillo y rojo con el emblema X en el cinturón. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Coloso de los X-Men en su forma de acero: cuerpo metálico gris, traje amarillo y rojo con el emblema X en el cinturón. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-bestia",
@@ -5838,7 +6141,10 @@
     ],
     "imageAlt": "Bestia sin fondo, figura de superhéroe",
     "description": "Bestia de los X-Men en pose de combate: pelaje azul, garras, pantalón negro y cinturón amarillo con el emblema X. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Bestia de los X-Men en pose de combate: pelaje azul, garras, pantalón negro y cinturón amarillo con el emblema X. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Bestia de los X-Men en pose de combate: pelaje azul, garras, pantalón negro y cinturón amarillo con el emblema X. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-thanos",
@@ -5866,7 +6172,10 @@
     ],
     "imageAlt": "Thanos sin fondo, figura de superhéroe",
     "description": "Thanos, el Titán loco: piel morada, armadura azul y dorada, botas pesadas y el Guantelete del Infinito con las gemas en la mano alzada. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Thanos, el Titán loco: piel morada, armadura azul y dorada, botas pesadas y el Guantelete del Infinito con las gemas en la mano alzada. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Thanos, el Titán loco: piel morada, armadura azul y dorada, botas pesadas y el Guantelete del Infinito con las gemas en la mano alzada. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-capitan-america",
@@ -5894,7 +6203,10 @@
     ],
     "imageAlt": "Capitán América sin fondo, figura de superhéroe",
     "description": "Capitán América con su traje azul, la estrella blanca en el pecho, botas rojas y el escudo circular al brazo. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Capitán América con su traje azul, la estrella blanca en el pecho, botas rojas y el escudo circular al brazo. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Capitán América con su traje azul, la estrella blanca en el pecho, botas rojas y el escudo circular al brazo. Mide 22 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-thor",
@@ -5922,7 +6234,10 @@
     ],
     "imageAlt": "Thor sin fondo, figura de superhéroe",
     "description": "Thor con el martillo en alto: casco alado, cabello rubio, armadura con discos, capa roja y botas. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Thor con el martillo en alto: casco alado, cabello rubio, armadura con discos, capa roja y botas. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Thor con el martillo en alto: casco alado, cabello rubio, armadura con discos, capa roja y botas. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-wolverine",
@@ -5950,7 +6265,10 @@
     ],
     "imageAlt": "Wolverine sin fondo, figura de superhéroe",
     "description": "Wolverine en pose de ataque, con las garras fuera: traje amarillo y azul, máscara con orejas y botas negras. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Wolverine en pose de ataque, con las garras fuera: traje amarillo y azul, máscara con orejas y botas negras. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Wolverine en pose de ataque, con las garras fuera: traje amarillo y azul, máscara con orejas y botas negras. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-iron-man",
@@ -5978,7 +6296,10 @@
     ],
     "imageAlt": "Iron Man sin fondo, figura de superhéroe",
     "description": "Iron Man en su pose de aterrizaje: armadura roja y dorada, rodilla en el suelo, brazo extendido con la palma lista para disparar. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Iron Man en su pose de aterrizaje: armadura roja y dorada, rodilla en el suelo, brazo extendido con la palma lista para disparar. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Iron Man en su pose de aterrizaje: armadura roja y dorada, rodilla en el suelo, brazo extendido con la palma lista para disparar. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-hulk",
@@ -6006,7 +6327,10 @@
     ],
     "imageAlt": "Hulk sin fondo, figura de superhéroe",
     "description": "Hulk con la musculatura marcada, piel verde, cabello negro y el pantalón morado roto. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Hulk con la musculatura marcada, piel verde, cabello negro y el pantalón morado roto. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Hulk con la musculatura marcada, piel verde, cabello negro y el pantalón morado roto. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-spider-man",
@@ -6034,7 +6358,10 @@
     ],
     "imageAlt": "Spider-Man sin fondo, figura de superhéroe",
     "description": "Spider-Man agazapado en su clásica pose de trepador: traje rojo y azul con telarañas y el emblema de la araña. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Spider-Man agazapado en su clásica pose de trepador: traje rojo y azul con telarañas y el emblema de la araña. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Spider-Man agazapado en su clásica pose de trepador: traje rojo y azul con telarañas y el emblema de la araña. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-viuda-negra-chibi",
@@ -6061,7 +6388,10 @@
     ],
     "imageAlt": "Viuda Negra chibi sin fondo, figura de superhéroe",
     "description": "La Viuda Negra en versión chibi: cabeza grande, cabello castaño rizado, traje táctico negro y armas en las manos. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "La Viuda Negra en versión chibi: cabeza grande, cabello castaño rizado, traje táctico negro y armas en las manos. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "La Viuda Negra en versión chibi: cabeza grande, cabello castaño rizado, traje táctico negro y armas en las manos. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-hulk-chibi",
@@ -6089,7 +6419,10 @@
     ],
     "imageAlt": "Hulk chibi sin fondo, figura de superhéroe",
     "description": "Hulk furioso en versión chibi: cabeza grande, piel verde, cabello oscuro, gesto enojado y pantalón morado. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Hulk furioso en versión chibi: cabeza grande, piel verde, cabello oscuro, gesto enojado y pantalón morado. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Hulk furioso en versión chibi: cabeza grande, piel verde, cabello oscuro, gesto enojado y pantalón morado. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-spider-man-chibi",
@@ -6116,7 +6449,10 @@
     ],
     "imageAlt": "Spider-Man chibi sin fondo, figura de superhéroe",
     "description": "Spider-Man lanzando telaraña en versión chibi: traje rojo y azul, postura baja y el hilo blanco saliendo de la mano. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Spider-Man lanzando telaraña en versión chibi: traje rojo y azul, postura baja y el hilo blanco saliendo de la mano. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Spider-Man lanzando telaraña en versión chibi: traje rojo y azul, postura baja y el hilo blanco saliendo de la mano. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-pato-lucas-batman",
@@ -6144,7 +6480,10 @@
     ],
     "imageAlt": "Pato Lucas como Batman sin fondo, figura de superhéroe",
     "description": "El Pato Lucas disfrazado de Batman: capucha negra, traje gris con el emblema del murciélago, cinturón naranja, capa y su pico y patas naranjas. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "El Pato Lucas disfrazado de Batman: capucha negra, traje gris con el emblema del murciélago, cinturón naranja, capa y su pico y patas naranjas. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "El Pato Lucas disfrazado de Batman: capucha negra, traje gris con el emblema del murciélago, cinturón naranja, capa y su pico y patas naranjas. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-pato-lucas-superman",
@@ -6172,7 +6511,10 @@
     ],
     "imageAlt": "Pato Lucas como Superman sin fondo, figura de superhéroe",
     "description": "El Pato Lucas como Superman: traje azul con la «S», capa roja, botas rojas y el brazo en alto en pose de vuelo. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "El Pato Lucas como Superman: traje azul con la «S», capa roja, botas rojas y el brazo en alto en pose de vuelo. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "El Pato Lucas como Superman: traje azul con la «S», capa roja, botas rojas y el brazo en alto en pose de vuelo. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-pato-lucas-hulk",
@@ -6200,7 +6542,10 @@
     ],
     "imageAlt": "Pato Lucas como Hulk sin fondo, figura de superhéroe",
     "description": "El Pato Lucas como Hulk: cuerpo verde y musculoso, pantalón morado y el pico naranja. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "El Pato Lucas como Hulk: cuerpo verde y musculoso, pantalón morado y el pico naranja. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "El Pato Lucas como Hulk: cuerpo verde y musculoso, pantalón morado y el pico naranja. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-coyote-batman",
@@ -6228,7 +6573,10 @@
     ],
     "imageAlt": "Coyote como Batman sin fondo, figura de superhéroe",
     "description": "Wile E. Coyote disfrazado de Batman: orejas largas con capucha negra, cinturón amarillo, guantes y capa. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Wile E. Coyote disfrazado de Batman: orejas largas con capucha negra, cinturón amarillo, guantes y capa. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Wile E. Coyote disfrazado de Batman: orejas largas con capucha negra, cinturón amarillo, guantes y capa. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-bugs-bunny-batman",
@@ -6256,7 +6604,10 @@
     ],
     "imageAlt": "Bugs Bunny como Batman sin fondo, figura de superhéroe",
     "description": "Bugs Bunny como Batman: orejas largas, traje gris con el emblema del murciélago, cinturón naranja y capa negra. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Bugs Bunny como Batman: orejas largas, traje gris con el emblema del murciélago, cinturón naranja y capa negra. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Bugs Bunny como Batman: orejas largas, traje gris con el emblema del murciélago, cinturón naranja y capa negra. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-pikachu-batman",
@@ -6284,7 +6635,10 @@
     ],
     "imageAlt": "Pikachu como Batman sin fondo, figura de superhéroe",
     "description": "Pikachu disfrazado de Batman: capucha con orejas, mejillas rojas, traje gris, cinturón amarillo, capa negra y la cola de rayo. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Pikachu disfrazado de Batman: capucha con orejas, mejillas rojas, traje gris, cinturón amarillo, capa negra y la cola de rayo. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Pikachu disfrazado de Batman: capucha con orejas, mejillas rojas, traje gris, cinturón amarillo, capa negra y la cola de rayo. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-correcaminos-flash",
@@ -6312,7 +6666,10 @@
     ],
     "imageAlt": "Correcaminos como Flash sin fondo, figura de superhéroe",
     "description": "El Correcaminos como Flash: cabeza roja con el rayo, plumas azules, emblema en el pecho y patas naranjas. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "El Correcaminos como Flash: cabeza roja con el rayo, plumas azules, emblema en el pecho y patas naranjas. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "El Correcaminos como Flash: cabeza roja con el rayo, plumas azules, emblema en el pecho y patas naranjas. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-taz-flash",
@@ -6340,7 +6697,10 @@
     ],
     "imageAlt": "Taz como Flash sin fondo, figura de superhéroe",
     "description": "El Demonio de Tasmania como Flash: traje rojo con el rayo dorado en el pecho y en la cabeza, puños cerrados y gesto de carrera. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "El Demonio de Tasmania como Flash: traje rojo con el rayo dorado en el pecho y en la cabeza, puños cerrados y gesto de carrera. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "El Demonio de Tasmania como Flash: traje rojo con el rayo dorado en el pecho y en la cabeza, puños cerrados y gesto de carrera. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-wolverine-kryptoniano",
@@ -6367,7 +6727,10 @@
     ],
     "imageAlt": "Wolverine kryptoniano sin fondo, figura de superhéroe",
     "description": "Cruce creativo entre Wolverine y Superman en versión chibi: traje azul con la «S», capa roja y garras de Wolverine. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Cruce creativo entre Wolverine y Superman en versión chibi: traje azul con la «S», capa roja y garras de Wolverine. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Cruce creativo entre Wolverine y Superman en versión chibi: traje azul con la «S», capa roja y garras de Wolverine. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "superheroes-sr-increible-jack-jack",
@@ -6395,7 +6758,10 @@
     ],
     "imageAlt": "Sr. Increíble y Jack-Jack sin fondo, figura de superhéroe",
     "description": "El Sr. Increíble con su traje rojo y negro, puños en la cintura y el pequeño Jack-Jack sobre el hombro. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "El Sr. Increíble con su traje rojo y negro, puños en la cintura y el pequeño Jack-Jack sobre el hombro. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "El Sr. Increíble con su traje rojo y negro, puños en la cintura y el pequeño Jack-Jack sobre el hombro. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-zamasu",
@@ -6421,7 +6787,10 @@
     ],
     "imageAlt": "Zamasu sin fondo, figura de Dragon Ball",
     "description": "Zamasu, el Kaiōshin que se volvió enemigo: piel verde, túnica negra con faja azul, brazo morado y botas blancas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Zamasu, el Kaiōshin que se volvió enemigo: piel verde, túnica negra con faja azul, brazo morado y botas blancas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Zamasu, el Kaiōshin que se volvió enemigo: piel verde, túnica negra con faja azul, brazo morado y botas blancas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-trunks-del-futuro-chibi",
@@ -6448,7 +6817,10 @@
     ],
     "imageAlt": "Trunks del futuro chibi sin fondo, figura de Dragon Ball",
     "description": "Trunks del futuro en versión chibi: cabello celeste, chaqueta azul con el logo de Capsule Corp, pantalón gris, botas amarillas y pose de combate. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Trunks del futuro en versión chibi: cabello celeste, chaqueta azul con el logo de Capsule Corp, pantalón gris, botas amarillas y pose de combate. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Trunks del futuro en versión chibi: cabello celeste, chaqueta azul con el logo de Capsule Corp, pantalón gris, botas amarillas y pose de combate. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-super-buu-gohan",
@@ -6474,7 +6846,10 @@
     ],
     "imageAlt": "Super Buu con Gohan absorbido sin fondo, figura de Dragon Ball",
     "description": "Super Buu después de absorber a Gohan: cuerpo rosado, antena larga, camiseta naranja y azul, pantalón blanco y botas amarillas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Super Buu después de absorber a Gohan: cuerpo rosado, antena larga, camiseta naranja y azul, pantalón blanco y botas amarillas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Super Buu después de absorber a Gohan: cuerpo rosado, antena larga, camiseta naranja y azul, pantalón blanco y botas amarillas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-freezer-chibi",
@@ -6501,7 +6876,10 @@
     ],
     "imageAlt": "Freezer chibi sin fondo, figura de Dragon Ball",
     "description": "Freezer en su forma final y en versión chibi: cuerpo blanco con detalles morados, cola larga y pose de ataque. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Freezer en su forma final y en versión chibi: cuerpo blanco con detalles morados, cola larga y pose de ataque. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Freezer en su forma final y en versión chibi: cuerpo blanco con detalles morados, cola larga y pose de ataque. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-majin-buu-gymbro",
@@ -6527,7 +6905,10 @@
     ],
     "imageAlt": "Majin Buu gymbro sin fondo, figura de Dragon Ball",
     "description": "Majin Buu en versión musculosa «gymbro»: cuerpo rosado y fornido, antena, pantalón blanco con cinturón negro y muñequeras oscuras. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Majin Buu en versión musculosa «gymbro»: cuerpo rosado y fornido, antena, pantalón blanco con cinturón negro y muñequeras oscuras. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Majin Buu en versión musculosa «gymbro»: cuerpo rosado y fornido, antena, pantalón blanco con cinturón negro y muñequeras oscuras. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-toppo-dios-de-la-destruccion",
@@ -6553,7 +6934,10 @@
     ],
     "imageAlt": "Toppo, Dios de la Destrucción sin fondo, figura de Dragon Ball",
     "description": "Toppo en su forma de Dios de la Destrucción: cuerpo musculoso de piel rojiza, bigote blanco, pantalón gris y botas blancas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Toppo en su forma de Dios de la Destrucción: cuerpo musculoso de piel rojiza, bigote blanco, pantalón gris y botas blancas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Toppo en su forma de Dios de la Destrucción: cuerpo musculoso de piel rojiza, bigote blanco, pantalón gris y botas blancas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-toppo-pride-troopers",
@@ -6580,7 +6964,10 @@
     ],
     "imageAlt": "Toppo, Pride Troopers sin fondo, figura de Dragon Ball",
     "description": "Toppo, el líder de los Pride Troopers: uniforme rojo oscuro con la franja negra en V, guantes y botas blancos y su gran complexión. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Toppo, el líder de los Pride Troopers: uniforme rojo oscuro con la franja negra en V, guantes y botas blancos y su gran complexión. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Toppo, el líder de los Pride Troopers: uniforme rojo oscuro con la franja negra en V, guantes y botas blancos y su gran complexión. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-mr-popo",
@@ -6607,7 +6994,10 @@
     ],
     "imageAlt": "Mr. Popo sin fondo, figura de Dragon Ball",
     "description": "Mr. Popo, el asistente de Kami: piel negra, turbante blanco con joya roja, chaleco rojo con borde amarillo, faja celeste, pantalón blanco ancho y zapatos rojos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Mr. Popo, el asistente de Kami: piel negra, turbante blanco con joya roja, chaleco rojo con borde amarillo, faja celeste, pantalón blanco ancho y zapatos rojos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Mr. Popo, el asistente de Kami: piel negra, turbante blanco con joya roja, chaleco rojo con borde amarillo, faja celeste, pantalón blanco ancho y zapatos rojos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-vegeta-ssj-blue-chibi",
@@ -6634,7 +7024,10 @@
     ],
     "imageAlt": "Vegeta Super Saiyajin Blue chibi sin fondo, figura de Dragon Ball",
     "description": "Vegeta Super Saiyajin Blue en versión chibi: cabello celeste en punta, armadura de batalla blanca y azul, guantes y botas blancos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Vegeta Super Saiyajin Blue en versión chibi: cabello celeste en punta, armadura de batalla blanca y azul, guantes y botas blancos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Vegeta Super Saiyajin Blue en versión chibi: cabello celeste en punta, armadura de batalla blanca y azul, guantes y botas blancos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-ssj-blue-chibi",
@@ -6661,7 +7054,10 @@
     ],
     "imageAlt": "Goku Super Saiyajin Blue chibi sin fondo, figura de Dragon Ball",
     "description": "Goku Super Saiyajin Blue en versión chibi: cabello celeste, uniforme naranja con muñequeras azules y botas azules. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Goku Super Saiyajin Blue en versión chibi: cabello celeste, uniforme naranja con muñequeras azules y botas azules. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Goku Super Saiyajin Blue en versión chibi: cabello celeste, uniforme naranja con muñequeras azules y botas azules. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-jiren",
@@ -6687,7 +7083,10 @@
     ],
     "imageAlt": "Jiren sin fondo, figura de Dragon Ball",
     "description": "Jiren, el guerrero más fuerte del Universo 11: traje negro con coraza roja, guantes y botas blancos y mirada seria. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Jiren, el guerrero más fuerte del Universo 11: traje negro con coraza roja, guantes y botas blancos y mirada seria. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Jiren, el guerrero más fuerte del Universo 11: traje negro con coraza roja, guantes y botas blancos y mirada seria. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-freezer-negro",
@@ -6714,7 +7113,10 @@
     ],
     "imageAlt": "Freezer Negro sin fondo, figura de Dragon Ball",
     "description": "Freezer Negro: cuerpo negro con detalles morados y plateados, cola larga y postura amenazante. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Freezer Negro: cuerpo negro con detalles morados y plateados, cola larga y postura amenazante. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Freezer Negro: cuerpo negro con detalles morados y plateados, cola larga y postura amenazante. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-androide-17",
@@ -6741,7 +7143,10 @@
     ],
     "imageAlt": "Androide 17 sin fondo, figura de Dragon Ball",
     "description": "Androide 17: cabello negro largo, camisa negra con bufanda naranja, mangas blancas, pantalón azul y tenis azules. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Androide 17: cabello negro largo, camisa negra con bufanda naranja, mangas blancas, pantalón azul y tenis azules. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Androide 17: cabello negro largo, camisa negra con bufanda naranja, mangas blancas, pantalón azul y tenis azules. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-ultra-instinto",
@@ -6767,7 +7172,10 @@
     ],
     "imageAlt": "Goku Ultra Instinto dominado sin fondo, figura de Dragon Ball",
     "description": "Son Goku en Ultra Instinto dominado: cabello plateado, uniforme naranja con cinturón azul, botas azules y pose de combate. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Son Goku en Ultra Instinto dominado: cabello plateado, uniforme naranja con cinturón azul, botas azules y pose de combate. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Son Goku en Ultra Instinto dominado: cabello plateado, uniforme naranja con cinturón azul, botas azules y pose de combate. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-androide-13",
@@ -6793,7 +7201,10 @@
     ],
     "imageAlt": "Androide 13 sin fondo, figura de Dragon Ball",
     "description": "Androide 13 en su forma fusionada: cabello naranja, torso blanco y azul muy musculoso, pantalón verde militar y botas grises. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Androide 13 en su forma fusionada: cabello naranja, torso blanco y azul muy musculoso, pantalón verde militar y botas grises. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Androide 13 en su forma fusionada: cabello naranja, torso blanco y azul muy musculoso, pantalón verde militar y botas grises. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-gohan-ssj2",
@@ -6820,7 +7231,10 @@
     ],
     "imageAlt": "Gohan Super Saiyajin 2 sin fondo, figura de Dragon Ball",
     "description": "Gohan Super Saiyajin 2: cabello dorado en punta, uniforme morado, faja y muñequeras turquesa y el brazo extendido. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Gohan Super Saiyajin 2: cabello dorado en punta, uniforme morado, faja y muñequeras turquesa y el brazo extendido. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Gohan Super Saiyajin 2: cabello dorado en punta, uniforme morado, faja y muñequeras turquesa y el brazo extendido. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-majin-buu",
@@ -6846,7 +7260,10 @@
     ],
     "imageAlt": "Majin Buu sin fondo, figura de Dragon Ball",
     "description": "Majin Buu: piel rosada, antena en la cabeza, pantalón blanco ancho, guantes y botas amarillos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Majin Buu: piel rosada, antena en la cabeza, pantalón blanco ancho, guantes y botas amarillos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Majin Buu: piel rosada, antena en la cabeza, pantalón blanco ancho, guantes y botas amarillos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-ssj-dios",
@@ -6872,7 +7289,10 @@
     ],
     "imageAlt": "Goku Super Saiyajin Dios sin fondo, figura de Dragon Ball",
     "description": "Goku Super Saiyajin Dios: cabello rojo en punta, uniforme naranja con camiseta azul y muñequeras azules. Mide 29 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Goku Super Saiyajin Dios: cabello rojo en punta, uniforme naranja con camiseta azul y muñequeras azules. Mide 29 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Goku Super Saiyajin Dios: cabello rojo en punta, uniforme naranja con camiseta azul y muñequeras azules. Mide 29 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-ssj3",
@@ -6899,7 +7319,10 @@
     ],
     "imageAlt": "Goku Super Saiyajin 3 sin fondo, figura de Dragon Ball",
     "description": "Goku Super Saiyajin 3: larguísima cabellera dorada, uniforme naranja con camiseta y muñequeras azules, botas azules y postura firme. Mide 38 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Goku Super Saiyajin 3: larguísima cabellera dorada, uniforme naranja con camiseta y muñequeras azules, botas azules y postura firme. Mide 38 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Goku Super Saiyajin 3: larguísima cabellera dorada, uniforme naranja con camiseta y muñequeras azules, botas azules y postura firme. Mide 38 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-black-rose",
@@ -6924,7 +7347,10 @@
     ],
     "imageAlt": "Goku Black Rosé sin fondo, figura de Dragon Ball",
     "description": "Goku Black en su forma Rosé: cabello rosado, traje negro con faja roja, brazos abiertos y botas blancas. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Goku Black en su forma Rosé: cabello rosado, traje negro con faja roja, brazos abiertos y botas blancas. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Goku Black en su forma Rosé: cabello rosado, traje negro con faja roja, brazos abiertos y botas blancas. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-gt",
@@ -6950,7 +7376,10 @@
     ],
     "imageAlt": "Goku sin fondo, figura de Dragon Ball",
     "description": "Goku de Dragon Ball GT: cabello negro, camiseta azul con faja blanca, pantalón amarillo y puños cerrados. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Goku de Dragon Ball GT: cabello negro, camiseta azul con faja blanca, pantalón amarillo y puños cerrados. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Goku de Dragon Ball GT: cabello negro, camiseta azul con faja blanca, pantalón amarillo y puños cerrados. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-gohan-futuro-adulto",
@@ -6976,7 +7405,10 @@
     ],
     "imageAlt": "Gohan adulto del futuro sin fondo, figura de Dragon Ball",
     "description": "Gohan adulto del futuro: cabello negro, uniforme naranja con camiseta azul y muñequeras azules. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Gohan adulto del futuro: cabello negro, uniforme naranja con camiseta azul y muñequeras azules. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Gohan adulto del futuro: cabello negro, uniforme naranja con camiseta azul y muñequeras azules. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-vegeta-ultra-ego",
@@ -7001,7 +7433,10 @@
     ],
     "imageAlt": "Vegeta Ultra Ego sin fondo, figura de Dragon Ball",
     "description": "Vegeta Ultra Ego: cabello morado en punta, traje de combate azul, guantes y botas blancos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Vegeta Ultra Ego: cabello morado en punta, traje de combate azul, guantes y botas blancos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Vegeta Ultra Ego: cabello morado en punta, traje de combate azul, guantes y botas blancos. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-broly-base",
@@ -7027,7 +7462,10 @@
     ],
     "imageAlt": "Broly estado base sin fondo, figura de Dragon Ball",
     "description": "Broly en estado base: cabello negro largo, torso gris musculoso, faja y botas verdes. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Broly en estado base: cabello negro largo, torso gris musculoso, faja y botas verdes. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Broly en estado base: cabello negro largo, torso gris musculoso, faja y botas verdes. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-gohan-bestia",
@@ -7051,7 +7489,10 @@
     ],
     "imageAlt": "Gohan Bestia sin fondo, figura de Dragon Ball",
     "description": "Gohan Bestia: cabello plateado en punta, uniforme morado con faja roja y muñequeras negras. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Gohan Bestia: cabello plateado en punta, uniforme morado con faja roja y muñequeras negras. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Gohan Bestia: cabello plateado en punta, uniforme morado con faja roja y muñequeras negras. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-moro",
@@ -7078,7 +7519,10 @@
     ],
     "imageAlt": "Moro de Dragon Ball Super, figura sin fondo",
     "description": "Moro, el mago devorador de planetas: piel azul, cuernos y pecho color crema, cuello de pelaje marrón, pantalón rojo con cinturón negro y piernas de pelaje marrón. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Moro, el mago devorador de planetas: piel azul, cuernos y pecho color crema, cuello de pelaje marrón, pantalón rojo con cinturón negro y piernas de pelaje marrón. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Moro, el mago devorador de planetas: piel azul, cuernos y pecho color crema, cuello de pelaje marrón, pantalón rojo con cinturón negro y piernas de pelaje marrón. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-ssj-blue",
@@ -7104,7 +7548,10 @@
     ],
     "imageAlt": "Goku Super Saiyajin Blue sin fondo, figura de Dragon Ball",
     "description": "Goku Super Saiyajin Blue: cabello celeste, uniforme naranja con faja azul y botas azules. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Goku Super Saiyajin Blue: cabello celeste, uniforme naranja con faja azul y botas azules. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Goku Super Saiyajin Blue: cabello celeste, uniforme naranja con faja azul y botas azules. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-gogeta-ssj-blue",
@@ -7131,7 +7578,10 @@
     ],
     "imageAlt": "Gogeta Super Saiyajin Blue sin fondo, figura de Dragon Ball",
     "description": "Gogeta Super Saiyajin Blue en pose de combate con los brazos extendidos: cabello azul, chaleco negro, pantalón blanco y faja celeste. Figura de exhibición a escala 1/3. Mide 54 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Gogeta Super Saiyajin Blue en pose de combate con los brazos extendidos: cabello azul, chaleco negro, pantalón blanco y faja celeste. Figura de exhibición a escala 1/3. Mide 54 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Gogeta Super Saiyajin Blue en pose de combate con los brazos extendidos: cabello azul, chaleco negro, pantalón blanco y faja celeste. Figura de exhibición a escala 1/3. Mide 54 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-vegeta-ssj4-daima",
@@ -7158,7 +7608,10 @@
     ],
     "imageAlt": "Vegeta Super Saiyajin 4 sin fondo, figura de Dragon Ball",
     "description": "Vegeta Super Saiyajin 4 de Dragon Ball Daima: cabello y pelaje rojos, pantalón azul, botas blancas y larga cola de mono. Mide 39,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Vegeta Super Saiyajin 4 de Dragon Ball Daima: cabello y pelaje rojos, pantalón azul, botas blancas y larga cola de mono. Mide 39,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Vegeta Super Saiyajin 4 de Dragon Ball Daima: cabello y pelaje rojos, pantalón azul, botas blancas y larga cola de mono. Mide 39,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-goku-ssj4-gt",
@@ -7185,7 +7638,10 @@
     ],
     "imageAlt": "Goku Super Saiyajin 4 sin fondo, figura de Dragon Ball",
     "description": "Goku Super Saiyajin 4 de Dragon Ball GT: cabello negro, pelaje rojo en el torso, uniforme naranja con faja azul y larga cola de mono. Mide 38 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Goku Super Saiyajin 4 de Dragon Ball GT: cabello negro, pelaje rojo en el torso, uniforme naranja con faja azul y larga cola de mono. Mide 38 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Goku Super Saiyajin 4 de Dragon Ball GT: cabello negro, pelaje rojo en el torso, uniforme naranja con faja azul y larga cola de mono. Mide 38 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-broly-super-saiyajin-legendario",
@@ -7212,7 +7668,10 @@
     ],
     "imageAlt": "Broly Super Saiyajin Legendario sin fondo, figura de Dragon Ball",
     "description": "Broly en su forma de Super Saiyajin Legendario: cabello verde, torso musculoso, cinturón de pelaje amarillo verdoso, pantalón morado y botas verdes. Mide 42 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Broly en su forma de Super Saiyajin Legendario: cabello verde, torso musculoso, cinturón de pelaje amarillo verdoso, pantalón morado y botas verdes. Mide 42 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Broly en su forma de Super Saiyajin Legendario: cabello verde, torso musculoso, cinturón de pelaje amarillo verdoso, pantalón morado y botas verdes. Mide 42 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-androide-16",
@@ -7239,7 +7698,10 @@
     ],
     "imageAlt": "Androide 16 sin fondo, figura de Dragon Ball",
     "description": "Androide 16: cabello naranja, armadura amarilla con hombreras anchas, pecho negro con el logo de la Red Ribbon, pantalón negro y botas amarillas. Mide 38,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Androide 16: cabello naranja, armadura amarilla con hombreras anchas, pecho negro con el logo de la Red Ribbon, pantalón negro y botas amarillas. Mide 38,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Androide 16: cabello naranja, armadura amarilla con hombreras anchas, pecho negro con el logo de la Red Ribbon, pantalón negro y botas amarillas. Mide 38,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-vegeta-ultra-ego-gran-formato",
@@ -7266,7 +7728,10 @@
     ],
     "imageAlt": "Vegeta Ultra Ego gran formato sin fondo, figura de Dragon Ball",
     "description": "Vegeta Ultra Ego en postura baja con los puños cerrados: cabello morado, traje de combate azul con armadura blanca y botas blancas. Mide 34 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Vegeta Ultra Ego en postura baja con los puños cerrados: cabello morado, traje de combate azul con armadura blanca y botas blancas. Mide 34 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Vegeta Ultra Ego en postura baja con los puños cerrados: cabello morado, traje de combate azul con armadura blanca y botas blancas. Mide 34 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-lord-beerus",
@@ -7293,7 +7758,10 @@
     ],
     "imageAlt": "Lord Beerus sin fondo, figura de Dragon Ball",
     "description": "Lord Beerus, el Dios de la Destrucción del Universo 7: piel violeta, orejas puntiagudas, túnica azul con cinturón dorado y larga cola. Mide 39 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Lord Beerus, el Dios de la Destrucción del Universo 7: piel violeta, orejas puntiagudas, túnica azul con cinturón dorado y larga cola. Mide 39 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Lord Beerus, el Dios de la Destrucción del Universo 7: piel violeta, orejas puntiagudas, túnica azul con cinturón dorado y larga cola. Mide 39 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-omega-shenron",
@@ -7320,7 +7788,10 @@
     ],
     "imageAlt": "Omega Shenron sin fondo, figura de Dragon Ball",
     "description": "Omega Shenron: cuerpo blanco con las esferas del dragón en el pecho, detalles azules, cresta y alas negras. Mide 31,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Omega Shenron: cuerpo blanco con las esferas del dragón en el pecho, detalles azules, cresta y alas negras. Mide 31,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Omega Shenron: cuerpo blanco con las esferas del dragón en el pecho, detalles azules, cresta y alas negras. Mide 31,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-super-buu",
@@ -7347,7 +7818,10 @@
     ],
     "imageAlt": "Super Buu sin fondo, figura de Dragon Ball",
     "description": "Super Buu: cuerpo rosado, antena larga, pantalón blanco ancho, muñequeras negras y botas amarillas. Mide 37 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Super Buu: cuerpo rosado, antena larga, pantalón blanco ancho, muñequeras negras y botas amarillas. Mide 37 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Super Buu: cuerpo rosado, antena larga, pantalón blanco ancho, muñequeras negras y botas amarillas. Mide 37 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-cooler-dorado",
@@ -7374,7 +7848,10 @@
     ],
     "imageAlt": "Cooler Dorado sin fondo, figura de Dragon Ball",
     "description": "Cooler Dorado: cuerpo dorado y musculoso, cresta en la cabeza, manos y pies morados y larga cola. Mide 31,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Cooler Dorado: cuerpo dorado y musculoso, cresta en la cabeza, manos y pies morados y larga cola. Mide 31,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Cooler Dorado: cuerpo dorado y musculoso, cresta en la cabeza, manos y pies morados y larga cola. Mide 31,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-cooler-forma-final",
@@ -7401,7 +7878,10 @@
     ],
     "imageAlt": "Cooler forma final sin fondo, figura de Dragon Ball",
     "description": "Cooler en su forma final: cuerpo carmesí y blanco, corona de cuernos, protector facial y larga cola. Mide 31,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Cooler en su forma final: cuerpo carmesí y blanco, corona de cuernos, protector facial y larga cola. Mide 31,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Cooler en su forma final: cuerpo carmesí y blanco, corona de cuernos, protector facial y larga cola. Mide 31,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-freezer-negro-gran-formato",
@@ -7428,7 +7908,10 @@
     ],
     "imageAlt": "Freezer Negro gran formato sin fondo, figura de Dragon Ball",
     "description": "Freezer Negro: cuerpo negro con detalles blancos y morados, brazos abiertos y larga cola. Mide 34 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Freezer Negro: cuerpo negro con detalles blancos y morados, brazos abiertos y larga cola. Mide 34 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Freezer Negro: cuerpo negro con detalles blancos y morados, brazos abiertos y larga cola. Mide 34 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-golden-freezer",
@@ -7455,7 +7938,10 @@
     ],
     "imageAlt": "Golden Freezer sin fondo, figura de Dragon Ball",
     "description": "Golden Freezer: cuerpo dorado brillante con detalles morados, brazos cruzados y larga cola. Mide 31,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Golden Freezer: cuerpo dorado brillante con detalles morados, brazos cruzados y larga cola. Mide 31,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Golden Freezer: cuerpo dorado brillante con detalles morados, brazos cruzados y larga cola. Mide 31,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-perfect-cell",
@@ -7482,7 +7968,10 @@
     ],
     "imageAlt": "Perfect Cell sin fondo, figura de Dragon Ball",
     "description": "Perfect Cell: cuerpo verde con manchas oscuras, corona en la cabeza, alas plegadas a la espalda y botas amarillas. Figura de exhibición de gran tamaño. Mide 68 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Perfect Cell: cuerpo verde con manchas oscuras, corona en la cabeza, alas plegadas a la espalda y botas amarillas. Figura de exhibición de gran tamaño. Mide 68 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Perfect Cell: cuerpo verde con manchas oscuras, corona en la cabeza, alas plegadas a la espalda y botas amarillas. Figura de exhibición de gran tamaño. Mide 68 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-jiren-gran-formato",
@@ -7507,7 +7996,10 @@
     ],
     "imageAlt": "Jiren gran formato sin fondo, figura de Dragon Ball",
     "description": "Jiren, el guerrero más fuerte del Universo 11: traje negro con coraza roja, guantes y botas blancos. Mide 44 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Jiren, el guerrero más fuerte del Universo 11: traje negro con coraza roja, guantes y botas blancos. Mide 44 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Jiren, el guerrero más fuerte del Universo 11: traje negro con coraza roja, guantes y botas blancos. Mide 44 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-freezer-forma-final",
@@ -7534,7 +8026,10 @@
     ],
     "imageAlt": "Freezer forma final sin fondo, figura de Dragon Ball",
     "description": "Freezer en su forma final: cuerpo blanco con detalles morados, brazos abiertos y larga cola. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Freezer en su forma final: cuerpo blanco con detalles morados, brazos abiertos y larga cola. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Freezer en su forma final: cuerpo blanco con detalles morados, brazos abiertos y larga cola. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   },
   {
     "id": "dragon-ball-diorama-kame-house",
@@ -7560,6 +8055,9 @@
     ],
     "imageAlt": "Diorama de la Kame House sin fondo, figura de Dragon Ball",
     "description": "Diorama de la Kame House, la casa de Maestro Roshi: isla con palmera, casa rosada de techo rojo y cápsula, con interior visible en una de las vistas. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
-    "detailText": "Diorama de la Kame House, la casa de Maestro Roshi: isla con palmera, casa rosada de techo rojo y cápsula, con interior visible en una de las vistas. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+    "detailText": "Diorama de la Kame House, la casa de Maestro Roshi: isla con palmera, casa rosada de techo rojo y cápsula, con interior visible en una de las vistas. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   }
 ]

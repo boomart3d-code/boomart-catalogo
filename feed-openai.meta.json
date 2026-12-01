@@ -6,12 +6,12 @@
   "filas": 319,
   "gruposDeVariantes": 17,
   "filasPorTema": {
-    "gaming": 13,
+    "gaming": 17,
     "anime": 176,
     "cine-y-series": 62,
     "cosplay": 24,
-    "coleccionables": 5,
     "decoracion": 34,
+    "coleccionables": 1,
     "deportes": 5
   },
   "filasPorDisponibilidad": {
@@ -19,9 +19,9 @@
     "unknown": 1
   },
   "filasElegiblesParaAnuncios": 318,
-  "sha256Jsonl": "99493aef65ffc22c1b4c946f67c3a7f7e85a6fccb784a74e8bfe6d6ac7b5b53c",
-  "sha256Csv": "9969b91b7911b3c0ff2de430ea18d4eaf80c05867933d5e6848eac7a1838d252",
-  "sha256Txt": "274d292bae0a79b200158e5e5964c5377370e8980cc855216e142c44e0f6b900",
+  "sha256Jsonl": "89c5d2263a789b676020fb89e6cad35ed8e67fe9dfafc866ac5969e347757ee3",
+  "sha256Csv": "a174d54017fed81a77c9dd89480fb6a6d4a2dc1c8a29f8c9dc3a39f60f9382f3",
+  "sha256Txt": "49bf9c17a9af05b4d39ae6b420abafc580f53646eb9c3ac8be5b3cfdb72e44c6",
   "archivos": {
     "csv": "https://boomart.pe/feed-openai.csv",
     "txt": "https://boomart.pe/feed-openai.txt",

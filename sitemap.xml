@@ -301,6 +301,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://boomart.pe/categoria/videojuegos/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://boomart.pe/categoria/saint-seiya/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -319,13 +325,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://boomart.pe/categoria/marvel-dc/</loc>
+    <loc>https://boomart.pe/categoria/figuras-coleccionables/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://boomart.pe/categoria/figuras-coleccionables/</loc>
+    <loc>https://boomart.pe/categoria/marvel-dc/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

@@ -50,23 +50,12 @@
     },
     {
       "tema": "gaming",
-      "productos": 12,
+      "productos": 16,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
         "values": [
           "gaming"
-        ]
-      }
-    },
-    {
-      "tema": "coleccionables",
-      "productos": 5,
-      "filtroEtiqueta": {
-        "field": "ads_metadata.custom_label_0",
-        "operator": "in",
-        "values": [
-          "coleccionables"
         ]
       }
     },
@@ -78,6 +67,17 @@
         "operator": "in",
         "values": [
           "deportes"
+        ]
+      }
+    },
+    {
+      "tema": "coleccionables",
+      "productos": 1,
+      "filtroEtiqueta": {
+        "field": "ads_metadata.custom_label_0",
+        "operator": "in",
+        "values": [
+          "coleccionables"
         ]
       }
     }
@@ -407,13 +407,9 @@
     },
     {
       "product_category": "Coleccionables > Figuras de arte",
-      "productos": 5,
+      "productos": 1,
       "item_ids": [
-        "palomera-yoshi-super-mario",
-        "palomera-koopa-bowser-super-mario",
-        "mario-billy-saw",
-        "zkull-urban",
-        "pato-lucas-kratos-god-of-war"
+        "zkull-urban"
       ]
     },
     {
@@ -538,6 +534,16 @@
         "soporte-mando-gta-vi",
         "soporte-mando-the-last-of-us",
         "mando-the-last-of-us-muro"
+      ]
+    },
+    {
+      "product_category": "Gaming > Videojuegos",
+      "productos": 4,
+      "item_ids": [
+        "palomera-yoshi-super-mario",
+        "palomera-koopa-bowser-super-mario",
+        "mario-billy-saw",
+        "pato-lucas-kratos-god-of-war"
       ]
     },
     {
@@ -873,10 +879,10 @@
     {
       "id": "gaming",
       "nombre": "Gaming",
-      "descripcion": "Soportes de mando, skins para Nintendo Switch 2 y piezas de Zelda y otros videojuegos.",
+      "descripcion": "Videojuegos: Super Mario, God of War y Zelda, soportes de mando y skins para Nintendo Switch 2.",
       "sugerenciaContexto": "Jugadores que organizan su setup o buscan accesorios y piezas de videojuegos como Zelda, GTA o The Last of Us.",
-      "productos": 15,
-      "filas": 16,
+      "productos": 20,
+      "filas": 21,
       "precioMinPEN": 25,
       "precioMaxPEN": 380,
       "filtroItemId": {
@@ -885,6 +891,8 @@
         "values": [
           "skins-zelda-nintendo-switch-2",
           "skins-zelda-nintendo-switch-2-coleccion-completa",
+          "palomera-yoshi-super-mario",
+          "palomera-koopa-bowser-super-mario",
           "mario-billy-saw",
           "pato-lucas-kratos-god-of-war",
           "maceta-pikachu",
@@ -898,11 +906,16 @@
           "mascara-majora",
           "espada-zelda",
           "escudo-zelda",
-          "ocarina-zelda"
+          "ocarina-zelda",
+          "navidad-santa-mario",
+          "navidad-gengar",
+          "navidad-sonic"
         ]
       },
       "productIds": [
         "skins-zelda-nintendo-switch-2",
+        "palomera-yoshi-super-mario",
+        "palomera-koopa-bowser-super-mario",
         "mario-billy-saw",
         "pato-lucas-kratos-god-of-war",
         "maceta-pikachu",
@@ -916,7 +929,10 @@
         "mascara-majora",
         "espada-zelda",
         "escudo-zelda",
-        "ocarina-zelda"
+        "ocarina-zelda",
+        "navidad-santa-mario",
+        "navidad-gengar",
+        "navidad-sonic"
       ]
     },
     {
@@ -1134,8 +1150,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 195,
-      "filas": 244,
+      "productos": 191,
+      "filas": 240,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1227,11 +1243,7 @@
           "diorama-caballeros-de-bronce",
           "diorama-de-pegaso",
           "fawkes-fenix-de-dumbledore",
-          "palomera-yoshi-super-mario",
-          "palomera-koopa-bowser-super-mario",
-          "mario-billy-saw",
           "zkull-urban",
-          "pato-lucas-kratos-god-of-war",
           "mundial-figura-cr7",
           "ocarina-zelda",
           "figura-chibi-harry-potter",
@@ -1425,11 +1437,7 @@
         "diorama-caballeros-de-bronce",
         "diorama-de-pegaso",
         "fawkes-fenix-de-dumbledore",
-        "palomera-yoshi-super-mario",
-        "palomera-koopa-bowser-super-mario",
-        "mario-billy-saw",
         "zkull-urban",
-        "pato-lucas-kratos-god-of-war",
         "mundial-figura-cr7",
         "ocarina-zelda",
         "figura-chibi-harry-potter",

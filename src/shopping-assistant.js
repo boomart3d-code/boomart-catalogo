@@ -18,6 +18,7 @@
     "Mundial de Fútbol",
     "Macetas",
     "Soportes de Mandos",
+    "Videojuegos",
     "Figuras Coleccionables",
   ];
 

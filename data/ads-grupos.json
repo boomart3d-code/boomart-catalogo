@@ -25,6 +25,7 @@
     { "tema": "decoracion", "ruta": ["Decoracion", "Navidad"], "categorias": ["Navidad"] },
     { "tema": "decoracion", "ruta": ["Decoracion", "Macetas"], "categorias": ["Macetas"] },
     { "tema": "decoracion", "ruta": ["Decoracion", "Velas y candelabros"], "etiquetas": ["Portavelas"] },
+    { "tema": "gaming", "ruta": ["Gaming", "Videojuegos"], "categorias": ["Videojuegos"] },
 
     { "tema": "cine-y-series", "ruta": ["Cine y series", "Harry Potter", "Ajedrez"], "categorias": ["Harry Potter"], "etiquetas": ["Ajedrez"] },
     { "tema": "cine-y-series", "ruta": ["Cine y series", "Harry Potter", "Lamparas"], "categorias": ["Harry Potter"], "etiquetas": ["Lamparas"] },
@@ -34,8 +35,8 @@
     { "tema": "cine-y-series", "ruta": ["Cine y series", "Superheroes"], "categorias": ["Superhéroes"] },
     { "tema": "cine-y-series", "ruta": ["Cine y series", "Tortugas Ninja"], "categorias": ["Tortugas Ninja"] },
 
-    { "tema": "coleccionables", "ruta": ["Coleccionables", "Figuras de arte"], "categorias": ["Figuras Coleccionables"] },
-    { "tema": "deportes", "ruta": ["Deportes", "Mundial de Futbol"], "categorias": ["Mundial de Fútbol"] }
+    { "tema": "deportes", "ruta": ["Deportes", "Mundial de Futbol"], "categorias": ["Mundial de Fútbol"] },
+    { "tema": "coleccionables", "ruta": ["Coleccionables", "Figuras de arte"], "categorias": ["Figuras Coleccionables"] }
   ],
 
   "_grupos": "Grupos para elegir en una campana de catalogo. Un producto puede estar en varios (p. ej. un templo es anime, coleccionable, decoracion y regalo). Se publican con sus item_id en feed-openai-grupos.json, listos para usar como filtro 'item_id in [...]'. 'sugerenciaContexto' es texto libre propuesto, no verificado con la API de OpenAI. Elegir un grupo NO garantiza que los productos reciban impresiones.",
@@ -50,9 +51,9 @@
     {
       "id": "gaming",
       "nombre": "Gaming",
-      "descripcion": "Soportes de mando, skins para Nintendo Switch 2 y piezas de Zelda y otros videojuegos.",
+      "descripcion": "Videojuegos: Super Mario, God of War y Zelda, soportes de mando y skins para Nintendo Switch 2.",
       "sugerenciaContexto": "Jugadores que organizan su setup o buscan accesorios y piezas de videojuegos como Zelda, GTA o The Last of Us.",
-      "reglas": [{ "temas": ["gaming"] }, { "etiquetas": ["Videojuegos", "Gamer"] }]
+      "reglas": [{ "temas": ["gaming"] }, { "categorias": ["Videojuegos"] }, { "etiquetas": ["Videojuegos", "Gamer"] }]
     },
     {
       "id": "decoracion",
