@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const quitarNavidad = process.argv.includes("--quitar-navidad");
-const V = { tema: 2, navidad: 1 };
+const V = { tema: 3, navidad: 1 };
 
 const paginas = ["index.html", "Halloween/index.html", "saintseiya/index.html"];
 for (const dir of ["producto", "categoria"]) {

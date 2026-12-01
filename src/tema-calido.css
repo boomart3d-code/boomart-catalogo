@@ -2,8 +2,9 @@
    Reemplaza los fondos negros por marfil, crema y camel; las letras siguen en negro (cálido)
    y rojo BoomArt. Va después de styles.css y boomart-v2.css. La decoración de temporada vive
    aparte en navidad.css. Paleta y contrastes: propuesta «Navidad cálida BoomArt».
-   Logo: assets/boomart-logo.svg se usa sin cambios; Adrián aprobó cómo luce sobre este fondo
-   claro (BOOM negro, ART rojo) el 2026-12-01. No volver a ponerle fondo oscuro detrás. */
+   Logo: la cabecera usa assets/boomart-logo.svg sin cambios. La versión que aprobó Adrián el
+   2026-12-01 es la tipográfica (BOOM negro sobre ART rojo, Barlow Condensed 900), en el botón
+   del asistente. */
 :root {
   color-scheme: light;
   --tc-marfil: #F4F0E8;
@@ -89,8 +90,20 @@ body::before { background: none; }
 .shopping-assistant-toggle:hover, .shopping-assistant-toggle:focus-visible {
   background: var(--tc-crema); color: var(--tc-carbon); border-color: var(--tc-rojo);
 }
-/* El isotipo BA tiene la B blanca: va sobre un círculo oscuro, como la bomba oficial */
-.shopping-assistant-mark, .shopping-assistant-header-mark { padding: 3px; border-radius: 50%; background: var(--tc-carbon); box-sizing: border-box; }
+/* Logo tipográfico BOOM / ART que aprobó Adrián (01/12/2026) en el botón, en vez del círculo BA.
+   En páginas sin tema cálido el botón sigue con el isotipo (la marca va oculta por defecto). */
+.shopping-assistant-toggle .shopping-assistant-mark { display: none; }
+.shopping-assistant-toggle .shopping-assistant-wordmark,
+.shopping-assistant-toggle .shopping-assistant-wordmark[hidden] {
+  display: inline-block;
+  flex: none;
+  color: var(--tc-carbon);
+  font: 900 12px/0.8 "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+.shopping-assistant-toggle .shopping-assistant-wordmark b { display: block; color: var(--tc-rojo); font-size: 18px; font-weight: 900; }
+.shopping-assistant-header-mark { padding: 3px; border-radius: 50%; background: var(--tc-carbon); box-sizing: border-box; }
 
 /* Panel del asistente (era negro) */
 .shopping-assistant-panel {

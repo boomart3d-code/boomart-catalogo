@@ -35,7 +35,7 @@ const SITE = "https://boomart.pe";
 // para ganar a los <style> en línea. En enero: NAVIDAD_ACTIVA = false y correr
 // `node scripts/apply-tema-navidad.mjs --quitar-navidad` para las páginas ya generadas.
 const NAVIDAD_ACTIVA = true;
-const temaHead = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=2">` +
+const temaHead = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=3">` +
   (NAVIDAD_ACTIVA ? `\n    <link rel="stylesheet" href="${rel}src/navidad.css?v=1">` : "");
 const temaBody = (rel) => (NAVIDAD_ACTIVA ? `\n    <script src="${rel}src/navidad.js?v=1" defer></script>` : "");
 const writeFile = (file, content) => writeRaw(file, String(file).endsWith('.html') ? responsiveHtml(content) : content);
@@ -681,7 +681,7 @@ ${socialFooterHtml()}
       </div>
     </footer>
     <script src="src/track.js?v=6" defer></script>
-    <script src="src/shopping-assistant.js?v=11" defer></script>
+    <script src="src/shopping-assistant.js?v=12" defer></script>
   </body>
 </html>
 `;
@@ -1753,7 +1753,7 @@ ${p.modelOptions?.length ? `<script>
       })();
     </script>` : ''}
     <script src="${rel}src/track.js?v=6" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=11" defer></script>${temaBody(rel)}
+    <script src="${rel}src/shopping-assistant.js?v=12" defer></script>${temaBody(rel)}
   </body>
 </html>
 `;
@@ -2207,7 +2207,7 @@ ${socialFooterHtml()}
       </span>
     </a>
     <script src="${rel}src/track.js?v=6" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=11" defer></script>${temaBody(rel)}
+    <script src="${rel}src/shopping-assistant.js?v=12" defer></script>${temaBody(rel)}
   </body>
 </html>
 `;

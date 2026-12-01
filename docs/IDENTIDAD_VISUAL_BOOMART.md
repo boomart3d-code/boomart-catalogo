@@ -232,9 +232,14 @@ Las tablas comerciales son exclusivamente textuales: producto, cantidad, precios
 - Mantener proporción; nunca estirar, comprimir o encerrar en una caja visible.
 - Zona de seguridad mínima: la altura de la letra A alrededor del conjunto.
 - En fondos claros usar la versión principal. En fondos oscuros, la versión aprobada de alto contraste.
-- En la web con tema cálido, el logo `assets/boomart-logo.svg` se muestra tal
-  cual sobre fondo claro (BOOM negro, ART rojo), sin bloque oscuro detrás.
-  Adrián aprobó así cómo se ve el 1 de diciembre de 2026.
+- **Versión tipográfica aprobada (1 de diciembre de 2026):** «BOOM» en negro
+  cálido y debajo «ART» en rojo de interfaz, en Barlow Condensed 900, apiladas y
+  alineadas a la izquierda, con ART más grande (proporción aproximada 12/18).
+  Sin bloque oscuro. Adrián la eligió al verla en las maquetas de la propuesta
+  navideña. Es una excepción aprobada por él a la regla «no se sustituye por
+  letras»; se usa en elementos pequeños de interfaz sobre fondo claro, como el
+  botón «Te ayudo a elegir». El logotipo oficial `assets/boomart-logo.svg` sigue
+  siendo el de la cabecera.
 - No agregar sombras, contornos, biseles ni efectos 3D.
 - Un formato nuevo se obtiene por exportación mecánica desde los archivos
   oficiales. Cualquier cambio en la geometría o composición requiere la
