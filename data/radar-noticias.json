@@ -1,5 +1,56 @@
 [
   {
+    "slug": "hyoga-cisne-original-color-edition-2027",
+    "category": "figuras",
+    "type": "Próximo lanzamiento",
+    "date": "2026-12-01",
+    "announcementDate": "2026-10-01",
+    "title": "Hyoga de Cisne tendrá una edición Original Color con su armadura final",
+    "description": "La figura Myth Cloth EX presenta la armadura final de Hyoga con acabado metalizado y un efecto de Ejecución de Aurora. Su despacho en Japón está previsto para marzo de 2027.",
+    "release": "2027-03",
+    "market": "Japón",
+    "peru": "Llegada por verificar",
+    "cover": {
+      "src": "/assets/radar/prensa/hyoga-original-color-2027.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/main/363f4714-3bd2-49cf-8e11-18cb1daffb4a.webp",
+      "alt": "Figura oficial de Hyoga de Cisne con armadura final azul y traje blanco",
+      "width": 1200,
+      "height": 1200,
+      "caption": "Hyoga de Cisne con su armadura final Original Color Edition. Imagen de prototipo facilitada por el fabricante.",
+      "credit": "Tamashii Nations · © Masami Kurumada / Shueisha · Toei Animation",
+      "source": "https://tamashiiweb.com/item/16175/"
+    },
+    "gallery": [
+      {
+        "src": "/assets/radar/prensa/hyoga-original-color-2027-detalle.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/deb90b19-bd22-408a-b5d0-f86f5f68b58d.webp",
+        "alt": "Vista oficial de la figura Hyoga de Cisne Original Color Edition",
+        "width": 1200,
+        "height": 1200,
+        "caption": "Otra vista oficial de Hyoga. El fabricante indica que las imágenes corresponden a un prototipo.",
+        "credit": "Tamashii Nations · © Masami Kurumada / Shueisha · Toei Animation",
+        "source": "https://tamashiiweb.com/item/16175/"
+      }
+    ],
+    "paragraphs": [
+      "La armadura final de Hyoga de Cisne llega a Saint Cloth Myth EX en una Original Color Edition. Bandai Spirits anunció la figura en octubre de 2026 y prevé sus despachos en Japón para marzo de 2027.",
+      "La figura mide aproximadamente 17 cm y combina piezas de ABS, PVC y metal fundido. La armadura tiene un acabado metalizado y puede montarse sobre una estructura con forma de objeto. Incluye cuatro expresiones alternativas, cuatro pares de manos, piezas de cabello y una pieza de pecho articulada.",
+      "Para recrear la Ejecución de Aurora incorpora manos específicas, un efecto esculpido y una base para exhibirlo. Las imágenes publicadas por el fabricante muestran un prototipo.",
+      "El precio anunciado en Japón es de ¥17.600, con impuestos incluidos y gastos de envío y gestión aparte. La reserva japonesa se abrió el 2 de octubre y cerró el 1 de noviembre de 2026. El precio y la llegada a Perú quedan por confirmar."
+    ],
+    "question": "¿Cómo exhibirías a Hyoga, con la armadura puesta o montada en su forma de Cisne?",
+    "sources": [
+      {
+        "label": "Ficha oficial de Hyoga en Tamashii Nations",
+        "url": "https://tamashiiweb.com/item/16175/"
+      },
+      {
+        "label": "Ficha de producto de Bandai Spirits",
+        "url": "https://www.bandaispirits.co.jp/products/search/detail.php?grp_id=5312&prd_id=16175"
+      }
+    ]
+  },
+  {
     "slug": "atena-original-color-edition-sorteo-noviembre-2026",
     "category": "figuras",
     "type": "Sorteo oficial",
