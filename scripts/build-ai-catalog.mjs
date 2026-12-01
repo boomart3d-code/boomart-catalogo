@@ -35,7 +35,7 @@ const SITE = "https://boomart.pe";
 // para ganar a los <style> en línea. En enero: NAVIDAD_ACTIVA = false y correr
 // `node scripts/apply-tema-navidad.mjs --quitar-navidad` para las páginas ya generadas.
 const NAVIDAD_ACTIVA = true;
-const temaHead = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=1">` +
+const temaHead = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=2">` +
   (NAVIDAD_ACTIVA ? `\n    <link rel="stylesheet" href="${rel}src/navidad.css?v=1">` : "");
 const temaBody = (rel) => (NAVIDAD_ACTIVA ? `\n    <script src="${rel}src/navidad.js?v=1" defer></script>` : "");
 const writeFile = (file, content) => writeRaw(file, String(file).endsWith('.html') ? responsiveHtml(content) : content);

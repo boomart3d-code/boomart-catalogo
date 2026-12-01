@@ -86,6 +86,33 @@ body::before { background: none; }
   background: var(--tc-crema); color: var(--tc-carbon);
 }
 .shopping-assistant-toggle { background: #fff; color: var(--tc-carbon); border: 1.5px solid var(--tc-carbon); box-shadow: 0 8px 22px rgba(74, 58, 35, 0.18); }
+.shopping-assistant-toggle:hover, .shopping-assistant-toggle:focus-visible {
+  background: var(--tc-crema); color: var(--tc-carbon); border-color: var(--tc-rojo);
+}
+/* El isotipo BA tiene la B blanca: va sobre un círculo oscuro, como la bomba oficial */
+.shopping-assistant-mark, .shopping-assistant-header-mark { padding: 3px; border-radius: 50%; background: var(--tc-carbon); box-sizing: border-box; }
+
+/* Panel del asistente (era negro) */
+.shopping-assistant-panel {
+  border-color: var(--tc-linea); background: var(--tc-crema); color: var(--tc-carbon);
+  box-shadow: 0 24px 60px rgba(74, 58, 35, 0.26);
+}
+.shopping-assistant-header {
+  border-bottom-color: var(--tc-linea);
+  background: linear-gradient(135deg, rgba(225, 19, 47, 0.07), rgba(242, 201, 76, 0.14));
+}
+.shopping-assistant-close { border-color: var(--tc-linea); background: #fff; color: var(--tc-carbon); }
+.shopping-assistant-back, .shopping-assistant-intro, .shopping-assistant-loading, .shopping-assistant-option small, .shopping-assistant-link,
+.shopping-assistant-selection, .shopping-assistant-privacy, .shopping-assistant-summary p { color: var(--tc-piedra); }
+.shopping-assistant-option { border-color: var(--tc-linea); background: #fff; color: var(--tc-carbon); }
+.shopping-assistant-option:hover { border-color: var(--tc-rojo); background: #FFF8EC; }
+.shopping-assistant-product { border-color: var(--tc-linea); background: #fff; }
+.shopping-assistant-product > img { background: #fff; }
+.shopping-assistant-product-actions > button, .shopping-assistant-product-actions > a {
+  border-color: rgba(31, 26, 22, 0.24); background: #fff; color: var(--tc-carbon);
+}
+.shopping-assistant-add > button { color: #fff; }
+.shopping-assistant-summary { border-color: rgba(154, 107, 31, 0.3); background: rgba(242, 201, 76, 0.14); }
 .modal-gallery { background: var(--tc-lino); }
 /* --ink ahora es crema (fondo); estos dos lo usaban como tinta */
 .category-share-row .category-share { color: var(--tc-carbon); }
