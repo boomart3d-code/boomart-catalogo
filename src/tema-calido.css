@@ -103,7 +103,30 @@ body::before { background: none; }
   text-align: left;
 }
 .shopping-assistant-toggle .shopping-assistant-wordmark b { display: block; color: var(--tc-rojo); font-size: 18px; font-weight: 900; }
-.shopping-assistant-header-mark { padding: 3px; border-radius: 50%; background: var(--tc-carbon); box-sizing: border-box; }
+/* El mismo logo tipográfico reemplaza a la bomba BA en pie, carrito, checkout, cuenta, registro y
+   asistente (la bomba queda solo en el favicon anterior y en el centro de la ruleta). */
+:root .ba-mark, :root .reg-done-mark, :root .shopping-assistant-header-mark,
+:root .shopping-assistant-loading img { display: none; }
+:root .ba-wordmark, :root .ba-wordmark[hidden] {
+  display: inline-block;
+  flex: none;
+  margin: 0;
+  color: var(--tc-carbon);
+  font: 900 var(--wm, 13px)/0.8 "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: -0.02em;
+  text-align: left;
+  text-transform: none;
+}
+:root .ba-wordmark b { display: block; color: var(--tc-rojo); font-size: 1.5em; font-weight: 900; }
+.footer-brand .ba-wordmark { --wm: 15px; }
+.brand-context .ba-wordmark, .checkout-brand .ba-wordmark { --wm: 14px; }
+.shopping-assistant-header .ba-wordmark { --wm: 16px; }
+.shopping-assistant-loading .ba-wordmark { --wm: 11px; margin-right: 8px; }
+.reg-done .ba-wordmark { --wm: 22px; display: table; margin: 4px auto 14px; }
+/* En el pie, el logo ya dice BOOM ART: el texto queda solo para lectores de pantalla */
+.footer-brand .ba-wordmark + strong {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
 
 /* Panel del asistente (era negro) */
 .shopping-assistant-panel {
@@ -127,6 +150,49 @@ body::before { background: none; }
 .shopping-assistant-add > button { color: #fff; }
 .shopping-assistant-summary { border-color: rgba(154, 107, 31, 0.3); background: rgba(242, 201, 76, 0.14); }
 .modal-gallery { background: var(--tc-lino); }
+/* ---------- Checkout y cuenta: textos y campos que eran claros sobre negro ---------- */
+.checkout-dialog input:not([type="radio"]):not([type="checkbox"]),
+.checkout-dialog select, .checkout-dialog textarea {
+  color: var(--tc-carbon); background-color: #fff; border-color: var(--tc-linea);
+}
+.checkout-dialog input::placeholder, .checkout-dialog textarea::placeholder { color: #8A8178; }
+.checkout-dialog select option { color: var(--tc-carbon); background: #fff; }
+.checkout-progress li { color: var(--tc-piedra); }
+.checkout-progress li.is-active { color: var(--tc-carbon); }
+.checkout-cart-context { color: var(--tc-carbon); background: var(--tc-lino); border-color: var(--tc-linea); }
+.reg-hint, .reg-email-hint, .checkout-dialog label small, .reg-privacy { color: var(--tc-piedra); }
+.reg-pickup { background: rgba(31, 26, 22, 0.04); color: var(--tc-carbon); }
+.reg-coupon { background: rgba(225, 19, 47, 0.07); color: var(--tc-carbon); }
+.reg-done p { color: var(--tc-piedra); }
+.reg-done .eyebrow { color: var(--tc-rojo-hondo); }
+/* Paso 2: resumen, entrega y métodos de pago */
+.checkout-customer-review { color: var(--tc-carbon); background: var(--tc-lino); border-color: var(--tc-linea); }
+.checkout-customer-review h3 { color: var(--tc-carbon); }
+.checkout-customer-review .link-button, .reg-agency-change { color: var(--tc-rojo-hondo); }
+.summary-line { color: var(--tc-carbon); }
+.summary-row { background: #fff; }
+.summary-row.advance { background: rgba(225, 19, 47, 0.1); }
+.summary-row.advance strong { color: var(--tc-rojo-hondo); }
+.summary-row.coupon-discount, .summary-row.coupon-discount strong,
+.cart-total-row.coupon-discount, .cart-total-row.coupon-discount strong { color: #1F6B3E; }
+.delivery-terms { background: #fff; }
+.delivery-terms-title { color: var(--tc-carbon); }
+.delivery-terms p { color: var(--tc-piedra); }
+.payment-method { background: #fff; color: var(--tc-carbon); border-color: var(--tc-linea); }
+.payment-method:hover { border-color: var(--tc-rojo); }
+.payment-method.is-selected { background: rgba(225, 19, 47, 0.08); color: var(--tc-carbon); border-color: var(--tc-rojo); }
+.payment-method.is-selected strong { color: var(--tc-rojo-hondo); }
+.payment-qr-missing { background: var(--tc-lino); color: var(--tc-carbon); }
+.cart-toast-keep { color: var(--tc-carbon); }
+/* Ventana rápida de producto */
+.modal-info p { color: var(--tc-piedra); }
+.product-facts { color: var(--tc-piedra) !important; }
+/* Ficha: la baldosa «Ver todo el catálogo» es roja con texto blanco */
+.pp a.pp-cat-all, .pp a.pp-cat-all span, .pp a.pp-cat-all b { color: #fff; }
+/* Detalles pequeños de la portada que no llegaban al mínimo */
+.v2-art-caption { color: #4A443D; }
+.v2-universe-number { color: #6B5F50; }
+
 /* --ink ahora es crema (fondo); estos dos lo usaban como tinta */
 .category-share-row .category-share { color: var(--tc-carbon); }
 .catalog-group-head { border-bottom-color: var(--tc-carbon); }

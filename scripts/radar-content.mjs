@@ -148,7 +148,7 @@ function siteFrame({ title, description, url, schema, content, cover, modules = 
     <title>${escape(title)} | BoomArt</title>
     <meta name="description" content="${escape(description)}">
     ${meta}
-    <link rel="icon" type="image/svg+xml" href="/assets/boomart-mark.svg?v=7">
+    <link rel="icon" type="image/svg+xml" href="/assets/boomart-mark.svg?v=8">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">

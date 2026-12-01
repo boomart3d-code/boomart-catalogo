@@ -226,8 +226,9 @@ Las tablas comerciales son exclusivamente textuales: producto, cantidad, precios
   entregado por Adrián. No se redibuja, no se reinterpreta con IA y no se
   sustituye por letras, símbolos de infinito ni monogramas inventados.
 - El isotipo pequeño oficial es la bomba circular **BA** entregada el
-  14/10/2026. Se reserva para favicon, icono de aplicación y espacios donde el
-  logotipo completo perdería legibilidad.
+  14/10/2026. Desde el 1 de diciembre de 2026, en la web solo queda en el centro
+  de la ruleta; el favicon y los espacios compactos de la tienda usan la versión
+  tipográfica BOOM / ART (ver abajo).
 - Usar siempre el archivo con transparencia real y recortado a su contenido.
 - Mantener proporción; nunca estirar, comprimir o encerrar en una caja visible.
 - Zona de seguridad mínima: la altura de la letra A alrededor del conjunto.
@@ -237,9 +238,10 @@ Las tablas comerciales son exclusivamente textuales: producto, cantidad, precios
   alineadas a la izquierda, con ART más grande (proporción aproximada 12/18).
   Sin bloque oscuro. Adrián la eligió al verla en las maquetas de la propuesta
   navideña. Es una excepción aprobada por él a la regla «no se sustituye por
-  letras»; se usa en elementos pequeños de interfaz sobre fondo claro, como el
-  botón «Te ayudo a elegir». El logotipo oficial `assets/boomart-logo.svg` sigue
-  siendo el de la cabecera.
+  letras». En la web reemplaza a la bomba BA en el botón y el panel del
+  asistente, el carrito, el checkout, la cuenta, el registro completado y el pie
+  (clase `.ba-wordmark`), y es el **favicon** desde esa fecha. El logotipo
+  oficial `assets/boomart-logo.svg` sigue siendo el de la cabecera.
 - No agregar sombras, contornos, biseles ni efectos 3D.
 - Un formato nuevo se obtiene por exportación mecánica desde los archivos
   oficiales. Cualquier cambio en la geometría o composición requiere la
@@ -319,7 +321,24 @@ fotografías. El isotipo BA nunca reemplaza al logotipo BOOM / ART ya instalado
 en una cabecera o firma principal, tampoco en móvil: solo se añade en espacios
 compactos nuevos donde el logotipo completo no había sido la marca existente.
 
-#### Regla específica para la pestaña del navegador
+> **Actualización del 1 de diciembre de 2026 (Adrián):** en la web, la bomba BA
+> se reemplaza por la versión tipográfica BOOM / ART en todos los espacios
+> compactos de la lista anterior y en el favicon. La bomba se conserva solo en el
+> centro de la ruleta y en los archivos maestros de `assets/brand/`. Las reglas
+> de esta sección quedan como referencia del isotipo para otros canales.
+
+#### Favicon vigente (desde el 1 de diciembre de 2026)
+
+Placa crema `#FBF8F2` con esquinas redondeadas (20 % del lado; 12 % en 16 y
+32 px), con «BOOM» en negro cálido `#1F1A16` y debajo «ART» en rojo `#E1132F`,
+en Barlow Condensed 900. Cada tamaño (16, 32, 48, 180, 192, 512 y 1024 px) se
+dibuja por separado para que quede nítido; en 16 y 32 px las letras se
+agrandan. iOS usa la versión de placa llena y Android la versión con zona segura
+(«maskable»). Archivos: `assets/boomart-mark*.png`, `assets/boomart-mark.svg`
+(contiene la imagen de 512 px), `favicon.ico`, `assets/app-icon-*.png` y
+`assets/apple-touch-icon.png`.
+
+#### Regla anterior para la pestaña del navegador (historial)
 
 El favicon de la pestaña debe usar la versión **universal autocontenida** con
 placa blanca tipo *squircle*, bomba negra y A roja. Es una silueta intermedia:

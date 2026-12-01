@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const quitarNavidad = process.argv.includes("--quitar-navidad");
-const V = { tema: 3, navidad: 1 };
+const V = { tema: 4, navidad: 1 };
+const WORDMARK = `<span class="ba-wordmark" aria-hidden="true" hidden>BOOM<b>ART</b></span>`;
 
 const paginas = ["index.html", "Halloween/index.html", "saintseiya/index.html"];
 for (const dir of ["producto", "categoria"]) {
@@ -37,6 +38,9 @@ for (const rel of paginas) {
   const cabeza = quitarNavidad ? `    ${tema}${eol}` : `    ${tema}${eol}    ${navCss}${eol}`;
   html = html.replace(/([ \t]*)<\/head>/, (s, sp) => `${cabeza}${sp}</head>`);
   if (!quitarNavidad) html = html.replace(/([ \t]*)<\/body>/, (s, sp) => `    ${navJs}${eol}${sp}</body>`);
+  // Logo tipográfico BOOM / ART junto a cada bomba BA (el tema cálido lo muestra y oculta la bomba)
+  html = html.replace(/(<img class="ba-mark" src="[^"]*boomart-icon-asistente\.png[^"]*" alt="">)(?!<span class="ba-wordmark")/g,
+    `$1${WORDMARK}`);
   if (html !== antes) { fs.writeFileSync(file, html); cambiadas++; }
 }
 console.log(`páginas revisadas: ${paginas.length}, modificadas: ${cambiadas}`);

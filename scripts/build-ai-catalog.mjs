@@ -35,7 +35,7 @@ const SITE = "https://boomart.pe";
 // para ganar a los <style> en línea. En enero: NAVIDAD_ACTIVA = false y correr
 // `node scripts/apply-tema-navidad.mjs --quitar-navidad` para las páginas ya generadas.
 const NAVIDAD_ACTIVA = true;
-const temaHead = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=3">` +
+const temaHead = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=4">` +
   (NAVIDAD_ACTIVA ? `\n    <link rel="stylesheet" href="${rel}src/navidad.css?v=1">` : "");
 const temaBody = (rel) => (NAVIDAD_ACTIVA ? `\n    <script src="${rel}src/navidad.js?v=1" defer></script>` : "");
 const writeFile = (file, content) => writeRaw(file, String(file).endsWith('.html') ? responsiveHtml(content) : content);
@@ -566,7 +566,7 @@ ${cards}
     <title>Catalogo completo BoomArt | Figuras coleccionables e impresion 3D en Peru</title>
     <meta name="description" content="Catalogo completo de BoomArt: ${products.length} piezas de figuras coleccionables, Saint Seiya, Harry Potter, Marvel, DC, macetas y decoracion impresas en 3D. Precios en soles, hechas a pedido en Lima y Callao con envios a todo el Peru.">
     <link rel="canonical" href="${SITE}/catalogo.html">
-    <link rel="icon" type="image/svg+xml" href="assets/boomart-mark.svg?v=7">
+    <link rel="icon" type="image/svg+xml" href="assets/boomart-mark.svg?v=8">
     <link rel="alternate icon" type="image/png" sizes="32x32" href="assets/boomart-mark-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png">
     <link rel="manifest" href="site.webmanifest">
@@ -681,7 +681,7 @@ ${socialFooterHtml()}
       </div>
     </footer>
     <script src="src/track.js?v=6" defer></script>
-    <script src="src/shopping-assistant.js?v=12" defer></script>
+    <script src="src/shopping-assistant.js?v=13" defer></script>
   </body>
 </html>
 `;
@@ -1493,7 +1493,7 @@ function buildProductPage(p, all, ratingLd) {
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(desc)}">
     <link rel="canonical" href="${url}">
-    <link rel="icon" type="image/svg+xml" href="${rel}assets/boomart-mark.svg?v=7">
+    <link rel="icon" type="image/svg+xml" href="${rel}assets/boomart-mark.svg?v=8">
     <link rel="alternate icon" type="image/png" sizes="32x32" href="${rel}assets/boomart-mark-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="${rel}assets/app-icon-180.png">
     <link rel="manifest" href="${rel}site.webmanifest">
@@ -1597,7 +1597,7 @@ function buildProductPage(p, all, ratingLd) {
 
     <footer class="footer">
       <div>
-        <div class="footer-brand"><img class="ba-mark" src="${rel}assets/brand/boomart-icon-asistente.png?v=1" alt=""><strong>BOOM ART</strong></div>
+        <div class="footer-brand"><img class="ba-mark" src="${rel}assets/brand/boomart-icon-asistente.png?v=1" alt=""><span class="ba-wordmark" aria-hidden="true" hidden>BOOM<b>ART</b></span><strong>BOOM ART</strong></div>
         <p>Piezas hechas a pedido. Consulta disponibilidad, colores, acabados y tiempos de entrega por WhatsApp.</p>
         <p><a href="mailto:contacto@boomart.pe">contacto@boomart.pe</a></p>
 ${socialFooterHtml()}
@@ -1753,7 +1753,7 @@ ${p.modelOptions?.length ? `<script>
       })();
     </script>` : ''}
     <script src="${rel}src/track.js?v=6" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=12" defer></script>${temaBody(rel)}
+    <script src="${rel}src/shopping-assistant.js?v=13" defer></script>${temaBody(rel)}
   </body>
 </html>
 `;
@@ -2113,7 +2113,7 @@ ${items.map(cardHtml).join("\n")}
     <title>${esc(meta.title)}</title>
     <meta name="description" content="${esc(desc)}">
     <link rel="canonical" href="${url}">
-    <link rel="icon" type="image/svg+xml" href="${rel}assets/boomart-mark.svg?v=7">
+    <link rel="icon" type="image/svg+xml" href="${rel}assets/boomart-mark.svg?v=8">
     <link rel="alternate icon" type="image/png" sizes="32x32" href="${rel}assets/boomart-mark-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="${rel}assets/app-icon-180.png">
     <link rel="manifest" href="${rel}site.webmanifest">
@@ -2181,7 +2181,7 @@ ${cards}
 
     <footer class="footer">
       <div>
-        <div class="footer-brand"><img class="ba-mark" src="${rel}assets/brand/boomart-icon-asistente.png?v=1" alt=""><strong>BOOM ART</strong></div>
+        <div class="footer-brand"><img class="ba-mark" src="${rel}assets/brand/boomart-icon-asistente.png?v=1" alt=""><span class="ba-wordmark" aria-hidden="true" hidden>BOOM<b>ART</b></span><strong>BOOM ART</strong></div>
         <p>Piezas hechas a pedido. Consulta disponibilidad, colores, acabados y tiempos de entrega por WhatsApp.</p>
         <p><a href="mailto:contacto@boomart.pe">contacto@boomart.pe</a></p>
 ${socialFooterHtml()}
@@ -2207,7 +2207,7 @@ ${socialFooterHtml()}
       </span>
     </a>
     <script src="${rel}src/track.js?v=6" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=12" defer></script>${temaBody(rel)}
+    <script src="${rel}src/shopping-assistant.js?v=13" defer></script>${temaBody(rel)}
   </body>
 </html>
 `;
