@@ -1,5 +1,14 @@
 # Sistema fotográfico de portadas de producto BoomArt
 
+> **Reemplazado en lo esencial desde el 1 de diciembre de 2026.** Adrián
+> prohibió las fotos generadas o recreadas con IA (cambian el producto real y
+> dan percepción de falsedad) y definió el producto calado sobre fondo blanco,
+> como en Dragon Ball, como estética de todo el catálogo. Ya no se producen
+> portadas con escenarios generados. Las existentes se eliminan y se cambian por
+> la foto real calada. Ver «Fotografía de producto» en
+> `docs/IDENTIDAD_VISUAL_BOOMART.md`. Este documento queda como historial; sus
+> reglas de fidelidad siguen vigentes.
+
 ## Propósito y alcance
 
 Esta normativa gobierna el rediseño de la **primera fotografía** de cada

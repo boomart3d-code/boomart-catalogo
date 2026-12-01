@@ -131,7 +131,7 @@ IA necesitan leer:
 
 Ninguna foto de producto se recorta ni se amplía para llenar un recuadro: se
 muestra completa (`object-fit: contain`) y el espacio sobrante se rellena con
-lino o marfil, como el escenario de una galería. Esto incluye carruseles,
+blanco, sobre el que va el producto calado. Esto incluye carruseles,
 portadas y tarjetas. Si un recuadro deja demasiado espacio vacío, se cambia la
 foto o el recuadro, no se corta el producto.
 
@@ -350,9 +350,29 @@ por `docs/SISTEMA_FOTOGRAFICO_PORTADAS_BOOMART.md`, que define familias de
 escenarios, encuadres, fidelidad, archivos, control de calidad y publicación.
 La fotografía original se conserva como segunda vista; nunca se sobrescribe.
 
+### Fotos reales, sin IA generativa (regla de Adrián, 1 de diciembre de 2026)
+
+- **Prohibidas las fotos generadas o recreadas con IA**: escenas, fondos o
+  ambientes inventados, productos redibujados, «mejorados» o completados por un
+  modelo generativo. Cambian la imagen del producto real y dan al comprador una
+  percepción de falsedad.
+- Las fotos con IA que ya estén publicadas **se eliminan** y se reemplazan por
+  la foto real calada. No se vuelven a subir ni como segunda vista.
+- Sí se permite quitar el fondo con herramientas de recorte, siempre que no
+  generen ni retoquen píxeles del producto. Si el recorte deforma un borde, una
+  punta o una transparencia, la foto se rechaza y se recorta de nuevo.
+
+### Estética del catálogo: producto calado (desde el 1 de diciembre de 2026)
+
+Todos los productos publicados se presentan **calados (sin fondo) sobre fondo
+blanco**, igual que el catálogo de Dragon Ball. Esa es la estética de producto de
+ahora en adelante. La foto principal y la galería muestran la pieza real
+recortada, completa y centrada. La presentación en blanco se activa por producto
+a medida que sus fotos están caladas, para no mezclar estilos dentro de una
+categoría.
+
 - Mostrar el producto real; no modificar su forma, piezas, acabado ni proporciones.
-- Corregir únicamente iluminación, balance de color, encuadre y fondo.
-- Preferir fondos neutros, oscuros o contextuales con baja distracción.
+- Corregir únicamente iluminación, balance de color, encuadre y recorte del fondo.
 - Mantener continuidad de temperatura de color y contraste dentro de una serie.
 - No añadir texto dentro de la fotografía para catálogos o documentos.
   Única excepción: las **fotos de medidas** de la galería de cada producto en
@@ -476,8 +496,9 @@ El producto ocupa la mayor parte del cuadro. El rojo aparece en una etiqueta o e
 Esta es la fuente de verdad visual para BoomArt. Todo componente nuevo debe reutilizar los tokens y patrones aquí definidos antes de crear una excepción. Las excepciones deben documentarse, justificarse por necesidad funcional y conservar la firma reconocible.
 
 Versión 1.2 - 1 de diciembre de 2026 (tema cálido sin fondos negros, nuevos
-tokens con contraste medido, logo sobre claro aprobado, capa de temporada y
-personaje Bum R1).
+tokens con contraste medido, logo sobre claro aprobado, capa de temporada,
+personaje Bum R1, prohibición de fotos con IA generativa y producto calado como
+estética del catálogo).
 
 Versión 1.1 - 15 de octubre de 2026 (ordena las dos capas, base y Galería de
 Autor, sin cambiar la identidad; agrega las reglas de lectura para Google/IA y
