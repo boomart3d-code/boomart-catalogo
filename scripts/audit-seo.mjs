@@ -52,7 +52,7 @@ await Promise.all(Array.from({length: 6}, async () => {
         if (offers.length > 1 && offers.some(o => !o.name || !o.sku)) issues.push('Opcion sin nombre o SKU');
         if (new Set(offers.map(o => o.sku)).size !== offers.length) issues.push('SKU repetido entre opciones');
         if (/\p{Extended_Pictographic}/u.test(p?.name || '')) issues.push('Emoji en el nombre del Product');
-        if (!h1[0] || !html.includes('<main class="pp">')) issues.push('Ficha no presente en HTML');
+        if (!h1[0] || !/<main\b[^>]*\bclass=["']pp["'][^>]*>/i.test(html)) issues.push('Ficha no presente en HTML');
       }
       if (pathname.startsWith('/polos/diseno/')) {
         const p = nodes.find(n => n['@type'] === 'Product');
