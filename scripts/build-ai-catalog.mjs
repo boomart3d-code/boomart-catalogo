@@ -36,8 +36,8 @@ const SITE = "https://boomart.pe";
 // `node scripts/apply-tema-navidad.mjs --quitar-navidad` para las páginas ya generadas.
 const NAVIDAD_ACTIVA = true;
 const temaHead = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=4">` +
-  (NAVIDAD_ACTIVA ? `\n    <link rel="stylesheet" href="${rel}src/navidad.css?v=1">` : "");
-const temaBody = (rel) => (NAVIDAD_ACTIVA ? `\n    <script src="${rel}src/navidad.js?v=1" defer></script>` : "");
+  (NAVIDAD_ACTIVA ? `\n    <link rel="stylesheet" href="${rel}src/navidad.css?v=2">` : "");
+const temaBody = (rel) => (NAVIDAD_ACTIVA ? `\n    <script src="${rel}src/navidad.js?v=2" defer></script>` : "");
 const writeFile = (file, content) => writeRaw(file, String(file).endsWith('.html') ? responsiveHtml(content) : content);
 
 // Miniaturas livianas para compartir (WhatsApp no muestra og:image pesadas).

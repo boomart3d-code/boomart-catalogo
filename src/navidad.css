@@ -153,13 +153,9 @@ body, body.design-v2 { background: var(--nv-lino); }
 .social-section::before {
   content: "";
   position: absolute;
-  top: 0; left: max(4vw, 16px);
-  width: 214px; height: 118px;
-  background:
-    linear-gradient(#7A4A26, #7A4A26) 0 10px / 100% 2px no-repeat,
-    url("../assets/navidad/media-roja.svg") 6px 4px / 58px auto no-repeat,
-    url("../assets/navidad/media-rayas.svg") 78px 8px / 54px auto no-repeat,
-    url("../assets/navidad/media-pino.svg") 148px 2px / 58px auto no-repeat;
+  top: 10px; left: max(4vw, 16px);
+  width: 260px; height: 121px;
+  background: url("../assets/navidad/medias-cordel.svg") 0 0 / contain no-repeat;
   pointer-events: none;
 }
 .social-section::after {
@@ -223,7 +219,8 @@ body, body.design-v2 { background: var(--nv-lino); }
   .v2-craft { padding-right: 24px; padding-bottom: 76px; }
   .v2-craft::after { right: 14px; width: 92px; height: 122px; }
   .v2-craft > a { position: static; transform: none; }
-  .social-section::before { left: 8px; transform: scale(0.72); transform-origin: 0 0; }
+  .social-section, .design-v2 .social-section { padding-top: 112px; }
+  .social-section::before { left: 50%; top: 8px; transform: translateX(-50%) scale(0.72); transform-origin: 50% 0; }
   .social-section::after { display: none; }
   .nv-diario { max-width: none; width: 100%; }
 }
