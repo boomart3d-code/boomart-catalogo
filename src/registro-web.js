@@ -574,7 +574,7 @@
   const hasRuleta = !document.body.classList.contains("polos-store");
   function couponNote(p) {
     return p && hasRuleta
-      ? `<p class="reg-coupon">🎡 En cada compra que finalices aquí en boomart.pe podrás <strong>girar la ruleta y ganar hasta 20 % de descuento</strong> pagando con Yape, Plin o transferencia.</p>`
+      ? `<p class="reg-coupon">🎄 Al finalizar tu compra aquí en boomart.pe <strong>gira la ruleta navideña y gana un cupón de hasta 25 % de descuento</strong>. Se aplica automáticamente pagando con Yape, Plin o transferencia.</p>`
       : "";
   }
 
@@ -601,11 +601,11 @@
     const isCoupon = ctx === "cupon" && !profile && hasRuleta;
     accountBody.innerHTML = `
       <p class="eyebrow">${profile ? "Mi cuenta" : isCoupon ? "Ruleta de descuento" : "Regístrate en 1 minuto"}</p>
-      <h2>${profile ? `Hola, ${esc(firstName(profile.full_name))}` : isCoupon ? "Regístrate y gana hasta 20 %" : "Crea tu registro BoomArt"}</h2>
+      <h2>${profile ? `Hola, ${esc(firstName(profile.full_name))}` : isCoupon ? "Regístrate y gana hasta 25 %" : "Crea tu registro BoomArt"}</h2>
       <p class="field-hint">${profile
         ? "Estos son tus datos para tus pedidos. Puedes corregirlos cuando quieras."
         : hasRuleta
-          ? "Regístrate una sola vez para comprar en boomart.pe. En cada compra podrás girar la ruleta y ganar hasta 20 % de descuento."
+          ? "Regístrate una sola vez para comprar en boomart.pe. Al finalizar tu compra gira la ruleta navideña y gana un cupón de hasta 25 % de descuento."
           : "Regístrate una sola vez para comprar en boomart.pe."}</p>
       ${profile ? couponNote(profile) : ""}
       <div class="reg-mount"></div>`;

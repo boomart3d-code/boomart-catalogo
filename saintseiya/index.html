@@ -206,7 +206,7 @@
       </nav>
     </header>
 
-    <button type="button" class="coupon-banner" id="couponBanner" aria-label="Regístrate aquí: al finalizar tu compra gira la ruleta y gana hasta 20% de descuento">
+    <button type="button" class="coupon-banner" id="couponBanner" aria-label="Regístrate aquí: al finalizar tu compra gira la ruleta y gana hasta 25% de descuento">
       <span class="coupon-banner-star star-1" aria-hidden="true">✦</span>
       <span class="coupon-banner-star star-2" aria-hidden="true">✦</span>
       <span class="coupon-banner-star star-3" aria-hidden="true">✦</span>
@@ -214,18 +214,18 @@
       <span class="coupon-banner-kicker">Regístrate aquí</span>
       <span class="coupon-ticket">
         <span class="coupon-ticket-label">Ruleta</span>
-        <span class="coupon-ticket-title">Gira y gana hasta 20%</span>
+        <span class="coupon-ticket-title">Gira y gana hasta 25%</span>
       </span>
     </button>
 
     <div class="coupon-popup" id="couponPopup" hidden aria-hidden="true">
-      <button type="button" class="coupon-popup-card" id="couponPopupBtn" aria-label="Regístrate y gira la ruleta al comprar: gana hasta 20% de descuento">
+      <button type="button" class="coupon-popup-card" id="couponPopupBtn" aria-label="Regístrate y gira la ruleta al comprar: gana hasta 25% de descuento">
         <span class="coupon-popup-brand" aria-hidden="true">
           <img src="assets/boomart-logo-3.png" alt="" width="512" height="512">
         </span>
         <span class="coupon-popup-content">
           <span class="coupon-popup-eyebrow">Ruleta de descuento</span>
-          <span class="coupon-popup-title"><strong>Hasta 20%</strong> en cada compra</span>
+          <span class="coupon-popup-title"><strong>Hasta 25%</strong> en cada compra</span>
           <span class="coupon-popup-action">Regístrate y gira al comprar</span>
         </span>
       </button>
@@ -747,7 +747,7 @@
          cargar, el resto de la web sigue funcionando igual. -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <script src="src/supabase-config.js?v=1"></script>
-    <script src="src/registro-web.js?v=7"></script>
+    <script src="src/registro-web.js?v=8"></script>
     <script src="src/ruleta.js?v=7"></script>
       <script>document.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest('a[href^="#"]');if(!l)return;var id=l.getAttribute("href").slice(1);e.preventDefault();var t=id?document.getElementById(id):null;if(t){t.scrollIntoView({behavior:"smooth",block:"start"});}else{window.scrollTo({top:0,behavior:"smooth"});}if(id){history.replaceState(history.state,"",location.pathname+location.search+"#"+id);}},true);</script>
   </body>

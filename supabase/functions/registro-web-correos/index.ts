@@ -86,7 +86,7 @@ function welcomeHtml(c: any, confirmToken: string) {
   const name = esc(firstName(c.full_name));
   const confirmUrl = `${SITE}/?confirmar=${encodeURIComponent(confirmToken)}`;
   const coupon = `<div style="margin:0 0 20px;padding:16px 18px;background:#f4f0e8;border-left:4px solid #e1132f;">
-         <p style="margin:0 0 6px;color:#0b0b0b;font-size:17px;font-weight:700;">Gira la ruleta y gana hasta 20 % de descuento</p>
+         <p style="margin:0 0 6px;color:#0b0b0b;font-size:17px;font-weight:700;">Gira la ruleta y gana hasta 25 % de descuento</p>
          <p style="margin:0;color:#514c46;font-size:14px;line-height:1.55;">Al finalizar tu compra en <strong>boomart.pe</strong> gira la ruleta navideña y gana un cupón de descuento. Se aplica automáticamente pagando con <strong>Yape, Plin o transferencia bancaria</strong>, y después de cada compra validada puedes volver a girar.</p>
        </div>`;
   return shell(
@@ -233,7 +233,7 @@ async function processRow(row: any) {
   if (error || !c) return "sin_cliente";
   try {
     if (row.tipo === "bienvenida") {
-      await sendEmail(c.email, "Tu registro en BoomArt está listo · gira la ruleta y gana hasta 20 %", welcomeHtml(c, row.ref));
+      await sendEmail(c.email, "Tu registro en BoomArt está listo · gira la ruleta y gana hasta 25 %", welcomeHtml(c, row.ref));
     } else if (row.tipo === "cupon_ruleta") {
       const { data: g } = await sb.from("ruleta_giros").select("codigo, porcentaje, vence_en, cliente_id")
         .eq("codigo", row.ref).maybeSingle();

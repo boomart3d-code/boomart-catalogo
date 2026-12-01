@@ -44,7 +44,7 @@ const COPY: Record<string, { subject: string; title: string; intro: string; butt
     button: "Continuar mi compra",
   },
   remarketing_24h: {
-    subject: "Gira la ruleta y gana hasta 20 % en BoomArt",
+    subject: "Gira la ruleta y gana hasta 25 % en BoomArt",
     title: "¿Lo pensaste mejor?",
     intro: "Cada pieza se fabrica a pedido en Lima y Callao, con envíos a todo el Perú. Tu registro ya está listo: solo te falta finalizar tu compra.",
     button: "Ver mi carrito",
@@ -95,7 +95,7 @@ function buildHtml(tipo: string, c: any, product: any) {
   const productLine = product
     ? `<p style="margin:0 0 16px;color:#514c46;font-size:15px;line-height:1.55;">La pieza que estabas viendo, <strong>${esc(product.name)}</strong>, sigue disponible.</p>`
     : "";
-  const coupon = `<p style="margin:0 0 18px;padding:12px 14px;background:#f4f0e8;border-left:4px solid #e1132f;color:#2e2b28;font-size:14px;line-height:1.5;">Recuerda: al finalizar tu compra en boomart.pe giras la ruleta y puedes ganar <strong>hasta 20 % de descuento</strong> pagando con Yape, Plin o transferencia.</p>`;
+  const coupon = `<p style="margin:0 0 18px;padding:12px 14px;background:#f4f0e8;border-left:4px solid #e1132f;color:#2e2b28;font-size:14px;line-height:1.5;">Recuerda: al finalizar tu compra en boomart.pe giras la ruleta y puedes ganar <strong>hasta 25 % de descuento</strong> pagando con Yape, Plin o transferencia.</p>`;
   return `
   <div style="background:#f4f0e8;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;">
     <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #d8d2c9;">
