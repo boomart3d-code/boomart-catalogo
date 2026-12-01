@@ -18,7 +18,9 @@ const bootstrap = `(() => {
     local_address:'',local_district:'',local_reference:'',shalom_name:'',shalom_address:'',
     shalom_department:'',shalom_province:'',shalom_district:'',cupon_disponible:true
   } : null;
-  let failSave = scenario === 'error', saves = 0, orders = 0, opened = 0;
+  let failSave = scenario === 'error', saves = 0, orders = 0, opened = 0, lastOrder = null;
+  const premios = (new URL(location.href).searchParams.get('premio') || 'otra_vez,pct10').split(',');
+  let ruleta = {estado:'disponible'}, tiradas = 0;
   localStorage.clear(); sessionStorage.clear();
   localStorage.setItem('boomart_cart_v1',JSON.stringify([
     {productId:'castillo-de-hogwarts',variant:null,quantity:1},
@@ -44,7 +46,24 @@ const bootstrap = `(() => {
         shalom_province:agency?d.shalom_province:'',shalom_district:agency?d.shalom_district:'',cupon_disponible:true};
       saves++; status(); return {data:{nuevo,perfil:profile},error:null};
     }
-    if (name === 'registro_web_pedido_enviar') { orders++; if(profile)profile.cupon_disponible=false; status(); return {data:{ok:true},error:null}; }
+    if (name === 'registro_web_pedido_enviar') { orders++; if(profile)profile.cupon_disponible=false; lastOrder={cupon:args.p_cupon,pedido:args.p_pedido}; window.__ultimoPedido=lastOrder; if(args.p_cupon&&ruleta.estado==='fijo')ruleta={estado:'usado'}; status(); return {data:{ok:true},error:null}; }
+    // Ruleta simulada (el sorteo real vive en Supabase). ?premio=otra_vez,pct15 fija la secuencia.
+    if (name === 'ruleta_estado') {
+      if (!profile) return {data:{ok:false,error:'token'},error:null};
+      if (premios[0] === 'bloqueado') return {data:{ok:true,estado:'bloqueado',premio:'',porcentaje:0},error:null};
+      if (ruleta.estado === 'regiro' || ruleta.estado === 'fijo') return {data:{ok:true,...ruleta},error:null};
+      return {data:{ok:true,estado:'disponible',premio:'',porcentaje:0},error:null};
+    }
+    if (name === 'ruleta_girar') {
+      if (!profile) return {data:{ok:false,error:'token'},error:null};
+      if (premios[0] === 'bloqueado' || premios[0] === 'limite') return {data:{ok:false,error:premios[0]},error:null};
+      if (ruleta.estado === 'fijo') return {data:{ok:true,repetido:true,...ruleta},error:null};
+      const res = premios[Math.min(tiradas, premios.length - 1)]; tiradas++;
+      const pct = {pct5:5,pct10:10,pct15:15,pct20:20}[res] || 0;
+      ruleta = {estado: res === 'otra_vez' ? 'regiro' : 'fijo', premio: res === 'otra_vez' ? '' : res, porcentaje: pct,
+        ultimo: res, tiradas, expira_en: new Date(Date.now() + 864e5).toISOString()};
+      return {data:{ok:true,resultado:res,...ruleta},error:null};
+    }
     return {data:{ok:true},error:null};
   }}) };
 })();`;
@@ -72,4 +91,4 @@ const server = http.createServer(async (req, res) => {
     res.end(content);
   } catch { res.writeHead(404).end("Not found"); }
 });
-server.listen(port, "127.0.0.1", () => console.log(`Prueba aislada: http://127.0.0.1:${port}/ · escenario nuevo, ?scenario=saved, ?scenario=error, ?scenario=unavailable`));
+server.listen(port, "127.0.0.1", () => console.log(`Prueba aislada: http://127.0.0.1:${port}/ · escenario nuevo, ?scenario=saved, ?scenario=error, ?scenario=unavailable · ruleta: &premio=otra_vez,pct15 | sin_premio | pct20 | bloqueado | limite`));

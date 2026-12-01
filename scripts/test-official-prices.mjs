@@ -40,7 +40,7 @@ const window = {
     removeItem: key => storage.delete(key),
   },
 };
-vm.runInNewContext(await read("src/cart.js"), { window, console });
+vm.runInNewContext(await read("src/cart.js"), { window, console, document: { body: { classList: { contains: () => false } } } });
 const cart = window.BoomartCart;
 const pricingContext = vm.createContext({ formatPrice: n => `S/${n}` });
 const priceMarkup = appSource.slice(appSource.indexOf("const priceMarkup ="), appSource.indexOf("// Tarjeta de la grilla"));
@@ -68,12 +68,16 @@ for (const product of products) {
   }
 }
 
-// El cupón de bienvenida no forma parte del precio oficial del catálogo.
+// El descuento de la ruleta (reemplaza al cupón del 10 %, 2026-12-01) no forma
+// parte del precio oficial del catálogo. El cupón antiguo guardado ya no descuenta.
 cart.clear();
 storage.set("boomart_customer_v1", JSON.stringify({ couponEligible: true }));
 cart.add("castillo-de-hogwarts", null, 1);
-check(() => assert.equal(cart.getState().totals.total, 72));
+check(() => assert.equal(cart.getState().totals.total, 80));
+window.BoomartRuleta = { porcentaje: () => 15 };
+check(() => assert.equal(cart.getState().totals.total, 68));
 check(() => assert.equal(cart.getState().totals.subtotal, 80));
+delete window.BoomartRuleta;
 check(() => assert.equal(JSON.parse(storage.get("boomart_cart_v1"))[0].unitPrice, undefined));
 
 const luminance = rgb => rgb.map(c => c / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4)

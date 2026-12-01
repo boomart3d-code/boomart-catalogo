@@ -1549,7 +1549,7 @@ function buildProductPage(p, all, ratingLd) {
           <p class="pp-facts">${p.availability === "A pedido"
             ? `Disponible para pedir. Fabricación estimada: ${esc(plazo(p).texto)}.`
             : "Consulta disponibilidad por WhatsApp."} <a href="${rel}politicas.html#envios">Condiciones de envío</a></p>
-          <p class="pp-coupon">🎁 10% en tu primera compra registrándote</p>
+          <p class="pp-coupon">🎡 Al comprar en la web gira la ruleta y gana hasta 20% de descuento</p>
           <div class="pp-cta">
             <a class="button primary" id="ppShop" href="${esc(shop)}">Ver en la tienda y agregar al carrito</a>
             <a class="button secondary" id="ppWhatsapp" href="${esc(wa)}" target="_blank" rel="noreferrer nofollow">Consultar por WhatsApp</a>

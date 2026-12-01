@@ -62,11 +62,15 @@ const cartSource = await read("src/cart.js");
 const planSource = checkout.slice(checkout.indexOf("function paymentPlan("), checkout.indexOf("function refreshPaymentAmounts("));
 const summarySource = checkout.slice(checkout.indexOf("function renderSummaryStep("), checkout.indexOf("  const paymentDisclaimerEl"));
 const refreshSource = checkout.slice(checkout.indexOf("function refreshPaymentAmounts("), checkout.indexOf("function renderPaymentStep("));
-function paymentContext(coupon) {
+const ruletaLabelSource = checkout.slice(checkout.indexOf("const ruletaLabel ="), checkout.indexOf("// ---------- Carrito: badge"));
+// pct: porcentaje ganado en la ruleta (0 = sin premio). Reemplaza al cupón del 10 % (2026-12-01).
+function paymentContext(pct) {
   const storage = new Map();
   const window = { BOOMART_PRODUCTS: products, localStorage: { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: k => storage.delete(k) } };
   vm.runInNewContext(cartSource, { window, document: { body: { classList: { contains: () => false } } } });
-  storage.set("boomart_customer_v1", JSON.stringify({ couponEligible: coupon }));
+  window.BoomartRuleta = { porcentaje: () => pct };
+  // El cupón antiguo ya no da descuento aunque el navegador lo tenga guardado.
+  storage.set("boomart_customer_v1", JSON.stringify({ couponEligible: true }));
   window.BoomartCart.add("castillo-de-hogwarts", null, 1);
   window.BoomartCart.add("templo-aries", "combo", 1);
   const ctx = { window, polos: false, card: false, payMode: "advance", customer: { name: "Cliente de Prueba", phone: "900000001", email: "cliente@example.test", destination: "lima", deliveryMethod: "indriver" },
@@ -76,21 +80,24 @@ function paymentContext(coupon) {
     esc: s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]),
     document: { querySelectorAll: () => [] },
   };
-  for (const key of ["summaryLinesEl", "summaryCouponRow", "summaryDiscountRow", "summarySubtotalEl", "summaryDiscountEl", "summaryTotalEl", "summaryAdvanceEl", "summaryBalanceEl", "summaryCustomerEl", "summaryShippingLabel", "summaryShippingValue", "deliveryTermsEl", "paymentAdvanceAmountEl"]) ctx[key] = { textContent: "", innerHTML: "", hidden: false };
+  for (const key of ["summaryLinesEl", "summaryCouponRow", "summaryDiscountRow", "summarySubtotalEl", "summaryDiscountEl", "summaryTotalEl", "summaryAdvanceEl", "summaryBalanceEl", "summaryCustomerEl", "summaryShippingLabel", "summaryShippingValue", "deliveryTermsEl", "paymentAdvanceAmountEl"]) ctx[key] = { textContent: "", innerHTML: "", hidden: false, label: { textContent: "🎁 Descuento ruleta" }, querySelector() { return this.label; } };
   ctx.isCardPayment = () => ctx.card;
   vm.createContext(ctx);
-  vm.runInContext(`${planSource}\n${summarySource}\n${refreshSource}`, ctx);
+  vm.runInContext(`${ruletaLabelSource}\n${planSource}\n${summarySource}\n${refreshSource}`, ctx);
   return ctx;
 }
 
-test("resumen, monto a pagar y saldo coinciden con cupón, sin cupón, tarjeta, reserva y pago total", () => {
-  for (const coupon of [false, true]) {
-    const ctx = paymentContext(coupon);
+test("resumen, monto a pagar y saldo coinciden con cada premio de la ruleta, sin premio, tarjeta, reserva y pago total", () => {
+  // Subtotal 210: Castillo (80) + Templo combo (130).
+  const expected = { 0: 210, 5: 199.5, 10: 189, 15: 178.5, 20: 168 };
+  for (const pct of [0, 5, 10, 15, 20]) {
+    const coupon = pct > 0;
+    const ctx = paymentContext(pct);
     for (const card of [false, true, false]) {
       for (const payMode of ["advance", "full"]) {
         Object.assign(ctx, { card, payMode });
         ctx.refreshPaymentAmounts();
-        const total = coupon && !card ? 189 : 210;
+        const total = coupon && !card ? expected[pct] : 210;
         const pay = payMode === "full" ? total : total / 2;
         assert.equal(ctx.summaryTotalEl.textContent, ctx.money(total));
         assert.equal(ctx.summaryAdvanceEl.textContent, ctx.money(pay));
@@ -98,9 +105,33 @@ test("resumen, monto a pagar y saldo coinciden con cupón, sin cupón, tarjeta, 
         assert.equal(ctx.summaryBalanceEl.textContent, ctx.money(total - pay));
         assert.equal(ctx.summaryDiscountRow.hidden, !(coupon && !card));
         assert.equal(ctx.summaryCouponRow.hidden, !(coupon && !card));
+        if (coupon && !card) assert.equal(ctx.summaryDiscountRow.label.textContent, `🎁 Descuento ruleta (-${pct}%)`);
       }
     }
   }
+});
+
+test("la ruleta reemplaza al cupón del 10 %: sin textos del cupón y con su script en las páginas con checkout", async () => {
+  for (const file of ["index.html", "Halloween/index.html", "saintseiya/index.html"]) {
+    const html = await read(file);
+    assert.doesNotMatch(html, /cupón de bienvenida|10% de bienvenida|10%<\/strong> para tu primera compra/i, file);
+    assert.match(html, /src\/registro-web\.js\?v=\d+"><\/script>\n\s*<script src="src\/ruleta\.js\?v=\d+"><\/script>/, file);
+  }
+  assert.doesNotMatch(checkout, /Cupón de bienvenida \(-10%\)/);
+  assert.doesNotMatch(registration, /10 % de bienvenida|activar mi 10 %/);
+  assert.match(checkout, /window\.BoomartRuleta && window\.BoomartRuleta\.girando\(\)/, "no envía el pedido mientras gira");
+});
+
+test("en polos la ruleta no aplica y el descuento por packs sigue igual", () => {
+  const storage = new Map();
+  const window = { BOOMART_PRODUCTS: products, BOOMART_POLOS_PROMOTION: { cantidad: 5, precio: 200 }, BoomartRuleta: { porcentaje: () => 20 },
+    localStorage: { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: k => storage.delete(k) } };
+  vm.runInNewContext(cartSource, { window, document: { body: { classList: { contains: c => c === "polos-store" } } } });
+  const t = window.BoomartCart.getTotals([{ unitPrice: 50, quantity: 5 }]);
+  assert.equal(t.couponApplied, false);
+  assert.equal(t.ruletaPct, 0);
+  assert.equal(t.packDiscount, 50);
+  assert.equal(t.total, 200);
 });
 
 test("el resumen trata el destino como texto y no describe envío cuando se elige recojo", () => {

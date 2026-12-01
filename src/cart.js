@@ -10,13 +10,11 @@
 
   const polos = document.body.classList.contains("polos-store");
   const STORAGE_KEY = polos ? "boomart_polos_cart_v1" : "boomart_cart_v1";
-  // Cupon de bienvenida (pedido de Adrian, 2026-09-29): 10% para clientes
-  // logueados que todavia no lo usaron. La elegibilidad real vive en
-  // Supabase; account.js la refleja aqui via localStorage (misma llave
-  // "boomart_customer_v1" que ya usa checkout.js) para que este archivo no
-  // dependa de Supabase ni de account.js directamente.
-  const CUSTOMER_STORAGE_KEY = "boomart_customer_v1";
-  const WELCOME_COUPON_RATE = 0.1;
+  // Ruleta de descuento (pedido de Adrian, 2026-12-01; reemplaza al cupon de
+  // bienvenida del 10%): el porcentaje ganado lo decide y guarda el servidor;
+  // src/ruleta.js lo expone en window.BoomartRuleta.porcentaje(). Si ese
+  // archivo no esta cargado (polos u otra pagina), no hay descuento.
+  const RULETA_PCTS = [5, 10, 15, 20];
   const listeners = new Set();
 
   function safeStorage() {
@@ -170,15 +168,13 @@
     return `${productId}::${variantKey || "-"}`;
   }
 
-  function readCouponEligible() {
-    if (!storage) return false;
+  function readRuletaPct() {
     try {
-      const raw = storage.getItem(CUSTOMER_STORAGE_KEY);
-      if (!raw) return false;
-      const parsed = JSON.parse(raw);
-      return Boolean(parsed && parsed.couponEligible);
+      const ruleta = window.BoomartRuleta;
+      const pct = ruleta && typeof ruleta.porcentaje === "function" ? Number(ruleta.porcentaje()) : 0;
+      return RULETA_PCTS.includes(pct) ? pct : 0;
     } catch (err) {
-      return false;
+      return 0;
     }
   }
 
@@ -226,11 +222,12 @@
     const subtotalCents = resolvedLines.reduce((sum, line) => sum + toCents(line.unitPrice) * line.quantity, 0);
     const itemCount = resolvedLines.reduce((sum, line) => sum + line.quantity, 0);
     const promo = window.BOOMART_POLOS_PROMOTION;
-    const couponApplied = !polos && itemCount > 0 && readCouponEligible();
+    const ruletaPct = polos ? 0 : readRuletaPct();
+    const couponApplied = !polos && itemCount > 0 && ruletaPct > 0;
     const packDiscountCents = polos && promo
       ? Math.floor(itemCount / promo.cantidad) * Math.max(0, toCents(50 * promo.cantidad - promo.precio))
       : 0;
-    const discountCents = couponApplied ? Math.round(subtotalCents * WELCOME_COUPON_RATE) : packDiscountCents;
+    const discountCents = couponApplied ? Math.round(subtotalCents * ruletaPct / 100) : packDiscountCents;
     const totalCents = subtotalCents - discountCents;
     const rate = Number((window.BOOMART_CHECKOUT && window.BOOMART_CHECKOUT.advanceRate) || 0.5);
     const advanceCents = Math.round(totalCents * rate);
@@ -240,6 +237,7 @@
       packDiscount: fromCents(packDiscountCents),
       subtotal: fromCents(subtotalCents),
       couponApplied,
+      ruletaPct: couponApplied ? ruletaPct : 0,
       discount: fromCents(discountCents),
       total: fromCents(totalCents),
       advance: fromCents(advanceCents),

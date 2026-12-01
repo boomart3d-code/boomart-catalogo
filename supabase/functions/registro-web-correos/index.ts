@@ -1,8 +1,9 @@
 // Correos del registro web (pedido de Adrián, 2026-10-15).
 //
 //  * "bienvenida" -> al CLIENTE apenas se registra en boomart.pe: agradece, le
-//    confirma que su registro quedó hecho, le recuerda su cupón del 10 % (solo
-//    Yape, Plin o transferencia, finalizando la compra en la web) e incluye el
+//    confirma que su registro quedó hecho, le cuenta de la ruleta de descuento
+//    (desde 2026-12-01 reemplaza al cupón del 10 %; solo Yape, Plin o
+//    transferencia, finalizando la compra en la web) e incluye el
 //    botón "Confirmar mi registro" (no bloquea nada; marca el correo confirmado).
 //  * "aviso_registro" / "aviso_actualizacion" -> a BoomArt, con los datos y el
 //    CÓDIGO para importarlo en BoomArt Studio (Clientes web > Importar por código).
@@ -82,11 +83,9 @@ function shell(title: string, body: string) {
 function welcomeHtml(c: any, confirmToken: string) {
   const name = esc(firstName(c.full_name));
   const confirmUrl = `${SITE}/?confirmar=${encodeURIComponent(confirmToken)}`;
-  const coupon = c.cupon_usado_en
-    ? ""
-    : `<div style="margin:0 0 20px;padding:16px 18px;background:#f4f0e8;border-left:4px solid #e1132f;">
-         <p style="margin:0 0 6px;color:#0b0b0b;font-size:17px;font-weight:700;">Tienes 10 % de descuento en tu primera compra</p>
-         <p style="margin:0;color:#514c46;font-size:14px;line-height:1.55;">Se aplica solo al pagar con <strong>Yape, Plin o transferencia bancaria</strong> y finalizando tu compra en <strong>boomart.pe</strong>. Se descuenta automáticamente en tu carrito.</p>
+  const coupon = `<div style="margin:0 0 20px;padding:16px 18px;background:#f4f0e8;border-left:4px solid #e1132f;">
+         <p style="margin:0 0 6px;color:#0b0b0b;font-size:17px;font-weight:700;">Gira la ruleta y gana hasta 20 % de descuento</p>
+         <p style="margin:0;color:#514c46;font-size:14px;line-height:1.55;">En cada compra que finalices en <strong>boomart.pe</strong> tienes un giro. El descuento se aplica solo al pagar con <strong>Yape, Plin o transferencia bancaria</strong> y se descuenta automáticamente en tu pedido.</p>
        </div>`;
   return shell(
     `¡Gracias por registrarte${name ? `, ${name}` : ""}!`,
@@ -109,7 +108,6 @@ function adminHtml(c: any, code: string, isUpdate: boolean) {
     ["Documento", `${DOC_LABELS[c.document_type] || c.document_type} ${c.document_number}`],
     ["Entrega", DELIVERY_LABELS[c.delivery_method] || "No indicó"],
     ["Dirección / agencia", deliveryText(c)],
-    ["Cupón 10 %", c.cupon_usado_en ? "Ya usado" : "Disponible"],
     ["Registrado desde", c.origen || "boomart.pe"],
     ["Fecha", new Date(c.actualizado_en || c.creado_en).toLocaleString("es-PE", { timeZone: "America/Lima" })],
   ];
@@ -138,7 +136,7 @@ function orderHtml(c: any, p: any) {
       <td style="padding:6px 10px;font-size:14px;color:#0b0b0b;text-align:right;white-space:nowrap;">${esc(money(it.subtotal))}</td>
     </tr>`).join("");
   const totals: [string, string][] = [["Subtotal", money(p.subtotal)]];
-  if (p.cupon) totals.push(["Cupón 10 %", `- ${money(p.descuento)}`]);
+  if (p.cupon) totals.push([p.ruleta_porcentaje ? `Descuento ruleta ${p.ruleta_porcentaje} %` : "Descuento", `- ${money(p.descuento)}`]);
   totals.push(["Total", money(p.total)]);
   const pago = p.pago_con_tarjeta
     ? `Tarjeta (${esc(p.metodo_pago_label || "pasarela")}) — por confirmar`
@@ -195,7 +193,7 @@ async function processRow(row: any) {
   if (error || !c) return "sin_cliente";
   try {
     if (row.tipo === "bienvenida") {
-      await sendEmail(c.email, "Tu registro en BoomArt está listo · 10 % en tu primera compra", welcomeHtml(c, row.ref));
+      await sendEmail(c.email, "Tu registro en BoomArt está listo · gira la ruleta y gana hasta 20 %", welcomeHtml(c, row.ref));
     } else if (row.tipo === "aviso_pedido") {
       const { data: p } = await sb.from("pedidos_web").select("*").eq("codigo", row.ref).maybeSingle();
       if (!p) throw new Error(`pedido ${row.ref} no encontrado`);

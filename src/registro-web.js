@@ -11,8 +11,8 @@
  *    siendo opcional).
  *  - Registro obligatorio para comprar: el paso 1 del checkout es este formulario.
  *  - Se usa también en "Reclama 10 %" y en "Mi cuenta".
- *  - Cupón 10 %: lo controla el servidor por documento (ligado al WhatsApp);
- *    aquí solo se refleja si está disponible.
+ *  - Descuento: desde 2026-12-01 es la ruleta (src/ruleta.js), que reemplaza al
+ *    cupón del 10 %. El servidor decide el premio; aquí no se calcula nada.
  *  - El código de importación para Studio y los correos (bienvenida al cliente,
  *    aviso a BoomArt) los genera el servidor; el cliente nunca ve el código.
  *
@@ -569,9 +569,12 @@
   const accountToggle = document.querySelector("#accountToggle");
   const closeAccount = document.querySelector("#closeAccount");
 
+  // Desde 2026-12-01 la ruleta de descuento reemplaza al cupón del 10 % (src/ruleta.js).
+  // La tienda de polos no tiene ruleta: ahí no se menciona.
+  const hasRuleta = !document.body.classList.contains("polos-store");
   function couponNote(p) {
-    return p && p.cupon_disponible
-      ? `<p class="reg-coupon">🎁 Tu <strong>10 % de bienvenida</strong> está activo: se descuenta en tu carrito al pagar con Yape, Plin o transferencia, finalizando tu compra aquí en boomart.pe.</p>`
+    return p && hasRuleta
+      ? `<p class="reg-coupon">🎡 En cada compra que finalices aquí en boomart.pe podrás <strong>girar la ruleta y ganar hasta 20 % de descuento</strong> pagando con Yape, Plin o transferencia.</p>`
       : "";
   }
 
@@ -595,18 +598,20 @@
   function openAccount(context) {
     if (!accountDialog || !accountBody) return;
     const ctx = context || (profile ? "cuenta" : "cupon");
-    const isCoupon = ctx === "cupon" && !profile;
+    const isCoupon = ctx === "cupon" && !profile && hasRuleta;
     accountBody.innerHTML = `
-      <p class="eyebrow">${profile ? "Mi cuenta" : isCoupon ? "Beneficio de bienvenida" : "Regístrate en 1 minuto"}</p>
-      <h2>${profile ? `Hola, ${esc(firstName(profile.full_name))}` : isCoupon ? "Regístrate y activa tu 10 %" : "Crea tu registro BoomArt"}</h2>
+      <p class="eyebrow">${profile ? "Mi cuenta" : isCoupon ? "Ruleta de descuento" : "Regístrate en 1 minuto"}</p>
+      <h2>${profile ? `Hola, ${esc(firstName(profile.full_name))}` : isCoupon ? "Regístrate y gana hasta 20 %" : "Crea tu registro BoomArt"}</h2>
       <p class="field-hint">${profile
         ? "Estos son tus datos para tus pedidos. Puedes corregirlos cuando quieras."
-        : "Regístrate una sola vez para comprar en boomart.pe y recibir tu 10 % de descuento en tu primera compra."}</p>
+        : hasRuleta
+          ? "Regístrate una sola vez para comprar en boomart.pe. En cada compra podrás girar la ruleta y ganar hasta 20 % de descuento."
+          : "Regístrate una sola vez para comprar en boomart.pe."}</p>
       ${profile ? couponNote(profile) : ""}
       <div class="reg-mount"></div>`;
     render(accountBody.querySelector(".reg-mount"), {
       context: ctx,
-      submitLabel: profile ? "Guardar mis datos" : isCoupon ? "Registrarme y activar mi 10 %" : "Registrarme",
+      submitLabel: profile ? "Guardar mis datos" : "Registrarme",
       onSaved: renderDone
     });
     if (!accountDialog.open) accountDialog.showModal();
@@ -723,6 +728,9 @@
     deliveryFromProfile,
     profile: () => profile,
     isLoaded: () => profileLoaded,
+    // Para la ruleta de descuento (src/ruleta.js): mismo token y misma conexión.
+    token,
+    rpc: (name, args) => (sb ? sb.rpc(name, args) : Promise.reject(new Error("sin servidor"))),
     onChange: (fn) => listeners.add(fn)
   };
 

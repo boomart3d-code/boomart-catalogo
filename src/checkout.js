@@ -127,6 +127,15 @@
   let selectedPaymentMethod = null;
   let payMode = "advance"; // "advance" (reserva 50%) | "full" (pago total 100%)
 
+  // Ruleta de descuento (2026-12-01, reemplaza al cupon del 10%): texto de la
+  // fila de descuento con el porcentaje ganado. En polos la fila no se toca.
+  const ruletaLabel = (totals) => `Descuento ruleta (-${totals.ruletaPct}%)`;
+  function setRuletaLabel(row, totals) {
+    if (polos || !row || !totals.ruletaPct) return;
+    const label = row.querySelector("span");
+    if (label) label.textContent = `🎁 ${ruletaLabel(totals)}`;
+  }
+
   // ---------- Carrito: badge + panel lateral ----------
 
   const cartLineMarkup = (line) => `
@@ -171,6 +180,7 @@
     cartCouponRow.hidden = !couponApplied;
     cartDiscountRow.hidden = !couponApplied;
     if (couponApplied) {
+      setRuletaLabel(cartDiscountRow, cartState.totals);
       cartSubtotalDisplay.textContent = money(cartState.totals.subtotal);
       cartDiscountDisplay.textContent = `-${money(cartState.totals.discount)}`;
     }
@@ -561,7 +571,7 @@
     const cartContext = document.querySelector("#checkoutCartContext");
     if (cartContext) {
       const totals = window.BoomartCart.getState().totals;
-      cartContext.textContent = `${totals.itemCount} producto${totals.itemCount === 1 ? "" : "s"} · Total de productos: ${money(totals.total)}${polos ? "" : " · En el siguiente paso verás el pago y tu cupón, si corresponde."}`;
+      cartContext.textContent = `${totals.itemCount} producto${totals.itemCount === 1 ? "" : "s"} · Total de productos: ${money(totals.total)}${polos ? "" : " · En el siguiente paso verás el pago y podrás girar la ruleta de descuento."}`;
     }
     reg.render(checkoutRegistroEl, {
       context: "checkout",
@@ -637,6 +647,7 @@
     summaryCouponRow.hidden = !showDiscount;
     summaryDiscountRow.hidden = !showDiscount;
     if (showDiscount) {
+      setRuletaLabel(summaryDiscountRow, state.totals);
       summarySubtotalEl.textContent = money(state.totals.subtotal);
       summaryDiscountEl.textContent = `-${money(state.totals.discount)}`;
     }
@@ -680,7 +691,7 @@
   const selectedMethodConfig = () => (CHECKOUT.paymentMethods || {})[selectedPaymentMethod] || {};
   const isCardPayment = () => selectedMethodConfig().type === "link";
 
-  // Monto segun el metodo y la modalidad elegidos. El cupon de bienvenida solo
+  // Monto segun el metodo y la modalidad elegidos. El descuento de la ruleta solo
   // rige para Yape/Plin/transferencia: con tarjeta (enlace de pago, que tiene
   // comision) se cobra el subtotal sin descuento.
   function paymentPlan(state) {
@@ -778,7 +789,7 @@
       if (method.type === "link" && method.available) {
         const gateway = method.gateway || "nuestra pasarela de pago";
         const couponNote = plan.couponSkipped
-          ? `<p class="payment-coupon-note">🎁 El cupón de bienvenida (-10%) se aplica únicamente a pagos por Yape, Plin o transferencia bancaria. Con tarjeta se paga el precio sin descuento. Tu cupón sigue disponible para otra compra.</p>`
+          ? `<p class="payment-coupon-note">🎁 Tu descuento de la ruleta (-${window.BoomartCart.getState().totals.ruletaPct}%) se aplica únicamente a pagos por Yape, Plin o transferencia bancaria. Con tarjeta se paga el precio sin descuento.</p>`
           : "";
         paymentDetailEl.innerHTML = `
           <div class="payment-qr payment-card-link">
@@ -949,7 +960,7 @@ Código de pedido: ${code}`;
     const couponLines = state.totals.discount > 0
       ? [
           `Subtotal: ${money(state.totals.subtotal)}`,
-          `${polos ? "Descuento por packs" : "Cupón de bienvenida (-10%)"}: -${money(state.totals.discount)}`
+          `${polos ? "Descuento por packs" : ruletaLabel(state.totals)}: -${money(state.totals.discount)}`
         ]
       : [];
 
@@ -976,8 +987,17 @@ Código de pedido: ${code}`;
     ].join("\n");
   }
 
+  // La ruleta gano o cambio de estado: recalcula resumen, monto y aviso de tarjeta.
+  document.addEventListener("boomart:ruleta-cambio", () => {
+    if (polos || checkoutDialog.querySelector('[data-step="payment"]').hidden) return;
+    if (selectedPaymentMethod) renderPaymentDetail();
+    else refreshPaymentAmounts();
+  });
+
   confirmWhatsappBtn.addEventListener("click", () => {
     if (!selectedPaymentMethod) return;
+    // Mientras la rueda gira, el resultado aun no se refleja en el total.
+    if (window.BoomartRuleta && window.BoomartRuleta.girando()) return;
     const state = window.BoomartCart.getState();
     if (!state.lines.length) return;
 

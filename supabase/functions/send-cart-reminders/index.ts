@@ -5,8 +5,8 @@
 // registro: a las 2 horas, a las 24 horas y a las 48 horas. Cada uno se envía
 // una sola vez (clientes_web_correos) y solo dentro de su franja — si un tramo
 // se pasó (p. ej. la función estuvo caída), no se manda tarde ni de golpe.
-// Sin descuento extra: solo recuerda su cupón de bienvenida del 10 % si aún lo
-// tiene disponible. Reemplaza al recordatorio único de 24 h de las cuentas con
+// Sin descuento extra: solo recuerda la ruleta de descuento del checkout (desde
+// 2026-12-01 reemplaza al cupón de bienvenida del 10 %). Reemplaza al recordatorio único de 24 h de las cuentas con
 // inicio de sesión (que ya no existen en la web).
 //
 // También reintenta los correos de bienvenida/aviso que hayan quedado
@@ -44,7 +44,7 @@ const COPY: Record<string, { subject: string; title: string; intro: string; butt
     button: "Continuar mi compra",
   },
   remarketing_24h: {
-    subject: "Tu 10 % de bienvenida sigue disponible en BoomArt",
+    subject: "Gira la ruleta y gana hasta 20 % en BoomArt",
     title: "¿Lo pensaste mejor?",
     intro: "Cada pieza se fabrica a pedido en Lima y Callao, con envíos a todo el Perú. Tu registro ya está listo: solo te falta finalizar tu compra.",
     button: "Ver mi carrito",
@@ -95,9 +95,7 @@ function buildHtml(tipo: string, c: any, product: any) {
   const productLine = product
     ? `<p style="margin:0 0 16px;color:#514c46;font-size:15px;line-height:1.55;">La pieza que estabas viendo, <strong>${esc(product.name)}</strong>, sigue disponible.</p>`
     : "";
-  const coupon = c.cupon_usado_en
-    ? ""
-    : `<p style="margin:0 0 18px;padding:12px 14px;background:#f4f0e8;border-left:4px solid #e1132f;color:#2e2b28;font-size:14px;line-height:1.5;">Recuerda: tienes <strong>10 % de descuento</strong> en tu primera compra pagando con Yape, Plin o transferencia, finalizando en boomart.pe.</p>`;
+  const coupon = `<p style="margin:0 0 18px;padding:12px 14px;background:#f4f0e8;border-left:4px solid #e1132f;color:#2e2b28;font-size:14px;line-height:1.5;">Recuerda: al finalizar tu compra en boomart.pe giras la ruleta y puedes ganar <strong>hasta 20 % de descuento</strong> pagando con Yape, Plin o transferencia.</p>`;
   return `
   <div style="background:#f4f0e8;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;">
     <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #d8d2c9;">
