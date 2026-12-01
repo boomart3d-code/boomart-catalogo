@@ -12,6 +12,7 @@
     { "tema": "anime", "ruta": ["Anime", "Saint Seiya", "Esculturas y bustos"], "categorias": ["Saint Seiya"], "etiquetas": ["Esculturas"] },
     { "tema": "anime", "ruta": ["Anime", "Saint Seiya"], "categorias": ["Saint Seiya"] },
     { "tema": "anime", "ruta": ["Anime", "Dragon Ball"], "categorias": ["Dragon Ball"] },
+    { "tema": "anime", "ruta": ["Anime", "One Piece"], "categorias": ["One Piece"] },
 
     { "tema": "gaming", "ruta": ["Gaming", "Zelda"], "categorias": ["Zelda"] },
     { "tema": "gaming", "ruta": ["Gaming", "Soportes de mando"], "categorias": ["Soportes de Mandos"] },
@@ -30,6 +31,8 @@
     { "tema": "cine-y-series", "ruta": ["Cine y series", "Harry Potter"], "categorias": ["Harry Potter"] },
     { "tema": "cine-y-series", "ruta": ["Cine y series", "Marvel y DC", "Palomeras"], "categorias": ["Marvel & DC"], "etiquetas": ["Palomeras"] },
     { "tema": "cine-y-series", "ruta": ["Cine y series", "Marvel y DC"], "categorias": ["Marvel & DC"] },
+    { "tema": "cine-y-series", "ruta": ["Cine y series", "Superheroes"], "categorias": ["Superhéroes"] },
+    { "tema": "cine-y-series", "ruta": ["Cine y series", "Tortugas Ninja"], "categorias": ["Tortugas Ninja"] },
 
     { "tema": "coleccionables", "ruta": ["Coleccionables", "Figuras de arte"], "categorias": ["Figuras Coleccionables"] },
     { "tema": "deportes", "ruta": ["Deportes", "Mundial de Futbol"], "categorias": ["Mundial de Fútbol"] }
@@ -39,8 +42,8 @@
   "grupos": [
     {
       "id": "anime",
-      "nombre": "Anime, Saint Seiya y Dragon Ball",
-      "descripcion": "Figuras y combos de Dragon Ball, templos del Zodiaco, altares exhibidores, Pandora Box, cascos y tiaras de Saint Seiya.",
+      "nombre": "Anime: Saint Seiya, Dragon Ball y One Piece",
+      "descripcion": "Figuras y combos de Dragon Ball y One Piece, templos del Zodiaco, altares exhibidores, Pandora Box, cascos y tiaras de Saint Seiya.",
       "sugerenciaContexto": "Personas que buscan figuras, decoracion o regalos de Saint Seiya (Caballeros del Zodiaco) y anime clasico en Peru.",
       "reglas": [{ "temas": ["anime"] }]
     },
@@ -88,7 +91,7 @@
     {
       "id": "cine-y-series",
       "nombre": "Cine y series",
-      "descripcion": "Harry Potter, Marvel, DC, Star Wars y otras piezas de cine y series.",
+      "descripcion": "Harry Potter, Marvel, DC, superheroes, Tortugas Ninja, Star Wars y otras piezas de cine y series.",
       "sugerenciaContexto": "Fans de Harry Potter, Marvel, DC o Star Wars que buscan piezas de coleccion o decoracion.",
       "reglas": [{ "temas": ["cine-y-series"] }, { "etiquetas": ["Cine", "Series", "Star Wars", "Marvel", "DC", "Harry Potter"] }]
     },
