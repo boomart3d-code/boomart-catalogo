@@ -1,6 +1,10 @@
 name: Avisar URLs publicadas a Bing e IndexNow
 on:
-  page_build:
+  # Desde 2026-12-01 el sitio se publica con el flujo «Publicar sitio en GitHub Pages» (ya no con
+  # la publicación clásica, que disparaba page_build). Se avisa cuando ese flujo termina bien.
+  workflow_run:
+    workflows: ["Publicar sitio en GitHub Pages"]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,12 +13,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   notify:
-    if: github.event_name == 'workflow_dispatch' || github.event.build.status == 'built'
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.build.commit || github.sha }}
+          ref: main
           fetch-depth: 2
       - uses: actions/setup-node@v4
         with:

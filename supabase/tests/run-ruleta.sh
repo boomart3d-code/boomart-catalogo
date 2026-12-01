@@ -36,7 +36,9 @@ for f in "$ROOT/migrations/202612010001_ruleta_descuento.sql" "$ROOT/rollback/20
          "$ROOT/migrations/202612010002_ruleta_cupones.sql" "$ROOT/rollback/202612010002_ruleta_cupones_rollback.sql" \
          "$ROOT/migrations/202612010003_ruleta_premios.sql" "$ROOT/rollback/202612010003_ruleta_premios_rollback.sql" \
          "$HERE/pedidos_web.test.sql" "$HERE/registro_web.test.sql" "$HERE/ruleta.test.sql" "$HERE/ruleta_cupones.test.sql" \
-         "$HERE/ruleta_premios.test.sql"; do
+         "$HERE/ruleta_premios.test.sql" \
+         "$ROOT/migrations/202612010004_ruleta_pesos_privados.sql" "$ROOT/rollback/202612010004_ruleta_pesos_privados_rollback.sql" \
+         "$HERE/ruleta_pesos.test.sql"; do
   docker cp "$(cygpath -w "$f")" "$NAME:/tmp/$(basename "$f")"
 done
 
@@ -76,6 +78,14 @@ printf 'begin;\n\\i /tmp/ruleta_cupones.test.sql\nrollback;\n' | psql
 echo "== premios 5-25 % sin perdedores (202612010003, se aplica dos veces)"
 psql -f /tmp/202612010003_ruleta_premios.sql
 psql -f /tmp/202612010003_ruleta_premios.sql
+printf 'begin;\n\\i /tmp/ruleta_premios.test.sql\nrollback;\n' | psql
+echo "== pesos privados (202612010004, se aplica dos veces: debe ser idempotente)"
+psql -f /tmp/202612010004_ruleta_pesos_privados.sql
+psql -f /tmp/202612010004_ruleta_pesos_privados.sql
+printf 'begin;\n\\i /tmp/ruleta_pesos.test.sql\nrollback;\n' | psql
+echo "== vuelta atrás de pesos: se reaplica 202612010003, se borra la tabla y sus pruebas pasan"
+psql -f /tmp/202612010003_ruleta_premios.sql
+psql -f /tmp/202612010004_ruleta_pesos_privados_rollback.sql
 printf 'begin;\n\\i /tmp/ruleta_premios.test.sql\nrollback;\n' | psql
 echo "== vuelta atrás de premios: vuelven el sorteo anterior y las pruebas de cupones"
 psql -f /tmp/202612010003_ruleta_premios_rollback.sql

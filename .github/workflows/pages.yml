@@ -1,0 +1,61 @@
+name: Publicar sitio en GitHub Pages
+
+# Publica boomart.pe SIN los archivos internos del repositorio (pedido de Adrián, 2026-12-01).
+# Antes, GitHub Pages publicaba todo el repositorio: documentos internos, SQL y scripts quedaban a
+# la vista (por ejemplo las probabilidades de la ruleta). Ahora solo se sube lo que la tienda usa.
+#
+# Se publica en cada push a main y también cuando terminan los flujos que suben commits automáticos
+# con [skip ci] (regeneración del catálogo y fotos optimizadas), que no disparan el push.
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Generar catalogo para IA y buscadores", "Optimizar fotos de productos"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publicar-pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Armar el sitio sin archivos internos
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude='.git' --exclude='.github' --exclude='.claude' --exclude='node_modules' --exclude='_site' \
+            --exclude='docs/' --exclude='supabase/' --exclude='scripts/' --exclude='oauth-worker/' \
+            --exclude='source-art/' --exclude='revision/' \
+            --exclude='*.md' --exclude='.gitattributes' --exclude='.gitignore' \
+            ./ _site/
+          # Comprobaciones: lo esencial está y lo interno no.
+          for f in index.html CNAME robots.txt sitemap.xml favicon.ico catalogo.html src/app.js data/products.json; do
+            test -e "_site/$f" || { echo "Falta $f"; exit 1; }
+          done
+          for d in docs supabase scripts oauth-worker source-art revision AGENTS.md; do
+            test ! -e "_site/$d" || { echo "No debe publicarse $d"; exit 1; }
+          done
+          echo "Archivos publicados: $(find _site -type f | wc -l)"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: despliegue
+        uses: actions/deploy-pages@v4

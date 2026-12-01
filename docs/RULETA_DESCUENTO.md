@@ -6,10 +6,11 @@ checkout, el registro, los pagos, la tienda de polos y BoomArt Studio siguen igu
 ## Reglas
 - La ruleta está en el paso final del checkout ("Resumen y pago"). Para llegar ahí el cliente ya
   dio nombre y teléfono (registro del paso 1, que no cambió).
-- Premios y probabilidades por giro, decididos en el servidor (migración 202612010003, reparto
-  «recomendado» elegido por Adrián): 5 % → 48,97 %, 10 % → 26,79 %, «Gira otra vez» → 15 % (vuelve
-  a girar), 15 % → 4,62 %, 20 % → 2,77 %, 25 % → 1,85 %. Nadie se va sin cupón. De cada 100 cupones:
-  ~58 de 5 %, ~31 de 10 %, ~5 de 15 %, ~3 de 20 %, ~2 de 25 %. Descuento promedio ≈ 8,04 %.
+- Premios por giro: 5, 10, 15, 20 o 25 % de descuento, o «Gira otra vez» (vuelve a girar). Nadie se va
+  sin cupón. Las probabilidades las decide el servidor y son **privadas**: desde la migración
+  202612010004 viven en la tabla `public.ruleta_pesos` de Supabase, sin acceso público (RLS sin
+  políticas). No se escriben en este repositorio, que es público. Los valores vigentes y el archivo
+  para cambiarlos están en la carpeta privada del equipo (`D:/BOOMART-EQUIPO/privado/`).
   En la rueda hay un segmento por resultado (el 25 % en dorado con estrella), todos del mismo tamaño.
 - Se gira con el botón o tocando el centro de la rueda (logo BA, con pulso dorado cuando se puede).
 - **Cupón (migración 202612010002):** cada premio crea un cupón único `NAV-` + 6 dígitos.
@@ -48,6 +49,8 @@ checkout, el registro, los pagos, la tienda de polos y BoomArt Studio siguen igu
   `supabase/migrations/202612010002_ruleta_cupones.sql` (cupones, trigger de validación, correo).
   `registro_web_pedido_enviar` solo cambia el bloque del descuento. Vueltas atrás en
   `supabase/rollback/` (202612010002 vuelve a la ruleta de 24 h; 202612010001 vuelve al cupón 10 %).
+  Premios 5-25 %: `202612010003_ruleta_premios.sql`. Pesos privados: `202612010004_ruleta_pesos_privados.sql`
+  (el sorteo lee la tabla `ruleta_pesos`; el reparto escrito en 202612010003 es antiguo y ya no rige).
 - Web: `src/ruleta.js` + `src/ruleta.css` (se insertan solos en el paso final). `src/cart.js` toma
   el porcentaje de `window.BoomartRuleta`; `src/checkout.js` muestra «Cupón NAV-… (-X%)» en el
   resumen y en el mensaje de WhatsApp. Páginas con la ruleta: portada, `/Halloween/`, `/saintseiya/`.

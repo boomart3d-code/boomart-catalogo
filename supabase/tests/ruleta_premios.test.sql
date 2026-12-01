@@ -8,23 +8,19 @@ declare n int; v text; cnt jsonb := '{}'::jsonb; total int := 200000;
      'modalidad', 'total', 'tarjeta', false, 'destino', 'Recojo', 'total', 225, 'monto_a_pagar', 225,
      'items', jsonb_build_array(jsonb_build_object('id', 'x', 'nombre', 'Pieza', 'cantidad', 3, 'precio', 100)));
 begin
-  -- 200 000 tiradas: 48,97 / 26,79 / 15 / 4,62 / 2,77 / 1,85 (±0,4 puntos) y nunca «sin premio».
+  -- 200 000 tiradas: salen todos los premios, nunca «sin premio» y el descuento promedio queda en un
+  -- rango razonable. (Las probabilidades exactas no se escriben aquí; desde 202612010004 viven en una
+  -- tabla privada.)
   for n in 1..total loop
     v := public._ruleta_sortear(false);
     cnt := jsonb_set(cnt, array[v], to_jsonb(coalesce((cnt ->> v)::int, 0) + 1));
   end loop;
   assert cnt ->> 'sin_premio' is null, 'no existe sin premio: ' || cnt::text;
-  assert abs((cnt ->> 'pct5')::int  - total * 0.4897) < total * 0.004, cnt::text;
-  assert abs((cnt ->> 'pct10')::int - total * 0.2679) < total * 0.004, cnt::text;
-  assert abs((cnt ->> 'otra_vez')::int - total * 0.15) < total * 0.004, cnt::text;
-  assert abs((cnt ->> 'pct15')::int - total * 0.0462) < total * 0.004, cnt::text;
-  assert abs((cnt ->> 'pct20')::int - total * 0.0277) < total * 0.004, cnt::text;
-  assert abs((cnt ->> 'pct25')::int - total * 0.0185) < total * 0.004, cnt::text;
-  -- Descuento promedio por cupón (sin contar «Gira otra vez»): ≈ 8,04 %.
-  assert abs((5.0 * (cnt ->> 'pct5')::int + 10 * (cnt ->> 'pct10')::int + 15 * (cnt ->> 'pct15')::int
-              + 20 * (cnt ->> 'pct20')::int + 25 * (cnt ->> 'pct25')::int)
-             / (total - (cnt ->> 'otra_vez')::int) - 8.04) < 0.1, 'promedio ≈ 8,04 %';
-  raise notice 'probabilidades: %', cnt;
+  assert (cnt ->> 'pct5') is not null and (cnt ->> 'pct10') is not null and (cnt ->> 'otra_vez') is not null
+     and (cnt ->> 'pct15') is not null and (cnt ->> 'pct20') is not null and (cnt ->> 'pct25') is not null, cnt::text;
+  assert (5.0 * (cnt ->> 'pct5')::int + 10 * (cnt ->> 'pct10')::int + 15 * (cnt ->> 'pct15')::int
+          + 20 * (cnt ->> 'pct20')::int + 25 * (cnt ->> 'pct25')::int)
+         / (total - (cnt ->> 'otra_vez')::int) between 6 and 10, 'promedio fuera de rango';
   for n in 1..3000 loop
     assert public._ruleta_sortear(true) not in ('otra_vez', 'sin_premio'), 'tope sin regiro';
   end loop;
