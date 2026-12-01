@@ -193,32 +193,33 @@ body::before { background: none; }
 .v2-art-caption { color: #4A443D; }
 /* Carrusel de la portada: rayitas visibles en claro y botón de pausa redondo con ícono */
 .v2-hero-controls [data-v2-slide]::after { background: rgba(31, 26, 22, 0.18); }
-.v2-hero-controls [aria-pressed="true"]::after { background: var(--tc-rojo); }
+.v2-hero-controls [data-v2-slide][aria-pressed="true"]::after { background: var(--tc-rojo); }
 /* Control reproducir / pausar: píldora crema con borde dorado; el modo activo va en rojo BoomArt */
 .v2-hero-modo {
-  display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; padding: 3px;
+  display: inline-flex; align-items: center; gap: 2px; margin-left: 8px; padding: 2px;
   border: 1.5px solid rgba(154, 107, 31, 0.5); border-radius: 999px;
   background: linear-gradient(180deg, #FFFBF2, #F6EAD3);
   box-shadow: 0 4px 12px rgba(74, 58, 35, 0.14), inset 0 1px 0 #fff;
 }
 .v2-hero-modo button, .v2-hero-modo #v2HeroPause {
   --ic: var(--tc-carbon);
-  position: relative; width: 38px; height: 38px; min-width: 38px; min-height: 38px; margin: 0; padding: 0;
+  position: relative; width: 28px; height: 28px; min-width: 28px; min-height: 28px; margin: 0; padding: 0;
   border: 0; border-radius: 50%; background: transparent; color: transparent; font-size: 0; cursor: pointer;
   transition: background 0.15s ease, box-shadow 0.15s ease;
 }
-.v2-hero-modo button::after { content: ""; position: absolute; left: 50%; top: 50%; }
+.v2-hero-controls .v2-hero-modo button::before, .v2-hero-controls .v2-hero-modo button::after { content: ""; position: absolute; top: 50%; background: var(--ic); }
 /* ícono de reproducir: triángulo */
+#v2HeroPlay::before { display: none; }
 #v2HeroPlay::after {
-  width: 0; height: 0; transform: translate(-38%, -50%);
-  border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent var(--ic);
+  left: 50%; width: 9px; height: 10px; transform: translate(-40%, -50%);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-/* ícono de pausa: dos barras redondeadas */
-.v2-hero-modo #v2HeroPause::after {
-  width: 11px; height: 13px; transform: translate(-50%, -50%);
-  background: linear-gradient(90deg, var(--ic) 0 4px, transparent 4px 7px, var(--ic) 7px 11px);
-  border-radius: 1.5px;
+/* ícono de pausa: dos barras macizas iguales */
+.v2-hero-modo #v2HeroPause::before, .v2-hero-modo #v2HeroPause::after {
+  width: 3px; height: 10px; border-radius: 1px; transform: translateY(-50%);
 }
+.v2-hero-modo #v2HeroPause::before { left: calc(50% - 4.5px); }
+.v2-hero-modo #v2HeroPause::after { left: calc(50% + 1.5px); }
 .v2-hero-modo button:hover, .v2-hero-modo #v2HeroPause:hover { background: rgba(225, 19, 47, 0.1); }
 .v2-hero-modo button[aria-pressed="true"], .v2-hero-modo #v2HeroPause[aria-pressed="true"] {
   --ic: #fff;
