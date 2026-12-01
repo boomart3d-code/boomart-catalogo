@@ -89,6 +89,52 @@
       `<img class="nv-escena-bum" src="${asset("bum/bum-saluda.svg")}" alt="" width="682" height="860">` +
       `<p class="nv-globo">¡Feliz Navidad!<br>Ya estoy imprimiendo regalos.</p>`;
     portada.appendChild(escena);
+    animarBum(escena);
+  }
+
+  // ---------- Bum vivo: parpadea, saluda, señala e imprime una estrella en bucle ----------
+  // Los cuadros salen del componente original de la serie (assets/bum/bum-anim.json): cada tramo
+  // trae un SVG base y, por cuadro, solo los atributos que cambian. Mientras carga se ve el SVG fijo.
+  function animarBum(escena) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fijo = escena.querySelector(".nv-escena-bum");
+    fetch(asset("bum/bum-anim.json?v=1")).then((r) => (r.ok ? r.json() : null)).then((datos) => {
+      if (!datos || !datos.tramos || !datos.tramos.length) return;
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", "-370 -900 740 950");
+      svg.setAttribute("class", "nv-escena-bum nv-bum-vivo");
+      svg.setAttribute("aria-hidden", "true");
+      let tramo = -1, cuadro = 0, mapa = [];
+      const ponerTramo = (i) => {
+        tramo = i; cuadro = 0;
+        svg.innerHTML = datos.tramos[i].base;
+        mapa = [];
+        svg.querySelectorAll("[data-k]").forEach((el) => { mapa[+el.getAttribute("data-k")] = el; });
+      };
+      const paso = () => {
+        const t = datos.tramos[tramo];
+        cuadro++;
+        if (cuadro >= t.cuadros.length) { ponerTramo((tramo + 1) % datos.tramos.length); return; }
+        const cambios = t.cuadros[cuadro];
+        if (!cambios) return;
+        for (const [k, attr, valor] of cambios) {
+          const el = mapa[k]; if (!el) continue;
+          if (attr === "#") el.textContent = valor; else el.setAttribute(attr, valor);
+        }
+      };
+      ponerTramo(0);
+      fijo.replaceWith(svg);
+      const intervalo = 1000 / (datos.fps || 15);
+      let visible = true, ultimo = 0;
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(svg);
+      }
+      const bucle = (ahora) => {
+        if (visible && !document.hidden && ahora - ultimo >= intervalo) { ultimo = ahora; paso(); }
+        requestAnimationFrame(bucle);
+      };
+      requestAnimationFrame(bucle);
+    }).catch(() => { /* si falla, queda el Bum fijo */ });
   }
 
   // ---------- Pie: tarjeta del «Diario de una impresora 3D» ----------

@@ -100,6 +100,7 @@ body, body.design-v2 { background: var(--nv-lino); }
 }
 .nv-escena-arbol { width: 112px; height: auto; margin-right: -18px; margin-bottom: 4px; }
 .nv-escena-bum { width: 172px; height: auto; margin-bottom: -6px; transform-origin: 50% 100%; animation: nv-respira 3.6s ease-in-out infinite; }
+.nv-escena svg.nv-bum-vivo { width: 188px; height: auto; margin-bottom: -16px; animation: none; overflow: visible; }
 @keyframes nv-respira { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.018) translateY(-1px); } }
 .nv-globo {
   position: absolute;
@@ -216,6 +217,7 @@ body, body.design-v2 { background: var(--nv-lino); }
   .nv-escena { left: auto; right: 10px; bottom: 62px; }
   .nv-escena-arbol, .nv-globo { display: none; }
   .nv-escena-bum { width: 84px; }
+  .nv-escena svg.nv-bum-vivo { width: 92px; margin-bottom: -8px; }
   .v2-craft { padding-right: 24px; padding-bottom: 76px; }
   .v2-craft::after { right: 14px; width: 92px; height: 122px; }
   .v2-craft > a { position: static; transform: none; }
