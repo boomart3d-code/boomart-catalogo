@@ -191,6 +191,28 @@ body::before { background: none; }
 .pp a.pp-cat-all, .pp a.pp-cat-all span, .pp a.pp-cat-all b { color: #fff; }
 /* Detalles pequeños de la portada que no llegaban al mínimo */
 .v2-art-caption { color: #4A443D; }
+/* Carrusel de la portada: rayitas visibles en claro y botón de pausa redondo con ícono */
+.v2-hero-controls [data-v2-slide]::after { background: rgba(31, 26, 22, 0.18); }
+.v2-hero-controls [aria-pressed="true"]::after { background: var(--tc-rojo); }
+#v2HeroPause {
+  position: relative; margin-left: 2px; width: 44px; height: 44px; min-width: 44px; padding: 0;
+  border: 0; background: transparent; color: transparent; font-size: 0;
+}
+#v2HeroPause::before {
+  content: ""; position: absolute; inset: 8px; border-radius: 50%;
+  border: 1.5px solid rgba(31, 26, 22, 0.3); background: rgba(255, 255, 255, 0.6);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+#v2HeroPause::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 11px; transform: translate(-50%, -50%);
+  background: linear-gradient(90deg, var(--tc-carbon) 0 3px, transparent 3px 6px, var(--tc-carbon) 6px 9px);
+}
+#v2HeroPause[aria-label^="Reanudar"]::after {
+  width: 0; height: 0; background: none; transform: translate(-35%, -50%);
+  border-style: solid; border-width: 6px 0 6px 9px; border-color: transparent transparent transparent var(--tc-carbon);
+}
+#v2HeroPause:hover::before { border-color: var(--tc-rojo); background: #fff; }
+#v2HeroPause:focus-visible { outline: 2px solid var(--tc-rojo); outline-offset: -4px; border-radius: 50%; }
 .v2-universe-number { color: #6B5F50; }
 
 /* --ink ahora es crema (fondo); estos dos lo usaban como tinta */
