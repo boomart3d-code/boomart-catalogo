@@ -90,8 +90,8 @@ function paymentContext(pct, code = "") {
 
 test("resumen, monto a pagar y saldo coinciden con cada premio de la ruleta, sin premio, tarjeta, reserva y pago total", () => {
   // Subtotal 210: Castillo (80) + Templo combo (130).
-  const expected = { 0: 210, 5: 199.5, 10: 189, 15: 178.5, 20: 168 };
-  for (const pct of [0, 5, 10, 15, 20]) {
+  const expected = { 0: 210, 5: 199.5, 10: 189, 15: 178.5, 20: 168, 25: 157.5 };
+  for (const pct of [0, 5, 10, 15, 20, 25]) {
     const coupon = pct > 0;
     const ctx = paymentContext(pct);
     for (const card of [false, true, false]) {

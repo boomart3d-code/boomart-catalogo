@@ -14,7 +14,7 @@
   // bienvenida del 10%): el porcentaje ganado lo decide y guarda el servidor;
   // src/ruleta.js lo expone en window.BoomartRuleta.porcentaje(). Si ese
   // archivo no esta cargado (polos u otra pagina), no hay descuento.
-  const RULETA_PCTS = [5, 10, 15, 20];
+  const RULETA_PCTS = [5, 10, 15, 20, 25];
   const listeners = new Set();
 
   function safeStorage() {

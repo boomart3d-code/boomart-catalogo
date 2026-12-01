@@ -6,10 +6,11 @@ checkout, el registro, los pagos, la tienda de polos y BoomArt Studio siguen igu
 ## Reglas
 - La ruleta está en el paso final del checkout ("Resumen y pago"). Para llegar ahí el cliente ya
   dio nombre y teléfono (registro del paso 1, que no cambió).
-- Probabilidades por giro, decididas en el servidor (sin perdedores desde la migración
-  202612010003): 10 % → 40 %, 5 % → 45 %, «Gira otra vez» → 8 % (vuelve a girar), 15 % → 5 %,
-  20 % → 2 %. Nadie se va sin cupón. Descuento promedio ≈ 8,0 % (antes ≈ 7,8 % con «Suerte para la
-  próxima»). En la rueda, ese segmento pasó a ser un segundo 5 %.
+- Premios y probabilidades por giro, decididos en el servidor (migración 202612010003, reparto
+  «recomendado» elegido por Adrián): 5 % → 48,97 %, 10 % → 26,79 %, «Gira otra vez» → 15 % (vuelve
+  a girar), 15 % → 4,62 %, 20 % → 2,77 %, 25 % → 1,85 %. Nadie se va sin cupón. De cada 100 cupones:
+  ~58 de 5 %, ~31 de 10 %, ~5 de 15 %, ~3 de 20 %, ~2 de 25 %. Descuento promedio ≈ 8,04 %.
+  En la rueda hay un segmento por resultado (el 25 % en dorado con estrella), todos del mismo tamaño.
 - Se gira con el botón o tocando el centro de la rueda (logo BA, con pulso dorado cuando se puede).
 - **Cupón (migración 202612010002):** cada premio crea un cupón único `NAV-` + 6 dígitos.
   - Es personal: ligado al cliente que lo ganó (su WhatsApp). Se aplica automáticamente en su
@@ -32,8 +33,11 @@ checkout, el registro, los pagos, la tienda de polos y BoomArt Studio siguen igu
 - Tarjeta verde pino con nieve, guirnalda de luces y copos; aro dorado con focos que titilan;
   segmentos rojo, verde y crema. La vigencia de la campaña va en la publicidad.
 - Varillas doradas en cada división del disco y una paleta roja con acebo que se levanta al pasar
-  cada varilla, con un «clic» por varilla (Web Audio, sin archivos; botón para silenciar). El giro
-  dura unos 5,6 s y frena suave.
+  cada varilla, con un «clic» por varilla (Web Audio, sin archivos; botón para silenciar).
+- Giro con tensión: arranca rápido y frena largo (~7,6 s, 7 vueltas; los clics se espacian hasta
+  ~0,6 s). Llega muy despacio casi al borde del segmento ganador, con la paleta presionada contra la
+  varilla (~3° antes), suena un golpe seco y rebota despacio (~1,4 s) al centro del premio. El
+  resultado siempre es el que decidió el servidor; la animación solo dramatiza la llegada.
 - Al ganar: cartel «¡Ganaste! X% de descuento» con el código, confeti, fuegos artificiales y
   fanfarria. Debajo de la rueda queda el ticket del cupón (código, % y «válido hasta…», «reservado
   para W-…» o «vencido»).

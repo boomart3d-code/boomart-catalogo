@@ -64,7 +64,7 @@ const bootstrap = `(() => {
       if (premios[0] === 'bloqueado' || premios[0] === 'limite') return {data:{ok:false,error:premios[0]},error:null};
       if (['activo','reservado','sin_premio','vencido'].includes(ruleta.estado)) return {data:{ok:true,repetido:true,...ruleta},error:null};
       const res = premios[Math.min(tiradas, premios.length - 1)]; tiradas++;
-      const pct = {pct5:5,pct10:10,pct15:15,pct20:20}[res] || 0;
+      const pct = {pct5:5,pct10:10,pct15:15,pct20:20,pct25:25}[res] || 0;
       ruleta = {estado: res === 'otra_vez' ? 'regiro' : pct ? 'activo' : 'sin_premio', premio: res === 'otra_vez' ? '' : res, porcentaje: pct,
         codigo: pct ? 'NAV-' + String(100000 + Math.floor(Math.random() * 899999)) : '', vence_en: pct ? VENCE : null, ultimo: res, tiradas};
       return {data:{ok:true,resultado:res,...ruleta},error:null};

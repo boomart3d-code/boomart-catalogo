@@ -25,14 +25,15 @@
 
   // Orden de los segmentos en la rueda (en sentido horario desde arriba).
   // Estética navideña (pedido de Adrián, 2026-12-01): rojo, verde pino y crema.
-  // Sin perdedores (2026-12-01): «Suerte para la próxima» se reemplazó por un segundo 5 %.
+  // Sin perdedores y con premio mayor (2026-12-01): 5, 10, 15, 20, 25 % y «Gira otra vez».
+  // Los segmentos se ven iguales; las probabilidades reales las decide el servidor.
   const SEGMENTS = [
     { id: "pct10", lines: ["10%"], fill: "#C8102E", ink: "#FFF6E0" },
     { id: "pct5", lines: ["5%"], fill: "#1B6B3A", ink: "#FFF6E0" },
     { id: "otra_vez", lines: ["↻ Gira", "otra vez"], fill: "#FFF6E0", ink: "#C8102E" },
     { id: "pct20", lines: ["20%"], fill: "#C8102E", ink: "#FFF6E0" },
-    { id: "pct5", lines: ["5%"], fill: "#1B6B3A", ink: "#FFF6E0" },
-    { id: "pct15", lines: ["15%"], fill: "#FFF6E0", ink: "#14532F" }
+    { id: "pct25", lines: ["25%"], fill: "#E0AC3A", ink: "#7A0A18", star: true },
+    { id: "pct15", lines: ["15%"], fill: "#1B6B3A", ink: "#FFF6E0" }
   ];
   // Índice del segmento de un resultado; si hay dos (5 %), uno al azar o el primero.
   function segmentIndex(id, random) {
@@ -40,7 +41,7 @@
     if (!all.length) return -1;
     return random ? all[Math.floor(Math.random() * all.length)] : all[0];
   }
-  const SPIN_MS = 5600;
+  const SPIN_MS = 7600;
   const SOUND_KEY = "boomart_ruleta_sonido";
   const reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 
@@ -192,7 +193,9 @@
       const text = big
         ? `<text x="0" y="-60" text-anchor="middle" font-size="22" font-weight="800" fill="${s.ink}">${s.lines[0]}</text>`
         : `<text text-anchor="middle" font-size="12" font-weight="800" fill="${s.ink}"><tspan x="0" y="-70">${s.lines[0]}</tspan><tspan x="0" y="-55">${s.lines[1]}</tspan></text>`;
-      const flake = s.id === "otra_vez" ? "" : `<text x="0" y="-30" text-anchor="middle" font-size="11" fill="${s.ink}" opacity=".55">❄</text>`;
+      const flake = s.id === "otra_vez" ? ""
+        : s.star ? `<text x="0" y="-31" text-anchor="middle" font-size="14" fill="${s.ink}">★</text>`
+        : `<text x="0" y="-30" text-anchor="middle" font-size="11" fill="${s.ink}" opacity=".55">❄</text>`;
       return `<g transform="rotate(${i * 60})"><path d="M0 0 L${-x} ${y} A${r} ${r} 0 0 1 ${x} ${y} Z" fill="${s.fill}"/>${text}${flake}</g>`;
     }).join("");
     const dividers = SEGMENTS.map((_, i) => {
@@ -442,7 +445,7 @@
       const link = document.createElement("link");
       link.id = "ruleta-style";
       link.rel = "stylesheet";
-      link.href = "/src/ruleta.css?v=5";
+      link.href = "/src/ruleta.css?v=6";
       document.head.appendChild(link);
     }
     const section = document.createElement("section");
@@ -499,18 +502,45 @@
     return ui;
   }
 
-  function targetRotation(id, turns) {
+  function targetRotation(id, turns, withJitter = true) {
     const idx = Math.max(0, segmentIndex(id, Boolean(turns)));
-    const jitter = turns ? (Math.random() * 36 - 18) : 0;
+    const jitter = turns && withJitter ? (Math.random() * 36 - 18) : 0;
     const base = rotation - (rotation % 360);
     let target = base + turns * 360 + ((360 - idx * 60) % 360) + jitter;
     if (target <= rotation) target += 360;
     return target;
   }
 
-  // Giro cuadro a cuadro: frena suave y, cada vez que una varilla pasa bajo la paleta,
-  // la paleta se levanta y suena un clic. Las varillas están en las divisiones
-  // (30°, 90°, 150°…): con la rueda girada R grados, una pasa arriba cuando R ≡ 30 (mód 60).
+  // Golpe seco más grave: la paleta queda trabada en la varilla y la rueda rebota.
+  function thudSound() {
+    const ctx = audio();
+    if (!ctx) return;
+    try {
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(420, t);
+      osc.frequency.exponentialRampToValueAtTime(160, t + 0.08);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.16, t + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.12);
+    } catch (err) {}
+  }
+
+  // Giro con tensión (pedido de Adrián, 2026-12-01). El resultado ya lo decidió el servidor;
+  // la animación solo dramatiza la llegada:
+  //  1) Arranca rápido y frena largo (SPIN_MS): al final avanza muy despacio y los clics se
+  //     espacian. Se detiene casi en el borde del segmento ganador, con la paleta presionada
+  //     contra la varilla que lo separa del siguiente («casi pasa»).
+  //  2) Rebota (BOUNCE_MS) y vuelve despacio al centro del segmento ganador.
+  // Las varillas están en las divisiones: con la rueda girada R grados, una pasa bajo la paleta
+  // cuando R ≡ 30 (mód 60). El centro del segmento ganador queda en R ≡ 0 (mód 60).
+  const BOUNCE_MS = 1400;
+  const EDGE_DEG = 26.8; // se detiene a ~3° de la varilla
   function placeAt(id, animate) {
     if (!id || !SEGMENTS.some((s) => s.id === id)) return Promise.resolve();
     const u = buildUi();
@@ -519,43 +549,59 @@
       return Promise.resolve();
     }
     const start = rotation;
-    const target = targetRotation(id, 6);
+    const center = targetRotation(id, 7, false);
+    const edge = center + EDGE_DEG;
+    const rest = center + (Math.random() * 12 - 6);
     const pegIndex = (deg) => Math.floor((deg - 30) / 60);
+    // Cuánto empuja la varilla que se acerca a la paleta (0 lejos, hasta -28° al tocarla).
+    const push = (deg) => {
+      const phase = (((deg - 30) % 60) + 60) % 60;
+      return phase > 52 ? -28 * (phase - 52) / 8 : 0;
+    };
     return new Promise((resolve) => {
       const t0 = performance.now();
       let lastPeg = pegIndex(start);
       let flap = 0;
       let lastClick = 0;
+      let bounced = false;
       let done = false;
       u.flapper.style.transition = "none";
       const finish = () => {
         if (done) return;
         done = true;
-        setRotation(target);
+        setRotation(rest);
         u.flapper.style.transition = "transform .35s cubic-bezier(.3,1.6,.5,1)";
         u.flapper.style.transform = "rotate(0deg)";
         resolve();
       };
       const frame = (now) => {
         if (done) return;
-        const p = Math.min(1, (now - t0) / SPIN_MS);
-        const eased = 1 - Math.pow(1 - p, 4);
-        const deg = start + (target - start) * eased;
+        const elapsed = now - t0;
+        let deg;
+        if (elapsed < SPIN_MS) {
+          const p = elapsed / SPIN_MS;
+          deg = start + (edge - start) * (1 - Math.pow(1 - p, 4));
+        } else {
+          if (!bounced) { bounced = true; thudSound(); }
+          const q = Math.min(1, (elapsed - SPIN_MS) / BOUNCE_MS);
+          const eased = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+          deg = edge + (rest - edge) * eased;
+        }
         setRotation(deg);
         const peg = pegIndex(deg);
         if (peg !== lastPeg) {
           lastPeg = peg;
-          flap = -30; // la varilla empuja la punta hacia la derecha (la rueda gira en sentido horario)
+          flap = -30; // la varilla pasa y suelta la paleta de golpe
           if (now - lastClick > 30) { clickSound(); lastClick = now; }
         }
-        flap += (0 - flap) * 0.2;
+        flap += (push(deg) - flap) * 0.22;
         u.flapper.style.transform = `rotate(${flap.toFixed(2)}deg)`;
-        if (p < 1) requestAnimationFrame(frame);
+        if (elapsed < SPIN_MS + BOUNCE_MS) requestAnimationFrame(frame);
         else finish();
       };
       requestAnimationFrame(frame);
       // Si la pestaña queda oculta (sin cuadros), igual termina en el resultado.
-      setTimeout(finish, SPIN_MS + 1500);
+      setTimeout(finish, SPIN_MS + BOUNCE_MS + 1500);
     });
   }
 
