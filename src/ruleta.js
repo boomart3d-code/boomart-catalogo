@@ -27,12 +27,13 @@
   // Estética navideña (pedido de Adrián, 2026-12-01): rojo, verde pino y crema.
   // Sin perdedores y con premio mayor (2026-12-01): 5, 10, 15, 20, 25 % y «Gira otra vez».
   // Los segmentos se ven iguales; las probabilidades reales las decide el servidor.
+  // Rojo y verde alternados; el dorado del 25 % es el único segmento especial.
   const SEGMENTS = [
     { id: "pct10", lines: ["10%"], fill: "#C8102E", ink: "#FFF6E0" },
     { id: "pct5", lines: ["5%"], fill: "#1B6B3A", ink: "#FFF6E0" },
-    { id: "otra_vez", lines: ["↻ Gira", "otra vez"], fill: "#FFF6E0", ink: "#C8102E" },
     { id: "pct20", lines: ["20%"], fill: "#C8102E", ink: "#FFF6E0" },
-    { id: "pct25", lines: ["25%"], fill: "#E0AC3A", ink: "#7A0A18", star: true },
+    { id: "otra_vez", lines: ["Gira", "otra vez"], fill: "#1B6B3A", ink: "#FFF6E0", icon: "↻" },
+    { id: "pct25", lines: ["25%"], fill: "#E0AC3A", ink: "#7A0A18", major: true },
     { id: "pct15", lines: ["15%"], fill: "#1B6B3A", ink: "#FFF6E0" }
   ];
   // Índice del segmento de un resultado; si hay dos (5 %), uno al azar o el primero.
@@ -188,15 +189,33 @@
   function wheelSvg() {
     const r = 100;
     const [x, y] = pt(r, 30);
+    const slicePath = `M0 0 L${-x} ${y} A${r} ${r} 0 0 1 ${x} ${y} Z`;
+    // Premio mayor (25 %): lámina de oro con reflejos, borde claro, destello que recorre el
+    // segmento, chispas que titilan y la leyenda «PREMIO MAYOR».
+    const majorSlice = (s, i) => `<g transform="rotate(${i * 60})">
+        <path d="${slicePath}" fill="url(#ruletaOro25)"/>
+        <g clip-path="url(#ruletaCorte25)"><g class="ruleta-brillo"><rect x="-14" y="-110" width="16" height="120" fill="url(#ruletaDestello)" transform="skewX(-18)"/></g></g>
+        <path d="${slicePath}" fill="none" stroke="#FFF3C4" stroke-width="2.2" stroke-linejoin="round" opacity=".9" transform="scale(.965)"/>
+        <text font-size="6.9" font-weight="900" fill="#8E0B1F" letter-spacing=".4"><textPath href="#ruletaArco25" startOffset="50%" text-anchor="middle">PREMIO MAYOR</textPath></text>
+        <text x="0" y="-51" text-anchor="middle" font-size="28" font-weight="900" fill="#8E0B1F" stroke="#FFFBEA" stroke-width="2.6" paint-order="stroke" letter-spacing="-.5" filter="url(#ruletaResplandor)">${s.lines[0]}</text>
+        <text x="0" y="-29" text-anchor="middle" font-size="12" fill="#8E0B1F">★</text>
+        <text class="ruleta-chispa" x="-31" y="-62" font-size="9" fill="#FFFFFF">✦</text>
+        <text class="ruleta-chispa c2" x="24" y="-60" font-size="8" fill="#FFFFFF">✦</text>
+        <text class="ruleta-chispa c3" x="-15" y="-33" font-size="7" fill="#FFFFFF">✦</text>
+      </g>`;
+    // El premio mayor se dibuja al final (encima de divisiones y vecinos): su cinta sobresale.
+    const major = SEGMENTS.map((s, i) => (s.major ? majorSlice(s, i) : "")).join("");
     const slices = SEGMENTS.map((s, i) => {
+      if (s.major) return "";
       const big = s.lines.length === 1;
       const text = big
         ? `<text x="0" y="-60" text-anchor="middle" font-size="22" font-weight="800" fill="${s.ink}">${s.lines[0]}</text>`
-        : `<text text-anchor="middle" font-size="12" font-weight="800" fill="${s.ink}"><tspan x="0" y="-70">${s.lines[0]}</tspan><tspan x="0" y="-55">${s.lines[1]}</tspan></text>`;
-      const flake = s.id === "otra_vez" ? ""
-        : s.star ? `<text x="0" y="-31" text-anchor="middle" font-size="14" fill="${s.ink}">★</text>`
+        : `<text text-anchor="middle" font-size="12.5" font-weight="800" fill="${s.ink}"><tspan x="0" y="-68">${s.lines[0]}</tspan><tspan x="0" y="-54">${s.lines[1]}</tspan></text>`;
+      // «Gira otra vez»: la flecha dorada ocupa el lugar del copo de nieve.
+      const flake = s.icon
+        ? `<text x="0" y="-31" text-anchor="middle" font-size="17" font-weight="900" fill="#F2C94C">${s.icon}</text>`
         : `<text x="0" y="-30" text-anchor="middle" font-size="11" fill="${s.ink}" opacity=".55">❄</text>`;
-      return `<g transform="rotate(${i * 60})"><path d="M0 0 L${-x} ${y} A${r} ${r} 0 0 1 ${x} ${y} Z" fill="${s.fill}"/>${text}${flake}</g>`;
+      return `<g transform="rotate(${i * 60})"><path d="${slicePath}" fill="${s.fill}"/>${text}${flake}</g>`;
     }).join("");
     const dividers = SEGMENTS.map((_, i) => {
       const [ex, ey] = pt(r, i * 60 + 30);
@@ -207,8 +226,16 @@
       return `<circle cx="${px}" cy="${py}" r="4.6" fill="url(#ruletaPin)" stroke="#5A3B0A" stroke-width="1"/>`;
     }).join("");
     return `<svg class="ruleta-wheel" viewBox="-102 -102 204 204" aria-hidden="true" focusable="false">
-      <defs><radialGradient id="ruletaPin" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".55" stop-color="#E9B949"/><stop offset="1" stop-color="#9C6B12"/></radialGradient></defs>
-      <circle r="101.5" fill="#0B2E1B"/>${slices}${dividers}<circle r="100" fill="none" stroke="#D4A23A" stroke-width="3"/>${pegs}</svg>`;
+      <defs><radialGradient id="ruletaPin" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".55" stop-color="#E9B949"/><stop offset="1" stop-color="#9C6B12"/></radialGradient>
+        <linearGradient id="ruletaOro25" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFF6CF"/><stop offset=".2" stop-color="#FBD965"/><stop offset=".42" stop-color="#E3AA33"/>
+          <stop offset=".58" stop-color="#FFE48F"/><stop offset=".78" stop-color="#EDB443"/><stop offset="1" stop-color="#B98120"/></linearGradient>
+        <filter id="ruletaResplandor" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <linearGradient id="ruletaDestello" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+        <clipPath id="ruletaCorte25"><path d="${slicePath}"/></clipPath>
+        <path id="ruletaArco25" d="M${pt(81, -24).join(" ")} A81 81 0 0 1 ${pt(81, 24).join(" ")}" fill="none"/></defs>
+      <circle r="101.5" fill="#0B2E1B"/>${slices}${dividers}${major}<circle r="100" fill="none" stroke="#D4A23A" stroke-width="3"/>${pegs}</svg>`;
   }
 
   // Aro fijo con luces navideñas alrededor del disco.
@@ -445,7 +472,7 @@
       const link = document.createElement("link");
       link.id = "ruleta-style";
       link.rel = "stylesheet";
-      link.href = "/src/ruleta.css?v=6";
+      link.href = "/src/ruleta.css?v=7";
       document.head.appendChild(link);
     }
     const section = document.createElement("section");
