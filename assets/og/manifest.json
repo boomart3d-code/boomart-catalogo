@@ -559,6 +559,13 @@
     "height": 1200,
     "bytes": 196067
   },
+  "mundial-figura-cr7": {
+    "source": "assets/products/mundial-figura-cr7-01.webp",
+    "hash": "9e50a88295118541",
+    "width": 960,
+    "height": 1200,
+    "bytes": 45177
+  },
   "maceta-groot": {
     "source": "assets/products/maceta-groot-botanica-v1-1.jpg",
     "hash": "ac85f2384de01021",
@@ -769,6 +776,125 @@
     "height": 1200,
     "bytes": 76746
   },
+  "navidad-sra-claus": {
+    "source": "assets/products/navidad-sra-claus-01.webp",
+    "hash": "48dfd74beafad1b9",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43662
+  },
+  "navidad-muneco-de-nieve": {
+    "source": "assets/products/navidad-muneco-de-nieve-01.webp",
+    "hash": "a2915a53e3ff06d3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 52031
+  },
+  "navidad-arbol-dibujo-animado": {
+    "source": "assets/products/navidad-arbol-dibujo-animado-01.webp",
+    "hash": "e6c942a5ac0af433",
+    "width": 960,
+    "height": 1200,
+    "bytes": 61357
+  },
+  "navidad-cascanueces-25cm": {
+    "source": "assets/products/navidad-cascanueces-25cm-01.webp",
+    "hash": "597ce8bde85c690c",
+    "width": 960,
+    "height": 1200,
+    "bytes": 39358
+  },
+  "navidad-rudolph": {
+    "source": "assets/products/navidad-rudolph-01.webp",
+    "hash": "b57c077082ed38af",
+    "width": 960,
+    "height": 1200,
+    "bytes": 39857
+  },
+  "navidad-papa-noel": {
+    "source": "assets/products/navidad-papa-noel-01.webp",
+    "hash": "952c401f393b8b9f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 52694
+  },
+  "navidad-grinch": {
+    "source": "assets/products/navidad-grinch-01.webp",
+    "hash": "6db2a0e206eb7a55",
+    "width": 960,
+    "height": 1200,
+    "bytes": 39871
+  },
+  "navidad-santa-mario": {
+    "source": "assets/products/navidad-santa-mario-01.webp",
+    "hash": "3a6bb03993c8ecd8",
+    "width": 960,
+    "height": 1200,
+    "bytes": 54761
+  },
+  "navidad-grogu": {
+    "source": "assets/products/navidad-grogu-01.webp",
+    "hash": "72d582d8214c72b7",
+    "width": 960,
+    "height": 1200,
+    "bytes": 47269
+  },
+  "navidad-jack-skellington": {
+    "source": "assets/products/navidad-jack-skellington-01.webp",
+    "hash": "9daac4947510ccfa",
+    "width": 960,
+    "height": 1200,
+    "bytes": 51526
+  },
+  "navidad-snoopy": {
+    "source": "assets/products/navidad-snoopy-01.webp",
+    "hash": "9f6642e606e0b684",
+    "width": 960,
+    "height": 1200,
+    "bytes": 49584
+  },
+  "navidad-grito": {
+    "source": "assets/products/navidad-grito-01.webp",
+    "hash": "6d642048fb0bb979",
+    "width": 960,
+    "height": 1200,
+    "bytes": 65056
+  },
+  "navidad-gengar": {
+    "source": "assets/products/navidad-gengar-01.webp",
+    "hash": "78a8312b720a25b2",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43251
+  },
+  "navidad-garfield-odie": {
+    "source": "assets/products/navidad-garfield-odie-01.webp",
+    "hash": "b79765f0b0564419",
+    "width": 960,
+    "height": 1200,
+    "bytes": 55358
+  },
+  "navidad-sonic": {
+    "source": "assets/products/navidad-sonic-01.webp",
+    "hash": "aaa368b96d83a16a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 69083
+  },
+  "navidad-gargamel": {
+    "source": "assets/products/navidad-gargamel-01.webp",
+    "hash": "f2ebe831a474a738",
+    "width": 960,
+    "height": 1200,
+    "bytes": 44473
+  },
+  "navidad-azrael": {
+    "source": "assets/products/navidad-azrael-01.webp",
+    "hash": "651842fcbf507a7e",
+    "width": 960,
+    "height": 1200,
+    "bytes": 57272
+  },
   "figura-chibi-severus-snape": {
     "source": "assets/products/figura-chibi-severus-snape-repisa.webp",
     "hash": "a58ee00ddf6d584a",
@@ -882,11 +1008,11 @@
     "bytes": 53501
   },
   "dragon-ball-vegeta-nino-ssj3-daima": {
-    "source": "assets/products/dragon-ball-vegeta-nino-ssj3-daima-repisa.webp",
-    "hash": "eea8430e79eb6cd2",
+    "source": "assets/products/dragon-ball-vegeta-ssj3-vista-frontal.webp",
+    "hash": "fbee03c49bdaee7f",
     "width": 960,
     "height": 1200,
-    "bytes": 38628
+    "bytes": 38583
   },
   "dragon-ball-majin-buu-mini-daima": {
     "source": "assets/products/dragon-ball-majin-buu-mini-daima-repisa.webp",
@@ -978,5 +1104,733 @@
     "width": 960,
     "height": 1200,
     "bytes": 48804
+  },
+  "one-piece-luffy-pesadilla": {
+    "source": "assets/products/one-piece-luffy-pesadilla-01.webp",
+    "hash": "14243099b8d9b0fe",
+    "width": 960,
+    "height": 1200,
+    "bytes": 81071
+  },
+  "one-piece-rob-lucci-despertado": {
+    "source": "assets/products/one-piece-rob-lucci-despertado-01.webp",
+    "hash": "c069a81532410938",
+    "width": 960,
+    "height": 1200,
+    "bytes": 79523
+  },
+  "one-piece-ace-puno-de-fuego": {
+    "source": "assets/products/one-piece-ace-puno-de-fuego-01.webp",
+    "hash": "3d84e160cb094cff",
+    "width": 960,
+    "height": 1200,
+    "bytes": 81736
+  },
+  "one-piece-luffy-gear-2": {
+    "source": "assets/products/one-piece-luffy-gear-2-01.webp",
+    "hash": "2e93ffd820e454e2",
+    "width": 960,
+    "height": 1200,
+    "bytes": 73178
+  },
+  "one-piece-sogeking": {
+    "source": "assets/products/one-piece-sogeking-01.webp",
+    "hash": "1dcdf6ec0d2d26b3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 72791
+  },
+  "one-piece-luffy-aura-del-conquistador": {
+    "source": "assets/products/one-piece-luffy-aura-del-conquistador-01.webp",
+    "hash": "14e6e91bca1ad5f6",
+    "width": 960,
+    "height": 1200,
+    "bytes": 91250
+  },
+  "one-piece-zoro-rey-demonio": {
+    "source": "assets/products/one-piece-zoro-rey-demonio-03.webp",
+    "hash": "8633e348ba67ce22",
+    "width": 960,
+    "height": 1200,
+    "bytes": 44251
+  },
+  "one-piece-kyros-soldado-del-trueno": {
+    "source": "assets/products/one-piece-kyros-soldado-del-trueno-01.webp",
+    "hash": "c03eaefaa2dc75a0",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43924
+  },
+  "one-piece-zeus-nube-de-nami": {
+    "source": "assets/products/one-piece-zeus-nube-de-nami-01.webp",
+    "hash": "d2687b80b83e1056",
+    "width": 960,
+    "height": 1200,
+    "bytes": 64041
+  },
+  "one-piece-chopper-punto-cuerno": {
+    "source": "assets/products/one-piece-chopper-punto-cuerno-01.webp",
+    "hash": "4535b0286108f4d4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 56635
+  },
+  "one-piece-kuma-el-tirano": {
+    "source": "assets/products/one-piece-kuma-el-tirano-01.webp",
+    "hash": "9921e5beaa07c72b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 59605
+  },
+  "one-piece-shanks-el-pelirrojo": {
+    "source": "assets/products/one-piece-shanks-el-pelirrojo-01.webp",
+    "hash": "d2fbbc1d9c6c2a82",
+    "width": 960,
+    "height": 1200,
+    "bytes": 55003
+  },
+  "one-piece-luffy-falso": {
+    "source": "assets/products/one-piece-luffy-falso-02.webp",
+    "hash": "b298f733534625e4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 61683
+  },
+  "one-piece-gaimon-del-bosque": {
+    "source": "assets/products/one-piece-gaimon-del-bosque-04.webp",
+    "hash": "2da47162f086c9a9",
+    "width": 960,
+    "height": 1200,
+    "bytes": 125050
+  },
+  "one-piece-bamboo-vergo": {
+    "source": "assets/products/one-piece-bamboo-vergo-02.webp",
+    "hash": "e9916b423f38b045",
+    "width": 960,
+    "height": 1200,
+    "bytes": 40297
+  },
+  "one-piece-perona-fantasma-negativo": {
+    "source": "assets/products/one-piece-perona-fantasma-negativo-01.webp",
+    "hash": "015e405930810f5f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 32923
+  },
+  "one-piece-garp-heroe-de-la-marina": {
+    "source": "assets/products/one-piece-garp-heroe-de-la-marina-02.webp",
+    "hash": "585bbfb8404b3272",
+    "width": 960,
+    "height": 1200,
+    "bytes": 49943
+  },
+  "one-piece-pandaman": {
+    "source": "assets/products/one-piece-pandaman-04.webp",
+    "hash": "0cffe2352fc03f3b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 49627
+  },
+  "one-piece-monsieur-pappag": {
+    "source": "assets/products/one-piece-monsieur-pappag-01.webp",
+    "hash": "78ef005e04d261d9",
+    "width": 960,
+    "height": 1200,
+    "bytes": 74168
+  },
+  "tortugas-ninja-leonardo": {
+    "source": "assets/products/tortugas-ninja-leonardo-01.webp",
+    "hash": "b69b8fcf58207179",
+    "width": 960,
+    "height": 1200,
+    "bytes": 62353
+  },
+  "tortugas-ninja-rafael": {
+    "source": "assets/products/tortugas-ninja-rafael-03.webp",
+    "hash": "9de363760d1d3b68",
+    "width": 960,
+    "height": 1200,
+    "bytes": 63563
+  },
+  "tortugas-ninja-donatello": {
+    "source": "assets/products/tortugas-ninja-donatello-03.webp",
+    "hash": "05b27eb8b06d431a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 55058
+  },
+  "tortugas-ninja-michelangelo": {
+    "source": "assets/products/tortugas-ninja-michelangelo-01.webp",
+    "hash": "07661456afef973f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 62741
+  },
+  "tortugas-ninja-maestro-splinter": {
+    "source": "assets/products/tortugas-ninja-maestro-splinter-01.webp",
+    "hash": "8914ba306472a768",
+    "width": 960,
+    "height": 1200,
+    "bytes": 50948
+  },
+  "tortugas-ninja-bebop": {
+    "source": "assets/products/tortugas-ninja-bebop-01.webp",
+    "hash": "9288d001282c5999",
+    "width": 960,
+    "height": 1200,
+    "bytes": 77260
+  },
+  "tortugas-ninja-april-oneil": {
+    "source": "assets/products/tortugas-ninja-april-oneil-01.webp",
+    "hash": "33a18cd724eed890",
+    "width": 960,
+    "height": 1200,
+    "bytes": 37595
+  },
+  "tortugas-ninja-krang-androide": {
+    "source": "assets/products/tortugas-ninja-krang-androide-01.webp",
+    "hash": "2fec3edf58ec9111",
+    "width": 960,
+    "height": 1200,
+    "bytes": 59402
+  },
+  "tortugas-ninja-shredder": {
+    "source": "assets/products/tortugas-ninja-shredder-01.webp",
+    "hash": "b2f308b305127032",
+    "width": 960,
+    "height": 1200,
+    "bytes": 48474
+  },
+  "superheroes-batgirl": {
+    "source": "assets/products/superheroes-batgirl-01.webp",
+    "hash": "f08b659534177332",
+    "width": 960,
+    "height": 1200,
+    "bytes": 44316
+  },
+  "superheroes-robin": {
+    "source": "assets/products/superheroes-robin-01.webp",
+    "hash": "2eb9dd9bd7ce5684",
+    "width": 960,
+    "height": 1200,
+    "bytes": 45893
+  },
+  "superheroes-linterna-verde": {
+    "source": "assets/products/superheroes-linterna-verde-01.webp",
+    "hash": "5a7825b3f8da8027",
+    "width": 960,
+    "height": 1200,
+    "bytes": 30784
+  },
+  "superheroes-superman": {
+    "source": "assets/products/superheroes-superman-03.webp",
+    "hash": "d3859ce8b522dd99",
+    "width": 960,
+    "height": 1200,
+    "bytes": 37472
+  },
+  "superheroes-batman-en-accion": {
+    "source": "assets/products/superheroes-batman-en-accion-03.webp",
+    "hash": "d27c807635c8f4e3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43634
+  },
+  "superheroes-batman-de-pie": {
+    "source": "assets/products/superheroes-batman-de-pie-01.webp",
+    "hash": "9610d571b61e8f3f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 38047
+  },
+  "superheroes-flash": {
+    "source": "assets/products/superheroes-flash-01.webp",
+    "hash": "cb61a701a81ebef4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 40091
+  },
+  "superheroes-aquaman-chibi": {
+    "source": "assets/products/superheroes-aquaman-chibi-01.webp",
+    "hash": "a34b5b5c9dcf5222",
+    "width": 960,
+    "height": 1200,
+    "bytes": 57846
+  },
+  "superheroes-batman-chibi": {
+    "source": "assets/products/superheroes-batman-chibi-01.webp",
+    "hash": "a3cc805c0dad1ff6",
+    "width": 960,
+    "height": 1200,
+    "bytes": 46170
+  },
+  "superheroes-superman-chibi": {
+    "source": "assets/products/superheroes-superman-chibi-01.webp",
+    "hash": "efac7dc820ad6c75",
+    "width": 960,
+    "height": 1200,
+    "bytes": 61723
+  },
+  "superheroes-coloso": {
+    "source": "assets/products/superheroes-coloso-01.webp",
+    "hash": "f75d0be9ceeb46a4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 41307
+  },
+  "superheroes-bestia": {
+    "source": "assets/products/superheroes-bestia-01.webp",
+    "hash": "d6790d5432cd98a4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 49680
+  },
+  "superheroes-thanos": {
+    "source": "assets/products/superheroes-thanos-01.webp",
+    "hash": "12be76202fc5ff72",
+    "width": 960,
+    "height": 1200,
+    "bytes": 50963
+  },
+  "superheroes-capitan-america": {
+    "source": "assets/products/superheroes-capitan-america-01.webp",
+    "hash": "7230b4e35eafbca3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 59802
+  },
+  "superheroes-thor": {
+    "source": "assets/products/superheroes-thor-01.webp",
+    "hash": "dffe564c4a46a0ae",
+    "width": 960,
+    "height": 1200,
+    "bytes": 49572
+  },
+  "superheroes-wolverine": {
+    "source": "assets/products/superheroes-wolverine-01.webp",
+    "hash": "e6b8a87cf218c9c9",
+    "width": 960,
+    "height": 1200,
+    "bytes": 51040
+  },
+  "superheroes-iron-man": {
+    "source": "assets/products/superheroes-iron-man-01.webp",
+    "hash": "c7966941d81a5eac",
+    "width": 960,
+    "height": 1200,
+    "bytes": 51725
+  },
+  "superheroes-hulk": {
+    "source": "assets/products/superheroes-hulk-01.webp",
+    "hash": "c47756dd20c02690",
+    "width": 960,
+    "height": 1200,
+    "bytes": 57462
+  },
+  "superheroes-spider-man": {
+    "source": "assets/products/superheroes-spider-man-01.webp",
+    "hash": "40e68ca73447ce4b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 53649
+  },
+  "superheroes-viuda-negra-chibi": {
+    "source": "assets/products/superheroes-viuda-negra-chibi-01.webp",
+    "hash": "c4b2e7081ed03bd4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 38206
+  },
+  "superheroes-hulk-chibi": {
+    "source": "assets/products/superheroes-hulk-chibi-01.webp",
+    "hash": "84e733ac267ccef3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 62788
+  },
+  "superheroes-spider-man-chibi": {
+    "source": "assets/products/superheroes-spider-man-chibi-01.webp",
+    "hash": "38da45dc32faf59a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 53854
+  },
+  "superheroes-pato-lucas-batman": {
+    "source": "assets/products/superheroes-pato-lucas-batman-01.webp",
+    "hash": "55bda478f95f2fc9",
+    "width": 960,
+    "height": 1200,
+    "bytes": 48262
+  },
+  "superheroes-pato-lucas-superman": {
+    "source": "assets/products/superheroes-pato-lucas-superman-01.webp",
+    "hash": "7387a581abec8f8c",
+    "width": 960,
+    "height": 1200,
+    "bytes": 44473
+  },
+  "superheroes-pato-lucas-hulk": {
+    "source": "assets/products/superheroes-pato-lucas-hulk-01.webp",
+    "hash": "87a577d8b9de8bb1",
+    "width": 960,
+    "height": 1200,
+    "bytes": 42754
+  },
+  "superheroes-coyote-batman": {
+    "source": "assets/products/superheroes-coyote-batman-01.webp",
+    "hash": "8fba53d819a2bf40",
+    "width": 960,
+    "height": 1200,
+    "bytes": 36562
+  },
+  "superheroes-bugs-bunny-batman": {
+    "source": "assets/products/superheroes-bugs-bunny-batman-01.webp",
+    "hash": "f7e0aa389a5a0c40",
+    "width": 960,
+    "height": 1200,
+    "bytes": 38420
+  },
+  "superheroes-pikachu-batman": {
+    "source": "assets/products/superheroes-pikachu-batman-01.webp",
+    "hash": "e3bacd66b16e26c8",
+    "width": 960,
+    "height": 1200,
+    "bytes": 54300
+  },
+  "superheroes-correcaminos-flash": {
+    "source": "assets/products/superheroes-correcaminos-flash-01.webp",
+    "hash": "820a0dc143a17c44",
+    "width": 960,
+    "height": 1200,
+    "bytes": 31034
+  },
+  "superheroes-taz-flash": {
+    "source": "assets/products/superheroes-taz-flash-01.webp",
+    "hash": "53ef52eda835fd5b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 40863
+  },
+  "superheroes-wolverine-kryptoniano": {
+    "source": "assets/products/superheroes-wolverine-kryptoniano-01.webp",
+    "hash": "db62c708557f91a5",
+    "width": 960,
+    "height": 1200,
+    "bytes": 59722
+  },
+  "superheroes-sr-increible-jack-jack": {
+    "source": "assets/products/superheroes-sr-increible-jack-jack-01.webp",
+    "hash": "2a1cf1904318b0ab",
+    "width": 960,
+    "height": 1200,
+    "bytes": 45024
+  },
+  "dragon-ball-zamasu": {
+    "source": "assets/products/dragon-ball-zamasu-01.webp",
+    "hash": "4c7c3f86d923dd41",
+    "width": 960,
+    "height": 1200,
+    "bytes": 33758
+  },
+  "dragon-ball-trunks-del-futuro-chibi": {
+    "source": "assets/products/dragon-ball-trunks-del-futuro-chibi-02.webp",
+    "hash": "8267ab95735dffd9",
+    "width": 960,
+    "height": 1200,
+    "bytes": 69618
+  },
+  "dragon-ball-super-buu-gohan": {
+    "source": "assets/products/dragon-ball-super-buu-gohan-01.webp",
+    "hash": "f3d5c9976bc841f6",
+    "width": 960,
+    "height": 1200,
+    "bytes": 49245
+  },
+  "dragon-ball-freezer-chibi": {
+    "source": "assets/products/dragon-ball-freezer-chibi-01.webp",
+    "hash": "4dfbe1b83bab8fe7",
+    "width": 960,
+    "height": 1200,
+    "bytes": 42448
+  },
+  "dragon-ball-majin-buu-gymbro": {
+    "source": "assets/products/dragon-ball-majin-buu-gymbro-01.webp",
+    "hash": "b618a86692369507",
+    "width": 960,
+    "height": 1200,
+    "bytes": 53946
+  },
+  "dragon-ball-toppo-dios-de-la-destruccion": {
+    "source": "assets/products/dragon-ball-toppo-dios-de-la-destruccion-01.webp",
+    "hash": "67cf12e5b665e04e",
+    "width": 960,
+    "height": 1200,
+    "bytes": 53807
+  },
+  "dragon-ball-toppo-pride-troopers": {
+    "source": "assets/products/dragon-ball-toppo-pride-troopers-01.webp",
+    "hash": "d9708464dfadd0a0",
+    "width": 960,
+    "height": 1200,
+    "bytes": 37585
+  },
+  "dragon-ball-mr-popo": {
+    "source": "assets/products/dragon-ball-mr-popo-01.webp",
+    "hash": "9355c3ca4a2b0950",
+    "width": 960,
+    "height": 1200,
+    "bytes": 58983
+  },
+  "dragon-ball-vegeta-ssj-blue-chibi": {
+    "source": "assets/products/dragon-ball-vegeta-ssj-blue-chibi-04.webp",
+    "hash": "08e1209670fdd72c",
+    "width": 960,
+    "height": 1200,
+    "bytes": 46891
+  },
+  "dragon-ball-goku-ssj-blue-chibi": {
+    "source": "assets/products/dragon-ball-goku-ssj-blue-chibi-04.webp",
+    "hash": "ce52264cc0ec75b8",
+    "width": 960,
+    "height": 1200,
+    "bytes": 58019
+  },
+  "dragon-ball-jiren": {
+    "source": "assets/products/dragon-ball-jiren-01.webp",
+    "hash": "125013ef215afee7",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43369
+  },
+  "dragon-ball-freezer-negro": {
+    "source": "assets/products/dragon-ball-freezer-negro-01.webp",
+    "hash": "ebd3405c4aeeac54",
+    "width": 960,
+    "height": 1200,
+    "bytes": 51021
+  },
+  "dragon-ball-androide-17": {
+    "source": "assets/products/dragon-ball-androide-17-01.webp",
+    "hash": "bc12e80d94f3e2a3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 50786
+  },
+  "dragon-ball-goku-ultra-instinto": {
+    "source": "assets/products/dragon-ball-goku-ultra-instinto-02.webp",
+    "hash": "eb07913241313c4e",
+    "width": 960,
+    "height": 1200,
+    "bytes": 55283
+  },
+  "dragon-ball-androide-13": {
+    "source": "assets/products/dragon-ball-androide-13-02.webp",
+    "hash": "8ccf12a8ef144183",
+    "width": 960,
+    "height": 1200,
+    "bytes": 56584
+  },
+  "dragon-ball-gohan-ssj2": {
+    "source": "assets/products/dragon-ball-gohan-ssj2-01.webp",
+    "hash": "0005a9d5eff622c8",
+    "width": 960,
+    "height": 1200,
+    "bytes": 52811
+  },
+  "dragon-ball-majin-buu": {
+    "source": "assets/products/dragon-ball-majin-buu-01.webp",
+    "hash": "3543d9567c382c5c",
+    "width": 960,
+    "height": 1200,
+    "bytes": 42237
+  },
+  "dragon-ball-goku-ssj-dios": {
+    "source": "assets/products/dragon-ball-goku-ssj-dios-01.webp",
+    "hash": "79699904d2337999",
+    "width": 960,
+    "height": 1200,
+    "bytes": 53751
+  },
+  "dragon-ball-goku-ssj3": {
+    "source": "assets/products/dragon-ball-goku-ssj3-01.webp",
+    "hash": "63617f6eec32bd19",
+    "width": 960,
+    "height": 1200,
+    "bytes": 67399
+  },
+  "dragon-ball-goku-black-rose": {
+    "source": "assets/products/dragon-ball-goku-black-rose-01.webp",
+    "hash": "ed6c778e3545b000",
+    "width": 960,
+    "height": 1200,
+    "bytes": 41337
+  },
+  "dragon-ball-goku-gt": {
+    "source": "assets/products/dragon-ball-goku-gt-01.webp",
+    "hash": "7d2cf71db76e235f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 53006
+  },
+  "dragon-ball-gohan-futuro-adulto": {
+    "source": "assets/products/dragon-ball-gohan-futuro-adulto-01.webp",
+    "hash": "2e777e842b2d9c7f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 46351
+  },
+  "dragon-ball-vegeta-ultra-ego": {
+    "source": "assets/products/dragon-ball-vegeta-ultra-ego-01.webp",
+    "hash": "0d67b80eb9364385",
+    "width": 960,
+    "height": 1200,
+    "bytes": 53301
+  },
+  "dragon-ball-broly-base": {
+    "source": "assets/products/dragon-ball-broly-base-01.webp",
+    "hash": "c8dc8543550919af",
+    "width": 960,
+    "height": 1200,
+    "bytes": 52760
+  },
+  "dragon-ball-gohan-bestia": {
+    "source": "assets/products/dragon-ball-gohan-bestia-01.webp",
+    "hash": "52e838304044b820",
+    "width": 960,
+    "height": 1200,
+    "bytes": 52441
+  },
+  "dragon-ball-moro": {
+    "source": "assets/products/dragon-ball-moro-01.webp",
+    "hash": "c792cae0bf72150f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 47238
+  },
+  "dragon-ball-goku-ssj-blue": {
+    "source": "assets/products/dragon-ball-goku-ssj-blue-01.webp",
+    "hash": "6c483595ae8d3632",
+    "width": 960,
+    "height": 1200,
+    "bytes": 45842
+  },
+  "dragon-ball-gogeta-ssj-blue": {
+    "source": "assets/products/dragon-ball-gogeta-ssj-blue-01.webp",
+    "hash": "09f532a3a752d45f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 65596
+  },
+  "dragon-ball-vegeta-ssj4-daima": {
+    "source": "assets/products/dragon-ball-vegeta-ssj4-daima-03.webp",
+    "hash": "fb9189fc0380c02a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 51241
+  },
+  "dragon-ball-goku-ssj4-gt": {
+    "source": "assets/products/dragon-ball-goku-ssj4-gt-01.webp",
+    "hash": "7585bffecd92c9db",
+    "width": 960,
+    "height": 1200,
+    "bytes": 56749
+  },
+  "dragon-ball-broly-super-saiyajin-legendario": {
+    "source": "assets/products/dragon-ball-broly-super-saiyajin-legendario-01.webp",
+    "hash": "ce94a3ceec00a9e9",
+    "width": 960,
+    "height": 1200,
+    "bytes": 64213
+  },
+  "dragon-ball-androide-16": {
+    "source": "assets/products/dragon-ball-androide-16-01.webp",
+    "hash": "5682b1f1c41b5e69",
+    "width": 960,
+    "height": 1200,
+    "bytes": 51110
+  },
+  "dragon-ball-vegeta-ultra-ego-gran-formato": {
+    "source": "assets/products/dragon-ball-vegeta-ultra-ego-gran-formato-01.webp",
+    "hash": "d2882b7c773ae901",
+    "width": 960,
+    "height": 1200,
+    "bytes": 69756
+  },
+  "dragon-ball-lord-beerus": {
+    "source": "assets/products/dragon-ball-lord-beerus-01.webp",
+    "hash": "3619b234683ee6a3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 41601
+  },
+  "dragon-ball-omega-shenron": {
+    "source": "assets/products/dragon-ball-omega-shenron-01.webp",
+    "hash": "cb64a4d5f4373332",
+    "width": 960,
+    "height": 1200,
+    "bytes": 48601
+  },
+  "dragon-ball-super-buu": {
+    "source": "assets/products/dragon-ball-super-buu-01.webp",
+    "hash": "8394033401885031",
+    "width": 960,
+    "height": 1200,
+    "bytes": 50812
+  },
+  "dragon-ball-cooler-dorado": {
+    "source": "assets/products/dragon-ball-cooler-dorado-01.webp",
+    "hash": "91082d9f8603f5dd",
+    "width": 960,
+    "height": 1200,
+    "bytes": 66301
+  },
+  "dragon-ball-cooler-forma-final": {
+    "source": "assets/products/dragon-ball-cooler-forma-final-01.webp",
+    "hash": "50d1e3a49b496e75",
+    "width": 960,
+    "height": 1200,
+    "bytes": 68750
+  },
+  "dragon-ball-freezer-negro-gran-formato": {
+    "source": "assets/products/dragon-ball-freezer-negro-gran-formato-01.webp",
+    "hash": "3520ec3b3095d17d",
+    "width": 960,
+    "height": 1200,
+    "bytes": 58637
+  },
+  "dragon-ball-golden-freezer": {
+    "source": "assets/products/dragon-ball-golden-freezer-01.webp",
+    "hash": "d3c796576f7fb086",
+    "width": 960,
+    "height": 1200,
+    "bytes": 56685
+  },
+  "dragon-ball-perfect-cell": {
+    "source": "assets/products/dragon-ball-perfect-cell-01.webp",
+    "hash": "1219c6bf943e66de",
+    "width": 960,
+    "height": 1200,
+    "bytes": 56426
+  },
+  "dragon-ball-jiren-gran-formato": {
+    "source": "assets/products/dragon-ball-jiren-gran-formato-01.webp",
+    "hash": "9e4bd21a33d91893",
+    "width": 960,
+    "height": 1200,
+    "bytes": 40289
+  },
+  "dragon-ball-freezer-forma-final": {
+    "source": "assets/products/dragon-ball-freezer-forma-final-01.webp",
+    "hash": "0b0e2ec6403169a4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 51647
+  },
+  "dragon-ball-diorama-kame-house": {
+    "source": "assets/products/dragon-ball-diorama-kame-house-01.webp",
+    "hash": "7a3ae8ac3664a89a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 44970
   }
 }
