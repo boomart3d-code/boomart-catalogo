@@ -34,7 +34,9 @@ for f in "${MIGS[@]}"; do
 done
 for f in "$ROOT/migrations/202612010001_ruleta_descuento.sql" "$ROOT/rollback/202612010001_ruleta_descuento_rollback.sql" \
          "$ROOT/migrations/202612010002_ruleta_cupones.sql" "$ROOT/rollback/202612010002_ruleta_cupones_rollback.sql" \
-         "$HERE/pedidos_web.test.sql" "$HERE/registro_web.test.sql" "$HERE/ruleta.test.sql" "$HERE/ruleta_cupones.test.sql"; do
+         "$ROOT/migrations/202612010003_ruleta_sin_perdedores.sql" "$ROOT/rollback/202612010003_ruleta_sin_perdedores_rollback.sql" \
+         "$HERE/pedidos_web.test.sql" "$HERE/registro_web.test.sql" "$HERE/ruleta.test.sql" "$HERE/ruleta_cupones.test.sql" \
+         "$HERE/ruleta_sin_perdedores.test.sql"; do
   docker cp "$(cygpath -w "$f")" "$NAME:/tmp/$(basename "$f")"
 done
 
@@ -69,6 +71,14 @@ psql -f /tmp/202612010002_ruleta_cupones.sql
 echo "== registro_web con cupones (debe seguir pasando)"
 printf 'begin;\n\\i /tmp/registro_web.test.sql\nrollback;\n' | psql
 echo "== pruebas de los cupones"
+printf 'begin;\n\\i /tmp/ruleta_cupones.test.sql\nrollback;\n' | psql
+
+echo "== sin perdedores (202612010003, se aplica dos veces)"
+psql -f /tmp/202612010003_ruleta_sin_perdedores.sql
+psql -f /tmp/202612010003_ruleta_sin_perdedores.sql
+printf 'begin;\n\\i /tmp/ruleta_sin_perdedores.test.sql\nrollback;\n' | psql
+echo "== vuelta atrás de sin perdedores: vuelven el sorteo anterior y las pruebas de cupones"
+psql -f /tmp/202612010003_ruleta_sin_perdedores_rollback.sql
 printf 'begin;\n\\i /tmp/ruleta_cupones.test.sql\nrollback;\n' | psql
 
 echo "== vuelta atrás de los cupones: vuelve la ruleta de 202612010001 y sus pruebas pasan"

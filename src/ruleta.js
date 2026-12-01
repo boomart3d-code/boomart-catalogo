@@ -25,14 +25,21 @@
 
   // Orden de los segmentos en la rueda (en sentido horario desde arriba).
   // Estética navideña (pedido de Adrián, 2026-12-01): rojo, verde pino y crema.
+  // Sin perdedores (2026-12-01): «Suerte para la próxima» se reemplazó por un segundo 5 %.
   const SEGMENTS = [
     { id: "pct10", lines: ["10%"], fill: "#C8102E", ink: "#FFF6E0" },
-    { id: "sin_premio", lines: ["Suerte para", "la próxima"], fill: "#FFF6E0", ink: "#14532F" },
     { id: "pct5", lines: ["5%"], fill: "#1B6B3A", ink: "#FFF6E0" },
+    { id: "otra_vez", lines: ["↻ Gira", "otra vez"], fill: "#FFF6E0", ink: "#C8102E" },
     { id: "pct20", lines: ["20%"], fill: "#C8102E", ink: "#FFF6E0" },
-    { id: "otra_vez", lines: ["Inténtalo", "otra vez"], fill: "#FFF6E0", ink: "#14532F" },
-    { id: "pct15", lines: ["15%"], fill: "#1B6B3A", ink: "#FFF6E0" }
+    { id: "pct5", lines: ["5%"], fill: "#1B6B3A", ink: "#FFF6E0" },
+    { id: "pct15", lines: ["15%"], fill: "#FFF6E0", ink: "#14532F" }
   ];
+  // Índice del segmento de un resultado; si hay dos (5 %), uno al azar o el primero.
+  function segmentIndex(id, random) {
+    const all = SEGMENTS.map((s, i) => (s.id === id ? i : -1)).filter((i) => i >= 0);
+    if (!all.length) return -1;
+    return random ? all[Math.floor(Math.random() * all.length)] : all[0];
+  }
   const SPIN_MS = 5600;
   const SOUND_KEY = "boomart_ruleta_sonido";
   const reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
@@ -184,8 +191,8 @@
       const big = s.lines.length === 1;
       const text = big
         ? `<text x="0" y="-60" text-anchor="middle" font-size="22" font-weight="800" fill="${s.ink}">${s.lines[0]}</text>`
-        : `<text text-anchor="middle" font-size="10" font-weight="700" fill="${s.ink}"><tspan x="0" y="-69">${s.lines[0]}</tspan><tspan x="0" y="-56">${s.lines[1]}</tspan></text>`;
-      const flake = s.fill === "#FFF6E0" ? "" : `<text x="0" y="-30" text-anchor="middle" font-size="11" fill="${s.ink}" opacity=".55">❄</text>`;
+        : `<text text-anchor="middle" font-size="12" font-weight="800" fill="${s.ink}"><tspan x="0" y="-70">${s.lines[0]}</tspan><tspan x="0" y="-55">${s.lines[1]}</tspan></text>`;
+      const flake = s.id === "otra_vez" ? "" : `<text x="0" y="-30" text-anchor="middle" font-size="11" fill="${s.ink}" opacity=".55">❄</text>`;
       return `<g transform="rotate(${i * 60})"><path d="M0 0 L${-x} ${y} A${r} ${r} 0 0 1 ${x} ${y} Z" fill="${s.fill}"/>${text}${flake}</g>`;
     }).join("");
     const dividers = SEGMENTS.map((_, i) => {
@@ -392,6 +399,34 @@
     if (!reducedMotion.matches) confetti();
   }
 
+  // «Gira otra vez»: cartel breve y dos notas ascendentes; invita a girar de nuevo.
+  function announceRespin() {
+    const u = buildUi();
+    const badge = document.createElement("span");
+    badge.className = "ruleta-premio ruleta-regiro";
+    badge.setAttribute("aria-hidden", "true");
+    badge.innerHTML = `<strong>↻</strong><small>¡Gira otra vez!</small>`;
+    u.wheel.parentNode.appendChild(badge);
+    setTimeout(() => badge.remove(), 2400);
+    const ctx = audio();
+    if (!ctx) return;
+    try {
+      [[784, 0], [1175, 0.12]].forEach(([freq, at]) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const t = ctx.currentTime + 0.02 + at;
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.18, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.32);
+      });
+    } catch (err) {}
+  }
+
   function setRotation(deg) {
     rotation = deg;
     if (ui) ui.wheel.style.transform = `rotate(${deg}deg)`;
@@ -407,7 +442,7 @@
       const link = document.createElement("link");
       link.id = "ruleta-style";
       link.rel = "stylesheet";
-      link.href = "/src/ruleta.css?v=4";
+      link.href = "/src/ruleta.css?v=5";
       document.head.appendChild(link);
     }
     const section = document.createElement("section");
@@ -420,11 +455,11 @@
       <button type="button" class="ruleta-sonido" aria-pressed="${muted}" aria-label="${muted ? "Activar sonido de la ruleta" : "Silenciar sonido de la ruleta"}">${soundIcon()}</button>
       <p class="eyebrow">🎄 Ruleta navideña BoomArt</p>
       <h3 id="ruletaTitle">Gira y gana un cupón de descuento</h3>
-      <p class="ruleta-hint">Se aplica automáticamente al total de tus productos pagando con Yape, Plin o transferencia.</p>
+      <p class="ruleta-hint">Toca el botón o el centro de la rueda para girar. Tu cupón se aplica automáticamente pagando con Yape, Plin o transferencia.</p>
       <div class="ruleta-stage">
         ${frameSvg()}
         ${wheelSvg()}
-        <span class="ruleta-hub" aria-hidden="true"><img src="/assets/brand/boomart-icon-asistente.png?v=1" alt=""></span>
+        <button type="button" class="ruleta-hub" aria-label="Girar la ruleta"><img src="/assets/brand/boomart-icon-asistente.png?v=1" alt=""></button>
         ${flapperSvg()}
       </div>
       <button type="button" class="button primary ruleta-spin">Girar la ruleta</button>
@@ -442,6 +477,7 @@
       wheel: section.querySelector(".ruleta-wheel"),
       flapper: section.querySelector(".ruleta-paleta"),
       button: section.querySelector(".ruleta-spin"),
+      hub: section.querySelector(".ruleta-hub"),
       sound: section.querySelector(".ruleta-sonido"),
       result: section.querySelector(".ruleta-result"),
       coupon: section.querySelector(".ruleta-cupon"),
@@ -449,6 +485,8 @@
       couponDetail: section.querySelector(".ruleta-cupon-detalle")
     };
     ui.button.addEventListener("click", spin);
+    // También se gira tocando el centro de la rueda (pedido de Adrián, sobre todo en celular).
+    ui.hub.addEventListener("click", spin);
     ui.sound.addEventListener("click", () => {
       muted = !muted;
       try { window.localStorage.setItem(SOUND_KEY, muted ? "0" : "1"); } catch (err) {}
@@ -462,7 +500,7 @@
   }
 
   function targetRotation(id, turns) {
-    const idx = Math.max(0, SEGMENTS.findIndex((s) => s.id === id));
+    const idx = Math.max(0, segmentIndex(id, Boolean(turns)));
     const jitter = turns ? (Math.random() * 36 - 18) : 0;
     const base = rotation - (rotation % 360);
     let target = base + turns * 360 + ((360 - idx * 60) % 360) + jitter;
@@ -477,7 +515,7 @@
     if (!id || !SEGMENTS.some((s) => s.id === id)) return Promise.resolve();
     const u = buildUi();
     if (!animate || reducedMotion.matches) {
-      setRotation(animate ? targetRotation(id, 0) : ((360 - SEGMENTS.findIndex((s) => s.id === id) * 60) % 360));
+      setRotation(animate ? targetRotation(id, 0) : ((360 - segmentIndex(id, false) * 60) % 360));
       return Promise.resolve();
     }
     const start = rotation;
@@ -526,6 +564,9 @@
     const s = state || {};
     const canSpin = !loading && !spinning && (s.estado === "disponible" || s.estado === "regiro");
     u.button.hidden = !(loading || spinning || canSpin);
+    u.hub.disabled = !canSpin;
+    u.hub.classList.toggle("is-ready", canSpin);
+    u.hub.setAttribute("aria-label", s.estado === "regiro" ? "Girar otra vez la ruleta" : "Girar la ruleta");
     u.button.disabled = !canSpin;
     u.button.textContent = loading ? "Cargando…" : spinning ? "Girando…" : s.estado === "regiro" ? "Girar otra vez" : "Girar la ruleta";
     u.result.classList.toggle("is-win", vigente());
@@ -533,7 +574,7 @@
     const vence = s.vence_en ? venceTexto(s.vence_en) : "";
     let msg = "";
     if (spinning || loading) msg = "";
-    else if (s.estado === "regiro") msg = "¡Inténtalo otra vez! Tienes un giro más.";
+    else if (s.estado === "regiro") msg = "↻ ¡Gira otra vez! Tienes un giro extra: toca «Girar otra vez» o el centro de la rueda.";
     else if (vigente()) msg = `🎉 ¡Ganaste ${s.porcentaje}% de descuento! Tu cupón ya está aplicado en tu total pagando con Yape, Plin o transferencia. También te lo enviamos a tu correo.`;
     else if (s.estado === "activo") msg = "Tu cupón ya no está vigente. Puedes continuar con tu compra normalmente.";
     else if (s.estado === "reservado") msg = `Tu cupón está reservado para tu pedido ${s.pedido_codigo || ""}, que estamos revisando. Cuando validemos esa compra podrás girar la ruleta otra vez.`;
@@ -582,6 +623,7 @@
     spinning = false;
     notify();
     if (!data.repetido && vigente()) celebrate(state.porcentaje);
+    else if (!data.repetido && data.resultado === "otra_vez") announceRespin();
   }
 
   // Al mostrarse el paso final se consulta el estado real en el servidor.

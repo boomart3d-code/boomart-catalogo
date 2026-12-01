@@ -6,8 +6,11 @@ checkout, el registro, los pagos, la tienda de polos y BoomArt Studio siguen igu
 ## Reglas
 - La ruleta está en el paso final del checkout ("Resumen y pago"). Para llegar ahí el cliente ya
   dio nombre y teléfono (registro del paso 1, que no cambió).
-- Probabilidades por giro, decididas en el servidor: 10 % → 40 %, 5 % → 40 %, «Inténtalo otra
-  vez» → 8 % (vuelve a girar), 15 % → 5 %, «Suerte para la próxima» (sin premio) → 5 %, 20 % → 2 %.
+- Probabilidades por giro, decididas en el servidor (sin perdedores desde la migración
+  202612010003): 10 % → 40 %, 5 % → 45 %, «Gira otra vez» → 8 % (vuelve a girar), 15 % → 5 %,
+  20 % → 2 %. Nadie se va sin cupón. Descuento promedio ≈ 8,0 % (antes ≈ 7,8 % con «Suerte para la
+  próxima»). En la rueda, ese segmento pasó a ser un segundo 5 %.
+- Se gira con el botón o tocando el centro de la rueda (logo BA, con pulso dorado cuando se puede).
 - **Cupón (migración 202612010002):** cada premio crea un cupón único `NAV-` + 6 dígitos.
   - Es personal: ligado al cliente que lo ganó (su WhatsApp). Se aplica automáticamente en su
     checkout, solo con Yape, Plin o transferencia (con tarjeta no se aplica y sigue disponible).
@@ -17,8 +20,8 @@ checkout, el registro, los pagos, la tienda de polos y BoomArt Studio siguen igu
   - Al enviar el pedido con el cupón queda **reservado** para ese pedido. Cuando Studio marca el
     pedido como **validado**, el cupón queda **canjeado**. Si Studio lo **descarta**, vuelve a activo.
     (Studio ya escribe `pedidos_web.estado`; un trigger en Supabase reacciona. Studio no se modificó.)
-- **Volver a girar:** no mientras tenga un cupón activo o reservado. Con premio o sin premio,
-  vuelve a girar solo después de una compra suya **validada en Studio** posterior a su último giro.
+- **Volver a girar:** no mientras tenga un cupón activo o reservado. Después, vuelve a girar solo
+  tras una compra suya **validada en Studio** posterior a su último giro.
   Un cupón vencido sin usar también espera una compra validada.
 - Antiabuso: el mismo dispositivo con otro teléfono queda bloqueado 24 horas; hasta 3 giros por
   cliente y 6 por IP en 24 horas. De dispositivo e IP solo se guarda un hash.
