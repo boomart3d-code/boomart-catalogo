@@ -1,0 +1,233 @@
+/* Navidad BoomArt — dirección B «Hogar navideño» (aprobada por Adrián, 2026-12-01).
+   Capa de TEMPORADA sobre tema-calido.css: fondo lino, bandas verde pino, guirnalda de foquitos,
+   banderines «FELIZ NAVIDAD», escarcha de spray, medias, corona y Bum R1 (personaje de la serie
+   «Diario de una impresora 3D»). Trabaja junto con navidad.js. Para retirarla en enero basta quitar
+   el <link> de este archivo y el <script> de navidad.js: queda el tema cálido permanente. */
+:root {
+  --nv-lino: #EDE4D3;
+  --nv-lino-osc: #E2D2B6;
+  --nv-pino: #1F5136;
+  --nv-pino-osc: #163D28;
+  --nv-crema: #FFF6E0;
+  --nv-oro: #B8862F;
+  --nv-oro-luz: #F2C94C;
+  --nv-rojo: #E1132F;
+  --nv-rojo-hondo: #B50F27;
+  --nv-tinta: #1F1A16;
+}
+
+body, body.design-v2 { background: var(--nv-lino); }
+
+/* ---------- Guirnalda de foquitos (la dibuja navidad.js) ---------- */
+.quick-nav, .site-header { overflow: visible; }
+.nv-guirnalda {
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: 34px;
+  margin-top: -3px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+.nv-guirnalda svg { display: block; }
+/* Al bajar, la guirnalda se recoge para no tapar el texto; vuelve al regresar arriba */
+.nv-guirnalda { transition: opacity 0.35s ease, transform 0.35s ease; transform-origin: 50% 0; }
+.nv-bajando .nv-guirnalda { opacity: 0; transform: translateY(-8px) scaleY(0.6); }
+.nv-foco path { filter: drop-shadow(0 0 3px var(--c)); animation: nv-brilla 2.4s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes nv-brilla {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px var(--c)) brightness(1.08); }
+  50% { opacity: 0.62; filter: drop-shadow(0 0 0 transparent) brightness(0.9); }
+}
+
+/* ---------- Portada: luz de hogar, banderines, escarcha y Bum ---------- */
+.v2-hero, .v2-hero[data-tone] {
+  background: radial-gradient(ellipse at 72% 45%, #FFF3DD 0, #F0DFC1 50%, #E2C9A3 100%);
+}
+#portada.v2-hero { padding-top: 104px; }
+#v2HeroKicker::before {
+  content: "Navidad";
+  display: inline-block;
+  margin-right: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--nv-pino);
+  color: var(--nv-crema);
+  letter-spacing: 0.12em;
+}
+
+.nv-banderines {
+  position: absolute;
+  z-index: 2;
+  top: 30px;
+  left: max(5vw, 24px);
+  width: min(520px, 42vw);
+  pointer-events: none;
+}
+.nv-banderines svg { display: block; width: 100%; height: auto; overflow: visible; }
+.nv-banderines text { font: 800 22px/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: 0.02em; }
+.nv-bandera-mueve { transform-box: fill-box; transform-origin: 50% 0; animation: nv-mece 4.4s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes nv-mece { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+
+.nv-escarcha {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 15% 26% at 0 0, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.45) 46%, transparent 72%),
+    radial-gradient(ellipse 13% 24% at 100% 0, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.4) 46%, transparent 72%),
+    radial-gradient(ellipse 10% 18% at 100% 100%, rgba(255, 255, 255, 0.55), transparent 70%);
+}
+.nv-escarcha::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1.5px, transparent 2px) 0 0 / 23px 19px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 1px, transparent 1.6px) 9px 11px / 17px 15px;
+  -webkit-mask-image: radial-gradient(ellipse 22% 38% at 0 0, #000 30%, transparent 75%), radial-gradient(ellipse 18% 34% at 100% 0, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 22% 38% at 0 0, #000 30%, transparent 75%), radial-gradient(ellipse 18% 34% at 100% 0, #000 30%, transparent 75%);
+}
+
+.nv-escena {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 33%;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.nv-escena-arbol { width: 112px; height: auto; margin-right: -18px; margin-bottom: 4px; }
+.nv-escena-bum { width: 172px; height: auto; margin-bottom: -6px; transform-origin: 50% 100%; animation: nv-respira 3.6s ease-in-out infinite; }
+@keyframes nv-respira { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.018) translateY(-1px); } }
+.nv-globo {
+  position: absolute;
+  left: calc(100% - 34px);
+  top: -6px;
+  width: max-content;
+  max-width: 210px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 2.5px solid #1b1b1b;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--nv-tinta) !important;
+  font: 700 0.86rem/1.25 "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: 0.01em;
+  box-shadow: 3px 4px 0 rgba(31, 26, 22, 0.14);
+  opacity: 1 !important;
+}
+.nv-globo::before {
+  content: "";
+  position: absolute;
+  left: 14px; bottom: -11px;
+  width: 16px; height: 16px;
+  background: #fff;
+  border: 2.5px solid #1b1b1b;
+  border-top: 0; border-left: 0;
+  transform: skewX(28deg) rotate(45deg);
+}
+
+/* ---------- Banda «Hecho a pedido»: Bum imprimiendo ---------- */
+.v2-craft, .social-section, .design-v2 .social-section { background: var(--nv-pino); color: var(--nv-crema); }
+.v2-craft *, .social-section h2, .design-v2 .social-section h2 { color: var(--nv-crema); }
+.v2-craft strong { color: var(--nv-oro-luz); }
+.v2-craft a { border-bottom-color: var(--nv-oro-luz); }
+.social-section p, .design-v2 .social-section p { color: #E3D9C3; }
+.v2-craft { position: relative; padding-right: 280px; overflow: visible; }
+.v2-craft::after {
+  content: "";
+  position: absolute;
+  right: 150px;
+  bottom: 0;
+  width: 116px;
+  height: 154px;
+  background: url("../assets/bum/bum-imprime.svg") 50% 100% / contain no-repeat;
+  pointer-events: none;
+}
+.v2-craft > a { position: absolute; right: 38px; top: 50%; transform: translateY(-50%); }
+
+/* ---------- Redes: medias colgadas y corona ---------- */
+.social-section, .design-v2 .social-section { position: relative; overflow: hidden; padding-top: clamp(64px, 7vw, 88px); }
+.social-section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: max(4vw, 16px);
+  width: 214px; height: 118px;
+  background:
+    linear-gradient(#7A4A26, #7A4A26) 0 10px / 100% 2px no-repeat,
+    url("../assets/navidad/media-roja.svg") 6px 4px / 58px auto no-repeat,
+    url("../assets/navidad/media-rayas.svg") 78px 8px / 54px auto no-repeat,
+    url("../assets/navidad/media-pino.svg") 148px 2px / 58px auto no-repeat;
+  pointer-events: none;
+}
+.social-section::after {
+  content: "";
+  position: absolute;
+  top: 50%; right: max(5vw, 18px);
+  width: 128px; height: 134px;
+  transform: translateY(-50%) rotate(-4deg);
+  background: url("../assets/navidad/corona.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.social-section .social-link { background: var(--nv-crema); color: var(--nv-pino); border-color: transparent; }
+.social-section .social-link:hover, .social-section .social-link:focus-visible { background: #fff; color: var(--nv-rojo-hondo); border-color: var(--nv-oro-luz); }
+
+/* ---------- Pie: tarjeta del Diario de una impresora 3D ---------- */
+.footer, .design-v2 .footer { background: var(--nv-lino-osc); }
+.nv-diario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 340px;
+  padding: 14px 18px 14px 10px;
+  border: 2px solid #1b1b1b;
+  border-radius: 14px;
+  background: var(--nv-crema);
+  color: var(--nv-tinta);
+  text-decoration: none;
+  box-shadow: 4px 5px 0 rgba(31, 26, 22, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.footer > .button { white-space: nowrap; }
+.nv-diario:hover, .nv-diario:focus-visible { transform: translateY(-2px) rotate(-0.6deg); box-shadow: 6px 8px 0 rgba(31, 26, 22, 0.18); }
+.nv-diario:focus-visible { outline: 3px solid var(--nv-rojo); outline-offset: 3px; }
+.nv-diario img { width: 76px; height: auto; flex: none; }
+.nv-diario-texto { display: grid; gap: 4px; }
+.nv-diario-kicker { color: var(--nv-rojo-hondo); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.nv-diario strong { font: 700 1.12rem/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; color: var(--nv-tinta); }
+.nv-diario-cta { color: var(--nv-pino); font-size: 0.8rem; font-weight: 800; }
+
+/* ---------- Carrito vacío: Bum curioso ---------- */
+.cart-empty { display: grid; justify-items: center; gap: 8px; padding: 26px 18px; text-align: center; color: var(--tc-piedra, #5E5850); }
+.cart-empty::before {
+  content: "";
+  width: 120px; height: 158px;
+  background: url("../assets/bum/bum-curioso.svg") 50% 100% / contain no-repeat;
+}
+.cart-empty::after {
+  content: "Bum ya calentó la cama de impresión para tu primer regalo.";
+  font: 700 1.05rem/1.2 "Barlow Condensed", "Arial Narrow", sans-serif;
+  color: var(--nv-pino);
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  #portada.v2-hero { padding-top: 104px; }
+  .site-header { margin-bottom: 24px; }
+  .nv-banderines { top: 40px; left: 18px; width: min(330px, calc(100vw - 36px)); }
+  .nv-escena { left: auto; right: 10px; bottom: 62px; }
+  .nv-escena-arbol, .nv-globo { display: none; }
+  .nv-escena-bum { width: 84px; }
+  .v2-craft { padding-right: 24px; padding-bottom: 76px; }
+  .v2-craft::after { right: 14px; width: 92px; height: 122px; }
+  .v2-craft > a { position: static; transform: none; }
+  .social-section::before { left: 8px; transform: scale(0.72); transform-origin: 0 0; }
+  .social-section::after { display: none; }
+  .nv-diario { max-width: none; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-foco path, .nv-bandera-mueve, .nv-escena-bum { animation: none; }
+}

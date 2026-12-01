@@ -31,6 +31,13 @@ import { radarHomeBlock, radarLlms, radarSitemap, readRadarPosts, renderRadar } 
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://boomart.pe";
+// Tema cálido (permanente) y Navidad (temporada) en fichas y categorías. Van al final del <head>
+// para ganar a los <style> en línea. En enero: NAVIDAD_ACTIVA = false y correr
+// `node scripts/apply-tema-navidad.mjs --quitar-navidad` para las páginas ya generadas.
+const NAVIDAD_ACTIVA = true;
+const temaHead = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=1">` +
+  (NAVIDAD_ACTIVA ? `\n    <link rel="stylesheet" href="${rel}src/navidad.css?v=1">` : "");
+const temaBody = (rel) => (NAVIDAD_ACTIVA ? `\n    <script src="${rel}src/navidad.js?v=1" defer></script>` : "");
 const writeFile = (file, content) => writeRaw(file, String(file).endsWith('.html') ? responsiveHtml(content) : content);
 
 // Miniaturas livianas para compartir (WhatsApp no muestra og:image pesadas).
@@ -1507,7 +1514,7 @@ function buildProductPage(p, all, ratingLd) {
     <link rel="stylesheet" href="${rel}src/styles.css?v=74">
     <style>${PRODUCT_PAGE_CSS}</style>${p.id === "skins-zelda-nintendo-switch-2" ? `\n    <link rel="stylesheet" href="${rel}src/product-skins.css?v=2"><script src="${rel}src/product-skins.js?v=2"></script>` : ""}
     <script type="application/ld+json">${JSON.stringify(productLd(p))}</script>
-    <script type="application/ld+json">${JSON.stringify(breadcrumbLd(p))}</script>
+    <script type="application/ld+json">${JSON.stringify(breadcrumbLd(p))}</script>${temaHead(rel)}
   </head>
   <body>
     <header class="site-header">
@@ -1746,7 +1753,7 @@ ${p.modelOptions?.length ? `<script>
       })();
     </script>` : ''}
     <script src="${rel}src/track.js?v=6" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=11" defer></script>
+    <script src="${rel}src/shopping-assistant.js?v=11" defer></script>${temaBody(rel)}
   </body>
 </html>
 `;
@@ -2129,7 +2136,7 @@ ${items.map(cardHtml).join("\n")}
     <link rel="stylesheet" href="${rel}src/category-sharing.css?v=1">
     <script src="${rel}src/category-sharing.js?v=1" defer></script>
     <script type="application/ld+json">${JSON.stringify(itemListLd)}</script>
-    <script type="application/ld+json">${JSON.stringify(crumbLd)}</script>
+    <script type="application/ld+json">${JSON.stringify(crumbLd)}</script>${temaHead(rel)}
   </head>
   <body>
     <header class="site-header">
@@ -2200,7 +2207,7 @@ ${socialFooterHtml()}
       </span>
     </a>
     <script src="${rel}src/track.js?v=6" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=11" defer></script>
+    <script src="${rel}src/shopping-assistant.js?v=11" defer></script>${temaBody(rel)}
   </body>
 </html>
 `;

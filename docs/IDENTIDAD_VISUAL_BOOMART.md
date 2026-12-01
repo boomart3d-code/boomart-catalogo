@@ -14,7 +14,7 @@ fotografía, pero no los mismos valores de color y tipografía:
 | Capa | Dónde se aplica | Fondo | Rojo | Tipografía |
 |---|---|---|---|---|
 | **Base de marca** | Cotizaciones, notas de venta, PDF, BoomArt Studio, correos, redes | Blanco `#FFFFFF` | Rojo BoomArt `#FF3030` | Una sola familia (Inter o sustituto) |
-| **Galería de Autor** | Solo la web `boomart.pe` | Marfil `#F4F0E8` + carbón `#0B0B0B` | Rojo de interfaz `#E1132F` | Barlow Condensed (titulares) + Inter |
+| **Galería de Autor** | Solo la web `boomart.pe` | Marfil `#F4F0E8`, crema y lino cálidos (tema cálido: sin fondos negros) | Rojo de interfaz `#E1132F` | Barlow Condensed (titulares) + Inter |
 
 Cada pieza usa **una sola capa**: nunca se mezclan los dos rojos ni los dos
 fondos en una misma pieza. Cuando una regla general menciona "blanco", "rojo"
@@ -44,8 +44,10 @@ lujosa genérica. El carácter explosivo de BoomArt se expresa mediante escala,
 contraste, composición asimétrica y una incisión roja breve; nunca mediante
 llamas, salpicaduras, texturas estridentes o efectos de cómic.
 
-La proporción orientativa en pantalla es 50 % marfil, 38 % carbón, 7 % tonos
-neutros y hasta 5 % rojo. El producto real ocupa el lugar de una obra de galería:
+Desde el 1 de diciembre de 2026 rige el **tema cálido** (pedido de Adrián): la
+web deja los fondos negros y se vuelve más hogareña. La proporción orientativa
+en pantalla es 60 % marfil y lino, 30 % crema y camel, la tinta en negro cálido
+para texto y títulos, y hasta 5 % rojo. El producto real ocupa el lugar de una obra de galería:
 fotografía amplia, fondo limpio, información breve y espacio suficiente para que
 su forma respire.
 
@@ -55,18 +57,27 @@ su forma respire.
 |---|---:|---|
 | Marfil editorial | `#F4F0E8` | Superficie principal y secciones de catálogo |
 | Marfil suave | `#FAF8F3` | Alternancia de secciones y formularios |
-| Carbón galería | `#0B0B0B` | Escenarios de producto, cabecera y pie |
-| Piedra | `#6F6961` | Metadatos y texto secundario |
-| Línea editorial | `#D8D2C9` | Divisores y retícula |
-| Rojo de interfaz | `#E1132F` | Acción, incisión gráfica y énfasis puntual |
+| Crema | `#FBF8F2` | Paneles, carrito, checkout y tarjetas |
+| Lino | `#EDE4D3` | Bandas alternas, redes y escenario de fotos |
+| Camel | `#E4D5BC` | Pie de página y bandas cálidas |
+| Negro cálido | `#1F1A16` | Títulos y texto principal (15:1 sobre marfil); ya no se usa como fondo |
+| Piedra | `#5E5850` | Metadatos y texto secundario (6,2:1) |
+| Línea editorial | `#D8CCBA` | Divisores y retícula |
+| Rojo de interfaz | `#E1132F` | Botones, acción y titulares grandes (4,3:1: no para texto pequeño) |
+| Rojo hondo | `#B50F27` | Rojo en texto pequeño y enlaces (6:1) |
+| Oro tostado | `#8A5E14` | Texto dorado y estrellas de reseñas (5,4:1 en crema) |
+
+Contrastes medidos con WCAG sobre marfil. El oro claro `#F2C94C` solo se usa
+como fondo o luz decorativa, nunca como texto sobre claro.
 
 El rojo integrado en el logotipo oficial no se recolorea. El rojo de interfaz
 es un token independiente, calibrado para botones y texto digital; en la web
 sustituye al Rojo BoomArt `#FF3030` (no conviven en la misma pantalla).
 
-En la web el carbón sí puede ocupar superficies amplias, pero solo como
-escenario de producto, cabecera, pie y tarjetas destacadas; el texto de lectura
-y el catálogo se mantienen sobre marfil.
+En la web no hay superficies negras: cabecera, pie, carrito, checkout y botones
+van en tonos claros. El botón principal es rojo con texto blanco; el secundario,
+blanco con borde negro cálido. El tema vive en `src/tema-calido.css`
+(permanente).
 
 ### Tipografía digital
 
@@ -120,7 +131,7 @@ IA necesitan leer:
 
 Ninguna foto de producto se recorta ni se amplía para llenar un recuadro: se
 muestra completa (`object-fit: contain`) y el espacio sobrante se rellena con
-carbón o marfil, como el escenario de una galería. Esto incluye carruseles,
+lino o marfil, como el escenario de una galería. Esto incluye carruseles,
 portadas y tarjetas. Si un recuadro deja demasiado espacio vacío, se cambia la
 foto o el recuadro, no se corta el producto.
 
@@ -221,6 +232,9 @@ Las tablas comerciales son exclusivamente textuales: producto, cantidad, precios
 - Mantener proporción; nunca estirar, comprimir o encerrar en una caja visible.
 - Zona de seguridad mínima: la altura de la letra A alrededor del conjunto.
 - En fondos claros usar la versión principal. En fondos oscuros, la versión aprobada de alto contraste.
+- En la web con tema cálido, el logo `assets/boomart-logo.svg` se muestra tal
+  cual sobre fondo claro (BOOM negro, ART rojo), sin bloque oscuro detrás.
+  Adrián aprobó así cómo se ve el 1 de diciembre de 2026.
 - No agregar sombras, contornos, biseles ni efectos 3D.
 - Un formato nuevo se obtiene por exportación mecánica desde los archivos
   oficiales. Cualquier cambio en la geometría o composición requiere la
@@ -392,11 +406,33 @@ Tres columnas cuando aplique: precio final, total abonado y saldo. Etiqueta roja
 
 Primario rojo con texto blanco; secundario gris claro o blanco con borde carbón. Un solo botón primario dominante por vista.
 
+## Temporadas y personaje Bum R1
+
+Las decoraciones de temporada van en una capa aparte que se retira sin tocar
+el resto. La Navidad 2026 (dirección «Hogar navideño», aprobada por Adrián el
+1 de diciembre de 2026) vive en `src/navidad.css` y `src/navidad.js`, con
+adornos en `assets/navidad/`. Usa verde pino `#1F5136` para bandas, con texto
+crema `#FFF6E0` (8,5:1). En enero se retira con
+`node scripts/apply-tema-navidad.mjs --quitar-navidad` y
+`NAVIDAD_ACTIVA = false` en `scripts/build-ai-catalog.mjs`.
+
+- Los adornos siguen el estilo de Bum: contorno grueso `#1b1b1b`, colores
+  planos con un brillo, sin degradados realistas.
+- Bum R1, la impresora roja de la serie «Diario de una impresora 3D», aparece
+  como guiño a los videos de Instagram: en la portada, en la banda «Hecho a
+  pedido», en el carrito vacío y en el pie, con enlace a Instagram.
+- Sus SVG están en `assets/bum/` y se exportan del componente original.
+  Respetar la biblia del personaje: no se redibuja y no se le agregan
+  accesorios sin aprobación.
+- Adornos y personaje nunca van encima de las fotos de producto.
+- Todo adorno animado se detiene con «reducir movimiento». La guirnalda se
+  recoge al bajar para no tapar el texto.
+
 ## Reglas por canal
 
 ### Web
 
-Aplica la capa Galería de Autor: fondo marfil, navegación y escenarios carbón, botones con el rojo de interfaz, tarjetas limpias, fotografías amplias y completas, y llamadas a la acción concretas. Mantener lectura cómoda en móvil sin desbordamiento horizontal.
+Aplica la capa Galería de Autor con tema cálido: fondo marfil y lino, navegación y pie claros, botones con el rojo de interfaz, tarjetas limpias, fotografías amplias y completas, y llamadas a la acción concretas. Mantener lectura cómoda en móvil sin desbordamiento horizontal.
 
 ### BoomArt Studio
 
@@ -413,8 +449,8 @@ El producto ocupa la mayor parte del cuadro. El rojo aparece en una etiqueta o e
 ## No hacer
 
 - No usar el logo dentro de un cuadrado blanco o con transparencia mal recortada.
-- No cubrir páginas enteras con rojo, ni con negro en documentos (en la web el
-  carbón solo como escenario, cabecera y pie).
+- No cubrir páginas enteras con rojo ni con negro (en la web no hay fondos
+  negros desde el tema cálido).
 - No usar más de un rojo de marca en la misma pieza.
 - No centrar todos los textos; datos y lectura larga se alinean a la izquierda.
 - No usar tablas con cada celda encerrada por bordes gruesos.
@@ -438,6 +474,10 @@ El producto ocupa la mayor parte del cuadro. El rojo aparece en una etiqueta o e
 ## Gobernanza
 
 Esta es la fuente de verdad visual para BoomArt. Todo componente nuevo debe reutilizar los tokens y patrones aquí definidos antes de crear una excepción. Las excepciones deben documentarse, justificarse por necesidad funcional y conservar la firma reconocible.
+
+Versión 1.2 - 1 de diciembre de 2026 (tema cálido sin fondos negros, nuevos
+tokens con contraste medido, logo sobre claro aprobado, capa de temporada y
+personaje Bum R1).
 
 Versión 1.1 - 15 de octubre de 2026 (ordena las dos capas, base y Galería de
 Autor, sin cambiar la identidad; agrega las reglas de lectura para Google/IA y

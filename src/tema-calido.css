@@ -1,0 +1,128 @@
+/* Tema cálido BoomArt (pedido de Adrián, 2026-12-01) — capa PERMANENTE.
+   Reemplaza los fondos negros por marfil, crema y camel; las letras siguen en negro (cálido)
+   y rojo BoomArt. Va después de styles.css y boomart-v2.css. La decoración de temporada vive
+   aparte en navidad.css. Paleta y contrastes: propuesta «Navidad cálida BoomArt».
+   Logo: assets/boomart-logo.svg se usa sin cambios; Adrián aprobó cómo luce sobre este fondo
+   claro (BOOM negro, ART rojo) el 2026-12-01. No volver a ponerle fondo oscuro detrás. */
+:root {
+  color-scheme: light;
+  --tc-marfil: #F4F0E8;
+  --tc-crema: #FBF8F2;
+  --tc-lino: #EDE4D3;
+  --tc-camel: #E4D5BC;
+  --tc-carbon: #1F1A16;
+  --tc-piedra: #5E5850;
+  --tc-linea: #D8CCBA;
+  --tc-rojo: #E1132F;
+  --tc-rojo-hondo: #B50F27;
+  --tc-oro: #9A6B1F;
+  /* Variables del sitio que solo se usan como fondo o borde oscuro */
+  --ink: var(--tc-crema);
+  --panel: var(--tc-crema);
+  --muted: var(--tc-piedra);
+  --line: rgba(31, 26, 22, 0.14);
+  --shadow: 0 18px 50px rgba(74, 58, 35, 0.14);
+  /* --gold se usa casi siempre como texto: oro tostado legible sobre claro (5,4:1 en crema) */
+  --gold: #8A5E14;
+}
+.coupon-ticket, .cart-float-count { background: #F2C94C; }
+
+body { background: var(--tc-marfil); color: var(--tc-carbon); }
+body::before { background: none; }
+
+/* ---------- Cabeceras ---------- */
+.site-header,
+.design-v2 .quick-nav,
+.quick-nav {
+  background: rgba(244, 240, 232, 0.96);
+  color: var(--tc-carbon);
+  border-bottom: 1px solid var(--tc-linea);
+  box-shadow: none;
+}
+.site-header a, .site-header button,
+.design-v2 .quick-nav-btn, .design-v2 .quick-nav .account-toggle, .design-v2 .cart-float,
+.quick-nav-btn, .quick-nav .account-toggle { color: var(--tc-carbon); }
+.design-v2 .quick-nav-search, .quick-nav-search, .quick-nav-panel {
+  background: var(--tc-crema); color: var(--tc-carbon); border: 1px solid var(--tc-linea);
+}
+.quick-nav-search input { background: #fff; color: var(--tc-carbon); border: 1px solid var(--tc-linea); }
+
+/* ---------- Portada principal (todas las colecciones) ---------- */
+.v2-hero,
+.v2-hero[data-tone],
+#v2Category,
+#v2Category[data-tone] {
+  background: radial-gradient(ellipse at 72% 50%, #FFF8EC 0, #F0E6D6 45%, #E6D8C3 100%);
+  color: var(--tc-carbon);
+}
+.v2-hero::before, #v2Category::before { opacity: 0.35; }
+.v2-hero h1, #v2Category h1 { color: var(--tc-carbon); }
+.v2-hero h1 em, #v2Category h1 em,
+.v2-hero[data-tone] h1 em, #v2Category[data-tone] h1 em { color: var(--tc-rojo); }
+.v2-hero p, #v2Category p { color: var(--tc-piedra); }
+.v2-kicker { color: var(--tc-rojo-hondo); }
+.v2-cta { color: #fff; background: var(--tc-rojo); border-color: var(--tc-rojo); }
+.v2-cta span { background: #fff; color: var(--tc-rojo); }
+.v2-orbit, .v2-orbit::before, .v2-hero:is([data-tone]) .v2-orbit { border-color: rgba(154, 107, 31, 0.28); visibility: visible; }
+.v2-art-caption { color: var(--tc-piedra); }
+
+/* ---------- Bandas y botones que eran negros ---------- */
+.v2-craft { background: var(--tc-camel); color: var(--tc-carbon); }
+.polos-bridge-cta { background: var(--tc-rojo); color: #fff; }
+.home-radar-inner { background: var(--tc-crema); color: var(--tc-carbon); border: 1px solid var(--tc-linea); }
+.home-radar-note { background: var(--tc-lino); color: var(--tc-carbon); }
+
+/* ---------- Redes y pie ---------- */
+.social-section, .design-v2 .social-section { background: var(--tc-lino); color: var(--tc-carbon); }
+.footer, .design-v2 .footer { background: var(--tc-camel); color: var(--tc-carbon); border-top: 1px solid var(--tc-linea); }
+.design-v2 .social-section h2, .design-v2 .footer-brand strong, .design-v2 .footer .social-follow-title,
+.social-section h2, .footer-brand strong, .footer .social-follow-title { color: var(--tc-carbon); }
+.design-v2 .social-section p, .design-v2 .footer p, .design-v2 .footer-links a,
+.social-section p, .footer p, .footer-links a { color: var(--tc-piedra); }
+
+/* ---------- Carrito, producto y checkout ---------- */
+.cart-backdrop { background: rgba(31, 26, 22, 0.35); }
+.cart-drawer, .checkout-dialog, .product-dialog, .add-to-cart-row {
+  background: var(--tc-crema); color: var(--tc-carbon);
+}
+.shopping-assistant-toggle { background: #fff; color: var(--tc-carbon); border: 1.5px solid var(--tc-carbon); box-shadow: 0 8px 22px rgba(74, 58, 35, 0.18); }
+.modal-gallery { background: var(--tc-lino); }
+/* --ink ahora es crema (fondo); estos dos lo usaban como tinta */
+.category-share-row .category-share { color: var(--tc-carbon); }
+.catalog-group-head { border-bottom-color: var(--tc-carbon); }
+.pp #ppShop, #ppShop.button.primary { background: var(--tc-rojo); border-color: var(--tc-rojo); color: #fff; }
+.pp #ppShop:hover { background: var(--tc-rojo-hondo); }
+.qty-btn { background: rgba(31, 26, 22, 0.07); color: var(--tc-carbon); }
+.qty-btn:hover { background: rgba(31, 26, 22, 0.14); }
+.qty-stepper { border-color: var(--tc-linea); background: #fff; }
+
+/* ---------- Contraste: textos que eran blancos sobre negro ---------- */
+/* Botones secundarios, iconos y enlaces de redes: tinta oscura sobre claro */
+.secondary, .dark, .button.secondary {
+  border-color: rgba(31, 26, 22, 0.28); background: rgba(255, 255, 255, 0.55); color: var(--tc-carbon);
+}
+.secondary:hover, .button.secondary:hover { border-color: var(--tc-rojo); background: #fff; }
+.icon-button, .gallery-nav { border-color: var(--tc-linea); background: rgba(255, 255, 255, 0.7); color: var(--tc-carbon); }
+.social-link { border-color: rgba(31, 26, 22, 0.24); background: rgba(255, 255, 255, 0.6); color: var(--tc-carbon); }
+.social-link:hover, .social-link:focus-visible,
+.footer p a:hover, .footer-links a:hover { border-color: var(--tc-rojo); background: #fff; color: var(--tc-rojo-hondo); }
+.footer p a { color: var(--tc-rojo-hondo); }
+/* Enlace a Polos en la barra superior */
+.polos-nav-link, .design-v2 .polos-nav-link { color: var(--tc-carbon); border-color: var(--tc-linea); }
+/* Rojo en texto pequeño: el rojo hondo cumple 6:1 sobre marfil */
+.pp-coupon, .pp a:not(.button) { color: var(--tc-rojo-hondo); }
+/* Estrellas de reseñas: oro tostado legible (3:1 mínimo para gráficos) */
+.stars .star.is-on, .reviews-section .stars .star.is-on { color: var(--tc-oro); }
+/* Kicker de portada: gana a los tonos por colección */
+.v2-hero .v2-kicker, .v2-hero[data-tone] .v2-kicker,
+#v2Category .v2-kicker, #v2Category[data-tone] .v2-kicker, .v2-category-copy > .v2-kicker { color: var(--tc-rojo-hondo); }
+.v2-hero-copy > p:not(.v2-kicker), .v2-category-copy > p:not(.v2-kicker) { opacity: 1; }
+/* Compartir categoría */
+.design-v2 .category-share-row .category-share { background: rgba(255, 255, 255, 0.8); color: var(--tc-carbon); border-color: var(--tc-linea); }
+/* Radar de noticias (antes morado) */
+.home-radar-header p, .home-radar-links a { color: var(--tc-piedra); }
+.home-radar-links .home-radar-all { background: var(--tc-rojo); color: #fff; }
+.home-radar-note { border-color: var(--tc-linea); }
+.home-radar-note img { background: var(--tc-camel); }
+.home-radar-note p { color: var(--tc-rojo-hondo); }
+.home-radar a:focus-visible { outline-color: var(--tc-rojo); }
