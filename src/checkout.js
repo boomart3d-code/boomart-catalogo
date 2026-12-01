@@ -129,7 +129,19 @@
 
   // Ruleta de descuento (2026-12-01, reemplaza al cupon del 10%): texto de la
   // fila de descuento con el porcentaje ganado. En polos la fila no se toca.
-  const ruletaLabel = (totals) => `Descuento ruleta (-${totals.ruletaPct}%)`;
+  // Desde el cupón NAV- (2026-12-01): muestra el código del cupón cuando lo hay.
+  const ruletaCode = () => {
+    try {
+      const r = window.BoomartRuleta;
+      return (r && typeof r.codigo === "function" && r.codigo()) || "";
+    } catch (err) {
+      return "";
+    }
+  };
+  const ruletaLabel = (totals) => {
+    const code = ruletaCode();
+    return code ? `Cupón ${code} (-${totals.ruletaPct}%)` : `Descuento ruleta (-${totals.ruletaPct}%)`;
+  };
   function setRuletaLabel(row, totals) {
     if (polos || !row || !totals.ruletaPct) return;
     const label = row.querySelector("span");
@@ -789,7 +801,7 @@
       if (method.type === "link" && method.available) {
         const gateway = method.gateway || "nuestra pasarela de pago";
         const couponNote = plan.couponSkipped
-          ? `<p class="payment-coupon-note">🎁 Tu descuento de la ruleta (-${window.BoomartCart.getState().totals.ruletaPct}%) se aplica únicamente a pagos por Yape, Plin o transferencia bancaria. Con tarjeta se paga el precio sin descuento.</p>`
+          ? `<p class="payment-coupon-note">🎁 Tu ${esc(ruletaLabel(window.BoomartCart.getState().totals)).replace(/^Cupón/, "cupón").replace(/^Descuento/, "descuento")} se aplica únicamente a pagos por Yape, Plin o transferencia bancaria. Con tarjeta se paga el precio sin descuento y tu cupón sigue disponible.</p>`
           : "";
         paymentDetailEl.innerHTML = `
           <div class="payment-qr payment-card-link">

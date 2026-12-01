@@ -33,7 +33,8 @@ for f in "${MIGS[@]}"; do
   docker cp "$(cygpath -w "$src")" "$NAME:/tmp/$f"
 done
 for f in "$ROOT/migrations/202612010001_ruleta_descuento.sql" "$ROOT/rollback/202612010001_ruleta_descuento_rollback.sql" \
-         "$HERE/pedidos_web.test.sql" "$HERE/registro_web.test.sql" "$HERE/ruleta.test.sql"; do
+         "$ROOT/migrations/202612010002_ruleta_cupones.sql" "$ROOT/rollback/202612010002_ruleta_cupones_rollback.sql" \
+         "$HERE/pedidos_web.test.sql" "$HERE/registro_web.test.sql" "$HERE/ruleta.test.sql" "$HERE/ruleta_cupones.test.sql"; do
   docker cp "$(cygpath -w "$f")" "$NAME:/tmp/$(basename "$f")"
 done
 
@@ -59,7 +60,19 @@ psql -f /tmp/202612010001_ruleta_descuento.sql
 
 echo "== registro_web después de la ruleta (debe seguir pasando)"
 printf 'begin;\n\\i /tmp/registro_web.test.sql\nrollback;\n' | psql
-echo "== pruebas de la ruleta"
+echo "== pruebas de la ruleta (202612010001, premio fijo 24 h)"
+printf 'begin;\n\\i /tmp/ruleta.test.sql\nrollback;\n' | psql
+
+echo "== cupones NAV (202612010002, se aplica dos veces: debe ser idempotente)"
+psql -f /tmp/202612010002_ruleta_cupones.sql
+psql -f /tmp/202612010002_ruleta_cupones.sql
+echo "== registro_web con cupones (debe seguir pasando)"
+printf 'begin;\n\\i /tmp/registro_web.test.sql\nrollback;\n' | psql
+echo "== pruebas de los cupones"
+printf 'begin;\n\\i /tmp/ruleta_cupones.test.sql\nrollback;\n' | psql
+
+echo "== vuelta atrás de los cupones: vuelve la ruleta de 202612010001 y sus pruebas pasan"
+psql -f /tmp/202612010002_ruleta_cupones_rollback.sql
 printf 'begin;\n\\i /tmp/ruleta.test.sql\nrollback;\n' | psql
 
 echo "== vuelta atrás: el pedido vuelve al cupón del 10 % y sus pruebas originales pasan"

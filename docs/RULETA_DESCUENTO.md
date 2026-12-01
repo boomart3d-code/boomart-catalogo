@@ -1,62 +1,74 @@
-# Ruleta de descuento (reemplaza al cupón de bienvenida del 10 %)
+# Ruleta navideña de descuento con cupones NAV (reemplaza al cupón de bienvenida del 10 %)
 
 Aprobada por Adrián el 1 de diciembre de 2026. Solo reemplaza el cupón del 10 %; el resto del
 checkout, el registro, los pagos, la tienda de polos y BoomArt Studio siguen igual.
 
 ## Reglas
-- Cada compra desde la web da un giro, en el paso final del checkout ("Resumen y pago"). Para
-  llegar ahí el cliente ya dio nombre y teléfono (registro del paso 1, que no cambió).
+- La ruleta está en el paso final del checkout ("Resumen y pago"). Para llegar ahí el cliente ya
+  dio nombre y teléfono (registro del paso 1, que no cambió).
 - Probabilidades por giro, decididas en el servidor: 10 % → 40 %, 5 % → 40 %, «Inténtalo otra
   vez» → 8 % (vuelve a girar), 15 % → 5 %, «Suerte para la próxima» (sin premio) → 5 %, 20 % → 2 %.
-- Candado: el resultado queda guardado en Supabase por cliente (teléfono), dispositivo (cookie +
-  almacenamiento local) e IP, con el carrito del momento. Queda fijo 24 horas si no compra; al
-  volver ve el mismo resultado. El mismo dispositivo con otro teléfono queda bloqueado 24 horas.
-  Frenos: hasta 3 giros por cliente y 6 por IP en 24 horas. De dispositivo e IP solo se guarda un hash.
-- El descuento se aplica automáticamente al total de productos, solo con Yape, Plin o
-  transferencia (con tarjeta no). No se combina con otras promociones (polos no tiene ruleta).
-- Al enviar el pedido con el descuento, el giro queda usado y la siguiente compra puede girar.
+- **Cupón (migración 202612010002):** cada premio crea un cupón único `NAV-` + 6 dígitos.
+  - Es personal: ligado al cliente que lo ganó (su WhatsApp). Se aplica automáticamente en su
+    checkout, solo con Yape, Plin o transferencia (con tarjeta no se aplica y sigue disponible).
+  - Le llega por correo (tipo `cupon_ruleta`) con código, porcentaje, vencimiento y condiciones.
+  - Vence el 31/12/2026 a las 23:59 (Lima). Desde el 1/1/2027 la ruleta sigue activa y cada cupón
+    nuevo dura 7 días desde que se gana.
+  - Al enviar el pedido con el cupón queda **reservado** para ese pedido. Cuando Studio marca el
+    pedido como **validado**, el cupón queda **canjeado**. Si Studio lo **descarta**, vuelve a activo.
+    (Studio ya escribe `pedidos_web.estado`; un trigger en Supabase reacciona. Studio no se modificó.)
+- **Volver a girar:** no mientras tenga un cupón activo o reservado. Con premio o sin premio,
+  vuelve a girar solo después de una compra suya **validada en Studio** posterior a su último giro.
+  Un cupón vencido sin usar también espera una compra validada.
+- Antiabuso: el mismo dispositivo con otro teléfono queda bloqueado 24 horas; hasta 3 giros por
+  cliente y 6 por IP en 24 horas. De dispositivo e IP solo se guarda un hash.
+- No se combina con otras promociones (polos no tiene ruleta).
 - Sin verificación del teléfono por SMS/WhatsApp (solo si aparece abuso real).
 
 ## Estética (temporada navideña, pedido de Adrián del 1 de diciembre de 2026)
 - Tarjeta verde pino con nieve, guirnalda de luces y copos; aro dorado con focos que titilan;
-  segmentos rojo, verde y crema. La vigencia («hasta fin de diciembre») va en la publicidad, no en la web.
+  segmentos rojo, verde y crema. La vigencia de la campaña va en la publicidad.
 - Varillas doradas en cada división del disco y una paleta roja con acebo que se levanta al pasar
-  cada varilla, con un «clic» por varilla (Web Audio, sin archivos; botón para silenciar, recordado
-  en el navegador). El giro dura unos 5,6 s y frena suave.
-- Al ganar un descuento: cartel «¡Ganaste! X% de descuento», confeti navideño, tres fuegos
-  artificiales y fanfarria con campanitas. Sin premio o «Inténtalo otra vez» no celebran.
-- Con «reducir movimiento» del sistema: sin animaciones (la rueda se ubica directo en el resultado).
+  cada varilla, con un «clic» por varilla (Web Audio, sin archivos; botón para silenciar). El giro
+  dura unos 5,6 s y frena suave.
+- Al ganar: cartel «¡Ganaste! X% de descuento» con el código, confeti, fuegos artificiales y
+  fanfarria. Debajo de la rueda queda el ticket del cupón (código, % y «válido hasta…», «reservado
+  para W-…» o «vencido»).
+- Con «reducir movimiento» del sistema: sin animaciones.
 
 ## Dónde está
-- Servidor: `supabase/migrations/202612010001_ruleta_descuento.sql` (tabla `ruleta_giros`,
-  funciones `ruleta_estado` y `ruleta_girar`, y `registro_web_pedido_enviar` con el bloque del
-  descuento cambiado; el resto de esa función es idéntico). Vuelta atrás:
-  `supabase/rollback/202612010001_ruleta_descuento_rollback.sql`.
+- Servidor: `supabase/migrations/202612010001_ruleta_descuento.sql` (ruleta) y
+  `supabase/migrations/202612010002_ruleta_cupones.sql` (cupones, trigger de validación, correo).
+  `registro_web_pedido_enviar` solo cambia el bloque del descuento. Vueltas atrás en
+  `supabase/rollback/` (202612010002 vuelve a la ruleta de 24 h; 202612010001 vuelve al cupón 10 %).
 - Web: `src/ruleta.js` + `src/ruleta.css` (se insertan solos en el paso final). `src/cart.js` toma
-  el porcentaje de `window.BoomartRuleta`; `src/checkout.js` y `src/registro-web.js` solo cambian
-  textos. Páginas con la ruleta: portada, `/Halloween/` y `/saintseiya/`.
-- Correos (Edge Functions): `registro-web-correos` y `send-cart-reminders`, solo textos.
-- Studio no se modificó: el pedido sigue guardando `cupon` / `descuento` / `total` como antes
-  (`cupon = true` cuando hubo descuento de ruleta), así Studio crea la venta con el total correcto.
-  Columna nueva informativa: `pedidos_web.ruleta_porcentaje`.
+  el porcentaje de `window.BoomartRuleta`; `src/checkout.js` muestra «Cupón NAV-… (-X%)» en el
+  resumen y en el mensaje de WhatsApp. Páginas con la ruleta: portada, `/Halloween/`, `/saintseiya/`.
+- Correos (Edge Function `registro-web-correos`): cupón al cliente y código del cupón en el aviso
+  de pedido a BoomArt. `send-cart-reminders` solo cambió textos.
+- Studio no se modificó: el pedido sigue guardando `cupon` / `descuento` / `total`. Columnas nuevas
+  informativas: `pedidos_web.ruleta_porcentaje` y `pedidos_web.ruleta_codigo`.
 
-## Publicación (en este orden)
-1. Publicar la web (merge a `main`). Mientras la migración no esté aplicada, la ruleta dice «no
-   disponible» y no se da ningún descuento: es seguro.
-2. Aplicar la migración en el proyecto Supabase `boomart`.
-3. Desplegar las Edge Functions `registro-web-correos` y `send-cart-reminders`.
+## Publicación de los cupones (en este orden)
+1. Desplegar la Edge Function `registro-web-correos` (verify_jwt = false, como siempre); no
+   cambia nada visible hasta que existan cupones.
+2. Aplicar la migración 202612010002 en Supabase `boomart` y, enseguida, publicar la web (merge a
+   `main`). Entre ambos pasos (1-2 minutos) la web vieja no reconoce los cupones nuevos: un premio
+   ganado en ese lapso no se aplicaría en el carrito (el pedido llega con alerta). Hacerlo seguido.
 
 ## Pruebas
-- SQL en base descartable (Docker): `bash supabase/tests/run-ruleta.sh` — pedidos antes de la
-  ruleta, migración doble, registro, ruleta (probabilidades con 100 000 tiradas, candado, bloqueo,
-  tarjeta, vencimiento, frenos, permisos, IP) y vuelta atrás.
+- SQL en base descartable (Docker): `bash supabase/tests/run-ruleta.sh` — pedidos con el cupón
+  10 %, ruleta 24 h, cupones (código, reserva, validación y descarte desde Studio, tarjeta,
+  vencimiento, sin premio, frenos, permisos), y las dos vueltas atrás.
 - `node --test scripts/test-checkout-two-steps.mjs scripts/test-confirmed-payments.mjs`
 - `node scripts/test-official-prices.mjs`
 - Interfaz aislada: `node scripts/serve-checkout-test.mjs` y abrir
-  `/?scenario=saved&premio=otra_vez,pct15` (también `sin_premio`, `pct20`, `bloqueado`, `limite`).
+  `/?scenario=saved&premio=otra_vez,pct15` (también `sin_premio`, `pct20`, `bloqueado`, `limite`,
+  `reservado`, `vencido`).
 
 ## Límites conocidos
 - Studio todavía rotula el descuento como «Cupón 10 %» en su detalle y nota, aunque el monto es
-  el correcto. El porcentaje real está en `pedidos_web.ruleta_porcentaje` y en el correo de aviso.
+  el correcto. El código y el porcentaje reales están en `pedidos_web.ruleta_codigo` /
+  `ruleta_porcentaje`, en el mensaje de WhatsApp y en el correo de aviso.
 - Como antes, los precios unitarios del pedido llegan del navegador y BoomArt valida cada pedido a
   mano.

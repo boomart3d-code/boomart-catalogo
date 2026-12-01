@@ -3,10 +3,10 @@
  *
  *  - Aparece en el paso final del checkout ("Resumen y pago"), cuando el cliente ya dio su
  *    nombre y teléfono en el paso 1 (registro). No se usa en la tienda de polos.
- *  - El navegador NO decide nada: el sorteo, el candado de 24 horas (teléfono, dispositivo,
- *    IP y carrito) y el descuento final viven en Supabase (ruleta_estado / ruleta_girar,
- *    migración supabase/migrations/202612010001_ruleta_descuento.sql). Aquí solo se anima la
- *    rueda hasta el resultado que devolvió el servidor.
+ *  - El navegador NO decide nada: el sorteo, el cupón NAV-XXXXXX (único, ligado al cliente,
+ *    vence el 31/12 o a los 7 días desde enero), su reserva al enviar el pedido, su canje cuando
+ *    Studio valida el pedido y cuándo se puede volver a girar viven en Supabase
+ *    (migraciones 202612010001 y 202612010002). Aquí solo se anima la rueda y se muestra el cupón.
  *  - El descuento se refleja en el carrito (cart.js lee window.BoomartRuleta.porcentaje())
  *    y aplica solo con Yape, Plin o transferencia, igual que el cupón anterior.
  *  - Si el servidor no responde, la compra sigue normal, sin descuento.
@@ -79,13 +79,32 @@
     } catch (err) {}
   }
 
+  // Cupón activo y vigente: es el único que descuenta en el carrito.
   function vigente() {
-    return Boolean(state && state.estado === "fijo" && state.porcentaje > 0
-      && (!state.expira_en || Date.parse(state.expira_en) > Date.now()));
+    return Boolean(state && state.estado === "activo" && state.porcentaje > 0 && state.codigo
+      && (!state.vence_en || Date.parse(state.vence_en) > Date.now()));
+  }
+
+  function fromServer(data) {
+    return {
+      estado: data.estado, premio: data.premio || "", porcentaje: Number(data.porcentaje) || 0,
+      codigo: data.codigo || "", vence_en: data.vence_en || null,
+      pedido_codigo: data.pedido_codigo || "", ultimo: data.ultimo || ""
+    };
+  }
+
+  // "31 de diciembre" en hora de Lima.
+  function venceTexto(iso) {
+    try {
+      return new Date(iso).toLocaleDateString("es-PE", { day: "numeric", month: "long", timeZone: "America/Lima" });
+    } catch (err) {
+      return "";
+    }
   }
 
   window.BoomartRuleta = {
     porcentaje: () => (vigente() ? state.porcentaje : 0),
+    codigo: () => (vigente() ? state.codigo : ""),
     girando: () => spinning,
     estado: () => (state ? state.estado : null)
   };
@@ -145,11 +164,8 @@
     render();
     const data = await rpc("ruleta_estado", {});
     loading = false;
-    state = data && data.ok
-      ? { estado: data.estado, premio: data.premio || "", porcentaje: Number(data.porcentaje) || 0,
-          expira_en: data.expira_en || null, ultimo: data.ultimo || "" }
-      : { estado: "error" };
-    if (state.estado === "fijo") placeAt(state.premio || state.ultimo, false);
+    state = data && data.ok ? fromServer(data) : { estado: "error" };
+    if (["activo", "reservado", "vencido", "sin_premio"].includes(state.estado)) placeAt(state.premio || state.ultimo, false);
     notify();
   }
 
@@ -369,7 +385,7 @@
     const badge = document.createElement("span");
     badge.className = "ruleta-premio";
     badge.setAttribute("aria-hidden", "true");
-    badge.innerHTML = `<small>¡Ganaste!</small><strong>${pct}%</strong><small>de descuento</small>`;
+    badge.innerHTML = `<small>¡Ganaste!</small><strong>${pct}%</strong><small>de descuento</small>${state && state.codigo ? `<em>${state.codigo}</em>` : ""}`;
     u.wheel.parentNode.appendChild(badge);
     setTimeout(() => badge.remove(), 3200);
     fanfare();
@@ -391,7 +407,7 @@
       const link = document.createElement("link");
       link.id = "ruleta-style";
       link.rel = "stylesheet";
-      link.href = "/src/ruleta.css?v=3";
+      link.href = "/src/ruleta.css?v=4";
       document.head.appendChild(link);
     }
     const section = document.createElement("section");
@@ -403,8 +419,8 @@
       <span class="ruleta-copo c3" aria-hidden="true">❆</span><span class="ruleta-copo c4" aria-hidden="true">❄</span>
       <button type="button" class="ruleta-sonido" aria-pressed="${muted}" aria-label="${muted ? "Activar sonido de la ruleta" : "Silenciar sonido de la ruleta"}">${soundIcon()}</button>
       <p class="eyebrow">🎄 Ruleta navideña BoomArt</p>
-      <h3 id="ruletaTitle">Gira y gana un descuento en esta compra</h3>
-      <p class="ruleta-hint">Un giro por compra. El descuento se aplica al total de tus productos pagando con Yape, Plin o transferencia.</p>
+      <h3 id="ruletaTitle">Gira y gana un cupón de descuento</h3>
+      <p class="ruleta-hint">Se aplica automáticamente al total de tus productos pagando con Yape, Plin o transferencia.</p>
       <div class="ruleta-stage">
         ${frameSvg()}
         ${wheelSvg()}
@@ -412,7 +428,12 @@
         ${flapperSvg()}
       </div>
       <button type="button" class="button primary ruleta-spin">Girar la ruleta</button>
-      <p class="ruleta-result" role="status" aria-live="polite"></p>`;
+      <p class="ruleta-result" role="status" aria-live="polite"></p>
+      <div class="ruleta-cupon" hidden>
+        <span class="ruleta-cupon-etiqueta">Tu cupón</span>
+        <strong class="ruleta-cupon-codigo"></strong>
+        <span class="ruleta-cupon-detalle"></span>
+      </div>`;
     const anchor = paymentStep.querySelector(".checkout-payment-title");
     if (anchor) anchor.parentNode.insertBefore(section, anchor);
     else paymentStep.appendChild(section);
@@ -422,7 +443,10 @@
       flapper: section.querySelector(".ruleta-paleta"),
       button: section.querySelector(".ruleta-spin"),
       sound: section.querySelector(".ruleta-sonido"),
-      result: section.querySelector(".ruleta-result")
+      result: section.querySelector(".ruleta-result"),
+      coupon: section.querySelector(".ruleta-cupon"),
+      couponCode: section.querySelector(".ruleta-cupon-codigo"),
+      couponDetail: section.querySelector(".ruleta-cupon-detalle")
     };
     ui.button.addEventListener("click", spin);
     ui.sound.addEventListener("click", () => {
@@ -506,15 +530,31 @@
     u.button.textContent = loading ? "Cargando…" : spinning ? "Girando…" : s.estado === "regiro" ? "Girar otra vez" : "Girar la ruleta";
     u.result.classList.toggle("is-win", vigente());
     u.section.classList.toggle("is-win", vigente());
+    const vence = s.vence_en ? venceTexto(s.vence_en) : "";
     let msg = "";
     if (spinning || loading) msg = "";
     else if (s.estado === "regiro") msg = "¡Inténtalo otra vez! Tienes un giro más.";
-    else if (vigente()) msg = `🎉 ¡Ganaste ${s.porcentaje}% de descuento! Ya está aplicado en tu total pagando con Yape, Plin o transferencia. Tu premio se guarda por 24 horas.`;
-    else if (s.estado === "fijo") msg = "Suerte para la próxima. Puedes continuar con tu compra normalmente.";
+    else if (vigente()) msg = `🎉 ¡Ganaste ${s.porcentaje}% de descuento! Tu cupón ya está aplicado en tu total pagando con Yape, Plin o transferencia. También te lo enviamos a tu correo.`;
+    else if (s.estado === "activo") msg = "Tu cupón ya no está vigente. Puedes continuar con tu compra normalmente.";
+    else if (s.estado === "reservado") msg = `Tu cupón está reservado para tu pedido ${s.pedido_codigo || ""}, que estamos revisando. Cuando validemos esa compra podrás girar la ruleta otra vez.`;
+    else if (s.estado === "vencido") msg = "Tu cupón venció sin usarse. Podrás girar la ruleta otra vez después de tu próxima compra validada.";
+    else if (s.estado === "sin_premio") msg = "Suerte para la próxima. Podrás girar la ruleta otra vez después de tu próxima compra validada. Puedes continuar con tu compra normalmente.";
     else if (s.estado === "bloqueado") msg = "Este dispositivo ya giró la ruleta en las últimas 24 horas con otro número de WhatsApp. Puedes continuar con tu compra normalmente.";
     else if (s.estado === "limite") msg = "Alcanzaste el límite de giros por hoy. Puedes continuar con tu compra normalmente.";
     else if (s.estado === "error") msg = "La ruleta no está disponible en este momento. Puedes continuar con tu compra normalmente.";
     u.result.textContent = msg;
+    // Ticket con el código del cupón (activo, reservado o vencido).
+    const showCoupon = !spinning && !loading && Boolean(s.codigo) && ["activo", "reservado", "vencido"].includes(s.estado);
+    u.coupon.hidden = !showCoupon;
+    u.coupon.classList.toggle("is-off", s.estado === "vencido");
+    if (showCoupon) {
+      u.couponCode.textContent = s.codigo;
+      u.couponDetail.textContent = s.estado === "vencido"
+        ? `-${s.porcentaje}% · vencido`
+        : s.estado === "reservado"
+          ? `-${s.porcentaje}% · reservado para ${s.pedido_codigo}`
+          : `-${s.porcentaje}% · válido hasta el ${vence}`;
+    }
   }
 
   async function spin() {
@@ -538,8 +578,7 @@
       return;
     }
     await placeAt(data.repetido ? (data.premio || data.ultimo) : data.resultado, !data.repetido);
-    state = { estado: data.estado, premio: data.premio || "", porcentaje: Number(data.porcentaje) || 0,
-              expira_en: data.expira_en || null, ultimo: data.ultimo || "" };
+    state = fromServer(data);
     spinning = false;
     notify();
     if (!data.repetido && vigente()) celebrate(state.porcentaje);
@@ -550,21 +589,20 @@
     if (!paymentStep.hidden && !spinning) load();
   }).observe(paymentStep, { attributes: true, attributeFilter: ["hidden"] });
 
-  // Pedido enviado con el descuento: el servidor marca el giro como usado.
+  // Pedido enviado con el cupón: el servidor lo deja reservado para ese pedido.
   document.addEventListener("boomart:order-sent", (event) => {
     const detail = (event && event.detail) || {};
-    if (detail.couponApplied && state) {
-      state = { estado: "usado" };
+    if (detail.couponApplied && state && state.estado === "activo") {
+      state = { ...state, estado: "reservado", pedido_codigo: (detail.pedido && detail.pedido.codigo) || "" };
       notify();
     }
   });
 
-  // Carrito abierto en otra visita: refleja un premio vigente sin esperar al checkout.
+  // Carrito abierto en otra visita: refleja un cupón vigente sin esperar al checkout.
   if (isRegistered()) {
     rpc("ruleta_estado", {}).then((data) => {
       if (!data || !data.ok || spinning || state) return;
-      state = { estado: data.estado, premio: data.premio || "", porcentaje: Number(data.porcentaje) || 0,
-                expira_en: data.expira_en || null, ultimo: data.ultimo || "" };
+      state = fromServer(data);
       if (window.BoomartCart && typeof window.BoomartCart.refresh === "function") window.BoomartCart.refresh();
     });
   }

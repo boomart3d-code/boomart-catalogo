@@ -46,22 +46,27 @@ const bootstrap = `(() => {
         shalom_province:agency?d.shalom_province:'',shalom_district:agency?d.shalom_district:'',cupon_disponible:true};
       saves++; status(); return {data:{nuevo,perfil:profile},error:null};
     }
-    if (name === 'registro_web_pedido_enviar') { orders++; if(profile)profile.cupon_disponible=false; lastOrder={cupon:args.p_cupon,pedido:args.p_pedido}; window.__ultimoPedido=lastOrder; if(args.p_cupon&&ruleta.estado==='fijo')ruleta={estado:'usado'}; status(); return {data:{ok:true},error:null}; }
-    // Ruleta simulada (el sorteo real vive en Supabase). ?premio=otra_vez,pct15 fija la secuencia.
+    if (name === 'registro_web_pedido_enviar') { orders++; if(profile)profile.cupon_disponible=false; lastOrder={cupon:args.p_cupon,pedido:args.p_pedido}; window.__ultimoPedido=lastOrder; if(args.p_cupon&&ruleta.estado==='activo')ruleta={...ruleta,estado:'reservado',pedido_codigo:args.p_pedido.codigo}; status(); return {data:{ok:true},error:null}; }
+    // Ruleta simulada con cupones NAV (el sorteo real vive en Supabase).
+    // ?premio=otra_vez,pct15 fija la secuencia; también: sin_premio, bloqueado, limite,
+    // reservado o vencido (cliente que ya tiene un cupón en ese estado).
+    const VENCE = '2027-01-01T04:59:59Z';
+    if (premios[0] === 'reservado' && ruleta.estado === 'disponible') ruleta = {estado:'reservado',premio:'pct10',porcentaje:10,codigo:'NAV-104233',vence_en:VENCE,pedido_codigo:'W-PR7QA',ultimo:'pct10'};
+    if (premios[0] === 'vencido' && ruleta.estado === 'disponible') ruleta = {estado:'vencido',premio:'pct15',porcentaje:15,codigo:'NAV-775120',vence_en:'2026-11-30T04:59:59Z',ultimo:'pct15'};
     if (name === 'ruleta_estado') {
       if (!profile) return {data:{ok:false,error:'token'},error:null};
-      if (premios[0] === 'bloqueado') return {data:{ok:true,estado:'bloqueado',premio:'',porcentaje:0},error:null};
-      if (ruleta.estado === 'regiro' || ruleta.estado === 'fijo') return {data:{ok:true,...ruleta},error:null};
-      return {data:{ok:true,estado:'disponible',premio:'',porcentaje:0},error:null};
+      if (premios[0] === 'bloqueado') return {data:{ok:true,estado:'bloqueado',premio:'',porcentaje:0,codigo:''},error:null};
+      if (ruleta.estado !== 'disponible') return {data:{ok:true,...ruleta},error:null};
+      return {data:{ok:true,estado:'disponible',premio:'',porcentaje:0,codigo:''},error:null};
     }
     if (name === 'ruleta_girar') {
       if (!profile) return {data:{ok:false,error:'token'},error:null};
       if (premios[0] === 'bloqueado' || premios[0] === 'limite') return {data:{ok:false,error:premios[0]},error:null};
-      if (ruleta.estado === 'fijo') return {data:{ok:true,repetido:true,...ruleta},error:null};
+      if (['activo','reservado','sin_premio','vencido'].includes(ruleta.estado)) return {data:{ok:true,repetido:true,...ruleta},error:null};
       const res = premios[Math.min(tiradas, premios.length - 1)]; tiradas++;
       const pct = {pct5:5,pct10:10,pct15:15,pct20:20}[res] || 0;
-      ruleta = {estado: res === 'otra_vez' ? 'regiro' : 'fijo', premio: res === 'otra_vez' ? '' : res, porcentaje: pct,
-        ultimo: res, tiradas, expira_en: new Date(Date.now() + 864e5).toISOString()};
+      ruleta = {estado: res === 'otra_vez' ? 'regiro' : pct ? 'activo' : 'sin_premio', premio: res === 'otra_vez' ? '' : res, porcentaje: pct,
+        codigo: pct ? 'NAV-' + String(100000 + Math.floor(Math.random() * 899999)) : '', vence_en: pct ? VENCE : null, ultimo: res, tiradas};
       return {data:{ok:true,resultado:res,...ruleta},error:null};
     }
     return {data:{ok:true},error:null};

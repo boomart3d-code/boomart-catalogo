@@ -7,6 +7,8 @@
 //    botón "Confirmar mi registro" (no bloquea nada; marca el correo confirmado).
 //  * "aviso_registro" / "aviso_actualizacion" -> a BoomArt, con los datos y el
 //    CÓDIGO para importarlo en BoomArt Studio (Clientes web > Importar por código).
+//  * "cupon_ruleta" (2026-12-01) -> al CLIENTE cuando gana un cupón NAV-XXXXXX en la ruleta
+//    navideña (ref = código): porcentaje, vencimiento y condiciones.
 //  * "aviso_pedido" (2026-10-16) -> a BoomArt cuando el cliente envía un pedido
 //    desde la web (ref = código W-XXXXX): productos, total, pago y entrega. El
 //    pedido queda "por validar" en la bandeja de Studio; NO es una venta todavía.
@@ -85,7 +87,7 @@ function welcomeHtml(c: any, confirmToken: string) {
   const confirmUrl = `${SITE}/?confirmar=${encodeURIComponent(confirmToken)}`;
   const coupon = `<div style="margin:0 0 20px;padding:16px 18px;background:#f4f0e8;border-left:4px solid #e1132f;">
          <p style="margin:0 0 6px;color:#0b0b0b;font-size:17px;font-weight:700;">Gira la ruleta y gana hasta 20 % de descuento</p>
-         <p style="margin:0;color:#514c46;font-size:14px;line-height:1.55;">En cada compra que finalices en <strong>boomart.pe</strong> tienes un giro. El descuento se aplica solo al pagar con <strong>Yape, Plin o transferencia bancaria</strong> y se descuenta automáticamente en tu pedido.</p>
+         <p style="margin:0;color:#514c46;font-size:14px;line-height:1.55;">Al finalizar tu compra en <strong>boomart.pe</strong> gira la ruleta navideña y gana un cupón de descuento. Se aplica automáticamente pagando con <strong>Yape, Plin o transferencia bancaria</strong>, y después de cada compra validada puedes volver a girar.</p>
        </div>`;
   return shell(
     `¡Gracias por registrarte${name ? `, ${name}` : ""}!`,
@@ -97,6 +99,39 @@ function welcomeHtml(c: any, confirmToken: string) {
      </div>
      <p style="margin:0 0 6px;color:#514c46;font-size:14px;line-height:1.55;">¿Dudas sobre medidas, materiales o entregas? Respóndenos este correo o escríbenos por WhatsApp al 925 666 542.</p>
      <p style="margin:18px 0 0;color:#6f6961;font-size:12px;line-height:1.5;">Recibes este correo porque te registraste en boomart.pe con ${esc(c.email)}. Si no fuiste tú, puedes ignorarlo.</p>`,
+  );
+}
+
+function couponDate(iso: string): string {
+  try {
+    return new Date(iso).toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Lima" });
+  } catch (_err) {
+    return "";
+  }
+}
+
+function couponHtml(c: any, g: any) {
+  const name = esc(firstName(c.full_name));
+  const vence = couponDate(g.vence_en);
+  return shell(
+    `🎄 ¡Ganaste ${esc(g.porcentaje)} % de descuento${name ? `, ${name}` : ""}!`,
+    `<p style="margin:0 0 16px;color:#2e2b28;font-size:16px;line-height:1.55;">Este es tu cupón de la <strong>Ruleta navideña BoomArt</strong>:</p>
+     <div style="margin:0 0 18px;padding:18px;border:2px dashed #c8922e;background:#fbf6ea;text-align:center;">
+       <p style="margin:0 0 6px;color:#6f6961;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Tu cupón</p>
+       <p style="margin:0 0 6px;font-family:Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:3px;color:#c8102e;">${esc(g.codigo)}</p>
+       <p style="margin:0;color:#0b0b0b;font-size:16px;font-weight:700;">${esc(g.porcentaje)} % de descuento · válido hasta el ${esc(vence)}</p>
+     </div>
+     <p style="margin:0 0 8px;color:#2e2b28;font-size:15px;line-height:1.55;"><strong>¿Cómo lo uso?</strong> Compra en <strong>boomart.pe</strong> con tu mismo registro (tu número de WhatsApp): el cupón se aplica automáticamente en el resumen de tu compra.</p>
+     <ul style="margin:0 0 16px;padding-left:20px;color:#514c46;font-size:14px;line-height:1.6;">
+       <li>Válido pagando con Yape, Plin o transferencia bancaria (no con tarjeta).</li>
+       <li>Es personal: solo funciona con tu registro y se usa en una sola compra.</li>
+       <li>Se descuenta del total de tus productos; el envío se coordina aparte.</li>
+       <li>Cuando validemos tu compra con el cupón, podrás girar la ruleta otra vez.</li>
+     </ul>
+     <div style="text-align:center;margin:0 0 20px;">
+       <a href="${SITE}/?src=cupon-ruleta" style="background:#e1132f;color:#ffffff;padding:14px 28px;text-decoration:none;display:inline-block;font-size:16px;font-weight:700;">Usar mi cupón en boomart.pe</a>
+     </div>
+     <p style="margin:0;color:#6f6961;font-size:12px;line-height:1.5;">¿Dudas? Respóndenos este correo o escríbenos por WhatsApp al 925 666 542.</p>`,
   );
 }
 
@@ -136,7 +171,12 @@ function orderHtml(c: any, p: any) {
       <td style="padding:6px 10px;font-size:14px;color:#0b0b0b;text-align:right;white-space:nowrap;">${esc(money(it.subtotal))}</td>
     </tr>`).join("");
   const totals: [string, string][] = [["Subtotal", money(p.subtotal)]];
-  if (p.cupon) totals.push([p.ruleta_porcentaje ? `Descuento ruleta ${p.ruleta_porcentaje} %` : "Descuento", `- ${money(p.descuento)}`]);
+  if (p.cupon) {
+    const label = p.ruleta_codigo
+      ? `Cupón ${p.ruleta_codigo} (${p.ruleta_porcentaje} %)`
+      : p.ruleta_porcentaje ? `Descuento ruleta ${p.ruleta_porcentaje} %` : "Descuento";
+    totals.push([label, `- ${money(p.descuento)}`]);
+  }
   totals.push(["Total", money(p.total)]);
   const pago = p.pago_con_tarjeta
     ? `Tarjeta (${esc(p.metodo_pago_label || "pasarela")}) — por confirmar`
@@ -194,6 +234,11 @@ async function processRow(row: any) {
   try {
     if (row.tipo === "bienvenida") {
       await sendEmail(c.email, "Tu registro en BoomArt está listo · gira la ruleta y gana hasta 20 %", welcomeHtml(c, row.ref));
+    } else if (row.tipo === "cupon_ruleta") {
+      const { data: g } = await sb.from("ruleta_giros").select("codigo, porcentaje, vence_en, cliente_id")
+        .eq("codigo", row.ref).maybeSingle();
+      if (!g || g.cliente_id !== c.id) throw new Error(`cupon ${row.ref} no encontrado`);
+      await sendEmail(c.email, `🎄 Tu cupón ${g.codigo}: ${g.porcentaje} % de descuento en BoomArt`, couponHtml(c, g));
     } else if (row.tipo === "aviso_pedido") {
       const { data: p } = await sb.from("pedidos_web").select("*").eq("codigo", row.ref).maybeSingle();
       if (!p) throw new Error(`pedido ${row.ref} no encontrado`);
@@ -233,7 +278,7 @@ Deno.serve(async (req) => {
     .from("clientes_web_correos")
     .select("id, cliente_id, tipo, ref")
     .eq("enviado_en", EPOCH)
-    .in("tipo", ["bienvenida", "aviso_registro", "aviso_actualizacion", "aviso_pedido"])
+    .in("tipo", ["bienvenida", "aviso_registro", "aviso_actualizacion", "aviso_pedido", "cupon_ruleta"])
     .limit(50);
   if (clienteId) {
     if (!/^[0-9a-f-]{36}$/i.test(clienteId)) return json({ error: "cliente_id no valido" }, 400);

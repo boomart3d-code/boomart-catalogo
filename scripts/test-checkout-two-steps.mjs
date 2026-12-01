@@ -62,13 +62,14 @@ const cartSource = await read("src/cart.js");
 const planSource = checkout.slice(checkout.indexOf("function paymentPlan("), checkout.indexOf("function refreshPaymentAmounts("));
 const summarySource = checkout.slice(checkout.indexOf("function renderSummaryStep("), checkout.indexOf("  const paymentDisclaimerEl"));
 const refreshSource = checkout.slice(checkout.indexOf("function refreshPaymentAmounts("), checkout.indexOf("function renderPaymentStep("));
-const ruletaLabelSource = checkout.slice(checkout.indexOf("const ruletaLabel ="), checkout.indexOf("// ---------- Carrito: badge"));
-// pct: porcentaje ganado en la ruleta (0 = sin premio). Reemplaza al cupón del 10 % (2026-12-01).
-function paymentContext(pct) {
+const ruletaLabelSource = checkout.slice(checkout.indexOf("const ruletaCode ="), checkout.indexOf("// ---------- Carrito: badge"));
+// pct: porcentaje del cupón de la ruleta (0 = sin cupón). Reemplaza al cupón del 10 % (2026-12-01).
+// code: código NAV- del cupón (opcional).
+function paymentContext(pct, code = "") {
   const storage = new Map();
   const window = { BOOMART_PRODUCTS: products, localStorage: { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: k => storage.delete(k) } };
   vm.runInNewContext(cartSource, { window, document: { body: { classList: { contains: () => false } } } });
-  window.BoomartRuleta = { porcentaje: () => pct };
+  window.BoomartRuleta = { porcentaje: () => pct, codigo: () => code };
   // El cupón antiguo ya no da descuento aunque el navegador lo tenga guardado.
   storage.set("boomart_customer_v1", JSON.stringify({ couponEligible: true }));
   window.BoomartCart.add("castillo-de-hogwarts", null, 1);
@@ -109,6 +110,16 @@ test("resumen, monto a pagar y saldo coinciden con cada premio de la ruleta, sin
       }
     }
   }
+});
+
+test("el resumen muestra el código del cupón NAV de la ruleta", () => {
+  const ctx = paymentContext(15, "NAV-482915");
+  ctx.refreshPaymentAmounts();
+  assert.equal(ctx.summaryTotalEl.textContent, "S/178.50");
+  assert.equal(ctx.summaryDiscountRow.label.textContent, "🎁 Cupón NAV-482915 (-15%)");
+  ctx.card = true;
+  ctx.refreshPaymentAmounts();
+  assert.equal(ctx.summaryTotalEl.textContent, "S/210.00", "con tarjeta no se aplica");
 });
 
 test("la ruleta reemplaza al cupón del 10 %: sin textos del cupón y con su script en las páginas con checkout", async () => {
