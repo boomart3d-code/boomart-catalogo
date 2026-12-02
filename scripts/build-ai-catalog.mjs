@@ -502,6 +502,8 @@ function buildJsonLd(products) {
             applicableCountry: "PE",
             returnPolicyCategory:
               "https://schema.org/MerchantReturnNotPermitted",
+            // Igual que Merchant Center: solo productos defectuosos o dañados en el envío (política enlazada).
+            merchantReturnLink: `${SITE}/politicas.html#cambios-y-devoluciones`,
           },
         };
       }
@@ -1285,6 +1287,9 @@ function offerLd(p) {
       "@type": "MerchantReturnPolicy",
       applicableCountry: "PE",
       returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+      // Igual que Merchant Center («solo productos defectuosos»): sin devolución por cambio de
+      // opinión; fallas de fabricación (7 días) y daño de transporte (48 h) según la política enlazada.
+      merchantReturnLink: `${SITE}/politicas.html#cambios-y-devoluciones`,
     },
   };
   // Una oferta por opcion de compra, cada una con su nombre, SKU y precio. Antes
