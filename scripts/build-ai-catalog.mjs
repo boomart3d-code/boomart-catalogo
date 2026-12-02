@@ -214,7 +214,8 @@ const googleCategory = (p) => GOOGLE_CATEGORY[p.category] || GOOGLE_CATEGORY_DEF
 // Detalles que Merchant Center pide para las figuras («Tipo, Tema, Tipo de personaje») y que
 // usan AI Mode y Gemini para responder búsquedas como «figura de Harry Potter para regalo».
 // Se muestran en la ficha (pp-facts) y van igual en los datos estructurados y en feed-google.xml.
-// La edad mínima NO se inventa: queda pendiente de decisión de Adrián.
+// Edad recomendada para figuras: 14 años o más, no es un juguete (decisión de Adrián, 02/12/2026).
+const EDAD_MINIMA_FIGURAS = 14;
 const esFigura = (p) => p.category === "Figuras Coleccionables" || (p.extraCategories || []).includes("Figuras Coleccionables");
 function detallesProducto(p) {
   const partes = String(p.name).split(" · ");
@@ -236,6 +237,7 @@ function detallesProducto(p) {
   return {
     tema,
     tipo: figura ? "Figura decorativa de colección" : null,
+    edad: figura ? EDAD_MINIMA_FIGURAS : null,
     personaje,
     alturaCm: m ? Number(m[1].replace(",", ".")) : null,
   };
@@ -247,6 +249,7 @@ function detallesTexto(p) {
     d.tipo ? `Tipo: ${d.tipo.charAt(0).toLowerCase()}${d.tipo.slice(1)}.` : "",
     d.tema ? `Tema: ${d.tema}.` : "",
     d.personaje ? `Personaje: ${d.personaje}.` : "",
+    d.edad ? `Recomendado para mayores de ${d.edad} años, no es un juguete.` : "",
   ].filter(Boolean).join(" ");
 }
 
@@ -938,7 +941,8 @@ function buildGoogleFeed(products) {
         `Fabricación: ${plazo(p).texto}`,
         "Envíos a todo el Perú",
       ].filter(Boolean).map((t) => `      <g:product_highlight>${esc(t)}</g:product_highlight>`).join("\n");
-      const fichaTecnica = [["Tipo", d.tipo], ["Tema", d.tema], ["Personaje", d.personaje], ["Material", p.material],
+      const fichaTecnica = [["Tipo", d.tipo], ["Tema", d.tema], ["Personaje", d.personaje],
+        ["Edad recomendada", d.edad ? `${d.edad} años o más (no es un juguete)` : null], ["Material", p.material],
         ["Altura", d.alturaCm ? `${String(d.alturaCm).replace(".", ",")} cm` : null]]
         .filter(([, v]) => v)
         .map(([k, v]) => `      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>${esc(k)}</g:attribute_name><g:attribute_value>${esc(v)}</g:attribute_value></g:product_detail>`)
@@ -956,7 +960,7 @@ ${extra ? extra + "\n" : ""}      <g:availability>in_stock</g:availability>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>${esc(googleCategory(p))}</g:google_product_category>
       <g:product_type>${esc(p.category)}</g:product_type>
-${destacados}
+${d.edad ? "      <g:age_group>adult</g:age_group>\n" : ""}${destacados}
 ${fichaTecnica ? fichaTecnica + "\n" : ""}    </item>`;
     })
     .join("\n");
@@ -1322,6 +1326,10 @@ function productLd(p) {
   if (det.tipo) props.push(["Tipo", det.tipo]);
   if (det.tema) props.push(["Tema", det.tema]);
   if (det.personaje) props.push(["Personaje", det.personaje]);
+  if (det.edad) {
+    props.push(["Edad recomendada", `${det.edad} años o más (no es un juguete)`]);
+    ld.audience = { "@type": "PeopleAudience", suggestedMinAge: det.edad };
+  }
   if (props.length) {
     const pv = props.map(([name, value]) => ({ "@type": "PropertyValue", name, value }));
     ld.additionalProperty = pv.length === 1 ? pv[0] : pv;
@@ -1633,7 +1641,7 @@ function buildProductPage(p, all, ratingLd) {
             p.height ? `Tamaño: ${esc(p.height)}` : (detallesProducto(p).alturaCm ? `Tamaño: ${String(detallesProducto(p).alturaCm).replace(".", ",")} cm de alto` : ""),
             p.material ? `Material: ${esc(p.material)}` : "",
           ].filter(Boolean).join(" &middot; ")}</p>
-          ${(() => { const d = detallesProducto(p); const f = [d.tipo ? `Tipo: ${esc(d.tipo)}` : "", d.tema ? `Tema: ${esc(d.tema)}` : "", d.personaje ? `Personaje: ${esc(d.personaje)}` : ""].filter(Boolean); return f.length ? `<p class="pp-facts">${f.join(" &middot; ")}</p>` : ""; })()}
+          ${(() => { const d = detallesProducto(p); const f = [d.tipo ? `Tipo: ${esc(d.tipo)}` : "", d.tema ? `Tema: ${esc(d.tema)}` : "", d.personaje ? `Personaje: ${esc(d.personaje)}` : "", d.edad ? `Edad recomendada: ${d.edad}+ (no es un juguete)` : ""].filter(Boolean); return f.length ? `<p class="pp-facts">${f.join(" &middot; ")}</p>` : ""; })()}
           ${productNotice(p) ? `<p class="pp-notice">⚠️ ${esc(productNotice(p))}</p>` : ""}
           ${ratingStr}
           ${priceBlockHtml(p)}
