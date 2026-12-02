@@ -5906,6 +5906,9 @@ Herramientas web gratuitas, sin registro, pensadas para usarse desde el celular 
 - Modo secreto: la pagina reparte y nadie, ni siquiera el organizador, ve a quien le toco cada uno; asi el organizador tambien puede participar.
 - Modo administrador: el organizador ve la lista completa de quien le regala a quien y reparte.
 - Envio por correo: el organizador confirma su correo y BoomArt envia a cada participante, desde contacto@boomart.pe, a quien le regala, el presupuesto, la fecha e ideas de regalo segun el presupuesto. Los correos solo se usan para el sorteo y se borran 30 dias despues del intercambio; solo quien acepta expresamente recibe ofertas de BoomArt.
+- Ventajas: gratis, sin registro ni aplicacion, hecho en Peru, presupuesto en soles, el organizador puede participar sin enterarse, excepciones para parejas o hermanos, funciona a distancia.
+- Ideas de regalo: la pagina muestra piezas del catalogo de BoomArt por presupuesto (hasta S/ 30, S/ 50, S/ 80 y S/ 120), hechas a pedido en Lima y Callao con envios a todo el Peru.
+- Preguntas que responde: como hacer un amigo secreto por WhatsApp, como hacerlo a distancia, como evitar que una pareja se toque, cuanto gastar, que hacer si alguien pierde su mensaje y si el organizador puede participar.
 - Envio por WhatsApp: la pagina crea un enlace secreto por persona que el organizador envia por WhatsApp; cada participante toca un regalo para descubrir el nombre y puede enviar su lista de deseos al grupo. Este modo no guarda nada en ningun servidor.
 
 #### Test: ¿Que Caballero de Oro eres? (Saint Seiya)
