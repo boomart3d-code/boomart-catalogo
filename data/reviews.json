@@ -81,5 +81,13 @@
     "date": "2026-10-10",
     "product": "Set Completo del Santuario – 15 piezas",
     "approved": true
+    },
+  {
+    "name": "Juan",
+    "city": "Ferreñafe",
+    "rating": 5,
+    "text": "Es un artículo muy bien detallado, semi realista, con buen acabado, simplemente espectacular. 100% recomendado.",
+    "date": "2026-12-01",
+    "approved": true
   }
 ]
