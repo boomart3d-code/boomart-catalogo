@@ -25,11 +25,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publicar:
+  # Dos trabajos (patrón oficial de GitHub): con todo en uno, deploy-pages buscaba el paquete
+  # menos de un segundo después de subirlo y a veces no lo encontraba («No artifacts named
+  # github-pages», 2026-12-02). Separar armar y publicar da tiempo a que el paquete quede visible.
+  armar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,5 +57,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  publicar:
+    needs: armar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
       - id: despliegue
         uses: actions/deploy-pages@v4
