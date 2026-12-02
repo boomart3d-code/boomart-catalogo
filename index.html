@@ -97,7 +97,7 @@
     <!-- BOOMART:RATING:START (lo rellena scripts/build-ai-catalog.mjs con las opiniones aprobadas) -->
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","@id":"https://boomart.pe/#store","name":"BoomArt","url":"https://boomart.pe/","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"11","bestRating":"5","worstRating":"1"},"review":[{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Juan"},"datePublished":"2026-12-01","reviewBody":"Es un artículo muy bien detallado, semi realista, con buen acabado, simplemente espectacular. 100% recomendado."},{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Williams Vasquez"},"datePublished":"2026-10-10","reviewBody":"Excelente atención. Rápidos en responder y producto llegó en la fecha indicada. Como sugerencia podrían empacar los artículos con plásticos de burbujas."},{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Jhonatan Zapata"},"datePublished":"2026-09-20","reviewBody":"La empresa es completamente seria con su trabajo, totalmente puntual, el acabado del producto es excelente y tal cual las fotos referenciales, completamente recomendado!!!!"},{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Ana Paola"},"datePublished":"2026-09-13","reviewBody":"Gracias al joven Adrián que me atendió muy amablemente. Feliz con mi templo de Aries :)"},{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Susan M."},"datePublished":"2026-09-10","reviewBody":"La vi por TikTok y sé que mi novio es fan de la saga de Géminis. BoomArt no me puso trabas, al contrario, me ayudó mucho y recreó la casa de Géminis. Excelente trabajo y muy buena calidad."},{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Jhonathan P."},"datePublished":"2026-09-08","reviewBody":"Excelente trabajo, lo recomiendo a todos los fanáticos de Saint Seiya."},{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Maria J."},"datePublished":"2026-09-08","reviewBody":"En calidad y precios son los mejores, excelente atención. Los recomiendo full."},{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Ariannys Durán"},"datePublished":"2026-09-08","reviewBody":"Excelente atención, excelente producto muy buena calidad."},{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Nathaly Ullauri"},"datePublished":"2026-09-07","reviewBody":"Excelente servicio. Me llegó puntual y el producto me encantó. Lo recomiendo."},{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Ramiro Díaz"},"datePublished":"2026-09-07","reviewBody":"Compré las 12 casas, quedó pero brutal."},{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Carina"},"datePublished":"2026-09-07","reviewBody":"Me encantó, es fiel a la foto y cumplieron con el tiempo de entrega 🙌"}]}</script>
     <!-- BOOMART:RATING:END -->
-    <link rel="stylesheet" href="src/tema-calido.css?v=7">
+    <link rel="stylesheet" href="src/tema-calido.css?v=8">
     <link rel="stylesheet" href="src/navidad.css?v=2">
   </head>
   <body class="has-hero design-v2" data-view="home">
@@ -138,6 +138,11 @@
         </button>
       </div>
       <div class="quick-nav-panel" id="quickCategoriesPanel" hidden>
+        <a class="quick-nav-service quick-nav-service-featured quick-nav-amigo" href="amigo-secreto/?desde=menu">
+          <span class="quick-nav-service-icon" aria-hidden="true">🎁</span>
+          <span><strong>Amigo Secreto gratis</strong><small>Sortea y avisa por WhatsApp o correo</small></span>
+        </a>
+        <div class="quick-nav-panel-divider" aria-hidden="true"></div>
         <p class="quick-nav-panel-title">Productos</p>
         <div class="quick-nav-list" id="quickCategoriesList"></div>
         <a class="quick-nav-service" href="polos/">
@@ -258,6 +263,14 @@
 
 
 
+
+      <section class="amigo-band-wrap" aria-label="Amigo Secreto gratis">
+        <a class="amigo-band" href="amigo-secreto/?desde=franja">
+          <span class="amigo-band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8C10.6 4.6 6.5 4.2 6.5 6.4S10 8 12 8Zm0 0c1.4-3.4 5.5-3.8 5.5-1.6S14 8 12 8Z"/></svg></span>
+          <span class="amigo-band-text"><span class="amigo-band-tag">Gratis</span><strong>Organiza tu Amigo Secreto</strong><small class="amigo-band-larga">Escribe los nombres, sortea y cada uno recibe a quién le regala por WhatsApp o correo.</small><small class="amigo-band-corta">Gratis · WhatsApp o correo</small></span>
+          <span class="amigo-band-cta"><span class="amigo-band-cta-texto">Organizar ahora</span> <span aria-hidden="true">↗</span></span>
+        </a>
+      </section>
 
       <section class="catalog-section" id="catalogo" aria-labelledby="catalogTitle">
         <div class="catalog-head">

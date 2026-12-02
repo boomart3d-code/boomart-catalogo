@@ -181,7 +181,54 @@
       @media (max-width: 420px) { .as-choices { grid-template-columns: 1fr; } }
       @media (max-width: 520px) { #orgBox .as-grid2 { grid-template-columns: 1fr; gap: 0; } }
       @media (prefers-reduced-motion: reduce) { .as-gift svg { animation: none; } .as-reveal { animation: none; } .as-spin { animation-duration: 2.4s; } }
+
+      /* ---------- Tema cálido BoomArt (2026-12-01): esta página era oscura ---------- */
+      .as-hero { position: relative; margin: 0 0 18px; padding: 22px 20px 18px; border: 1px solid var(--tc-linea, #D8CCBA); border-radius: 18px; background: linear-gradient(160deg, #FFF6F1 0%, #FBF8F2 55%, #F1E7D6 100%); overflow: hidden; }
+      .temporada-navidad .as-hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: repeating-linear-gradient(135deg, #E1132F 0 14px, #FFF6E0 14px 22px, #1F5136 22px 36px, #FFF6E0 36px 44px); }
+      .as-hero .eyebrow { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #F2C94C; color: #1F1A16; font-weight: 800; letter-spacing: .06em; }
+      .as-hero h1 { color: #1F1A16; }
+      .as-hero h1 em { font-style: normal; color: #B50F27; }
+      .as-card { background: #FFFDF9; border-color: #E2D6C3; box-shadow: 0 6px 18px rgba(74, 58, 35, .06); }
+      .as-hint b, .as-note b { color: #1F1A16; }
+      .as-in { border-color: rgba(31, 26, 22, .2); background: #fff; color: #1F1A16; }
+      .as-x { background: #fff; color: #1F1A16; }
+      .as-check, .as-note, .as-status p, .as-info p, .as-info li { color: #4A443D; }
+      .as-progress { background: rgba(31, 26, 22, .1); }
+      .as-note { background: #F6EFE3; }
+      .as-spin { border-color: rgba(31, 26, 22, .14); border-top-color: var(--red); }
+      .as-list li.sent .who small { color: #1A7F43; }
+      .as-gift { background: radial-gradient(circle at 50% 40%, #FFF6EC, #F0DDC2); box-shadow: 0 18px 50px rgba(181, 15, 39, .18); color: #1F1A16; border: 2px solid #E9D3B4; }
+      .as-reveal .as-name { color: #B50F27; }
+      .as-facts div { background: #fff; }
+      .as-info { margin-top: 10px; }
+      /* Contraste AA: blanco sobre verde y rojo más hondos (el verde claro daba 3,1:1) */
+      .as-wa, .as-progress i { background: #15803D; }
+      .as-wa:hover, .as-wa:focus-visible { background: #166534; }
+      .button.primary { background: #CC1029; border-color: #CC1029; color: #fff; }
+      .button.primary:hover, .button.primary:focus-visible { background: #B50F27; border-color: #B50F27; color: #fff; }
+      .button.ghost { background: #fff; color: #1F1A16; border-color: #D8CCBA; }
+      .button.ghost:hover, .button.ghost:focus-visible { border-color: var(--red); color: #B50F27; background: #fff; }
+
+      /* ---------- Bum, la impresora de BoomArt, guía cada paso con globos de texto ---------- */
+      .bum-guia { display: flex; align-items: flex-end; gap: 10px; margin: 10px 0 14px; }
+      .bum-guia img { flex: none; width: 64px; height: auto; transform-origin: 50% 100%; animation: bum-respira 3.6s ease-in-out infinite; filter: drop-shadow(0 4px 6px rgba(74, 58, 35, .18)); }
+      .bum-globo { position: relative; flex: 1; min-width: 0; margin: 0 0 18px; padding: 10px 13px; border: 2.5px solid #1b1b1b; border-radius: 16px; background: #fff; color: #1F1A16; font: 500 .9rem/1.45 Inter, sans-serif; box-shadow: 3px 4px 0 rgba(31, 26, 22, .14); }
+      .bum-globo b { font-weight: 800; color: #B50F27; }
+      .bum-globo a { color: #B50F27; font-weight: 700; text-decoration: underline; }
+      .bum-globo::before { content: ""; position: absolute; left: -11px; bottom: 12px; width: 16px; height: 16px; background: #fff; border: 2.5px solid #1b1b1b; border-top: 0; border-right: 0; transform: skewY(-28deg) rotate(45deg); }
+      .bum-guia-hola img { width: 96px; }
+      .bum-guia-hola .bum-globo { font-size: .98rem; margin-bottom: 30px; }
+      .as-status .bum-guia, .as-me .bum-guia { text-align: left; }
+      .bum-guia.bum-entra img { animation: bum-salta .65s cubic-bezier(.2, 1.5, .4, 1) both, bum-respira 3.6s ease-in-out .65s infinite; }
+      .bum-guia.bum-entra .bum-globo { animation: bum-globo .45s cubic-bezier(.2, 1.4, .4, 1) .12s both; }
+      @keyframes bum-respira { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.025) translateY(-1px); } }
+      @keyframes bum-salta { 0% { transform: translateY(14px) scale(.85); opacity: 0; } 60% { transform: translateY(-6px) scale(1.04); opacity: 1; } 100% { transform: none; } }
+      @keyframes bum-globo { from { transform: scale(.7); transform-origin: 0 100%; opacity: 0; } to { transform: none; opacity: 1; } }
+      @media (min-width: 700px) { .bum-guia img { width: 76px; } .bum-guia-hola img { width: 120px; } }
+      @media (prefers-reduced-motion: reduce) { .bum-guia img, .bum-guia.bum-entra img, .bum-guia.bum-entra .bum-globo { animation: none; } }
     </style>
+    <link rel="stylesheet" href="../src/tema-calido.css?v=8">
+    <link rel="stylesheet" href="../src/navidad.css?v=2">
   </head>
   <body>
     <header class="site-header">
@@ -204,13 +251,17 @@
 
         <!-- ================= Organizador ================= -->
         <div id="org">
-          <p class="eyebrow">Herramienta gratis de BoomArt</p>
-          <h1>Amigo Secreto por WhatsApp o correo</h1>
-          <p class="lead">Escribe los nombres, sortea y cada uno recibe <b>a quién le regala</b>, por correo o por WhatsApp. Si tú también participas, elige que la página reparta en secreto: nadie se entera de las parejas. Gratis y sin registro.</p>
+          <div class="as-hero">
+            <p class="eyebrow">Herramienta gratis de BoomArt</p>
+            <h1>Amigo Secreto <em>por WhatsApp o correo</em></h1>
+            <p class="lead">Escribe los nombres, sortea y cada uno recibe <b>a quién le regala</b>, por correo o por WhatsApp. Si tú también participas, elige que la página reparta en secreto: nadie se entera de las parejas. Gratis y sin registro.</p>
+            <div class="bum-guia bum-guia-hola"><img src="../assets/bum/bum-saluda.svg" alt="" width="682" height="860"><p class="bum-globo"><b>¡Hola! Soy Bum,</b> la impresora de BoomArt. Te acompaño en 4 pasos y en dos minutos tu Amigo Secreto queda listo.</p></div>
+          </div>
 
           <div id="setup">
             <section class="as-card">
               <h2><span class="as-n">1</span> El intercambio</h2>
+              <div class="bum-guia"><img src="../assets/bum/bum-curioso.svg" alt="" width="651" height="860" loading="lazy"><p class="bum-globo"><b>Consejo:</b> elige un presupuesto cómodo para todos y una fecha con una semana de margen, así nadie compra a la carrera.</p></div>
               <label class="as-field"><span>Nombre del Amigo Secreto</span>
                 <input class="as-in" id="evName" maxlength="80" placeholder="Ej.: Navidad de la oficina" autocomplete="off">
               </label>
@@ -239,6 +290,7 @@
 
             <section class="as-card">
               <h2><span class="as-n">2</span> ¿Cómo se reparten?</h2>
+              <div class="bum-guia"><img src="../assets/bum/bum-imprime.svg" alt="" width="651" height="857" loading="lazy"><p class="bum-globo" id="bumModo"><b>¿Tú también juegas?</b> Elige «Nadie» y yo reparto en secreto: ni tú sabrás las parejas.</p></div>
               <p class="as-q">¿Quién puede ver a quién le toca cada uno?</p>
               <div class="as-choices" role="radiogroup" aria-label="Quién ve los resultados">
                 <label class="as-choice"><input type="radio" name="modo" value="secreto" checked><span><b>Nadie: la página reparte en secreto</b><small>Ideal si tú también participas.</small></span></label>
@@ -260,6 +312,7 @@
 
             <section class="as-card">
               <h2><span class="as-n">3</span> Participantes</h2>
+              <div class="bum-guia"><img src="../assets/bum/bum-emocionado.svg" alt="" width="660" height="860" loading="lazy"><p class="bum-globo" id="bumGente"><b>Consejo:</b> si dos se llaman igual, agrega una inicial: «Ana P.» y «Ana R.».</p></div>
               <p class="as-hint" id="peopleHint">Escribe el nombre y el correo de cada persona. Mínimo 3.</p>
               <div id="people"></div>
               <button type="button" class="button ghost as-add" id="addPerson">+ Agregar participante</button>
@@ -268,6 +321,7 @@
 
             <section class="as-card">
               <h2><span class="as-n">4</span> Excepciones <small style="color:var(--muted);font:500 .85rem Inter,sans-serif">(opcional)</small></h2>
+              <div class="bum-guia"><img src="../assets/bum/bum-curioso.svg" alt="" width="651" height="860" loading="lazy"><p class="bum-globo"><b>¿Esposos, hermanos o compañeros</b> que siempre se regalan entre ellos? Agrégalos aquí y nunca se tocarán.</p></div>
               <p class="as-hint">¿Hay parejas o hermanos que no deben tocarse entre sí? Agrégalos aquí.</p>
               <div id="excl"></div>
               <button type="button" class="button ghost as-add" id="addExcl">+ Agregar excepción</button>
@@ -276,6 +330,7 @@
             <div id="consentBox">
               <label class="as-check"><input type="checkbox" id="consent"><span>Confirmo que los participantes saben que recibirán un correo de BoomArt con su amigo secreto, y acepto la <a href="../politicas.html#amigo-secreto" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
             </div>
+            <div class="bum-guia" id="bumListoCaja"><img id="bumListoImg" src="../assets/bum/bum-orgulloso.svg" alt="" width="680" height="860" loading="lazy"><p class="bum-globo" id="bumListo"><b>¿Todo listo?</b> Toca el botón y yo me encargo del sorteo.</p></div>
             <div class="as-trap" aria-hidden="true"><label>No llenar <input id="web" tabindex="-1" autocomplete="off"></label></div>
             <button type="button" class="button primary as-big" id="draw">Sortear y enviar correos</button>
             <div class="as-err" id="err" role="alert"></div>
@@ -284,6 +339,7 @@
           <!-- Resultado (WhatsApp) -->
           <section class="as-card as-hide" id="res">
             <h2>¡Sorteo listo! Envía cada mensaje</h2>
+            <div class="bum-guia"><img id="bumResImg" src="../assets/bum/bum-emocionado.svg" alt="" width="660" height="860"><p class="bum-globo" id="bumRes"><b>¡Sorteo hecho!</b> Manda cada enlace por chat privado, uno por uno. Yo voy marcando los que ya enviaste.</p></div>
             <p class="as-hint" id="resHint"></p>
             <div class="as-progress"><i id="sentBar"></i></div>
             <p class="as-count" id="sentCount"></p>
@@ -301,6 +357,7 @@
             <h2>Revisa tu correo</h2>
             <p>Te enviamos un correo a <b id="mailTo"></b>. Toca <b>«Confirmar y enviar los correos»</b> y saldrán los correos a los participantes.</p>
             <p class="as-hint">El enlace vence en 48 horas. Si no lo ves, revisa la carpeta de spam o promociones.</p>
+            <div class="bum-guia"><img src="../assets/bum/bum-imprime.svg" alt="" width="651" height="857"><p class="bum-globo"><b>Ya imprimí tu sorteo.</b> Solo falta que lo confirmes desde tu correo y salen los mensajes para todos.</p></div>
             <div class="as-actions"><button type="button" class="button ghost" id="mailBack">Corregir datos</button></div>
           </section>
         </div>
@@ -312,6 +369,7 @@
           <h2 id="stTitle">Un momento…</h2>
           <p id="stText"></p>
           <ul class="as-list as-hide" id="stPairs" style="text-align:left"></ul>
+          <div class="bum-guia as-hide" id="bumEstado"><img src="../assets/bum/bum-emocionado.svg" alt="" width="660" height="860"><p class="bum-globo"><b>¡A celebrar!</b> Si buscas un regalo diferente, en BoomArt lo imprimimos en 3D. <a href="../#catalogo">Ver ideas de regalo</a></p></div>
           <div class="as-actions"><a class="button ghost" href="./">Organizar otro Amigo Secreto</a></div>
         </section>
 
@@ -320,6 +378,7 @@
           <p class="as-event" id="meEvent"></p>
           <h2 class="as-hello" id="meHello">Hola</h2>
           <p class="lead" id="meLead">Asegúrate de que nadie esté mirando tu pantalla.</p>
+          <div class="bum-guia" id="bumMe"><img src="../assets/bum/bum-saluda.svg" alt="" width="682" height="860"><p class="bum-globo"><b>¡Shhh!</b> Soy Bum. Mira a tu alrededor y, cuando nadie te vea, toca el regalo.</p></div>
           <button type="button" class="as-gift" id="gift" aria-label="Descubrir a quién le regalas">
             <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="26" width="48" height="32" rx="3" fill="#e1132f"/><rect x="4" y="18" width="56" height="12" rx="3" fill="#ff3348"/><rect x="28" y="18" width="8" height="40" fill="#d6b268"/><path d="M32 18c-4-8-14-10-14-3 0 5 9 4 14 3zm0 0c4-8 14-10 14-3 0 5-9 4-14 3z" fill="none" stroke="#d6b268" stroke-width="3.5" stroke-linejoin="round"/></svg>
             <span>Toca para descubrir</span>
@@ -330,7 +389,7 @@
               <p class="as-name" id="meName"></p>
             </div>
             <dl class="as-facts" id="facts"></dl>
-            <p class="as-hint" style="margin-top:16px">🤫 Guarda el secreto hasta el día del intercambio.</p>
+            <div class="bum-guia" style="margin-top:18px"><img src="../assets/bum/bum-orgulloso.svg" alt="" width="680" height="860" loading="lazy"><p class="bum-globo"><b>🤫 Guarda el secreto</b> hasta el día del intercambio. ¿Sin ideas? En BoomArt hay figuras y regalos hechos en 3D. <a href="../#catalogo">Ver ideas</a></p></div>
             <section class="as-card" style="text-align:left;margin-top:16px">
               <h2>Tu lista de deseos</h2>
               <p class="as-hint">Escribe qué te gustaría recibir y envíala al grupo, así tu amigo secreto tendrá pistas.</p>
@@ -750,6 +809,77 @@
       }
     })();
     </script>
+    <script>
+    // Bum, guía del Amigo Secreto: solo cambia textos y poses de los globos; no toca el sorteo ni los datos.
+    (() => {
+      const $ = id => document.getElementById(id);
+      const POSE = p => '../assets/bum/bum-' + p + '.svg';
+      const decir = (globo, html, img, pose) => {
+        if (!globo || globo.innerHTML === html) return;
+        globo.innerHTML = html;
+        if (img && pose) img.src = POSE(pose);
+        const caja = globo.closest('.bum-guia');
+        caja.classList.remove('bum-entra'); void caja.offsetWidth; caja.classList.add('bum-entra');
+      };
+      // Entra saltando cuando aparece en pantalla
+      const cajas = document.querySelectorAll('.bum-guia');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('bum-entra'); io.unobserve(e.target); } }), { threshold: .4 });
+        cajas.forEach(c => io.observe(c));
+      }
+      // Paso 2: consejo según quién ve las parejas y por dónde llegan
+      const valor = n => (document.querySelector('input[name=' + n + ']:checked') || {}).value;
+      const modo = () => {
+        const m = valor('modo'), c = valor('canal');
+        decir($('bumModo'), m === 'admin'
+          ? '<b>Como administrador</b> verás todas las parejas. Ideal si tú no participas y quieres ayudar a quien pierda su mensaje.'
+          : c === 'whatsapp'
+            ? '<b>Por WhatsApp</b> tú envías cada enlace. No abras los de los demás: así sigue siendo secreto también para ti.'
+            : '<b>¿Tú también juegas?</b> Con «Nadie» y por correo, yo reparto en secreto: ni tú sabrás las parejas.');
+      };
+      document.querySelectorAll('input[name=modo], input[name=canal]').forEach(r => r.addEventListener('change', modo));
+      modo();
+      // Paso 3: cuenta participantes
+      const gente = () => {
+        const n = [...document.querySelectorAll('#people .as-stack input:first-child')].filter(i => i.value.trim()).length;
+        const correo = valor('canal') === 'correo';
+        const extra = correo ? ' Revisa bien cada correo: si uno está mal, esa persona no recibe su resultado.' : ' Si dos se llaman igual, agrega una inicial: «Ana P.» y «Ana R.».';
+        decir($('bumGente'), n < 3
+          ? '<b>Escribe al menos 3 nombres.</b>' + extra
+          : '<b>¡Van ' + n + '!</b>' + extra);
+      };
+      $('people') && $('people').addEventListener('input', gente);
+      $('addPerson') && $('addPerson').addEventListener('click', () => setTimeout(gente, 0));
+      document.querySelectorAll('input[name=canal]').forEach(r => r.addEventListener('change', () => setTimeout(gente, 0)));
+      setTimeout(gente, 0);
+      // Botón de sorteo: si aparece un error, Bum avisa
+      const err = $('err');
+      if (err && 'MutationObserver' in window) new MutationObserver(() => {
+        decir($('bumListo'), err.textContent.trim()
+          ? '<b>¡Ups!</b> Revisa el mensaje debajo del botón y lo arreglamos juntos.'
+          : '<b>¿Todo listo?</b> Toca el botón y yo me encargo del sorteo.', $('bumListoImg'), err.textContent.trim() ? 'curioso' : 'orgulloso');
+      }).observe(err, { childList: true, characterData: true, subtree: true });
+      // Resultado por WhatsApp: celebra cuando se enviaron todos
+      const cuenta = $('sentCount');
+      const enviados = () => {
+        const todos = cuenta && cuenta.textContent.trim().startsWith('✓');
+        decir($('bumRes'), todos
+          ? '<b>¡Enviaste todos!</b> Ahora solo falta el día del intercambio. ¿Buscas un regalo diferente? <a href="../#catalogo">Mira ideas en BoomArt</a>.'
+          : '<b>¡Sorteo hecho!</b> Manda cada enlace por chat privado, uno por uno. Yo voy marcando los que ya enviaste.', $('bumResImg'), todos ? 'orgulloso' : 'emocionado');
+      };
+      if (cuenta && 'MutationObserver' in window) new MutationObserver(enviados).observe(cuenta, { childList: true, characterData: true, subtree: true });
+      enviados();
+      // Confirmación por correo: Bum celebra si salió bien
+      const icono = $('stIcon');
+      if (icono && 'MutationObserver' in window) new MutationObserver(() => {
+        $('bumEstado').classList.toggle('as-hide', icono.textContent.trim() !== '🎉');
+      }).observe(icono, { childList: true, characterData: true, subtree: true });
+      // Participante: Bum se va cuando se abre el regalo
+      $('gift') && $('gift').addEventListener('click', () => { const b = $('bumMe'); if (b) b.classList.add('as-hide'); });
+      if ($('gift') && $('gift').classList.contains('as-hide') && $('bumMe')) $('bumMe').classList.add('as-hide'); // enlace dañado
+    })();
+    </script>
     <script src="../src/track.js?v=6" defer></script>
+    <script src="../src/navidad.js?v=2" defer></script>
   </body>
 </html>

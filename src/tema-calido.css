@@ -278,3 +278,50 @@ body::before { background: none; }
 .home-radar-note img { background: var(--tc-camel); }
 .home-radar-note p { color: var(--tc-rojo-hondo); }
 .home-radar a:focus-visible { outline-color: var(--tc-rojo); }
+
+/* ---------- Acceso al Amigo Secreto (pedido de Adrián, 2026-12-01) ----------
+   Franja delgada entre «Por qué comprar» y el catálogo: no tapa productos y se oculta al
+   filtrar una categoría o buscar (igual que la franja de Polos). */
+.amigo-band-wrap { padding: 16px clamp(18px, 5vw, 72px) 0; }
+.design-v2:not([data-view="home"]) .amigo-band-wrap { display: none; }
+.amigo-band {
+  display: flex; align-items: center; gap: 16px;
+  max-width: 1180px; margin: 0 auto; padding: 14px 18px;
+  border: 1px solid rgba(225, 19, 47, 0.28); border-radius: 14px;
+  background: linear-gradient(100deg, #FFF3F0 0%, var(--tc-crema) 65%);
+  color: var(--tc-carbon); text-decoration: none;
+  box-shadow: 0 6px 18px rgba(74, 58, 35, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.amigo-band:hover, .amigo-band:focus-visible { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(74, 58, 35, 0.15); }
+.amigo-band:focus-visible { outline: 2px solid var(--tc-rojo); outline-offset: 3px; }
+.amigo-band-icon {
+  flex: none; display: grid; place-items: center; width: 48px; height: 48px;
+  border-radius: 12px; background: var(--tc-rojo); color: #fff;
+}
+.amigo-band-text { flex: 1; min-width: 0; }
+.amigo-band-tag {
+  display: inline-block; margin: 0 8px 2px 0; padding: 2px 8px; border-radius: 999px;
+  background: #F2C94C; color: var(--tc-carbon); font-size: 0.7rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 2px;
+}
+.amigo-band-text strong { font-size: 1.08rem; font-weight: 800; line-height: 1.2; }
+.amigo-band-text small { display: block; margin-top: 3px; color: var(--tc-piedra); font-size: 0.88rem; line-height: 1.35; }
+.amigo-band-corta { display: none !important; }
+.amigo-band-cta {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 18px;
+  border-radius: 999px; background: var(--tc-carbon); color: #fff; font-size: 0.92rem; font-weight: 700; white-space: nowrap;
+}
+.amigo-band:hover .amigo-band-cta { background: var(--tc-rojo-hondo); }
+@media (max-width: 640px) {
+  .amigo-band-wrap { padding: 10px 14px 0; }
+  .amigo-band { gap: 12px; padding: 10px 12px; border-radius: 12px; }
+  .amigo-band-icon { width: 40px; height: 40px; border-radius: 10px; }
+  .amigo-band-icon svg { width: 22px; height: 22px; }
+  .amigo-band-text strong { display: block; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .amigo-band-tag { display: none; }
+  .amigo-band-larga { display: none !important; }
+  .amigo-band-corta { display: block !important; font-size: 0.8rem; }
+  .amigo-band-cta { min-height: 38px; padding: 0 13px; }
+  .amigo-band-cta-texto { display: none; }
+}

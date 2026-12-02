@@ -9,10 +9,10 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const quitarNavidad = process.argv.includes("--quitar-navidad");
-const V = { tema: 7, navidad: 2 };
+const V = { tema: 8, navidad: 2 };
 const WORDMARK = `<span class="ba-wordmark" aria-hidden="true" hidden>BOOM<b>ART</b></span>`;
 
-const paginas = ["index.html", "Halloween/index.html", "saintseiya/index.html"];
+const paginas = ["index.html", "Halloween/index.html", "saintseiya/index.html", "amigo-secreto/index.html"];
 for (const dir of ["producto", "categoria"]) {
   for (const sub of fs.readdirSync(path.join(ROOT, dir))) {
     const f = path.join(dir, sub, "index.html");
