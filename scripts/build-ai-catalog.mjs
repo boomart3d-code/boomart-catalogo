@@ -211,6 +211,45 @@ const GOOGLE_CATEGORY_DEFAULT =
   "Arts & Entertainment > Hobbies & Creative Arts > Collectibles";
 const googleCategory = (p) => GOOGLE_CATEGORY[p.category] || GOOGLE_CATEGORY_DEFAULT;
 
+// Detalles que Merchant Center pide para las figuras («Tipo, Tema, Tipo de personaje») y que
+// usan AI Mode y Gemini para responder búsquedas como «figura de Harry Potter para regalo».
+// Se muestran en la ficha (pp-facts) y van igual en los datos estructurados y en feed-google.xml.
+// La edad mínima NO se inventa: queda pendiente de decisión de Adrián.
+const esFigura = (p) => p.category === "Figuras Coleccionables" || (p.extraCategories || []).includes("Figuras Coleccionables");
+function detallesProducto(p) {
+  const partes = String(p.name).split(" · ");
+  const figura = esFigura(p);
+  // Tema: la franquicia del nombre («· Dragon Ball Daima», «· Marvel») si la hay; si no, la categoría.
+  const ultima = partes.length > 1 ? partes[partes.length - 1].trim() : "";
+  const franquicia = ultima && !/\d/.test(ultima) && !/^(cruce|colecci[oó]n\b)/i.test(ultima) ? ultima : null;
+  // Categorías que son tipos de producto, no temas (Macetas, Soportes, Cascos y cosplay).
+  const CATEGORIAS_TIPO = ["Soportes de Mandos", "Macetas", "🎃 Halloween", "Figuras Coleccionables"];
+  let tema = figura && franquicia ? franquicia : (CATEGORIAS_TIPO.includes(p.category) ? null : stripEmoji(categoryLabel(p.category)));
+  let personaje = null;
+  if (figura) {
+    const base = partes[0].replace(/^(Figura\s+(Chibi\s+)?(de\s+)?|Busto\s+de\s+(la\s+|el\s+)?|Escultura\s+de\s+(la\s+|el\s+)?)/i, "").trim();
+    if (base && !/^(set|colecci[oó]n|pack|kit|combo|[áa]rbol|diorama|maceta|soporte|base|caja|templo|altar)\b/i.test(base) && base !== tema) personaje = base;
+  }
+  const m = String(p.height || "").match(/(\d+(?:[.,]\d+)?)\s*cm/i)
+    || String(p.description || "").match(/\bmide\s+(\d+(?:[.,]\d+)?)\s*cm/i)
+    || String(p.name).match(/·\s*(\d+(?:[.,]\d+)?)\s*cm\b/i);
+  return {
+    tema,
+    tipo: figura ? "Figura decorativa de colección" : null,
+    personaje,
+    alturaCm: m ? Number(m[1].replace(",", ".")) : null,
+  };
+}
+// «Tema: Harry Potter. Personaje: Hermione Granger. Tipo: figura decorativa de colección.»
+function detallesTexto(p) {
+  const d = detallesProducto(p);
+  return [
+    d.tipo ? `Tipo: ${d.tipo.charAt(0).toLowerCase()}${d.tipo.slice(1)}.` : "",
+    d.tema ? `Tema: ${d.tema}.` : "",
+    d.personaje ? `Personaje: ${d.personaje}.` : "",
+  ].filter(Boolean).join(" ");
+}
+
 function loadProducts() {
   return readFile(path.join(ROOT, "data", "products.json"), "utf8").then(JSON.parse);
 }
@@ -891,7 +930,19 @@ function buildGoogleFeed(products) {
         .slice(0, 10)
         .map((g) => `      <g:additional_image_link>${esc(g)}</g:additional_image_link>`)
         .join("\n");
-      const desc = `${tidyText(p.description || p.name)} Fabricado bajo pedido en impresión 3D${p.material ? ` (${p.material})` : ""}. Fabricacion: ${plazo(p).texto}. Envíos a todo el Perú.`;
+      const desc = `${tidyText(p.description || p.name)} ${detallesTexto(p) ? detallesTexto(p) + " " : ""}Fabricado bajo pedido en impresión 3D${p.material ? ` (${p.material})` : ""}. Fabricacion: ${plazo(p).texto}. Envíos a todo el Perú.`;
+      const d = detallesProducto(p);
+      const destacados = [
+        p.material && /impresi[oó]n 3D/i.test(p.material) ? `Hecho a pedido: ${p.material}` : `Hecho a pedido en impresión 3D${p.material ? ` (${p.material})` : ""}`,
+        d.alturaCm ? `Mide ${String(d.alturaCm).replace(".", ",")} cm de alto` : "",
+        `Fabricación: ${plazo(p).texto}`,
+        "Envíos a todo el Perú",
+      ].filter(Boolean).map((t) => `      <g:product_highlight>${esc(t)}</g:product_highlight>`).join("\n");
+      const fichaTecnica = [["Tipo", d.tipo], ["Tema", d.tema], ["Personaje", d.personaje], ["Material", p.material],
+        ["Altura", d.alturaCm ? `${String(d.alturaCm).replace(".", ",")} cm` : null]]
+        .filter(([, v]) => v)
+        .map(([k, v]) => `      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>${esc(k)}</g:attribute_name><g:attribute_value>${esc(v)}</g:attribute_value></g:product_detail>`)
+        .join("\n");
       return `    <item>
       <g:id>${esc(p.id)}</g:id>
       <g:title>${esc(machineName(p))}</g:title>
@@ -905,7 +956,8 @@ ${extra ? extra + "\n" : ""}      <g:availability>in_stock</g:availability>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>${esc(googleCategory(p))}</g:google_product_category>
       <g:product_type>${esc(p.category)}</g:product_type>
-    </item>`;
+${destacados}
+${fichaTecnica ? fichaTecnica + "\n" : ""}    </item>`;
     })
     .join("\n");
 
@@ -1255,7 +1307,7 @@ function productLd(p) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: machineName(p),
-    description: tidyText(p.description || p.name),
+    description: [tidyText(p.description || p.name), detallesTexto(p)].filter(Boolean).join(" "),
     image: imgs,
     sku: p.id,
     category: stripEmoji(categoryLabel(p.category)),
@@ -1264,13 +1316,17 @@ function productLd(p) {
   };
   if (!ld.offers) delete ld.offers;
   if (p.material) ld.material = p.material;
-  if (p.availability === "A pedido") {
-    ld.additionalProperty = {
-      "@type": "PropertyValue",
-      name: "Fabricación",
-      value: `A pedido · ${plazo(p).texto} estimados`,
-    };
+  const det = detallesProducto(p);
+  const props = [];
+  if (p.availability === "A pedido") props.push(["Fabricación", `A pedido · ${plazo(p).texto} estimados`]);
+  if (det.tipo) props.push(["Tipo", det.tipo]);
+  if (det.tema) props.push(["Tema", det.tema]);
+  if (det.personaje) props.push(["Personaje", det.personaje]);
+  if (props.length) {
+    const pv = props.map(([name, value]) => ({ "@type": "PropertyValue", name, value }));
+    ld.additionalProperty = pv.length === 1 ? pv[0] : pv;
   }
+  if (det.alturaCm) ld.height = { "@type": "QuantitativeValue", value: det.alturaCm, unitCode: "CMT" };
   // Video corto del producto (campo opcional "video"): Google puede mostrarlo
   // en sus resultados de video.
   if (p.video && p.video.src) {
@@ -1574,9 +1630,10 @@ function buildProductPage(p, all, ratingLd) {
           <h1>${esc(p.name)}</h1>
           <p class="pp-sub">${esc(String(p.description || `${p.name}: ${ctx}.`).replace(/\s+/g, " ").trim())}</p>
           <p class="pp-facts">${[
-            p.height ? `Tamaño: ${esc(p.height)}` : "",
+            p.height ? `Tamaño: ${esc(p.height)}` : (detallesProducto(p).alturaCm ? `Tamaño: ${String(detallesProducto(p).alturaCm).replace(".", ",")} cm de alto` : ""),
             p.material ? `Material: ${esc(p.material)}` : "",
           ].filter(Boolean).join(" &middot; ")}</p>
+          ${(() => { const d = detallesProducto(p); const f = [d.tipo ? `Tipo: ${esc(d.tipo)}` : "", d.tema ? `Tema: ${esc(d.tema)}` : "", d.personaje ? `Personaje: ${esc(d.personaje)}` : ""].filter(Boolean); return f.length ? `<p class="pp-facts">${f.join(" &middot; ")}</p>` : ""; })()}
           ${productNotice(p) ? `<p class="pp-notice">⚠️ ${esc(productNotice(p))}</p>` : ""}
           ${ratingStr}
           ${priceBlockHtml(p)}
