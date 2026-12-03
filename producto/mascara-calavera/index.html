@@ -167,7 +167,7 @@
           <p class="pp-facts">Disponible para pedir. Fabricación estimada: 24 a 48 horas. <a href="../../politicas.html#envios">Condiciones de envío</a></p>
           <p class="pp-coupon">🎡 Al comprar en la web gira la ruleta y gana hasta 25% de descuento</p>
           <div class="pp-cta">
-            <a class="button primary" id="ppShop" href="../../index.html?producto=mascara-calavera">Ver en la tienda y agregar al carrito</a>
+            <a class="button primary" id="ppShop" href="../../index.html?producto=mascara-calavera&amp;comprar=1">Comprar</a>
             <a class="button secondary" id="ppWhatsapp" href="https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20M%C3%A1scara%20Calavera" target="_blank" rel="noreferrer nofollow">Consultar por WhatsApp</a>
             <button type="button" class="button ghost" id="ppShare" data-url="https://boomart.pe/producto/mascara-calavera/?src=compartir" data-title="Máscara Calavera" data-id="mascara-calavera" style="display:none">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -376,7 +376,7 @@
             button.appendChild(image); thumbs.appendChild(button);
           });
           buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.ppModel === id)); button.style.borderColor = button.dataset.ppModel === id ? '#e1132f' : ''; });
-          document.getElementById('ppShop').href = '../../index.html?producto=mascara-calavera&modelo=' + encodeURIComponent(id);
+          document.getElementById('ppShop').href = '../../index.html?producto=mascara-calavera&comprar=1&modelo=' + encodeURIComponent(id);
           document.getElementById('ppWhatsapp').href = 'https://wa.me/51925666542?text=' + encodeURIComponent('Hola BoomArt, quiero consultar por: ' + model.name + ' · S/' + model.regularPrice);
           var share = document.getElementById('ppShare');
           share.setAttribute('data-url', 'https://boomart.pe/producto/mascara-calavera/?src=compartir&modelo=' + encodeURIComponent(id));
