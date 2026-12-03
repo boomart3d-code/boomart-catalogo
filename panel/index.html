@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="recorridos.css?v=1">
-  <link rel="stylesheet" href="panel.css?v=1">
+  <link rel="stylesheet" href="panel.css?v=2">
 </head>
 <body>
   <header class="top">
@@ -69,12 +69,12 @@
     <nav class="tabs-wrap" aria-label="Secciones del panel">
       <div class="tabs" role="tablist">
         <button class="tab" type="button" role="tab" data-tab="resumen">Resumen</button>
-        <button class="tab" type="button" role="tab" data-tab="origen">De dónde vienen</button>
+        <button class="tab" type="button" role="tab" data-tab="origen">Orígenes</button>
         <button class="tab" type="button" role="tab" data-tab="productos">Productos</button>
         <button class="tab" type="button" role="tab" data-tab="comportamiento">Qué hacen</button>
-        <button class="tab" type="button" role="tab" data-tab="audiencia">Quiénes y cuándo</button>
-        <button class="tab" type="button" role="tab" data-tab="recorridos">Carritos y pedidos</button>
-        <button class="tab" type="button" role="tab" data-tab="ayuda">Cómo se mide</button>
+        <button class="tab" type="button" role="tab" data-tab="audiencia">Audiencia</button>
+        <button class="tab" type="button" role="tab" data-tab="recorridos">Pedidos</button>
+        <button class="tab" type="button" role="tab" data-tab="ayuda">Ayuda</button>
       </div>
     </nav>
 
@@ -91,6 +91,9 @@
     </main>
   </div>
 
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Ficha">
+    <div class="modal-in" id="modalIn"></div>
+  </div>
   <div class="tip" id="tip" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -99,6 +102,6 @@
   <script src="recorridos.js?v=5"></script>
   <script src="visitas-chatgpt.js?v=1"></script>
   <script src="polos-gustan.js?v=1"></script>
-  <script src="panel.js?v=1"></script>
+  <script src="panel.js?v=2"></script>
 </body>
 </html>
