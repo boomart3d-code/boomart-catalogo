@@ -1655,7 +1655,7 @@ function buildProductPage(p, all, ratingLd) {
             : "Consulta disponibilidad por WhatsApp."} <a href="${rel}politicas.html#envios">Condiciones de envío</a></p>
           <p class="pp-coupon">🎡 Al comprar en la web gira la ruleta y gana hasta 25% de descuento</p>
           <div class="pp-cta">
-            <a class="button primary" id="ppShop" href="${esc(shop)}">Ver en la tienda y agregar al carrito</a>
+            <a class="button primary" id="ppShop" href="${esc(shop)}&amp;comprar=1">Comprar</a>
             <a class="button secondary" id="ppWhatsapp" href="${esc(wa)}" target="_blank" rel="noreferrer nofollow">Consultar por WhatsApp</a>
             <button type="button" class="button ghost" id="ppShare" data-url="${esc(url)}?src=compartir" data-title="${esc(p.name)}" data-id="${esc(p.id)}" style="display:none">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1835,7 +1835,7 @@ ${p.modelOptions?.length ? `<script>
             button.appendChild(image); thumbs.appendChild(button);
           });
           buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.ppModel === id)); button.style.borderColor = button.dataset.ppModel === id ? '#e1132f' : ''; });
-          document.getElementById('ppShop').href = '${shop}&modelo=' + encodeURIComponent(id);
+          document.getElementById('ppShop').href = '${shop}&comprar=1&modelo=' + encodeURIComponent(id);
           document.getElementById('ppWhatsapp').href = '${WHATSAPP}?text=' + encodeURIComponent('Hola BoomArt, quiero consultar por: ' + model.name + ' · S/' + model.regularPrice);
           var share = document.getElementById('ppShare');
           share.setAttribute('data-url', '${url}?src=compartir&modelo=' + encodeURIComponent(id));

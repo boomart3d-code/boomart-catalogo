@@ -338,7 +338,7 @@ const addToCartMarkup = (product) => {
           <button type="button" class="qty-btn" data-qty-increase aria-label="Agregar una unidad">+</button>
         </div>
         <button type="button" class="button primary add-to-cart-btn" data-add-to-cart data-price-label="${initialPriceLabel}">
-          Agregar al carrito
+          Comprar
         </button>
       </div>
     </div>
@@ -1325,6 +1325,18 @@ document.addEventListener("boomart:products-ready", () => {
   const id = new URL(window.location.href).searchParams.get(PRODUCT_PARAM);
   if (id && products.find((p) => p.id === id)) {
     openProduct(id, true);
+    // «Comprar» desde la ficha estática (…?producto=id&comprar=1, 3-dic-2026): si la pieza no tiene
+    // opciones que elegir, se agrega sola y se abre el carrito; si tiene opciones, queda la ficha abierta.
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("comprar") === "1") {
+      url.searchParams.delete("comprar");
+      history.replaceState(history.state, "", url); // al recargar no se vuelve a agregar
+      const p = products.find((x) => x.id === id);
+      const sinOpciones = !p.modelOptions?.length && !p.templePricing && !p.signPicker && !p.sizeOptions;
+      if (sinOpciones) {
+        setTimeout(() => document.querySelector("#productModal [data-add-to-cart]")?.click(), 500);
+      }
+    }
   } else if (matchedCategoryLink) {
     // Enlace de campana: siempre se muestra, cada vez que se use el enlace.
     showCouponPopup();

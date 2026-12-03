@@ -220,7 +220,7 @@
         <div><h4>${escapeHtml(product.name)}</h4><strong>${escapeHtml(priceLabel(product))}</strong></div>
         <div class="shopping-assistant-product-actions">
           ${viewControl}
-          ${canAdd ? `<div class="add-to-cart shopping-assistant-add" data-product="${escapeHtml(product.id)}" data-variant=""><span data-qty-value hidden>1</span><button type="button" data-add-to-cart>Agregar</button></div>` : ""}
+          ${canAdd ? `<div class="add-to-cart shopping-assistant-add" data-product="${escapeHtml(product.id)}" data-variant=""><span data-qty-value hidden>1</span><button type="button" data-add-to-cart>Comprar</button></div>` : ""}
         </div>
       </article>
     `;
@@ -398,4 +398,13 @@
   document.addEventListener("boomart:products-ready", () => {
     loadedProducts = currentProducts();
   });
+
+  // Bum guía: el personaje de BoomArt da consejos sobre el botón del asistente (3-dic-2026).
+  // Se carga desde aquí porque este archivo ya está en la portada, las categorías y las fichas.
+  if (!document.querySelector('script[src*="bum-guia.js"]')) {
+    const bum = document.createElement("script");
+    bum.src = "/src/bum-guia.js?v=1";
+    bum.defer = true;
+    document.body.appendChild(bum);
+  }
 })();

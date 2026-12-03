@@ -255,6 +255,45 @@
     }, 4200);
   };
 
+  // «Comprar» (pedido de Adrián, 3-dic-2026): al agregar se abre el carrito para que quede claro que el
+  // producto pasó al carrito. El encabezado avisa «¡Listo! Se agregó a tu carrito» y la línea se ilumina.
+  const estiloComprar = document.createElement("style");
+  estiloComprar.textContent = `
+    .cart-line.cart-line-nueva{animation:cartLineNueva 2.2s ease}
+    @keyframes cartLineNueva{0%,35%{background:#FFF3C4;box-shadow:inset 4px 0 0 #E1132F}100%{background:transparent;box-shadow:none}}
+    .brand-context .cart-recien{color:#B50F27 !important}
+    @media (prefers-reduced-motion:reduce){.cart-line.cart-line-nueva{animation:none;background:#FFF3C4}}`;
+  document.head.appendChild(estiloComprar);
+  let avisoCarritoTimer = null;
+  const showAddedInCart = (line) => {
+    hideToast();
+    // si se compró desde el asistente, se cierra para que el carrito quede a la vista
+    const asistente = document.querySelector(".shopping-assistant.is-open .shopping-assistant-close");
+    if (asistente) asistente.click();
+    openCart();
+    const kicker = cartDrawer.querySelector(".brand-context div > span");
+    if (kicker) {
+      if (!kicker.dataset.original) kicker.dataset.original = kicker.textContent;
+      kicker.textContent = "¡LISTO! SE AGREGÓ A TU CARRITO";
+      kicker.classList.add("cart-recien");
+      clearTimeout(avisoCarritoTimer);
+      avisoCarritoTimer = setTimeout(() => {
+        kicker.textContent = kicker.dataset.original;
+        kicker.classList.remove("cart-recien");
+      }, 5000);
+    }
+    if (line && cartLinesEl) {
+      const esc = (s) => (window.CSS && CSS.escape ? CSS.escape(s) : s);
+      const row = cartLinesEl.querySelector(`[data-line-product="${esc(line.productId)}"][data-line-variant="${esc(line.variantKey || "")}"]`);
+      if (row) {
+        row.classList.remove("cart-line-nueva");
+        void row.offsetWidth;
+        row.classList.add("cart-line-nueva");
+        row.scrollIntoView({ block: "nearest" });
+      }
+    }
+  };
+
   const hideToast = () => {
     clearTimeout(toastHideTimer);
     clearTimeout(toastCollapseTimer);
@@ -424,10 +463,11 @@
         // aparece el aviso (si no, queda tapado por la ficha abierta).
         setTimeout(() => {
           document.dispatchEvent(new CustomEvent("boomart:dismiss-product"));
-          if (addedLine) showAddedToast(qty, addedLine, state.totals.itemCount);
+          if (addedLine) showAddedInCart(addedLine);
         }, 850);
       } else if (addedLine) {
-        showAddedToast(qty, addedLine, state.totals.itemCount);
+        // se deja ver un instante el «Agregado ✓» en la tarjeta y se abre el carrito
+        setTimeout(() => showAddedInCart(addedLine), 450);
       }
     }
   });
