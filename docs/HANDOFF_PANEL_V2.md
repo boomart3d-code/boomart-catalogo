@@ -1,7 +1,19 @@
 # Panel de visitas v2 — 02/12/2026 · Claude Code
 
-Estado: **LOCAL, rama `panel/visitas-v2`. No publicado, migración NO aplicada.**
-Pedido y aprobación de la Fase 1 por Adrián en el chat (02/12/2026).
+Estado: **PUBLICADO el 02/12/2026** por Claude Code con autorización de Adrián
+(«Publica»). Migración `panel_detalle` aplicada en Supabase (proyecto boomart) y
+verificada: anon sin EXECUTE, otra cuenta rechazada (42501), totales de
+orígenes y día × hora iguales a `panel_resumen` (7 días). Frontend en `main`.
+
+## Versión visual e interactiva (pedido de Adrián, 02/12/2026)
+Adrián pidió menos texto y más gráficos, y poder interactuar. Se rehízo
+`panel.js`/`panel.css`: cifras con mini tendencias que cambian el gráfico
+principal, gráfico circular de canales que filtra los orígenes, tarjetas
+destacadas con logotipos y fotos, mosaico de productos ordenable, embudo en
+barras, mapa de calor, fichas emergentes de origen y de producto (Esc o X para
+cerrar), tablas largas en plegables y animaciones de entrada (se desactivan con
+«reducir movimiento»). Logotipos desde el servicio público de íconos de Google y
+banderas de flagcdn.com, con `referrerpolicy=no-referrer` y siglas si fallan.
 
 ## Qué cambia
 - `panel/index.html` reestructurado en pestañas: Resumen, De dónde vienen,
@@ -50,7 +62,7 @@ migración.
   Revisadas las 7 pestañas en escritorio y en celular (375 px, sin desborde),
   modo sin `panel_detalle`, consola sin errores.
 
-## Para publicar (requiere visto bueno de Adrián)
-1. Aplicar la migración en Supabase (proyecto boomart).
-2. Fusionar `panel/visitas-v2` en `main` y hacer push (GitHub Pages publica).
-3. Revisar boomart.pe/panel/ con la sesión de Adrián.
+## Pendiente
+- Adrián revisa boomart.pe/panel/ con su sesión (datos reales).
+- Fase 2 opcional: tiempo por producto en la ventana de la tienda, clasificar
+  los clics de WhatsApp «otro», reconocer más asistentes de IA.
