@@ -108,9 +108,13 @@
   };
 
   // ---------- De donde llego (primer contacto de la sesion) ----------
+  // Asistentes de IA reconocidos por su dominio o por su app de Android
+  // (el navegador de la app informa "android-app://paquete").
+  const IA_HOSTS = /(^|\.)(openai\.com|perplexity\.ai|claude\.ai|claude\.com|anthropic\.com|copilot\.microsoft\.com|copilot\.cloud\.microsoft|copilot\.com|gemini\.google\.com|bard\.google\.com|aistudio\.google\.com|deepseek\.com|grok\.com|x\.ai|meta\.ai|mistral\.ai|poe\.com|you\.com|phind\.com|kimi\.ai|kimi\.com|qwen\.ai|z\.ai|manus\.im|duck\.ai)$/;
+  const IA_APPS = /^(com\.anthropic\.|com\.google\.android\.apps\.bard|ai\.perplexity\.|com\.microsoft\.copilot|com\.deepseek\.|ai\.x\.grok|com\.meta\.ai)/;
   const classifyReferrer = (host) => {
-    if (/(^|\.)chatgpt\.com$/.test(host) || host === "chat.openai.com") return ["chatgpt", "referido"];
-    if (/(^|\.)(openai\.com|perplexity\.ai|claude\.ai|copilot\.microsoft\.com|gemini\.google\.com)$/.test(host)) return ["ia", host];
+    if (/(^|\.)chatgpt\.com$/.test(host) || host === "chat.openai.com" || /^com\.openai\./.test(host)) return ["chatgpt", "referido"];
+    if (IA_HOSTS.test(host) || IA_APPS.test(host)) return ["ia", host];
     if (/(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com)$/.test(host)) return ["facebook", "referido"];
     if (/(^|\.)instagram\.com$/.test(host)) return ["instagram", "referido"];
     if (/(^|\.)(wa\.me|whatsapp\.com)$/.test(host)) return ["whatsapp", "referido"];
@@ -368,6 +372,7 @@
   const track = (name, props, immediate) => {
     try {
       const p = props || {};
+      if (name === "ver_producto" && p.o === "tienda") abrirFicha(p.p);
       const e = { t: name, pv };
       if (p.p) e.p = String(p.p).slice(0, 80);
       if (p.b) e.b = String(p.b).slice(0, 30);
@@ -384,6 +389,30 @@
       if (immediate || queue.length >= 15) flush();
       else if (!timer) timer = setTimeout(flush, 3000);
     } catch (err) { /* nunca romper la web por medir */ }
+  };
+
+  // ---------- Tiempo con la ficha de producto abierta (tienda) ----------
+  // Usa el mismo contador de tiempo activo que la página, así que nunca suma
+  // más tiempo del real. Se envía como "tiempo" con producto y origen "ficha";
+  // el panel no lo cuenta como tiempo de página. Puede llegar en tramos (al
+  // ocultar la pestaña) y el panel los suma por visita y producto.
+  let ficha = null;
+  const enviarFicha = () => {
+    if (!ficha) return;
+    const s = activeSec - ficha.desde;
+    ficha.desde = activeSec;
+    if (s >= 1) track("tiempo", { p: ficha.p, o: "ficha", s });
+  };
+  const cerrarFicha = () => { enviarFicha(); ficha = null; };
+  const abrirFicha = (producto) => {
+    cerrarFicha();
+    if (!producto) return;
+    ficha = { p: String(producto).slice(0, 80), desde: activeSec };
+    const dlg = document.getElementById("productModal");
+    if (dlg && !dlg.dataset.btFicha) {
+      dlg.dataset.btFicha = "1";
+      dlg.addEventListener("close", cerrarFicha);
+    }
   };
 
   const sendTime = () => {
@@ -405,6 +434,7 @@
 
   const onHide = () => {
     sendTime();
+    enviarFicha();
     flush();
   };
   document.addEventListener("visibilitychange", () => {
@@ -422,8 +452,16 @@
       return "";
     }
   };
+  // Enlace a WhatsApp de BoomArt (con número o el enlace corto propio). Los
+  // wa.me/?text= sin número son personas compartiendo algo con sus amigos (por
+  // ejemplo, el resultado del Amigo secreto): no son consultas y no se registran.
+  const esWhatsappBoomart = (href) =>
+    /wa\.me\/(\d|message\/)|[?&]phone=\d|wa\.link\//i.test(href);
   const buttonName = (a) => {
+    if (a.dataset && a.dataset.wa) return String(a.dataset.wa).slice(0, 30);
     if (a.closest(".ba-wa")) return "flotante";
+    if (a.closest(".shopping-assistant, .shopping-assistant-whatsapp")) return "asistente";
+    if (a.id === "reopenWhatsapp") return "pedido_reabrir";
     if (a.closest("#redes")) return "redes";
     if (a.id === "shareProductWa") return "ficha";
     if (a.id === "offersWhatsapp") return "ofertas";
@@ -433,12 +471,23 @@
     if (a.closest(".cat-more")) return "categoria";
     if (a.closest("#personalizado")) return "medida";
     if (a.closest("header, nav")) return "menu";
+    // Páginas propias con su botón de consulta.
+    if (/^\/impresion-3d-personalizada/.test(pagePath)) return "personalizada";
+    if (/^\/cosplay/.test(pagePath)) return "cosplay";
+    if (/^\/catalogo/.test(pagePath)) return "catalogo";
+    if (/^\/nosotros/.test(pagePath)) return "nosotros";
+    if (/^\/merchandising-corporativo/.test(pagePath)) return "corporativo";
+    if (/^\/polos/.test(pagePath)) return "polos";
+    if (/^\/amigo-secreto/.test(pagePath)) return "amigo_secreto";
+    if (/^\/producto\//.test(pagePath)) return "producto";
+    if (/^\/categoria\//.test(pagePath)) return "categoria";
     return "otro";
   };
   document.addEventListener("click", (event) => {
     try {
       const a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
-      if (!a || !WA_RE.test(a.getAttribute("href") || "")) return;
+      const href = a ? a.getAttribute("href") || "" : "";
+      if (!a || !WA_RE.test(href) || !esWhatsappBoomart(href)) return;
       track("clic_whatsapp", {
         b: buttonName(a),
         p: (a.dataset && a.dataset.product) || productFromPath(),

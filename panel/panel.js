@@ -79,6 +79,7 @@
     copilot: "copilot.microsoft.com", google: "google.com", google_ads: "ads.google.com", bing: "bing.com", otros_buscadores: "duckduckgo.com",
     instagram: "instagram.com", facebook: "facebook.com", meta_ads: "meta.com", tiktok: "tiktok.com", tiktok_ads: "tiktok.com",
     youtube: "youtube.com", whatsapp: "whatsapp.com", correo: "gmail.com",
+    grok: "grok.com", deepseek: "deepseek.com", meta_ai: "meta.ai",
   };
   const ICONO_FAM = { directo: "enlace", compartidos: "compartir", otros: "mundo", otras_redes: "mundo", otras_ia: "chispa" };
   const PAGADOS = new Set(["chatgpt_ads", "meta_ads", "google_ads", "tiktok_ads"]);
@@ -160,12 +161,22 @@
     if (land.startsWith("/seguimiento")) return { t: "Seguimiento de pedido", s: land };
     if (land.startsWith("/registro-cliente")) return { t: "Registro de cliente", s: land };
     if (land.startsWith("/radar")) return { t: "Radar", s: land };
+    if (land.startsWith("/amigo-secreto")) return { t: "Amigo secreto", s: land };
+    if (land.startsWith("/impresion-3d-personalizada")) return { t: "Impresión 3D personalizada", s: land };
+    if (land.startsWith("/cosplay")) return { t: "Cosplay", s: land };
+    if (land.startsWith("/merchandising-corporativo")) return { t: "Merchandising corporativo", s: land };
+    if (land.startsWith("/catalogo")) return { t: "Catálogo simple", s: land };
+    if (land.startsWith("/libro-de-reclamaciones")) return { t: "Libro de reclamaciones", s: land };
+    if (land.startsWith("/historias")) return { t: "Historias", s: land };
     return { t: land, s: "" };
   };
   const BOTONES = {
     flotante: "Botón flotante", ficha: "Ficha en la tienda", producto: "Página del producto",
     producto_texto: "Texto del producto", pie: "Pie de página", ofertas: "Franja de ofertas",
     categoria: "Categorías", medida: "Pedido a medida", menu: "Menú superior", redes: "Franja «Síguenos»", otro: "Otros enlaces",
+    asistente: "Asistente de compras", pedido_reabrir: "Volver a abrir el pedido", personalizada: "Impresión 3D personalizada",
+    cosplay: "Página Cosplay", catalogo: "Catálogo simple", nosotros: "Nosotros", corporativo: "Merchandising corporativo",
+    polos: "Polos", amigo_secreto: "Amigo secreto (consulta a BoomArt)",
   };
   const ACCIONES = {
     ver_producto: ["ojo", "Abrieron productos"], filtrar: ["filtro", "Filtraron"], buscar: ["lupa", "Buscaron"],
@@ -342,9 +353,21 @@
   };
   const familias = () => O.agrupar(filasOrigen(datos.detalle, datos.resumen));
   const familiasPrev = () => (datos.prev ? O.agrupar(filasOrigen(datos.prev.detalle, datos.prev.resumen)) : null);
+  // Tiempo mirando cada producto: combina la ficha dentro de la tienda y su página propia.
+  const conTiempo = (p) => {
+    const nPag = num(p.vistas_medidas); const nFicha = num(p.fichas_medidas);
+    const t_n = nPag + nFicha;
+    const t_seg = t_n ? Math.round((num(p.seg_promedio) * nPag + num(p.seg_ficha) * nFicha) / t_n) : 0;
+    return { ...p, t_n, t_seg };
+  };
+  let cacheProd = null;
   const productos = () => {
-    if (datos.detalle && Array.isArray(datos.detalle.productos)) return datos.detalle.productos;
-    return ((datos.resumen && datos.resumen.productos) || []).map((p) => ({ ...p, seg_promedio: 0, vistas_medidas: 0, en_pedido: 0 }));
+    if (cacheProd && cacheProd.datos === datos) return cacheProd.lista;
+    const base = datos.detalle && Array.isArray(datos.detalle.productos)
+      ? datos.detalle.productos
+      : ((datos.resumen && datos.resumen.productos) || []).map((p) => ({ ...p, seg_promedio: 0, vistas_medidas: 0, en_pedido: 0 }));
+    cacheProd = { datos, lista: base.map(conTiempo) };
+    return cacheProd.lista;
   };
   const colorCanal = (k) => (O.CANALES.find((c) => c.k === k) || {}).color || "var(--line)";
   const nombreCanal = (k) => (O.CANALES.find((c) => c.k === k) || {}).t || k;
@@ -385,8 +408,8 @@
     if (visto && num(visto.vistas)) out.push(`<button type="button" class="dest-card link foto" data-abrir-prod="${esc(visto.producto)}"><span class="dc-et">${ic("ojo")}Más visto</span>${prodImg(visto.producto, "dc-foto", true)}<span class="dc-v">${cnt(visto.vistas)}</span><span class="dc-l recorte">${esc(prodNombre(visto.producto))}</span></button>`);
     const agregado = ps.slice().sort((x, y) => num(y.agregados) - num(x.agregados))[0];
     if (agregado && num(agregado.agregados) && (!visto || agregado.producto !== visto.producto)) out.push(`<button type="button" class="dest-card link foto" data-abrir-prod="${esc(agregado.producto)}"><span class="dc-et">${ic("carrito")}Más al carrito</span>${prodImg(agregado.producto, "dc-foto", true)}<span class="dc-v">${cnt(agregado.agregados)}</span><span class="dc-l recorte">${esc(prodNombre(agregado.producto))}</span></button>`);
-    const atrapa = ps.filter((p) => num(p.vistas_medidas) >= 3).sort((x, y) => num(y.seg_promedio) - num(x.seg_promedio))[0];
-    if (atrapa && num(atrapa.seg_promedio) >= 20) out.push(`<button type="button" class="dest-card link foto" data-abrir-prod="${esc(atrapa.producto)}"><span class="dc-et">${ic("reloj")}Más tiempo</span>${prodImg(atrapa.producto, "dc-foto", true)}<span class="dc-v">${fmtSegCorto(atrapa.seg_promedio)}</span><span class="dc-l recorte">${esc(prodNombre(atrapa.producto))}</span></button>`);
+    const atrapa = ps.filter((p) => num(p.t_n) >= 3).sort((x, y) => num(y.t_seg) - num(x.t_seg))[0];
+    if (atrapa && num(atrapa.t_seg) >= 20) out.push(`<button type="button" class="dest-card link foto" data-abrir-prod="${esc(atrapa.producto)}"><span class="dc-et">${ic("reloj")}Más tiempo</span>${prodImg(atrapa.producto, "dc-foto", true)}<span class="dc-v">${fmtSegCorto(atrapa.t_seg)}</span><span class="dc-l recorte">${esc(prodNombre(atrapa.producto))}</span></button>`);
 
     const horas = (r.horas || []).slice().sort((x, y) => num(y.sesiones) - num(x.sesiones));
     if (horas[0]) {
@@ -517,7 +540,7 @@
         <span class="pc-barra"><i style="width:${(num(p.vistas) / maxV) * 100}%"></i></span>
         <span class="pc-stats">
           <span data-tip="Visitas que lo abrieron">${ic("ojo")}${fmt(p.vistas)}</span>
-          ${modo === "mini" ? "" : `<span data-tip="Tiempo promedio en su página">${ic("reloj")}${num(p.vistas_medidas) ? fmtSegCorto(p.seg_promedio) : "—"}</span>`}
+          ${modo === "mini" ? "" : `<span data-tip="Tiempo promedio mirándolo (ficha y página)">${ic("reloj")}${num(p.t_n) ? fmtSegCorto(p.t_seg) : "—"}</span>`}
           <span data-tip="Visitas que lo agregaron al carrito"${num(p.agregados) ? ' class="rojo"' : ""}>${ic("carrito")}${fmt(p.agregados)}</span>
           ${modo === "mini" ? "" : `<span data-tip="Clics a WhatsApp desde este producto">${ic("chat")}${fmt(p.wa)}</span>`}
         </span>
@@ -644,7 +667,8 @@
       <div class="m-cab">${prodImg(id, "m-foto")}<div><h3>${esc(prodNombre(id))}</h3>${c.cat ? `<span class="pill">${esc(c.cat)}</span>` : ""} ${pos ? `<span class="pill rojo">n.º ${pos} en vistas</span>` : ""}${c.precio ? ` <span class="pill">S/ ${esc(c.precio)}</span>` : ""}</div><button type="button" class="m-cerrar" data-cerrar aria-label="Cerrar">${ic("cerrar")}</button></div>
       <div class="mini-tiles">
         <div class="mini-tile">${ic("ojo")}<b>${cnt(p.vistas)}</b><span>visitas</span></div>
-        <div class="mini-tile">${ic("reloj")}<b>${num(p.vistas_medidas) ? fmtSegCorto(p.seg_promedio) : "—"}</b><span>tiempo en su página</span></div>
+        <div class="mini-tile" data-tip="Tiempo promedio con la ficha abierta dentro de la tienda (${esc(fmt(p.fichas_medidas))} mediciones)">${ic("reloj")}<b>${num(p.fichas_medidas) ? fmtSegCorto(p.seg_ficha) : "—"}</b><span>en la ficha</span></div>
+        <div class="mini-tile" data-tip="Tiempo promedio en su página propia (${esc(fmt(p.vistas_medidas))} mediciones)">${ic("reloj")}<b>${num(p.vistas_medidas) ? fmtSegCorto(p.seg_promedio) : "—"}</b><span>en su página</span></div>
         <div class="mini-tile">${ic("carrito")}<b>${cnt(p.agregados)}</b><span>al carrito</span></div>
         <div class="mini-tile">${ic("chat")}<b>${cnt(p.wa)}</b><span>WhatsApp</span></div>
         <div class="mini-tile">${ic("compartir")}<b>${cnt(p.compartidos)}</b><span>compartido</span></div>
@@ -665,7 +689,7 @@
   // ======================================================================
   const ORDENES = {
     vistas: ["ojo", "Más vistos", (p) => num(p.vistas)],
-    seg_promedio: ["reloj", "Más tiempo", (p) => (num(p.vistas_medidas) >= 2 ? num(p.seg_promedio) : -1)],
+    seg_promedio: ["reloj", "Más tiempo", (p) => (num(p.t_n) >= 2 ? num(p.t_seg) : -1)],
     agregados: ["carrito", "Más al carrito", (p) => num(p.agregados)],
     conv: ["fuego", "Mejor conversión", (p) => (num(p.vistas) >= 3 ? pctN(p.agregados, p.vistas) : -1)],
     wa: ["chat", "Más WhatsApp", (p) => num(p.wa)],
@@ -673,7 +697,7 @@
   };
   const listaProductos = () => {
     const f = (ORDENES[estado.ordenProd] || ORDENES.vistas)[2];
-    return productos().filter((p) => p.producto && (num(p.vistas) || num(p.agregados) || num(p.vistas_medidas)))
+    return productos().filter((p) => p.producto && (num(p.vistas) || num(p.agregados) || num(p.t_n)))
       .slice().sort((a, b) => f(b) - f(a) || num(b.vistas) - num(a.vistas));
   };
 
@@ -694,9 +718,9 @@
     html += `<details class="plegable"><summary>${ic("filtro")} Tabla completa de productos (${fmt(lista.length)})</summary><div class="in">
       ${tabla(["Producto", "Vistas", "Tiempo", "Carrito", "Vista → carrito", "WhatsApp", "Compartido", "En pedido"], lista.slice(0, 120).map((p) => `<tr class="link" data-abrir-prod="${esc(p.producto)}">
         <td><span class="prod-cell">${prodImg(p.producto)}<span><strong>${esc(prodNombre(p.producto))}</strong><span class="sub">${esc((catalogo[p.producto] || {}).cat || "")}</span></span></span></td>
-        <td><strong>${fmt(p.vistas)}</strong></td><td>${num(p.vistas_medidas) ? fmtSeg(p.seg_promedio) : "—"}</td><td>${fmt(p.agregados)}</td>
+        <td><strong>${fmt(p.vistas)}</strong></td><td>${num(p.t_n) ? fmtSeg(p.t_seg) : "—"}</td><td>${fmt(p.agregados)}</td>
         <td>${num(p.vistas) ? fmtPct(p.agregados, p.vistas) : "—"}</td><td>${fmt(p.wa)}</td><td>${fmt(p.compartidos)}</td><td>${fmt(p.en_pedido)}</td></tr>`))}
-      <p class="note">El tiempo se mide en la página propia de cada producto; cuando lo abren como ventana dentro de la tienda todavía no se mide.</p>
+      <p class="note">Tiempo = promedio mirándolo: suma la ficha abierta dentro de la tienda (se mide desde el 3 de diciembre de 2026) y su página propia.</p>
     </div></details>
     <details class="plegable" data-modulo="polos"><summary>${ic("corazon")} Polos que más gustan</summary><div class="in"><section id="polosGustan"></section></div></details>`;
     return html;
@@ -730,7 +754,7 @@
         : '<p class="vacio">Se activa con panel_detalle.</p>'}</div>
     </div>`;
 
-    const wb = r.whatsapp_botones || [];
+    const wb = (datos.detalle && datos.detalle.whatsapp) || r.whatsapp_botones || [];
     html += `${titulo("Botones de WhatsApp", "Dónde estaba el botón que tocaron.")}<div class="card">${barras(wb.map((b) => ({ pre: `<span class="wa-ic">${ic("chat")}</span>`, lab: esc(BOTONES[b.boton] || b.boton), n: b.clics, extra: `${fmt(b.sesiones)} visitas`, tip: b.boton === "otro" ? "Enlaces de WhatsApp sin ubicación reconocida." : "" })), { vacio: "Sin clics a WhatsApp todavía." })}</div>`;
 
     const pg = (datos.detalle && datos.detalle.paginas) || [];
@@ -820,6 +844,8 @@
       <li><strong>Visita</strong>: cada sesión; termina tras 30 minutos sin actividad. <strong>Persona</strong>: código anónimo del navegador.</li>
       <li><strong>Personas reales</strong>: tocaron, deslizaron o escribieron. Los robots casi nunca lo hacen.</li>
       <li><strong>Tiempo</strong>: solo mientras la pestaña está visible y la usan; se detiene tras 30 s sin tocar nada.</li>
+      <li><strong>Tiempo por producto</strong>: suma la ficha abierta dentro de la tienda (desde el 3 de diciembre de 2026) y la página propia del producto.</li>
+      <li><strong>Clics a WhatsApp</strong>: solo cuentan los enlaces que escriben a BoomArt. Las invitaciones del Amigo secreto que la gente envía a sus amigos no cuentan (tampoco las anteriores).</li>
       <li><strong>Intención de compra</strong>: agregó al carrito, inició la compra, envió el pedido o escribió por WhatsApp desde un producto.</li>
       <li><strong>Origen</strong>: primero la marca del enlace (?src= o utm_source); si no hay, el sitio de procedencia; si tampoco, «Directo».</li>
       <li><strong>Flechas ▲▼</strong>: comparación con el período anterior de igual duración (si incluye hoy, hasta la misma hora).</li>

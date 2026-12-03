@@ -25,7 +25,7 @@ assert.equal(fam('ia', 'claude.ai', 'claude.ai'), 'claude');
 assert.equal(fam('ia', 'gemini.google.com', 'gemini.google.com'), 'gemini');
 assert.equal(fam('ia', 'perplexity.ai', 'perplexity.ai'), 'perplexity');
 assert.equal(fam('ia', 'copilot.microsoft.com', 'copilot.microsoft.com'), 'copilot');
-assert.equal(fam('chat.deepseek.com', 'referido', 'chat.deepseek.com'), 'otras_ia');
+assert.equal(fam('chat.deepseek.com', 'referido', 'chat.deepseek.com'), 'deepseek');
 assert.equal(fam('google', 'organico', 'google.com'), 'google');
 assert.equal(fam('google', 'organico', 'com.google.android.googlequicksearchbox'), 'google');
 assert.equal(fam('google', 'organico', 'com.google.android.gm'), 'correo');
@@ -45,6 +45,14 @@ assert.equal(fam('l.wl.co', 'referido', 'l.wl.co'), 'whatsapp');
 assert.equal(fam('directo', 'ninguno', ''), 'directo');
 assert.equal(fam('', '', ''), 'directo');
 assert.equal(fam('ejemplo.com', 'referido', 'ejemplo.com'), 'otros');
+// Fase 2: más asistentes de IA con familia propia
+assert.equal(fam('ia', 'grok.com', 'grok.com'), 'grok');
+assert.equal(fam('grok', 'enlace', ''), 'grok');
+assert.equal(fam('ia', 'chat.deepseek.com', 'chat.deepseek.com'), 'deepseek');
+assert.equal(fam('ia', 'meta.ai', 'meta.ai'), 'meta_ai');
+assert.equal(fam('ia', 'com.anthropic.claude', 'com.anthropic.claude'), 'claude');
+assert.equal(fam('ia', 'chat.mistral.ai', 'chat.mistral.ai'), 'otras_ia');
+assert.equal(fam('x.com', 'referido', 'x.com'), 'otras_redes');
 assert.equal(O.refLabel('com.openai.chatgpt'), 'App de ChatGPT (Android)');
 const agr = O.agrupar([
   { fuente: 'chatgpt', medio: 'referido', ref: '', sesiones: 5, intencion: 1 },
@@ -114,7 +122,7 @@ const crearSesion = (t0) => {
   const vistos = [];
   for (let i = 0; i < nVer; i += 1) {
     const p = zipf(); vistos.push(p);
-    if (azar() < 0.5) { ev('ver_producto', { producto: p, origen: 'tienda' }); }
+    if (azar() < 0.5) { ev('ver_producto', { producto: p, origen: 'tienda' }); ev('tiempo', { producto: p, origen: 'ficha', seg: 4 + Math.floor(azar() * 80) }); }
     else { pv = `pv${sesion}${i}`; ev('ver_producto', { producto: p, origen: 'pagina', pagina: `/producto/${p}` }); ev('tiempo', { seg: 10 + Math.floor(azar() * 150), scroll: Math.floor(azar() * 100), pagina: `/producto/${p}` }); }
   }
   if (vistos.length && azar() < 0.12) ev('compartir', { producto: vistos[0] });
@@ -127,7 +135,28 @@ const crearSesion = (t0) => {
     }
   }
   if (azar() < 0.07) ev('clic_whatsapp', { boton: elegir(BOTONES), producto: vistos.length && azar() < 0.5 ? vistos[0] : null });
+  // Clics antiguos sin botón reconocido en una página propia (se reparten por página).
+  if (azar() < 0.02) ev('clic_whatsapp', { boton: 'otro', pagina: '/impresion-3d-personalizada/' });
 };
+// Sesiones de Amigo secreto: invitaciones a amigos (wa.me/?text=, antes boton 'otro').
+// No son consultas: no deben contar como clic a WhatsApp ni como recorrido.
+const crearAmigo = (t0, conConsulta) => {
+  sesion += 1;
+  const sid = `sint-amigo-${String(sesion).padStart(5, '0')}`;
+  const base = { vid: `sint-vis-amigo-${sesion}`, sid, host: 'boomart.pe', fuente: 'directo', medio: 'ninguno', ref: null, campana: null, dispositivo: 'movil', tz: 'America/Lima', pais: 'PE', region: 'Lima Province', ciudad: 'Lima', humano: true, nuevo: true, landing: '/amigo-secreto/', pagina: '/amigo-secreto/', pv: `pv-amigo-${sesion}` };
+  let t = t0;
+  const ev = (tipo, extra) => { t += 5000; filas.push({ ...base, tipo, creado: new Date(t).toISOString(), producto: null, boton: null, origen: null, valor: null, cantidad: null, seg: null, scroll: null, extra: null, ...extra }); };
+  ev('visita');
+  ev('tiempo', { seg: 60, scroll: 80 });
+  for (let i = 0; i < 4; i += 1) ev('clic_whatsapp', { boton: 'otro' });
+  if (conConsulta) ev('clic_whatsapp', { boton: 'amigo_secreto' });
+};
+const sidsAmigoSolo = [];
+for (let i = 0; i < 10; i += 1) {
+  const t0 = ahora - (i + 1) * 3600e3;
+  crearAmigo(t0, i < 2);
+  if (i >= 2) sidsAmigoSolo.push(`sint-amigo-${String(sesion).padStart(5, '0')}`);
+}
 const horaPeso = (h) => (h < 7 ? 0.25 : h < 12 ? 0.8 : h < 18 ? 1 : h < 23 ? 1.6 : 0.7);
 for (let d = 13; d >= 0; d -= 1) {
   const inicio = inicioLima(hoyLima) - d * dia;
@@ -145,7 +174,8 @@ for (let d = 13; d >= 0; d -= 1) {
     create schema auth; create function auth.jwt() returns jsonb language sql as $$select jsonb_build_object('email',current_setting('test.email',true))$$;`);
   for (const f of ['supabase/schema_analitica.sql', 'supabase/schema_analitica_panel.sql', 'supabase/schema_analitica_entradas.sql',
     'supabase/schema_analitica_geo.sql', 'supabase/schema_analitica_polos.sql', 'supabase/migrations/202610240001_panel_recorridos.sql',
-    'supabase/migrations/202611120001_panel_visitas_chatgpt.sql', 'supabase/migrations/202612020001_panel_detalle.sql']) {
+    'supabase/migrations/202611120001_panel_visitas_chatgpt.sql', 'supabase/migrations/202612020001_panel_detalle.sql',
+    'supabase/migrations/202612030001_panel_fase2.sql']) {
     await db.exec(leer(f));
   }
   await db.query(`insert into public.web_eventos (vid,sid,host,landing,pagina,pv,tipo,creado,producto,boton,origen,valor,cantidad,seg,scroll,extra,fuente,medio,campana,ref,dispositivo,tz,pais,region,ciudad,humano,nuevo)
@@ -190,6 +220,32 @@ for (let d = 13; d >= 0; d -= 1) {
     if (soloPeru) assert.ok(res.kpi.sesiones < (await q('select public.panel_resumen($1,$2,false) data', cur)).kpi.sesiones);
   }
 
+  // Fase 2: Amigo secreto, botones por página y tiempo en la ficha
+  {
+    const res = await q('select public.panel_resumen($1,$2,false) data', cur);
+    const det = await q('select public.panel_detalle($1,$2,false) data', cur);
+    const validas = (await db.query(`select count(distinct sid)::int n from public.web_eventos where creado >= $1 and creado < $2
+      and tipo = 'clic_whatsapp' and not (coalesce(boton,'otro') = 'otro' and pagina like '/amigo-secreto%')`, cur)).rows[0].n;
+    const todas = (await db.query("select count(distinct sid)::int n from public.web_eventos where creado >= $1 and creado < $2 and tipo = 'clic_whatsapp'", cur)).rows[0].n;
+    assert.ok(todas > validas, 'hay invitaciones de Amigo secreto en los datos de prueba');
+    assert.equal(res.embudo.wa_clic, validas, 'las invitaciones de Amigo secreto no cuentan como clic a WhatsApp');
+    const botones = Object.fromEntries(det.whatsapp.map((w) => [w.boton, w]));
+    assert.ok(botones.personalizada, 'los clics antiguos sin botón se reparten por página');
+    assert.equal(botones.amigo_secreto.sesiones, 2, 'solo cuentan las consultas reales desde Amigo secreto');
+    assert.ok(!botones.otro, 'no quedan clics sin clasificar');
+    const resBot = Object.fromEntries(res.whatsapp_botones.map((w) => [w.boton, w.clics]));
+    assert.ok(resBot.personalizada && !resBot.otro, 'panel_resumen usa los mismos nombres de botón');
+    const rec = await q('select public.panel_recorridos($1,$2,false) data', cur);
+    assert.ok(!rec.some((x) => sidsAmigoSolo.includes(x.sid)), 'las invitaciones no aparecen como pedidos o recorridos');
+    assert.ok(rec.some((x) => x.sid.startsWith('sint-amigo-')), 'la consulta real desde Amigo secreto sí aparece');
+    const solo = await q('select public.panel_recorridos($1,$2,false,$3) data', [...cur, sidsAmigoSolo[0]]);
+    assert.deepEqual(solo, [], 'el detalle de una sesión solo con invitaciones queda vacío');
+    assert.ok(det.productos.some((p) => p.seg_ficha > 0 && p.fichas_medidas > 0), 'hay tiempo con la ficha abierta');
+    const prodFicha = det.productos.find((p) => p.fichas_medidas > 0);
+    const resProd = res.productos.find((p) => p.producto === prodFicha.producto);
+    if (resProd) assert.equal(resProd.vistas, prodFicha.vistas, 'la ficha no altera las vistas del producto');
+  }
+
   // Datos para la vista previa local (opcional)
   if (process.env.DEMO_OUT) {
     const demo = {
@@ -217,6 +273,18 @@ for (let d = 13; d >= 0; d -= 1) {
     console.log(`Datos sintéticos de vista previa escritos en ${process.env.DEMO_OUT}`);
   }
 
+  // El tiempo de la ficha no se suma al tiempo de página (se compara quitándolo).
+  {
+    const antes = await q('select public.panel_resumen($1,$2,false) data', cur);
+    const entAntes = await q('select public.panel_entradas($1,$2,false) data', cur);
+    await db.exec("delete from public.web_eventos where origen = 'ficha'");
+    const despues = await q('select public.panel_resumen($1,$2,false) data', cur);
+    const entDespues = await q('select public.panel_entradas($1,$2,false) data', cur);
+    assert.deepEqual(despues.tiempo, antes.tiempo, 'reparto de tiempo igual con o sin ficha');
+    assert.equal(despues.kpi.seg_promedio, antes.kpi.seg_promedio, 'tiempo promedio igual con o sin ficha');
+    assert.deepEqual(entDespues, entAntes, 'entradas iguales con o sin ficha');
+  }
+
   await db.close();
-  console.log(`OK: ${filas.length} eventos sintéticos · clasificación de orígenes · permisos · rango · coherencia con panel_resumen (Perú y mundo) · tiempo por producto · pedidos.`);
+  console.log(`OK: ${filas.length} eventos sintéticos · orígenes (incl. Grok, DeepSeek, Meta AI) · permisos · rango · coherencia con panel_resumen · tiempo por producto y en la ficha · Amigo secreto excluido · botones de WhatsApp por página · pedidos.`);
 })().catch((e) => { console.error(e); process.exitCode = 1; });

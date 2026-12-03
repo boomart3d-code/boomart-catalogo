@@ -62,7 +62,38 @@ migración.
   Revisadas las 7 pestañas en escritorio y en celular (375 px, sin desborde),
   modo sin `panel_detalle`, consola sin errores.
 
+## Fase 2 — 03/12/2026 · Claude Code (pedido de Adrián: «haz la fase 2»)
+Rama `panel/fase2`. Estado: ver relevo del equipo (publicación solo con visto bueno).
+
+- **Amigo secreto**: 250 de los 286 clics de WhatsApp «otro» eran enlaces
+  `wa.me/?text=` sin número (personas enviando el resultado del sorteo a sus
+  amigos), no consultas a BoomArt. Inflaban «Clics a WhatsApp» y marcaban esas
+  visitas como «interesadas». `track.js` ya no registra enlaces de WhatsApp sin
+  el número de BoomArt; la migración `202612030001_panel_fase2.sql` los excluye
+  de los datos anteriores en las cinco funciones del panel (`panel_wa_invitacion`).
+  No se modificó ni borró ningún evento.
+- **Botones de WhatsApp**: `track.js` nombra asistente, pedido_reabrir y las
+  páginas propias (personalizada, cosplay, catalogo, nosotros, corporativo,
+  polos, amigo_secreto, producto, categoria) y acepta `data-wa="nombre"` en
+  cualquier enlace. Los clics antiguos «otro» se reparten por página
+  (`panel_boton_wa`).
+- **Tiempo con la ficha abierta en la tienda**: `track.js` mide con el mismo
+  contador de tiempo activo y envía `tiempo` con producto y origen `ficha`
+  (también un tramo al ocultar la pestaña). No cuenta como tiempo de página
+  (`producto is null`); `panel_detalle` devuelve `seg_ficha` y `fichas_medidas`.
+  El panel combina ficha y página propia. Sin cambios en la Edge Function `track`
+  ni en la tabla (el evento `tiempo` ya admitía producto y origen).
+- **Más IA**: Grok, DeepSeek y Meta AI con familia y logo propios; `track.js`
+  reconoce más dominios de IA y las apps de Android de Claude, Gemini,
+  Perplexity, Copilot, DeepSeek, Grok y Meta AI.
+- `track.js?v=7` en 317 páginas y en `scripts/build-ai-catalog.mjs`.
+- Validación: `node scripts/test-panel-detalle.cjs` (PGlite; incluye sesiones
+  de Amigo secreto, botones por página, tiempo de ficha y comprobación de que no
+  altera el tiempo de página) y `node scripts/test-track-fase2.cjs` (navegador
+  simulado) OK; `test-chatgpt-attribution.cjs` 3/3 y `test-panel-recorridos.cjs`
+  OK; `git diff --check` limpio.
+- Rollback: revertir el commit de la rama y volver a aplicar las definiciones
+  indicadas en la cabecera de la migración.
+
 ## Pendiente
 - Adrián revisa boomart.pe/panel/ con su sesión (datos reales).
-- Fase 2 opcional: tiempo por producto en la ventana de la tienda, clasificar
-  los clics de WhatsApp «otro», reconocer más asistentes de IA.

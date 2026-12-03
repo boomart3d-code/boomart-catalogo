@@ -28,6 +28,9 @@
     gemini: { t: "Gemini", canal: "ia", s: "GE" },
     perplexity: { t: "Perplexity", canal: "ia", s: "PX" },
     copilot: { t: "Copilot", canal: "ia", s: "CP" },
+    grok: { t: "Grok", canal: "ia", s: "GK" },
+    deepseek: { t: "DeepSeek", canal: "ia", s: "DS" },
+    meta_ai: { t: "Meta AI", canal: "ia", s: "MI" },
     otras_ia: { t: "Otras IA", canal: "ia", s: "IA" },
     google: { t: "Google", canal: "buscadores", s: "G" },
     bing: { t: "Bing", canal: "buscadores", s: "B" },
@@ -56,7 +59,10 @@
     [/(^|\.)(gemini\.google\.com|bard\.google\.com|aistudio\.google\.com)$|^com\.google\.android\.apps\.bard/, "gemini"],
     [/(^|\.)perplexity\.ai$|^ai\.perplexity\./, "perplexity"],
     [/(^|\.)(copilot\.microsoft\.com|copilot\.cloud\.microsoft|copilot\.com)$|^com\.microsoft\.copilot/, "copilot"],
-    [/(^|\.)(deepseek\.com|grok\.com|x\.ai|meta\.ai|mistral\.ai|poe\.com|you\.com|phind\.com|kimi\.ai|kimi\.com|qwen\.ai|z\.ai|manus\.im|duck\.ai)$/, "otras_ia"],
+    [/(^|\.)(grok\.com|x\.ai)$|^ai\.x\.grok/, "grok"],
+    [/(^|\.)deepseek\.com$|^com\.deepseek\./, "deepseek"],
+    [/(^|\.)meta\.ai$|^com\.meta\.ai/, "meta_ai"],
+    [/(^|\.)(mistral\.ai|poe\.com|you\.com|phind\.com|kimi\.ai|kimi\.com|qwen\.ai|z\.ai|manus\.im|duck\.ai)$/, "otras_ia"],
     [/^(mail\.google\.com|com\.google\.android\.gm|outlook\.live\.com|outlook\.office\.com|outlook\.office365\.com)$|(^|\.)mail\.[a-z0-9-]+\.[a-z.]+$/, "correo"],
     [/(^|\.)google\.[a-z.]+$|^com\.google\.android\.googlequicksearchbox/, "google"],
     [/(^|\.)bing\.com$/, "bing"],
@@ -172,6 +178,10 @@
     else if (/^(gemini|bard)$/.test(f)) fam = "gemini";
     else if (f === "perplexity") fam = "perplexity";
     else if (f === "copilot") fam = "copilot";
+    else if (f === "grok") fam = "grok";
+    else if (f === "deepseek") fam = "deepseek";
+    else if (/^meta[-_ ]?ai$/.test(f)) fam = "meta_ai";
+    else if (/^(mistral|le-chat|poe|phind|kimi|qwen|manus|duckai)$/.test(f)) fam = "otras_ia";
     else fam = porHost(f) || porHost(r) || "otros";
 
     if (!det && fam === "chatgpt") {
