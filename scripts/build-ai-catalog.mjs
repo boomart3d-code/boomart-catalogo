@@ -1201,6 +1201,7 @@ const CAT_CONTEXT = {
   "One Piece": "figura de colección de One Piece para fans del anime y coleccionistas",
   "Tortugas Ninja": "figura de colección de las Tortugas Ninja (TMNT) para fans y coleccionistas",
   "Super Mario": "figura de colección de Super Mario Bros para fans de los videojuegos y coleccionistas",
+  "Pokémon": "figura de colección de Pokémon para fans del anime, los videojuegos y coleccionistas",
   "Superhéroes": "figura de colección de superhéroes de DC, Marvel y más",
   "Marvel & DC": "figura de colección del universo Marvel y DC",
   "Series y Peliculas": "figura de colección de cine y series",
@@ -1626,7 +1627,7 @@ function buildProductPage(p, all, ratingLd) {
       </nav>
     </header>
 
-    <main class="pp"${["One Piece", "Tortugas Ninja", "Super Mario", "Superhéroes", "Dragon Ball"].includes(p.category) ? " data-white" : ""}>
+    <main class="pp"${["One Piece", "Tortugas Ninja", "Super Mario", "Pokémon", "Superhéroes", "Dragon Ball"].includes(p.category) ? " data-white" : ""}>
       <nav class="pp-crumbs" aria-label="Ruta de navegación">
         <a href="${rel}index.html">Inicio</a> <span aria-hidden="true">&rsaquo;</span>
         <a href="${rel}categoria/${slug(p.category)}/">${esc(catClean)}</a> <span aria-hidden="true">&rsaquo;</span>
@@ -1947,6 +1948,15 @@ const CATEGORY_META = {
     intro: [
       "Superhéroes de DC y Marvel en figuras de colección: Batman, Superman, Flash, Linterna Verde y Aquaman por el lado de DC; Spider-Man, Iron Man, Hulk, Thor, Capitán América, Wolverine y los X-Men por el de Marvel. También hay cruces y parodias con el Pato Lucas, Bugs Bunny, Pikachu y más.",
       "Cada figura se imprime en 3D en PLA de colores, se arma y se hace a pedido. Las hay desde 14 hasta 30 cm de alto, en versión clásica o chibi, y cada ficha indica la medida de la pieza.",
+      "Hechas en Lima y Callao, con envíos a todo el Perú. Escríbenos por WhatsApp para consultar disponibilidad y tiempos de entrega.",
+    ],
+  },
+  "Pokémon": {
+    h1: "Figuras de Pokémon impresas en 3D",
+    title: "Figuras de Pokémon impresas en 3D: Charizard, Pikachu, Eevee y más · Perú | BoomArt",
+    intro: [
+      "Figuras de colección de Pokémon para tu repisa: Charmander, Squirtle, Bulbasaur, Pikachu, Charizard, Rayquaza, las evoluciones de Eevee, Greninja, Zoroark y muchos más, incluidas versiones Mega y chibi.",
+      "Cada figura se imprime en 3D en PLA de colores con piezas separadas, se arma y se hace a pedido. Miden entre 8 y 25 cm de alto, y cada ficha indica la medida de la pieza.",
       "Hechas en Lima y Callao, con envíos a todo el Perú. Escríbenos por WhatsApp para consultar disponibilidad y tiempos de entrega.",
     ],
   },

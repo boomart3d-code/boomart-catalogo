@@ -11,7 +11,7 @@
     "facebook": "https://www.facebook.com/boom.art.873521/",
     "tiktok": "https://www.tiktok.com/@boomart.3d"
   },
-  "count": 287,
+  "count": 313,
   "products": [
     {
       "id": "skins-zelda-nintendo-switch-2",
@@ -10010,6 +10010,862 @@
       ],
       "url": "https://boomart.pe/producto/super-mario-mario-mini/",
       "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Mario%20Mini%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "pokemon-charmander",
+      "name": "Charmander · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Charmander"
+      ],
+      "description": "Charmander, Pokémon de tipo Fuego: figura multicolor armada con piezas separadas. Mide 11 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 220,
+      "pricing": [
+        "Precio: S/220"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-charmander-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-charmander-01.webp",
+        "https://boomart.pe/assets/products/pokemon-charmander-02.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-charmander/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Charmander%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-milotic",
+      "name": "Milotic · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Milotic"
+      ],
+      "description": "Milotic, Pokémon de tipo Agua: figura multicolor armada con piezas separadas. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 380,
+      "pricing": [
+        "Precio: S/380"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-milotic-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-milotic-01.webp",
+        "https://boomart.pe/assets/products/pokemon-milotic-02.webp",
+        "https://boomart.pe/assets/products/pokemon-milotic-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-milotic/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Milotic%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-solgaleo",
+      "name": "Solgaleo · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Solgaleo"
+      ],
+      "description": "Solgaleo, Pokémon de tipo Psíquico y Acero: figura multicolor armada con piezas separadas. Mide 14,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 400,
+      "pricing": [
+        "Precio: S/400"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-solgaleo-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-solgaleo-01.webp",
+        "https://boomart.pe/assets/products/pokemon-solgaleo-02.webp",
+        "https://boomart.pe/assets/products/pokemon-solgaleo-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-solgaleo/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Solgaleo%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-koraidon",
+      "name": "Koraidon · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Koraidon"
+      ],
+      "description": "Koraidon, Pokémon de tipo Lucha y Dragón: figura multicolor armada con piezas separadas. Mide 17 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 365,
+      "pricing": [
+        "Precio: S/365"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-koraidon-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-koraidon-01.webp",
+        "https://boomart.pe/assets/products/pokemon-koraidon-02.webp",
+        "https://boomart.pe/assets/products/pokemon-koraidon-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-koraidon/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Koraidon%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-tyrantrum",
+      "name": "Tyrantrum · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Tyrantrum"
+      ],
+      "description": "Tyrantrum, Pokémon de tipo Roca y Dragón: figura multicolor armada con piezas separadas. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 385,
+      "pricing": [
+        "Precio: S/385"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-tyrantrum-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-tyrantrum-01.webp",
+        "https://boomart.pe/assets/products/pokemon-tyrantrum-02.webp",
+        "https://boomart.pe/assets/products/pokemon-tyrantrum-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-tyrantrum/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Tyrantrum%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-greninja-de-ash",
+      "name": "Greninja de Ash · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Greninja de Ash"
+      ],
+      "description": "Greninja de Ash, Pokémon de tipo Agua y Siniestro: figura multicolor armada con piezas separadas. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 580,
+      "pricing": [
+        "Precio: S/580"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-greninja-de-ash-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-greninja-de-ash-01.webp",
+        "https://boomart.pe/assets/products/pokemon-greninja-de-ash-02.webp",
+        "https://boomart.pe/assets/products/pokemon-greninja-de-ash-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-greninja-de-ash/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Greninja%20de%20Ash%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-swampert",
+      "name": "Swampert · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Swampert"
+      ],
+      "description": "Swampert, Pokémon de tipo Agua y Tierra: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 195,
+      "pricing": [
+        "Precio: S/195"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-swampert-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-swampert-01.webp",
+        "https://boomart.pe/assets/products/pokemon-swampert-02.webp",
+        "https://boomart.pe/assets/products/pokemon-swampert-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-swampert/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Swampert%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-sylveon-chibi",
+      "name": "Sylveon chibi · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Sylveon chibi"
+      ],
+      "description": "Sylveon chibi, Pokémon de tipo Hada: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 295,
+      "pricing": [
+        "Precio: S/295"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-sylveon-chibi-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-sylveon-chibi-01.webp",
+        "https://boomart.pe/assets/products/pokemon-sylveon-chibi-02.webp",
+        "https://boomart.pe/assets/products/pokemon-sylveon-chibi-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-sylveon-chibi/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Sylveon%20chibi%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-mega-charizard-y",
+      "name": "Mega Charizard Y · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Mega Charizard Y"
+      ],
+      "description": "Mega Charizard Y, Pokémon de tipo Fuego y Volador: figura multicolor armada con piezas separadas. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 510,
+      "pricing": [
+        "Precio: S/510"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-mega-charizard-y-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-mega-charizard-y-01.webp",
+        "https://boomart.pe/assets/products/pokemon-mega-charizard-y-02.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-mega-charizard-y/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Mega%20Charizard%20Y%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-noivern",
+      "name": "Noivern · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Noivern"
+      ],
+      "description": "Noivern, Pokémon de tipo Volador y Dragón: figura multicolor armada con piezas separadas. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 315,
+      "pricing": [
+        "Precio: S/315"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-noivern-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-noivern-01.webp",
+        "https://boomart.pe/assets/products/pokemon-noivern-02.webp",
+        "https://boomart.pe/assets/products/pokemon-noivern-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-noivern/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Noivern%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-zorua",
+      "name": "Zorua · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Zorua"
+      ],
+      "description": "Zorua, Pokémon de tipo Siniestro: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 240,
+      "pricing": [
+        "Precio: S/240"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-zorua-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-zorua-01.webp",
+        "https://boomart.pe/assets/products/pokemon-zorua-02.webp",
+        "https://boomart.pe/assets/products/pokemon-zorua-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-zorua/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Zorua%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-mega-absol",
+      "name": "Mega Absol · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Mega Absol"
+      ],
+      "description": "Mega Absol, Pokémon de tipo Siniestro: figura multicolor armada con piezas separadas. Mide 14,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 150,
+      "pricing": [
+        "Precio: S/150"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-mega-absol-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-mega-absol-01.webp",
+        "https://boomart.pe/assets/products/pokemon-mega-absol-02.webp",
+        "https://boomart.pe/assets/products/pokemon-mega-absol-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-mega-absol/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Mega%20Absol%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-zamazenta",
+      "name": "Zamazenta · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Zamazenta"
+      ],
+      "description": "Zamazenta, Pokémon de tipo Lucha: figura multicolor armada con piezas separadas. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 545,
+      "pricing": [
+        "Precio: S/545"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-zamazenta-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-zamazenta-01.webp",
+        "https://boomart.pe/assets/products/pokemon-zamazenta-02.webp",
+        "https://boomart.pe/assets/products/pokemon-zamazenta-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-zamazenta/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Zamazenta%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-vaporeon-chibi",
+      "name": "Vaporeon chibi · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Vaporeon chibi"
+      ],
+      "description": "Vaporeon chibi, Pokémon de tipo Agua: figura multicolor armada con piezas separadas. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 290,
+      "pricing": [
+        "Precio: S/290"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-vaporeon-chibi-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-vaporeon-chibi-01.webp",
+        "https://boomart.pe/assets/products/pokemon-vaporeon-chibi-02.webp",
+        "https://boomart.pe/assets/products/pokemon-vaporeon-chibi-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-vaporeon-chibi/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Vaporeon%20chibi%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-ninetales-de-alola",
+      "name": "Ninetales de Alola · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Ninetales de Alola"
+      ],
+      "description": "Ninetales de Alola, Pokémon de tipo Hielo y Hada: figura multicolor armada con piezas separadas. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 345,
+      "pricing": [
+        "Precio: S/345"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-ninetales-de-alola-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-ninetales-de-alola-01.webp",
+        "https://boomart.pe/assets/products/pokemon-ninetales-de-alola-02.webp",
+        "https://boomart.pe/assets/products/pokemon-ninetales-de-alola-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-ninetales-de-alola/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Ninetales%20de%20Alola%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-squirtle",
+      "name": "Squirtle · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Squirtle"
+      ],
+      "description": "Squirtle, Pokémon de tipo Agua: figura multicolor armada con piezas separadas. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 455,
+      "pricing": [
+        "Precio: S/455"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-squirtle-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-squirtle-01.webp",
+        "https://boomart.pe/assets/products/pokemon-squirtle-02.webp",
+        "https://boomart.pe/assets/products/pokemon-squirtle-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-squirtle/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Squirtle%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-leafeon-chibi",
+      "name": "Leafeon chibi · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Leafeon chibi"
+      ],
+      "description": "Leafeon chibi, Pokémon de tipo Planta: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 295,
+      "pricing": [
+        "Precio: S/295"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-leafeon-chibi-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-leafeon-chibi-01.webp",
+        "https://boomart.pe/assets/products/pokemon-leafeon-chibi-02.webp",
+        "https://boomart.pe/assets/products/pokemon-leafeon-chibi-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-leafeon-chibi/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Leafeon%20chibi%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-pikachu",
+      "name": "Pikachu · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Pikachu"
+      ],
+      "description": "Pikachu, Pokémon de tipo Eléctrico: figura multicolor armada con piezas separadas. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 185,
+      "pricing": [
+        "Precio: S/185"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-pikachu-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-pikachu-01.webp",
+        "https://boomart.pe/assets/products/pokemon-pikachu-02.webp",
+        "https://boomart.pe/assets/products/pokemon-pikachu-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-pikachu/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Pikachu%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-wartortle",
+      "name": "Wartortle · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Wartortle"
+      ],
+      "description": "Wartortle, Pokémon de tipo Agua: figura multicolor armada con piezas separadas. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 450,
+      "pricing": [
+        "Precio: S/450"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-wartortle-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-wartortle-01.webp",
+        "https://boomart.pe/assets/products/pokemon-wartortle-02.webp",
+        "https://boomart.pe/assets/products/pokemon-wartortle-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-wartortle/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Wartortle%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-deoxys-forma-ataque",
+      "name": "Deoxys forma ataque · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Deoxys forma ataque"
+      ],
+      "description": "Deoxys forma ataque, Pokémon de tipo Psíquico: figura multicolor armada con piezas separadas. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 125,
+      "pricing": [
+        "Precio: S/125"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-deoxys-forma-ataque-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-deoxys-forma-ataque-01.webp",
+        "https://boomart.pe/assets/products/pokemon-deoxys-forma-ataque-02.webp",
+        "https://boomart.pe/assets/products/pokemon-deoxys-forma-ataque-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-deoxys-forma-ataque/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Deoxys%20forma%20ataque%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-mega-blaziken",
+      "name": "Mega Blaziken · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Mega Blaziken"
+      ],
+      "description": "Mega Blaziken, Pokémon de tipo Fuego y Lucha: figura multicolor armada con piezas separadas. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 440,
+      "pricing": [
+        "Precio: S/440"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-mega-blaziken-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-mega-blaziken-01.webp",
+        "https://boomart.pe/assets/products/pokemon-mega-blaziken-02.webp",
+        "https://boomart.pe/assets/products/pokemon-mega-blaziken-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-mega-blaziken/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Mega%20Blaziken%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-salamence",
+      "name": "Salamence · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Salamence"
+      ],
+      "description": "Salamence, Pokémon de tipo Dragón y Volador: figura multicolor armada con piezas separadas. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 205,
+      "pricing": [
+        "Precio: S/205"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-salamence-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-salamence-01.webp",
+        "https://boomart.pe/assets/products/pokemon-salamence-02.webp",
+        "https://boomart.pe/assets/products/pokemon-salamence-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-salamence/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Salamence%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-bulbasaur",
+      "name": "Bulbasaur · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Bulbasaur"
+      ],
+      "description": "Bulbasaur, Pokémon de tipo Planta y Veneno: figura multicolor armada con piezas separadas. Mide 12 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 230,
+      "pricing": [
+        "Precio: S/230"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-bulbasaur-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-bulbasaur-01.webp",
+        "https://boomart.pe/assets/products/pokemon-bulbasaur-02.webp",
+        "https://boomart.pe/assets/products/pokemon-bulbasaur-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-bulbasaur/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Bulbasaur%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-flareon-chibi",
+      "name": "Flareon chibi · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Flareon chibi"
+      ],
+      "description": "Flareon chibi, Pokémon de tipo Fuego: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 380,
+      "pricing": [
+        "Precio: S/380"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-flareon-chibi-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-flareon-chibi-01.webp",
+        "https://boomart.pe/assets/products/pokemon-flareon-chibi-02.webp",
+        "https://boomart.pe/assets/products/pokemon-flareon-chibi-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-flareon-chibi/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Flareon%20chibi%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "pokemon-rayquaza",
+      "name": "Rayquaza · Pokémon",
+      "category": "Pokémon",
+      "tags": [
+        "Pokémon",
+        "Anime",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Rayquaza"
+      ],
+      "description": "Rayquaza, Pokémon de tipo Dragón y Volador: figura multicolor armada con piezas separadas. Mide 21 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 325,
+      "pricing": [
+        "Precio: S/325"
+      ],
+      "image": "https://boomart.pe/assets/products/pokemon-rayquaza-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/pokemon-rayquaza-01.webp",
+        "https://boomart.pe/assets/products/pokemon-rayquaza-02.webp",
+        "https://boomart.pe/assets/products/pokemon-rayquaza-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/pokemon-rayquaza/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Rayquaza%20%C2%B7%20Pok%C3%A9mon"
+    },
+    {
+      "id": "zelda-link-ocarina-of-time",
+      "name": "Link · The Legend of Zelda Ocarina of Time",
+      "category": "Zelda",
+      "tags": [
+        "Zelda",
+        "Link",
+        "Ocarina of Time",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables"
+      ],
+      "description": "Link, el héroe de Hyrule, en su versión de Ocarina of Time: túnica y gorro verdes, escudo Hylian, Espada Maestra y una base con la Trifuerza. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 800,
+      "pricing": [
+        "Precio: S/800"
+      ],
+      "image": "https://boomart.pe/assets/products/zelda-link-ocarina-of-time-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/zelda-link-ocarina-of-time-01.webp",
+        "https://boomart.pe/assets/products/zelda-link-ocarina-of-time-02.webp",
+        "https://boomart.pe/assets/products/zelda-link-ocarina-of-time-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/zelda-link-ocarina-of-time/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Link%20%C2%B7%20The%20Legend%20of%20Zelda%20Ocarina%20of%20Time"
     }
   ]
 }

@@ -478,6 +478,11 @@ a.v2-hero-product {display:flex;align-items:center;justify-content:center;}
 #v2Category[data-tone="turtles"]::before { background-image: url('../assets/hero/tortugas-atmosphere-v2.svg'); }
 #v2Category[data-tone="turtles"] h1 em, #v2Category[data-tone="turtles"] .v2-kicker { color: #9be15d; }
 
+/* Pokémon: portada con colores de Pokébola */
+#v2Category[data-tone="pokemon"] { background: radial-gradient(ellipse at 74% 52%, #d94a4a, #a01e1e 42%, #4d0d0d); color: #fff8e6; }
+#v2Category[data-tone="pokemon"]::before { background-image: url('../assets/hero/pokemon-atmosphere-v2.svg'); }
+#v2Category[data-tone="pokemon"] h1 em, #v2Category[data-tone="pokemon"] .v2-kicker { color: #ffcb05; }
+
 /* Super Mario: portada con cielo y bloques */
 #v2Category[data-tone="mario"] { background: radial-gradient(ellipse at 74% 52%, #4a8fe0, #2a5fb0 42%, #123470); color: #fff8e6; }
 #v2Category[data-tone="mario"]::before { background-image: url('../assets/hero/super-mario-atmosphere-v2.svg'); }

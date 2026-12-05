@@ -15321,6 +15321,1393 @@
       ]
     ]
   },
+  "assets/products/pokemon-bulbasaur-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-bulbasaur-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-bulbasaur-01-5f5bbe7009cd-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-bulbasaur-01-5f5bbe7009cd-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-bulbasaur-01-5f5bbe7009cd-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-bulbasaur-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-bulbasaur-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-bulbasaur-02-cc96cae6e2b6-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-bulbasaur-02-cc96cae6e2b6-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-bulbasaur-02-cc96cae6e2b6-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-bulbasaur-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-bulbasaur-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-bulbasaur-03-33c2a7a613fe-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-bulbasaur-03-33c2a7a613fe-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-bulbasaur-03-33c2a7a613fe-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-charmander-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-charmander-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-charmander-01-20d28c31f963-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-charmander-01-20d28c31f963-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-charmander-01-20d28c31f963-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-charmander-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-charmander-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-charmander-02-647ae0313839-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-charmander-02-647ae0313839-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-charmander-02-647ae0313839-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-deoxys-forma-ataque-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-deoxys-forma-ataque-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-deoxys-forma-ataque-01-53fe13496db5-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-deoxys-forma-ataque-01-53fe13496db5-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-deoxys-forma-ataque-01-53fe13496db5-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-deoxys-forma-ataque-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-deoxys-forma-ataque-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-deoxys-forma-ataque-02-075cbdaee366-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-deoxys-forma-ataque-02-075cbdaee366-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-deoxys-forma-ataque-02-075cbdaee366-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-deoxys-forma-ataque-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-deoxys-forma-ataque-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-deoxys-forma-ataque-03-06c80114e10d-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-deoxys-forma-ataque-03-06c80114e10d-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-deoxys-forma-ataque-03-06c80114e10d-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-flareon-chibi-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-flareon-chibi-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-flareon-chibi-01-262257c23245-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-flareon-chibi-01-262257c23245-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-flareon-chibi-01-262257c23245-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-flareon-chibi-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-flareon-chibi-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-flareon-chibi-02-3e7ef0e1a097-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-flareon-chibi-02-3e7ef0e1a097-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-flareon-chibi-02-3e7ef0e1a097-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-flareon-chibi-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-flareon-chibi-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-flareon-chibi-03-21e4d477c170-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-flareon-chibi-03-21e4d477c170-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-flareon-chibi-03-21e4d477c170-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-greninja-de-ash-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-greninja-de-ash-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-greninja-de-ash-01-9eddeb64eaf7-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-greninja-de-ash-01-9eddeb64eaf7-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-greninja-de-ash-01-9eddeb64eaf7-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-greninja-de-ash-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-greninja-de-ash-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-greninja-de-ash-02-19c06861f55e-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-greninja-de-ash-02-19c06861f55e-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-greninja-de-ash-02-19c06861f55e-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-greninja-de-ash-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-greninja-de-ash-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-greninja-de-ash-03-6f5b94764fde-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-greninja-de-ash-03-6f5b94764fde-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-greninja-de-ash-03-6f5b94764fde-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-koraidon-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-koraidon-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-koraidon-01-8faddb41de1b-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-koraidon-01-8faddb41de1b-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-koraidon-01-8faddb41de1b-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-koraidon-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-koraidon-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-koraidon-02-ca0df6dc7e5a-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-koraidon-02-ca0df6dc7e5a-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-koraidon-02-ca0df6dc7e5a-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-koraidon-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-koraidon-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-koraidon-03-ce1184e5c2bf-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-koraidon-03-ce1184e5c2bf-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-koraidon-03-ce1184e5c2bf-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-leafeon-chibi-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-leafeon-chibi-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-leafeon-chibi-01-fa14d7dc69de-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-leafeon-chibi-01-fa14d7dc69de-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-leafeon-chibi-01-fa14d7dc69de-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-leafeon-chibi-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-leafeon-chibi-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-leafeon-chibi-02-4149e762fd9e-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-leafeon-chibi-02-4149e762fd9e-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-leafeon-chibi-02-4149e762fd9e-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-leafeon-chibi-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-leafeon-chibi-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-leafeon-chibi-03-5a1d62ad8834-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-leafeon-chibi-03-5a1d62ad8834-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-leafeon-chibi-03-5a1d62ad8834-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-mega-absol-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-mega-absol-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-mega-absol-01-dc456df4daa0-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-mega-absol-01-dc456df4daa0-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-mega-absol-01-dc456df4daa0-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-mega-absol-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-mega-absol-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-mega-absol-02-553009de4171-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-mega-absol-02-553009de4171-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-mega-absol-02-553009de4171-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-mega-absol-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-mega-absol-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-mega-absol-03-ab879387e821-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-mega-absol-03-ab879387e821-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-mega-absol-03-ab879387e821-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-mega-blaziken-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-mega-blaziken-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-mega-blaziken-01-00b8c2aebabd-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-mega-blaziken-01-00b8c2aebabd-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-mega-blaziken-01-00b8c2aebabd-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-mega-blaziken-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-mega-blaziken-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-mega-blaziken-02-1c4eb6d5662d-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-mega-blaziken-02-1c4eb6d5662d-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-mega-blaziken-02-1c4eb6d5662d-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-mega-blaziken-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-mega-blaziken-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-mega-blaziken-03-13b9311f0231-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-mega-blaziken-03-13b9311f0231-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-mega-blaziken-03-13b9311f0231-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-mega-charizard-y-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-mega-charizard-y-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-mega-charizard-y-01-af84eaf735de-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-mega-charizard-y-01-af84eaf735de-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-mega-charizard-y-01-af84eaf735de-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-mega-charizard-y-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-mega-charizard-y-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-mega-charizard-y-02-f8693a281e67-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-mega-charizard-y-02-f8693a281e67-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-mega-charizard-y-02-f8693a281e67-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-milotic-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-milotic-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-milotic-01-e774d96703aa-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-milotic-01-e774d96703aa-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-milotic-01-e774d96703aa-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-milotic-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-milotic-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-milotic-02-06649ed256c1-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-milotic-02-06649ed256c1-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-milotic-02-06649ed256c1-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-milotic-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-milotic-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-milotic-03-f25f9dbf9ff5-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-milotic-03-f25f9dbf9ff5-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-milotic-03-f25f9dbf9ff5-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-ninetales-de-alola-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-ninetales-de-alola-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-ninetales-de-alola-01-db811b2c08bf-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-ninetales-de-alola-01-db811b2c08bf-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-ninetales-de-alola-01-db811b2c08bf-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-ninetales-de-alola-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-ninetales-de-alola-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-ninetales-de-alola-02-9cdbef2bc278-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-ninetales-de-alola-02-9cdbef2bc278-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-ninetales-de-alola-02-9cdbef2bc278-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-ninetales-de-alola-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-ninetales-de-alola-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-ninetales-de-alola-03-dfd7bcc60937-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-ninetales-de-alola-03-dfd7bcc60937-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-ninetales-de-alola-03-dfd7bcc60937-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-noivern-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-noivern-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-noivern-01-7fbd744855b3-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-noivern-01-7fbd744855b3-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-noivern-01-7fbd744855b3-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-noivern-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-noivern-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-noivern-02-9df130384eeb-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-noivern-02-9df130384eeb-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-noivern-02-9df130384eeb-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-noivern-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-noivern-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-noivern-03-9aaa6f051023-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-noivern-03-9aaa6f051023-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-noivern-03-9aaa6f051023-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-pikachu-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-pikachu-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-pikachu-01-2c9fcbecbdf8-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-pikachu-01-2c9fcbecbdf8-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-pikachu-01-2c9fcbecbdf8-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-pikachu-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-pikachu-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-pikachu-02-920caa9e740c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-pikachu-02-920caa9e740c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-pikachu-02-920caa9e740c-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-pikachu-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-pikachu-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-pikachu-03-7a10e3cb29e4-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-pikachu-03-7a10e3cb29e4-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-pikachu-03-7a10e3cb29e4-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-rayquaza-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-rayquaza-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-rayquaza-01-24ffc29abde9-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-rayquaza-01-24ffc29abde9-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-rayquaza-01-24ffc29abde9-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-rayquaza-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-rayquaza-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-rayquaza-02-ff6fbcc88e1e-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-rayquaza-02-ff6fbcc88e1e-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-rayquaza-02-ff6fbcc88e1e-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-rayquaza-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-rayquaza-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-rayquaza-03-99801e1c5aa1-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-rayquaza-03-99801e1c5aa1-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-rayquaza-03-99801e1c5aa1-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-salamence-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-salamence-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-salamence-01-f77837893bb7-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-salamence-01-f77837893bb7-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-salamence-01-f77837893bb7-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-salamence-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-salamence-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-salamence-02-694e98a11213-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-salamence-02-694e98a11213-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-salamence-02-694e98a11213-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-salamence-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-salamence-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-salamence-03-b68e916a7ded-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-salamence-03-b68e916a7ded-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-salamence-03-b68e916a7ded-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-solgaleo-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-solgaleo-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-solgaleo-01-e1255f2b0956-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-solgaleo-01-e1255f2b0956-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-solgaleo-01-e1255f2b0956-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-solgaleo-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-solgaleo-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-solgaleo-02-a449111ece94-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-solgaleo-02-a449111ece94-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-solgaleo-02-a449111ece94-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-solgaleo-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-solgaleo-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-solgaleo-03-25fef986fe27-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-solgaleo-03-25fef986fe27-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-solgaleo-03-25fef986fe27-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-squirtle-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-squirtle-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-squirtle-01-007ffd40d6ca-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-squirtle-01-007ffd40d6ca-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-squirtle-01-007ffd40d6ca-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-squirtle-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-squirtle-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-squirtle-02-cca0e867feeb-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-squirtle-02-cca0e867feeb-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-squirtle-02-cca0e867feeb-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-squirtle-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-squirtle-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-squirtle-03-994af4d98343-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-squirtle-03-994af4d98343-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-squirtle-03-994af4d98343-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-swampert-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-swampert-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-swampert-01-e795f6bbc0f3-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-swampert-01-e795f6bbc0f3-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-swampert-01-e795f6bbc0f3-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-swampert-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-swampert-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-swampert-02-1228af502821-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-swampert-02-1228af502821-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-swampert-02-1228af502821-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-swampert-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-swampert-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-swampert-03-292af5db42f5-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-swampert-03-292af5db42f5-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-swampert-03-292af5db42f5-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-sylveon-chibi-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-sylveon-chibi-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-sylveon-chibi-01-116a0cb71b2f-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-sylveon-chibi-01-116a0cb71b2f-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-sylveon-chibi-01-116a0cb71b2f-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-sylveon-chibi-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-sylveon-chibi-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-sylveon-chibi-02-67b0716be10c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-sylveon-chibi-02-67b0716be10c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-sylveon-chibi-02-67b0716be10c-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-sylveon-chibi-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-sylveon-chibi-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-sylveon-chibi-03-b577812ea307-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-sylveon-chibi-03-b577812ea307-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-sylveon-chibi-03-b577812ea307-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-tyrantrum-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-tyrantrum-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-tyrantrum-01-7eab75bdd1c3-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-tyrantrum-01-7eab75bdd1c3-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-tyrantrum-01-7eab75bdd1c3-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-tyrantrum-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-tyrantrum-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-tyrantrum-02-a295b6c9688c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-tyrantrum-02-a295b6c9688c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-tyrantrum-02-a295b6c9688c-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-tyrantrum-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-tyrantrum-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-tyrantrum-03-95ff12de8e78-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-tyrantrum-03-95ff12de8e78-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-tyrantrum-03-95ff12de8e78-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-vaporeon-chibi-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-vaporeon-chibi-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-vaporeon-chibi-01-5df1b6af4220-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-vaporeon-chibi-01-5df1b6af4220-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-vaporeon-chibi-01-5df1b6af4220-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-vaporeon-chibi-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-vaporeon-chibi-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-vaporeon-chibi-02-fad6c0a6aa7d-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-vaporeon-chibi-02-fad6c0a6aa7d-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-vaporeon-chibi-02-fad6c0a6aa7d-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-vaporeon-chibi-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-vaporeon-chibi-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-vaporeon-chibi-03-a86131050787-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-vaporeon-chibi-03-a86131050787-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-vaporeon-chibi-03-a86131050787-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-wartortle-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-wartortle-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-wartortle-01-7deb319d9c14-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-wartortle-01-7deb319d9c14-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-wartortle-01-7deb319d9c14-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-wartortle-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-wartortle-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-wartortle-02-cc1eaf9e8239-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-wartortle-02-cc1eaf9e8239-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-wartortle-02-cc1eaf9e8239-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-wartortle-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-wartortle-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-wartortle-03-d809d3a9f6ef-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-wartortle-03-d809d3a9f6ef-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-wartortle-03-d809d3a9f6ef-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-zamazenta-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-zamazenta-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-zamazenta-01-b4cd56e671ad-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-zamazenta-01-b4cd56e671ad-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-zamazenta-01-b4cd56e671ad-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-zamazenta-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-zamazenta-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-zamazenta-02-53273a832fe7-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-zamazenta-02-53273a832fe7-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-zamazenta-02-53273a832fe7-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-zamazenta-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-zamazenta-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-zamazenta-03-fc22916aed2d-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-zamazenta-03-fc22916aed2d-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-zamazenta-03-fc22916aed2d-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-zorua-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-zorua-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-zorua-01-724b361028c2-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-zorua-01-724b361028c2-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-zorua-01-724b361028c2-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-zorua-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-zorua-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-zorua-02-b98a36a90540-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-zorua-02-b98a36a90540-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-zorua-02-b98a36a90540-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/pokemon-zorua-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/pokemon-zorua-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/pokemon-zorua-03-a71cfb8e60c2-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/pokemon-zorua-03-a71cfb8e60c2-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/pokemon-zorua-03-a71cfb8e60c2-720w.webp"
+      ]
+    ]
+  },
   "assets/products/promo-12-casas-mini.webp": {
     "w": 1254,
     "h": 1254,
@@ -23231,6 +24618,63 @@
       ]
     ]
   },
+  "assets/products/zelda-link-ocarina-of-time-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-ocarina-of-time-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-ocarina-of-time-01-ee3b93650d1c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-ocarina-of-time-01-ee3b93650d1c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-ocarina-of-time-01-ee3b93650d1c-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-ocarina-of-time-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-ocarina-of-time-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-ocarina-of-time-02-8c3955efc768-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-ocarina-of-time-02-8c3955efc768-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-ocarina-of-time-02-8c3955efc768-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-ocarina-of-time-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-ocarina-of-time-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-ocarina-of-time-03-b86723145c4e-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-ocarina-of-time-03-b86723145c4e-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-ocarina-of-time-03-b86723145c4e-720w.webp"
+      ]
+    ]
+  },
   "assets/products/zkull-urban-1.webp": {
     "w": 1122,
     "h": 1402,
@@ -23856,6 +25300,120 @@
       [
         720,
         "assets/responsive/hero/pato-lucas-kratos-b8a9097ad1ad-720w.webp"
+      ]
+    ]
+  },
+  "assets/hero/pokemon-charmander.webp": {
+    "w": 800,
+    "h": 1000,
+    "src": "assets/hero/pokemon-charmander.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/hero/pokemon-charmander-56e36ed9efea-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/hero/pokemon-charmander-56e36ed9efea-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/hero/pokemon-charmander-56e36ed9efea-720w.webp"
+      ]
+    ]
+  },
+  "assets/hero/pokemon-greninja-de-ash.webp": {
+    "w": 800,
+    "h": 1000,
+    "src": "assets/hero/pokemon-greninja-de-ash.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/hero/pokemon-greninja-de-ash-bc594c4cea50-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/hero/pokemon-greninja-de-ash-bc594c4cea50-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/hero/pokemon-greninja-de-ash-bc594c4cea50-720w.webp"
+      ]
+    ]
+  },
+  "assets/hero/pokemon-koraidon.webp": {
+    "w": 800,
+    "h": 1000,
+    "src": "assets/hero/pokemon-koraidon.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/hero/pokemon-koraidon-2c1b9e48182a-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/hero/pokemon-koraidon-2c1b9e48182a-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/hero/pokemon-koraidon-2c1b9e48182a-720w.webp"
+      ]
+    ]
+  },
+  "assets/hero/pokemon-milotic.webp": {
+    "w": 800,
+    "h": 1000,
+    "src": "assets/hero/pokemon-milotic.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/hero/pokemon-milotic-fb228c275981-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/hero/pokemon-milotic-fb228c275981-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/hero/pokemon-milotic-fb228c275981-720w.webp"
+      ]
+    ]
+  },
+  "assets/hero/pokemon-solgaleo.webp": {
+    "w": 800,
+    "h": 1000,
+    "src": "assets/hero/pokemon-solgaleo.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/hero/pokemon-solgaleo-fd17d443ab7a-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/hero/pokemon-solgaleo-fd17d443ab7a-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/hero/pokemon-solgaleo-fd17d443ab7a-720w.webp"
+      ]
+    ]
+  },
+  "assets/hero/pokemon-tyrantrum.webp": {
+    "w": 800,
+    "h": 1000,
+    "src": "assets/hero/pokemon-tyrantrum.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/hero/pokemon-tyrantrum-abbbe8a98336-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/hero/pokemon-tyrantrum-abbbe8a98336-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/hero/pokemon-tyrantrum-abbbe8a98336-720w.webp"
       ]
     ]
   },

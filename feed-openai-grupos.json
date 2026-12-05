@@ -16,6 +16,17 @@
       }
     },
     {
+      "tema": "gaming",
+      "productos": 67,
+      "filtroEtiqueta": {
+        "field": "ads_metadata.custom_label_0",
+        "operator": "in",
+        "values": [
+          "gaming"
+        ]
+      }
+    },
+    {
       "tema": "cine-y-series",
       "productos": 62,
       "filtroEtiqueta": {
@@ -23,17 +34,6 @@
         "operator": "in",
         "values": [
           "cine-y-series"
-        ]
-      }
-    },
-    {
-      "tema": "gaming",
-      "productos": 41,
-      "filtroEtiqueta": {
-        "field": "ads_metadata.custom_label_0",
-        "operator": "in",
-        "values": [
-          "gaming"
         ]
       }
     },
@@ -538,7 +538,7 @@
     },
     {
       "product_category": "Gaming > Videojuegos",
-      "productos": 29,
+      "productos": 54,
       "item_ids": [
         "palomera-yoshi-super-mario",
         "palomera-koopa-bowser-super-mario",
@@ -568,19 +568,45 @@
         "super-mario-yoshi",
         "super-mario-luigi-asustado",
         "super-mario-bowser",
-        "super-mario-mario-mini"
+        "super-mario-mario-mini",
+        "pokemon-charmander",
+        "pokemon-milotic",
+        "pokemon-solgaleo",
+        "pokemon-koraidon",
+        "pokemon-tyrantrum",
+        "pokemon-greninja-de-ash",
+        "pokemon-swampert",
+        "pokemon-sylveon-chibi",
+        "pokemon-mega-charizard-y",
+        "pokemon-noivern",
+        "pokemon-zorua",
+        "pokemon-mega-absol",
+        "pokemon-zamazenta",
+        "pokemon-vaporeon-chibi",
+        "pokemon-ninetales-de-alola",
+        "pokemon-squirtle",
+        "pokemon-leafeon-chibi",
+        "pokemon-pikachu",
+        "pokemon-wartortle",
+        "pokemon-deoxys-forma-ataque",
+        "pokemon-mega-blaziken",
+        "pokemon-salamence",
+        "pokemon-bulbasaur",
+        "pokemon-flareon-chibi",
+        "pokemon-rayquaza"
       ]
     },
     {
       "product_category": "Gaming > Zelda",
-      "productos": 5,
+      "productos": 6,
       "item_ids": [
         "skins-zelda-nintendo-switch-2",
         "skins-zelda-nintendo-switch-2-coleccion-completa",
         "mascara-majora",
         "espada-zelda",
         "escudo-zelda",
-        "ocarina-zelda"
+        "ocarina-zelda",
+        "zelda-link-ocarina-of-time"
       ]
     }
   ],
@@ -906,10 +932,10 @@
       "nombre": "Gaming",
       "descripcion": "Videojuegos: Super Mario, God of War y Zelda, soportes de mando y skins para Nintendo Switch 2.",
       "sugerenciaContexto": "Jugadores que organizan su setup o buscan accesorios y piezas de videojuegos como Zelda, GTA o The Last of Us.",
-      "productos": 45,
-      "filas": 46,
+      "productos": 71,
+      "filas": 72,
       "precioMinPEN": 25,
-      "precioMaxPEN": 380,
+      "precioMaxPEN": 800,
       "filtroItemId": {
         "field": "item_id",
         "operator": "in",
@@ -959,7 +985,33 @@
           "super-mario-yoshi",
           "super-mario-luigi-asustado",
           "super-mario-bowser",
-          "super-mario-mario-mini"
+          "super-mario-mario-mini",
+          "pokemon-charmander",
+          "pokemon-milotic",
+          "pokemon-solgaleo",
+          "pokemon-koraidon",
+          "pokemon-tyrantrum",
+          "pokemon-greninja-de-ash",
+          "pokemon-swampert",
+          "pokemon-sylveon-chibi",
+          "pokemon-mega-charizard-y",
+          "pokemon-noivern",
+          "pokemon-zorua",
+          "pokemon-mega-absol",
+          "pokemon-zamazenta",
+          "pokemon-vaporeon-chibi",
+          "pokemon-ninetales-de-alola",
+          "pokemon-squirtle",
+          "pokemon-leafeon-chibi",
+          "pokemon-pikachu",
+          "pokemon-wartortle",
+          "pokemon-deoxys-forma-ataque",
+          "pokemon-mega-blaziken",
+          "pokemon-salamence",
+          "pokemon-bulbasaur",
+          "pokemon-flareon-chibi",
+          "pokemon-rayquaza",
+          "zelda-link-ocarina-of-time"
         ]
       },
       "productIds": [
@@ -1007,7 +1059,33 @@
         "super-mario-yoshi",
         "super-mario-luigi-asustado",
         "super-mario-bowser",
-        "super-mario-mario-mini"
+        "super-mario-mario-mini",
+        "pokemon-charmander",
+        "pokemon-milotic",
+        "pokemon-solgaleo",
+        "pokemon-koraidon",
+        "pokemon-tyrantrum",
+        "pokemon-greninja-de-ash",
+        "pokemon-swampert",
+        "pokemon-sylveon-chibi",
+        "pokemon-mega-charizard-y",
+        "pokemon-noivern",
+        "pokemon-zorua",
+        "pokemon-mega-absol",
+        "pokemon-zamazenta",
+        "pokemon-vaporeon-chibi",
+        "pokemon-ninetales-de-alola",
+        "pokemon-squirtle",
+        "pokemon-leafeon-chibi",
+        "pokemon-pikachu",
+        "pokemon-wartortle",
+        "pokemon-deoxys-forma-ataque",
+        "pokemon-mega-blaziken",
+        "pokemon-salamence",
+        "pokemon-bulbasaur",
+        "pokemon-flareon-chibi",
+        "pokemon-rayquaza",
+        "zelda-link-ocarina-of-time"
       ]
     },
     {
@@ -1225,8 +1303,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 216,
-      "filas": 265,
+      "productos": 242,
+      "filas": 291,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1497,7 +1575,33 @@
           "super-mario-yoshi",
           "super-mario-luigi-asustado",
           "super-mario-bowser",
-          "super-mario-mario-mini"
+          "super-mario-mario-mini",
+          "pokemon-charmander",
+          "pokemon-milotic",
+          "pokemon-solgaleo",
+          "pokemon-koraidon",
+          "pokemon-tyrantrum",
+          "pokemon-greninja-de-ash",
+          "pokemon-swampert",
+          "pokemon-sylveon-chibi",
+          "pokemon-mega-charizard-y",
+          "pokemon-noivern",
+          "pokemon-zorua",
+          "pokemon-mega-absol",
+          "pokemon-zamazenta",
+          "pokemon-vaporeon-chibi",
+          "pokemon-ninetales-de-alola",
+          "pokemon-squirtle",
+          "pokemon-leafeon-chibi",
+          "pokemon-pikachu",
+          "pokemon-wartortle",
+          "pokemon-deoxys-forma-ataque",
+          "pokemon-mega-blaziken",
+          "pokemon-salamence",
+          "pokemon-bulbasaur",
+          "pokemon-flareon-chibi",
+          "pokemon-rayquaza",
+          "zelda-link-ocarina-of-time"
         ]
       },
       "productIds": [
@@ -1716,7 +1820,33 @@
         "super-mario-yoshi",
         "super-mario-luigi-asustado",
         "super-mario-bowser",
-        "super-mario-mario-mini"
+        "super-mario-mario-mini",
+        "pokemon-charmander",
+        "pokemon-milotic",
+        "pokemon-solgaleo",
+        "pokemon-koraidon",
+        "pokemon-tyrantrum",
+        "pokemon-greninja-de-ash",
+        "pokemon-swampert",
+        "pokemon-sylveon-chibi",
+        "pokemon-mega-charizard-y",
+        "pokemon-noivern",
+        "pokemon-zorua",
+        "pokemon-mega-absol",
+        "pokemon-zamazenta",
+        "pokemon-vaporeon-chibi",
+        "pokemon-ninetales-de-alola",
+        "pokemon-squirtle",
+        "pokemon-leafeon-chibi",
+        "pokemon-pikachu",
+        "pokemon-wartortle",
+        "pokemon-deoxys-forma-ataque",
+        "pokemon-mega-blaziken",
+        "pokemon-salamence",
+        "pokemon-bulbasaur",
+        "pokemon-flareon-chibi",
+        "pokemon-rayquaza",
+        "zelda-link-ocarina-of-time"
       ]
     },
     {
