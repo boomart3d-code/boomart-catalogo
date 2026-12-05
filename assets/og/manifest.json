@@ -1867,5 +1867,12 @@
     "width": 960,
     "height": 1200,
     "bytes": 43892
+  },
+  "super-mario-wario": {
+    "source": "assets/products/super-mario-wario-01.webp",
+    "hash": "3520f9f8691ba878",
+    "width": 960,
+    "height": 1200,
+    "bytes": 47003
   }
 }
