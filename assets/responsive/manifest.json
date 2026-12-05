@@ -16735,6 +16735,386 @@
       ]
     ]
   },
+  "assets/products/super-mario-luigi-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-01-3bc725c642bf-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-01-3bc725c642bf-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-01-3bc725c642bf-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-02-3bc725c642bf-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-02-3bc725c642bf-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-02-3bc725c642bf-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-03-8c3eea95b18f-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-03-8c3eea95b18f-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-03-8c3eea95b18f-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-04.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-04.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-04-0fcefad03d88-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-04-0fcefad03d88-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-04-0fcefad03d88-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-traje-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-traje-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-traje-01-4a0aee70f4bd-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-traje-01-4a0aee70f4bd-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-traje-01-4a0aee70f4bd-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-traje-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-traje-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-traje-02-5a7eb66cf717-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-traje-02-5a7eb66cf717-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-traje-02-5a7eb66cf717-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-traje-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-traje-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-traje-03-ce20963249d7-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-traje-03-ce20963249d7-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-traje-03-ce20963249d7-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-traje-04.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-traje-04.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-traje-04-d03801808b74-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-traje-04-d03801808b74-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-traje-04-d03801808b74-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-01-3d4cc604786b-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-01-3d4cc604786b-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-01-3d4cc604786b-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-02-3d4cc604786b-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-02-3d4cc604786b-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-02-3d4cc604786b-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-03-f81dee54d8da-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-03-f81dee54d8da-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-03-f81dee54d8da-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-04.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-04.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-04-e4b0bec8f463-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-04-e4b0bec8f463-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-04-e4b0bec8f463-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-traje-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-traje-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-traje-01-61ca53c96828-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-traje-01-61ca53c96828-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-traje-01-61ca53c96828-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-traje-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-traje-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-traje-02-b589b84afd09-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-traje-02-b589b84afd09-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-traje-02-b589b84afd09-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-traje-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-traje-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-traje-03-4bd9543101b4-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-traje-03-4bd9543101b4-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-traje-03-4bd9543101b4-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-traje-04.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-traje-04.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-traje-04-d0e27cd59c3c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-traje-04-d0e27cd59c3c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-traje-04-d0e27cd59c3c-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-peach-traje-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-peach-traje-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-peach-traje-01-f9a0b684bc21-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-peach-traje-01-f9a0b684bc21-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-peach-traje-01-f9a0b684bc21-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-peach-traje-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-peach-traje-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-peach-traje-02-c6525511f05b-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-peach-traje-02-c6525511f05b-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-peach-traje-02-c6525511f05b-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-peach-traje-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-peach-traje-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-peach-traje-03-df04b92ddc35-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-peach-traje-03-df04b92ddc35-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-peach-traje-03-df04b92ddc35-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-peach-traje-04.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-peach-traje-04.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-peach-traje-04-59fade764d55-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-peach-traje-04-59fade764d55-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-peach-traje-04-59fade764d55-720w.webp"
+      ]
+    ]
+  },
   "assets/products/superheroes-aquaman-chibi-01.webp": {
     "w": 1200,
     "h": 1500,
@@ -22446,6 +22826,101 @@
       [
         720,
         "assets/responsive/hero/soporte-picoro-cutout-v3-c8ea12799ec3-720w.webp"
+      ]
+    ]
+  },
+  "assets/hero/super-mario-luigi-traje.webp": {
+    "w": 800,
+    "h": 1000,
+    "src": "assets/hero/super-mario-luigi-traje.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/hero/super-mario-luigi-traje-490b759dec8d-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/hero/super-mario-luigi-traje-490b759dec8d-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/hero/super-mario-luigi-traje-490b759dec8d-720w.webp"
+      ]
+    ]
+  },
+  "assets/hero/super-mario-luigi.webp": {
+    "w": 800,
+    "h": 1000,
+    "src": "assets/hero/super-mario-luigi.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/hero/super-mario-luigi-4127bdd104e5-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/hero/super-mario-luigi-4127bdd104e5-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/hero/super-mario-luigi-4127bdd104e5-720w.webp"
+      ]
+    ]
+  },
+  "assets/hero/super-mario-mario-traje.webp": {
+    "w": 800,
+    "h": 1000,
+    "src": "assets/hero/super-mario-mario-traje.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/hero/super-mario-mario-traje-5581bf6922eb-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/hero/super-mario-mario-traje-5581bf6922eb-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/hero/super-mario-mario-traje-5581bf6922eb-720w.webp"
+      ]
+    ]
+  },
+  "assets/hero/super-mario-mario.webp": {
+    "w": 800,
+    "h": 1000,
+    "src": "assets/hero/super-mario-mario.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/hero/super-mario-mario-2a51b0bbf734-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/hero/super-mario-mario-2a51b0bbf734-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/hero/super-mario-mario-2a51b0bbf734-720w.webp"
+      ]
+    ]
+  },
+  "assets/hero/super-mario-peach-traje.webp": {
+    "w": 800,
+    "h": 1000,
+    "src": "assets/hero/super-mario-peach-traje.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/hero/super-mario-peach-traje-a3fe8f35ddf9-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/hero/super-mario-peach-traje-a3fe8f35ddf9-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/hero/super-mario-peach-traje-a3fe8f35ddf9-720w.webp"
       ]
     ]
   },

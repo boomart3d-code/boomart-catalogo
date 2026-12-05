@@ -1832,5 +1832,40 @@
     "width": 960,
     "height": 1200,
     "bytes": 44970
+  },
+  "super-mario-mario": {
+    "source": "assets/products/super-mario-mario-01.webp",
+    "hash": "930b175bc084d67e",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43254
+  },
+  "super-mario-luigi": {
+    "source": "assets/products/super-mario-luigi-01.webp",
+    "hash": "9702321b53060c6a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 41130
+  },
+  "super-mario-mario-traje": {
+    "source": "assets/products/super-mario-mario-traje-01.webp",
+    "hash": "167de964e92203e1",
+    "width": 960,
+    "height": 1200,
+    "bytes": 50160
+  },
+  "super-mario-luigi-traje": {
+    "source": "assets/products/super-mario-luigi-traje-01.webp",
+    "hash": "d6a6fa38f25be6bb",
+    "width": 960,
+    "height": 1200,
+    "bytes": 55877
+  },
+  "super-mario-peach-traje": {
+    "source": "assets/products/super-mario-peach-traje-01.webp",
+    "hash": "0f5792bf3816848e",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43892
   }
 }
