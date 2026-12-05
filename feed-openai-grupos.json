@@ -38,6 +38,17 @@
       }
     },
     {
+      "tema": "gaming",
+      "productos": 22,
+      "filtroEtiqueta": {
+        "field": "ads_metadata.custom_label_0",
+        "operator": "in",
+        "values": [
+          "gaming"
+        ]
+      }
+    },
+    {
       "tema": "cosplay",
       "productos": 22,
       "filtroEtiqueta": {
@@ -45,17 +56,6 @@
         "operator": "in",
         "values": [
           "cosplay"
-        ]
-      }
-    },
-    {
-      "tema": "gaming",
-      "productos": 21,
-      "filtroEtiqueta": {
-        "field": "ads_metadata.custom_label_0",
-        "operator": "in",
-        "values": [
-          "gaming"
         ]
       }
     },
@@ -538,7 +538,7 @@
     },
     {
       "product_category": "Gaming > Videojuegos",
-      "productos": 9,
+      "productos": 10,
       "item_ids": [
         "palomera-yoshi-super-mario",
         "palomera-koopa-bowser-super-mario",
@@ -548,7 +548,8 @@
         "super-mario-luigi",
         "super-mario-mario-traje",
         "super-mario-luigi-traje",
-        "super-mario-peach-traje"
+        "super-mario-peach-traje",
+        "super-mario-wario"
       ]
     },
     {
@@ -886,8 +887,8 @@
       "nombre": "Gaming",
       "descripcion": "Videojuegos: Super Mario, God of War y Zelda, soportes de mando y skins para Nintendo Switch 2.",
       "sugerenciaContexto": "Jugadores que organizan su setup o buscan accesorios y piezas de videojuegos como Zelda, GTA o The Last of Us.",
-      "productos": 25,
-      "filas": 26,
+      "productos": 26,
+      "filas": 27,
       "precioMinPEN": 25,
       "precioMaxPEN": 380,
       "filtroItemId": {
@@ -919,7 +920,8 @@
           "super-mario-luigi",
           "super-mario-mario-traje",
           "super-mario-luigi-traje",
-          "super-mario-peach-traje"
+          "super-mario-peach-traje",
+          "super-mario-wario"
         ]
       },
       "productIds": [
@@ -947,7 +949,8 @@
         "super-mario-luigi",
         "super-mario-mario-traje",
         "super-mario-luigi-traje",
-        "super-mario-peach-traje"
+        "super-mario-peach-traje",
+        "super-mario-wario"
       ]
     },
     {
@@ -1165,8 +1168,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 196,
-      "filas": 245,
+      "productos": 197,
+      "filas": 246,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1417,7 +1420,8 @@
           "super-mario-luigi",
           "super-mario-mario-traje",
           "super-mario-luigi-traje",
-          "super-mario-peach-traje"
+          "super-mario-peach-traje",
+          "super-mario-wario"
         ]
       },
       "productIds": [
@@ -1616,7 +1620,8 @@
         "super-mario-luigi",
         "super-mario-mario-traje",
         "super-mario-luigi-traje",
-        "super-mario-peach-traje"
+        "super-mario-peach-traje",
+        "super-mario-wario"
       ]
     },
     {

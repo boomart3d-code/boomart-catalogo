@@ -8081,8 +8081,7 @@
     "gallery": [
       "assets/products/super-mario-mario-01.webp",
       "assets/products/super-mario-mario-02.webp",
-      "assets/products/super-mario-mario-03.webp",
-      "assets/products/super-mario-mario-04.webp"
+      "assets/products/super-mario-mario-03.webp"
     ],
     "imageAlt": "Mario sin fondo, figura de Super Mario Bros",
     "description": "Mario, el fontanero más famoso de los videojuegos: gorra roja con la «M», overol azul con botones amarillos, guantes blancos y las manos en la cintura. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
@@ -8113,8 +8112,7 @@
     "gallery": [
       "assets/products/super-mario-luigi-01.webp",
       "assets/products/super-mario-luigi-02.webp",
-      "assets/products/super-mario-luigi-03.webp",
-      "assets/products/super-mario-luigi-04.webp"
+      "assets/products/super-mario-luigi-03.webp"
     ],
     "imageAlt": "Luigi sin fondo, figura de Super Mario Bros",
     "description": "Luigi, el hermano de Mario: gorra verde con la «L», camisa verde, overol azul con botones amarillos y guantes blancos, con las manos en la cintura. Mide 33 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
@@ -8215,6 +8213,36 @@
     "imageAlt": "Princesa Peach con traje sin fondo, figura de Super Mario Bros",
     "description": "La princesa Peach con traje negro de chaqueta y falda, sombrero de copa con su corona, tacones y su larga cabellera ondulada, con un revólver en alto y una mano en la cintura. Mide 33 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
     "detailText": "La princesa Peach con traje negro de chaqueta y falda, sombrero de copa con su corona, tacones y su larga cabellera ondulada, con un revólver en alto y una mano en la cintura. Mide 33 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-wario",
+    "name": "Wario · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Wario"
+    ],
+    "height": "29 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 170,
+    "featured": false,
+    "image": "assets/products/super-mario-wario-01.webp",
+    "gallery": [
+      "assets/products/super-mario-wario-01.webp",
+      "assets/products/super-mario-wario-02.webp"
+    ],
+    "imageAlt": "Wario sin fondo, figura de Super Mario Bros",
+    "description": "Wario, el rival de Mario: gorra amarilla con la «W», camiseta amarilla, overol morado, guantes blancos y botas verdes, con una gran sonrisa y los puños en alto. Mide 29 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Wario, el rival de Mario: gorra amarilla con la «W», camiseta amarilla, overol morado, guantes blancos y botas verdes, con una gran sonrisa y los puños en alto. Mide 29 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
     "extraCategories": [
       "Figuras Coleccionables",
       "Videojuegos"
