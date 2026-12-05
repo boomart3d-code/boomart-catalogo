@@ -16875,15 +16875,15 @@
     "v": [
       [
         120,
-        "assets/responsive/products/super-mario-mario-01-3d4cc604786b-120w.webp"
+        "assets/responsive/products/super-mario-mario-01-98c30de82709-120w.webp"
       ],
       [
         360,
-        "assets/responsive/products/super-mario-mario-01-3d4cc604786b-360w.webp"
+        "assets/responsive/products/super-mario-mario-01-98c30de82709-360w.webp"
       ],
       [
         720,
-        "assets/responsive/products/super-mario-mario-01-3d4cc604786b-720w.webp"
+        "assets/responsive/products/super-mario-mario-01-98c30de82709-720w.webp"
       ]
     ]
   },
@@ -16894,15 +16894,15 @@
     "v": [
       [
         120,
-        "assets/responsive/products/super-mario-mario-02-e4b0bec8f463-120w.webp"
+        "assets/responsive/products/super-mario-mario-02-3d4cc604786b-120w.webp"
       ],
       [
         360,
-        "assets/responsive/products/super-mario-mario-02-e4b0bec8f463-360w.webp"
+        "assets/responsive/products/super-mario-mario-02-3d4cc604786b-360w.webp"
       ],
       [
         720,
-        "assets/responsive/products/super-mario-mario-02-e4b0bec8f463-720w.webp"
+        "assets/responsive/products/super-mario-mario-02-3d4cc604786b-720w.webp"
       ]
     ]
   },
@@ -16913,15 +16913,34 @@
     "v": [
       [
         120,
-        "assets/responsive/products/super-mario-mario-03-f81dee54d8da-120w.webp"
+        "assets/responsive/products/super-mario-mario-03-e4b0bec8f463-120w.webp"
       ],
       [
         360,
-        "assets/responsive/products/super-mario-mario-03-f81dee54d8da-360w.webp"
+        "assets/responsive/products/super-mario-mario-03-e4b0bec8f463-360w.webp"
       ],
       [
         720,
-        "assets/responsive/products/super-mario-mario-03-f81dee54d8da-720w.webp"
+        "assets/responsive/products/super-mario-mario-03-e4b0bec8f463-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-04.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-04.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-04-f81dee54d8da-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-04-f81dee54d8da-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-04-f81dee54d8da-720w.webp"
       ]
     ]
   },
@@ -17084,15 +17103,15 @@
     "v": [
       [
         120,
-        "assets/responsive/products/super-mario-wario-01-e34c1b99eb80-120w.webp"
+        "assets/responsive/products/super-mario-wario-01-4016f9b2dcfe-120w.webp"
       ],
       [
         360,
-        "assets/responsive/products/super-mario-wario-01-e34c1b99eb80-360w.webp"
+        "assets/responsive/products/super-mario-wario-01-4016f9b2dcfe-360w.webp"
       ],
       [
         720,
-        "assets/responsive/products/super-mario-wario-01-e34c1b99eb80-720w.webp"
+        "assets/responsive/products/super-mario-wario-01-4016f9b2dcfe-720w.webp"
       ]
     ]
   },
@@ -17103,15 +17122,34 @@
     "v": [
       [
         120,
-        "assets/responsive/products/super-mario-wario-02-41e0e85d7bf1-120w.webp"
+        "assets/responsive/products/super-mario-wario-02-e34c1b99eb80-120w.webp"
       ],
       [
         360,
-        "assets/responsive/products/super-mario-wario-02-41e0e85d7bf1-360w.webp"
+        "assets/responsive/products/super-mario-wario-02-e34c1b99eb80-360w.webp"
       ],
       [
         720,
-        "assets/responsive/products/super-mario-wario-02-41e0e85d7bf1-720w.webp"
+        "assets/responsive/products/super-mario-wario-02-e34c1b99eb80-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-wario-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-wario-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-wario-03-41e0e85d7bf1-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-wario-03-41e0e85d7bf1-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-wario-03-41e0e85d7bf1-720w.webp"
       ]
     ]
   },
@@ -22893,15 +22931,15 @@
     "v": [
       [
         120,
-        "assets/responsive/hero/super-mario-mario-2a51b0bbf734-120w.webp"
+        "assets/responsive/hero/super-mario-mario-a100ab2b6995-120w.webp"
       ],
       [
         360,
-        "assets/responsive/hero/super-mario-mario-2a51b0bbf734-360w.webp"
+        "assets/responsive/hero/super-mario-mario-a100ab2b6995-360w.webp"
       ],
       [
         720,
-        "assets/responsive/hero/super-mario-mario-2a51b0bbf734-720w.webp"
+        "assets/responsive/hero/super-mario-mario-a100ab2b6995-720w.webp"
       ]
     ]
   },
@@ -22931,15 +22969,15 @@
     "v": [
       [
         120,
-        "assets/responsive/hero/super-mario-wario-f781ac01cc14-120w.webp"
+        "assets/responsive/hero/super-mario-wario-0c15e46a0ca1-120w.webp"
       ],
       [
         360,
-        "assets/responsive/hero/super-mario-wario-f781ac01cc14-360w.webp"
+        "assets/responsive/hero/super-mario-wario-0c15e46a0ca1-360w.webp"
       ],
       [
         720,
-        "assets/responsive/hero/super-mario-wario-f781ac01cc14-720w.webp"
+        "assets/responsive/hero/super-mario-wario-0c15e46a0ca1-720w.webp"
       ]
     ]
   },
