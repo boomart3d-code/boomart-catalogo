@@ -1954,8 +1954,8 @@ const CATEGORY_META = {
     h1: "Figuras de Super Mario Bros impresas en 3D",
     title: "Figuras de Super Mario Bros impresas en 3D: Mario, Luigi y Peach · Perú | BoomArt",
     intro: [
-      "Mario, Luigi, Wario y la princesa Peach, además de las versiones con traje de gánster de los años 20 de Mario, Luigi y Peach: figuras de colección de Super Mario Bros para tu repisa o tu escritorio gamer.",
-      "Cada figura se imprime en 3D en PLA de colores, se arma y se hace a pedido. Miden entre 28 y 33 cm de alto, y cada ficha indica la medida de la pieza.",
+      "Mario, Luigi, Wario, la princesa Peach, Rosalina y Daisy, Yoshi, Bowser, Donkey Kong, Toad y más del mundo de Super Mario Bros, incluidas las versiones con traje de gánster de los años 20: figuras de colección para tu repisa o tu escritorio gamer.",
+      "Cada figura se imprime en 3D en PLA de colores, se arma y se hace a pedido. Hay figuras pequeñas de 10 a 18 cm y grandes de 25 a 35 cm de alto, y cada ficha indica la medida de la pieza.",
       "Hechas en Lima y Callao, con envíos a todo el Perú. Escríbenos por WhatsApp para consultar disponibilidad y tiempos de entrega.",
     ],
   },

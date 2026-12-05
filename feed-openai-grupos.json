@@ -27,6 +27,17 @@
       }
     },
     {
+      "tema": "gaming",
+      "productos": 41,
+      "filtroEtiqueta": {
+        "field": "ads_metadata.custom_label_0",
+        "operator": "in",
+        "values": [
+          "gaming"
+        ]
+      }
+    },
+    {
       "tema": "decoracion",
       "productos": 34,
       "filtroEtiqueta": {
@@ -34,17 +45,6 @@
         "operator": "in",
         "values": [
           "decoracion"
-        ]
-      }
-    },
-    {
-      "tema": "gaming",
-      "productos": 22,
-      "filtroEtiqueta": {
-        "field": "ads_metadata.custom_label_0",
-        "operator": "in",
-        "values": [
-          "gaming"
         ]
       }
     },
@@ -538,7 +538,7 @@
     },
     {
       "product_category": "Gaming > Videojuegos",
-      "productos": 10,
+      "productos": 29,
       "item_ids": [
         "palomera-yoshi-super-mario",
         "palomera-koopa-bowser-super-mario",
@@ -549,7 +549,26 @@
         "super-mario-mario-traje",
         "super-mario-luigi-traje",
         "super-mario-peach-traje",
-        "super-mario-wario"
+        "super-mario-wario",
+        "super-mario-mario-pelicula",
+        "super-mario-luigi-pelicula",
+        "super-mario-peach-pelicula",
+        "super-mario-yoshi-pelicula",
+        "super-mario-bowser-jr-pelicula",
+        "super-mario-rosalina-galaxy",
+        "super-mario-luma-galaxy",
+        "super-mario-pauline",
+        "super-mario-daisy",
+        "super-mario-wario-mini",
+        "super-mario-rosalina-mini",
+        "super-mario-donkey-kong",
+        "super-mario-toadette",
+        "super-mario-toad",
+        "super-mario-peach-mini",
+        "super-mario-yoshi",
+        "super-mario-luigi-asustado",
+        "super-mario-bowser",
+        "super-mario-mario-mini"
       ]
     },
     {
@@ -887,8 +906,8 @@
       "nombre": "Gaming",
       "descripcion": "Videojuegos: Super Mario, God of War y Zelda, soportes de mando y skins para Nintendo Switch 2.",
       "sugerenciaContexto": "Jugadores que organizan su setup o buscan accesorios y piezas de videojuegos como Zelda, GTA o The Last of Us.",
-      "productos": 26,
-      "filas": 27,
+      "productos": 45,
+      "filas": 46,
       "precioMinPEN": 25,
       "precioMaxPEN": 380,
       "filtroItemId": {
@@ -921,7 +940,26 @@
           "super-mario-mario-traje",
           "super-mario-luigi-traje",
           "super-mario-peach-traje",
-          "super-mario-wario"
+          "super-mario-wario",
+          "super-mario-mario-pelicula",
+          "super-mario-luigi-pelicula",
+          "super-mario-peach-pelicula",
+          "super-mario-yoshi-pelicula",
+          "super-mario-bowser-jr-pelicula",
+          "super-mario-rosalina-galaxy",
+          "super-mario-luma-galaxy",
+          "super-mario-pauline",
+          "super-mario-daisy",
+          "super-mario-wario-mini",
+          "super-mario-rosalina-mini",
+          "super-mario-donkey-kong",
+          "super-mario-toadette",
+          "super-mario-toad",
+          "super-mario-peach-mini",
+          "super-mario-yoshi",
+          "super-mario-luigi-asustado",
+          "super-mario-bowser",
+          "super-mario-mario-mini"
         ]
       },
       "productIds": [
@@ -950,7 +988,26 @@
         "super-mario-mario-traje",
         "super-mario-luigi-traje",
         "super-mario-peach-traje",
-        "super-mario-wario"
+        "super-mario-wario",
+        "super-mario-mario-pelicula",
+        "super-mario-luigi-pelicula",
+        "super-mario-peach-pelicula",
+        "super-mario-yoshi-pelicula",
+        "super-mario-bowser-jr-pelicula",
+        "super-mario-rosalina-galaxy",
+        "super-mario-luma-galaxy",
+        "super-mario-pauline",
+        "super-mario-daisy",
+        "super-mario-wario-mini",
+        "super-mario-rosalina-mini",
+        "super-mario-donkey-kong",
+        "super-mario-toadette",
+        "super-mario-toad",
+        "super-mario-peach-mini",
+        "super-mario-yoshi",
+        "super-mario-luigi-asustado",
+        "super-mario-bowser",
+        "super-mario-mario-mini"
       ]
     },
     {
@@ -1168,8 +1225,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 197,
-      "filas": 246,
+      "productos": 216,
+      "filas": 265,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1421,7 +1478,26 @@
           "super-mario-mario-traje",
           "super-mario-luigi-traje",
           "super-mario-peach-traje",
-          "super-mario-wario"
+          "super-mario-wario",
+          "super-mario-mario-pelicula",
+          "super-mario-luigi-pelicula",
+          "super-mario-peach-pelicula",
+          "super-mario-yoshi-pelicula",
+          "super-mario-bowser-jr-pelicula",
+          "super-mario-rosalina-galaxy",
+          "super-mario-luma-galaxy",
+          "super-mario-pauline",
+          "super-mario-daisy",
+          "super-mario-wario-mini",
+          "super-mario-rosalina-mini",
+          "super-mario-donkey-kong",
+          "super-mario-toadette",
+          "super-mario-toad",
+          "super-mario-peach-mini",
+          "super-mario-yoshi",
+          "super-mario-luigi-asustado",
+          "super-mario-bowser",
+          "super-mario-mario-mini"
         ]
       },
       "productIds": [
@@ -1621,7 +1697,26 @@
         "super-mario-mario-traje",
         "super-mario-luigi-traje",
         "super-mario-peach-traje",
-        "super-mario-wario"
+        "super-mario-wario",
+        "super-mario-mario-pelicula",
+        "super-mario-luigi-pelicula",
+        "super-mario-peach-pelicula",
+        "super-mario-yoshi-pelicula",
+        "super-mario-bowser-jr-pelicula",
+        "super-mario-rosalina-galaxy",
+        "super-mario-luma-galaxy",
+        "super-mario-pauline",
+        "super-mario-daisy",
+        "super-mario-wario-mini",
+        "super-mario-rosalina-mini",
+        "super-mario-donkey-kong",
+        "super-mario-toadette",
+        "super-mario-toad",
+        "super-mario-peach-mini",
+        "super-mario-yoshi",
+        "super-mario-luigi-asustado",
+        "super-mario-bowser",
+        "super-mario-mario-mini"
       ]
     },
     {
@@ -1629,8 +1724,8 @@
       "nombre": "Ideas de regalo",
       "descripcion": "Piezas hasta S/100, toda la categoria Navidad y productos marcados como regalo.",
       "sugerenciaContexto": "Personas que buscan un regalo original para fans de anime, videojuegos, cine o decoracion.",
-      "productos": 170,
-      "filas": 179,
+      "productos": 184,
+      "filas": 193,
       "precioMinPEN": 20,
       "precioMaxPEN": 220,
       "filtroItemId": {
@@ -1815,7 +1910,21 @@
           "dragon-ball-moro",
           "dragon-ball-golden-freezer",
           "super-mario-luigi",
-          "super-mario-peach-traje"
+          "super-mario-peach-traje",
+          "super-mario-mario-pelicula",
+          "super-mario-luigi-pelicula",
+          "super-mario-luma-galaxy",
+          "super-mario-pauline",
+          "super-mario-daisy",
+          "super-mario-wario-mini",
+          "super-mario-rosalina-mini",
+          "super-mario-donkey-kong",
+          "super-mario-toadette",
+          "super-mario-toad",
+          "super-mario-peach-mini",
+          "super-mario-yoshi",
+          "super-mario-luigi-asustado",
+          "super-mario-mario-mini"
         ]
       },
       "productIds": [
@@ -1988,7 +2097,21 @@
         "dragon-ball-moro",
         "dragon-ball-golden-freezer",
         "super-mario-luigi",
-        "super-mario-peach-traje"
+        "super-mario-peach-traje",
+        "super-mario-mario-pelicula",
+        "super-mario-luigi-pelicula",
+        "super-mario-luma-galaxy",
+        "super-mario-pauline",
+        "super-mario-daisy",
+        "super-mario-wario-mini",
+        "super-mario-rosalina-mini",
+        "super-mario-donkey-kong",
+        "super-mario-toadette",
+        "super-mario-toad",
+        "super-mario-peach-mini",
+        "super-mario-yoshi",
+        "super-mario-luigi-asustado",
+        "super-mario-mario-mini"
       ]
     },
     {

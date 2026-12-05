@@ -8249,5 +8249,589 @@
       "Figuras Coleccionables",
       "Videojuegos"
     ]
+  },
+  {
+    "id": "super-mario-mario-pelicula",
+    "name": "Mario de la película · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Mario"
+    ],
+    "height": "25,6 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 70,
+    "featured": false,
+    "image": "assets/products/super-mario-mario-pelicula-01.webp",
+    "gallery": [
+      "assets/products/super-mario-mario-pelicula-01.webp",
+      "assets/products/super-mario-mario-pelicula-02.webp",
+      "assets/products/super-mario-mario-pelicula-03.webp"
+    ],
+    "imageAlt": "Mario de la película sin fondo, figura de Super Mario Bros",
+    "description": "Mario en su versión de la película: gorra roja con la «M», overol azul, guantes blancos y los puños en posición de pelea. Mide 25,6 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Mario en su versión de la película: gorra roja con la «M», overol azul, guantes blancos y los puños en posición de pelea. Mide 25,6 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-luigi-pelicula",
+    "name": "Luigi de la película · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Luigi"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 80,
+    "featured": false,
+    "image": "assets/products/super-mario-luigi-pelicula-01.webp",
+    "gallery": [
+      "assets/products/super-mario-luigi-pelicula-01.webp",
+      "assets/products/super-mario-luigi-pelicula-02.webp",
+      "assets/products/super-mario-luigi-pelicula-03.webp",
+      "assets/products/super-mario-luigi-pelicula-04.webp"
+    ],
+    "imageAlt": "Luigi de la película sin fondo, figura de Super Mario Bros",
+    "description": "Luigi en su versión de la película: gorra verde con la «L», camisa verde, overol azul y los puños en posición de pelea. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Luigi en su versión de la película: gorra verde con la «L», camisa verde, overol azul y los puños en posición de pelea. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-peach-pelicula",
+    "name": "Princesa Peach de la película · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Princesa Peach"
+    ],
+    "height": "32 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 140,
+    "featured": false,
+    "image": "assets/products/super-mario-peach-pelicula-01.webp",
+    "gallery": [
+      "assets/products/super-mario-peach-pelicula-01.webp",
+      "assets/products/super-mario-peach-pelicula-02.webp",
+      "assets/products/super-mario-peach-pelicula-03.webp"
+    ],
+    "imageAlt": "Princesa Peach de la película sin fondo, figura de Super Mario Bros",
+    "description": "La princesa Peach en su versión de la película: vestido rosa con mangas abullonadas, corona, cabello rubio largo y las manos en la cintura. Mide 32 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "La princesa Peach en su versión de la película: vestido rosa con mangas abullonadas, corona, cabello rubio largo y las manos en la cintura. Mide 32 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-yoshi-pelicula",
+    "name": "Yoshi de la película · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Yoshi"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 140,
+    "featured": false,
+    "image": "assets/products/super-mario-yoshi-pelicula-01.webp",
+    "gallery": [
+      "assets/products/super-mario-yoshi-pelicula-01.webp",
+      "assets/products/super-mario-yoshi-pelicula-02.webp",
+      "assets/products/super-mario-yoshi-pelicula-03.webp"
+    ],
+    "imageAlt": "Yoshi de la película sin fondo, figura de Super Mario Bros",
+    "description": "Yoshi, el dinosaurio verde de Mario: nariz grande, ojos azules, silla roja, botas marrones y los brazos cruzados, sobre una base negra. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Yoshi, el dinosaurio verde de Mario: nariz grande, ojos azules, silla roja, botas marrones y los brazos cruzados, sobre una base negra. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-bowser-jr-pelicula",
+    "name": "Bowser Jr. de la película · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Bowser Jr."
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 160,
+    "featured": false,
+    "image": "assets/products/super-mario-bowser-jr-pelicula-01.webp",
+    "gallery": [
+      "assets/products/super-mario-bowser-jr-pelicula-01.webp",
+      "assets/products/super-mario-bowser-jr-pelicula-02.webp",
+      "assets/products/super-mario-bowser-jr-pelicula-03.webp"
+    ],
+    "imageAlt": "Bowser Jr. de la película sin fondo, figura de Super Mario Bros",
+    "description": "Bowser Jr., el hijo de Bowser: babero blanco con boca dentada, caparazón verde con púas, cresta roja y las manos en la cintura. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Bowser Jr., el hijo de Bowser: babero blanco con boca dentada, caparazón verde con púas, cresta roja y las manos en la cintura. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-rosalina-galaxy",
+    "name": "Princesa Rosalina · Super Mario Galaxy",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Princesa Rosalina"
+    ],
+    "height": "35 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 175,
+    "featured": false,
+    "image": "assets/products/super-mario-rosalina-galaxy-01.webp",
+    "gallery": [
+      "assets/products/super-mario-rosalina-galaxy-01.webp",
+      "assets/products/super-mario-rosalina-galaxy-02.webp",
+      "assets/products/super-mario-rosalina-galaxy-03.webp"
+    ],
+    "imageAlt": "Princesa Rosalina sin fondo, figura de Super Mario Bros",
+    "description": "La princesa Rosalina de Super Mario Galaxy: vestido celeste con detalles blancos, cabello rubio sobre un ojo y corona. Mide 35 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "La princesa Rosalina de Super Mario Galaxy: vestido celeste con detalles blancos, cabello rubio sobre un ojo y corona. Mide 35 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-luma-galaxy",
+    "name": "Luma · Super Mario Galaxy",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Luma"
+    ],
+    "height": "10 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 45,
+    "featured": false,
+    "image": "assets/products/super-mario-luma-galaxy-01.webp",
+    "gallery": [
+      "assets/products/super-mario-luma-galaxy-01.webp",
+      "assets/products/super-mario-luma-galaxy-02.webp",
+      "assets/products/super-mario-luma-galaxy-03.webp"
+    ],
+    "imageAlt": "Luma sin fondo, figura de Super Mario Bros",
+    "description": "Luma, la estrellita de Super Mario Galaxy: cuerpo amarillo, grandes ojos negros y una sonrisa enorme. Mide 10 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Luma, la estrellita de Super Mario Galaxy: cuerpo amarillo, grandes ojos negros y una sonrisa enorme. Mide 10 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-pauline",
+    "name": "Pauline · Super Mario Odyssey",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Pauline"
+    ],
+    "height": "16,7 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 35,
+    "featured": false,
+    "image": "assets/products/super-mario-pauline-01.webp",
+    "gallery": [
+      "assets/products/super-mario-pauline-01.webp",
+      "assets/products/super-mario-pauline-02.webp",
+      "assets/products/super-mario-pauline-03.webp"
+    ],
+    "imageAlt": "Pauline sin fondo, figura de Super Mario Bros",
+    "description": "Pauline, la alcaldesa de New Donk City en Super Mario Odyssey: vestido rojo, sombrero rojo y micrófono dorado sobre su base. Mide 16,7 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Pauline, la alcaldesa de New Donk City en Super Mario Odyssey: vestido rojo, sombrero rojo y micrófono dorado sobre su base. Mide 16,7 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-daisy",
+    "name": "Princesa Daisy · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Princesa Daisy"
+    ],
+    "height": "15 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 55,
+    "featured": false,
+    "image": "assets/products/super-mario-daisy-01.webp",
+    "gallery": [
+      "assets/products/super-mario-daisy-01.webp",
+      "assets/products/super-mario-daisy-02.webp",
+      "assets/products/super-mario-daisy-03.webp"
+    ],
+    "imageAlt": "Princesa Daisy sin fondo, figura de Super Mario Bros",
+    "description": "La princesa Daisy: vestido amarillo y naranja, cabello castaño, corona y un guante blanco en alto. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "La princesa Daisy: vestido amarillo y naranja, cabello castaño, corona y un guante blanco en alto. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-wario-mini",
+    "name": "Wario Mini · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Wario"
+    ],
+    "height": "15 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 60,
+    "featured": false,
+    "image": "assets/products/super-mario-wario-mini-01.webp",
+    "gallery": [
+      "assets/products/super-mario-wario-mini-01.webp",
+      "assets/products/super-mario-wario-mini-02.webp",
+      "assets/products/super-mario-wario-mini-03.webp"
+    ],
+    "imageAlt": "Wario Mini sin fondo, figura de Super Mario Bros",
+    "description": "Wario, el rival de Mario, en versión pequeña: gorra amarilla con la «W», camiseta amarilla, overol morado, guantes blancos y botas verdes. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Wario, el rival de Mario, en versión pequeña: gorra amarilla con la «W», camiseta amarilla, overol morado, guantes blancos y botas verdes. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-rosalina-mini",
+    "name": "Princesa Rosalina Mini · Super Mario Galaxy",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Princesa Rosalina"
+    ],
+    "height": "15,6 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 45,
+    "featured": false,
+    "image": "assets/products/super-mario-rosalina-mini-01.webp",
+    "gallery": [
+      "assets/products/super-mario-rosalina-mini-01.webp",
+      "assets/products/super-mario-rosalina-mini-02.webp",
+      "assets/products/super-mario-rosalina-mini-03.webp"
+    ],
+    "imageAlt": "Princesa Rosalina Mini sin fondo, figura de Super Mario Bros",
+    "description": "La princesa Rosalina en versión pequeña: vestido celeste, cabello rubio sobre un ojo, corona y una mano en alto saludando. Mide 15,6 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "La princesa Rosalina en versión pequeña: vestido celeste, cabello rubio sobre un ojo, corona y una mano en alto saludando. Mide 15,6 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-donkey-kong",
+    "name": "Donkey Kong · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Donkey Kong"
+    ],
+    "height": "17,5 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 90,
+    "featured": false,
+    "image": "assets/products/super-mario-donkey-kong-01.webp",
+    "gallery": [
+      "assets/products/super-mario-donkey-kong-01.webp",
+      "assets/products/super-mario-donkey-kong-02.webp",
+      "assets/products/super-mario-donkey-kong-03.webp"
+    ],
+    "imageAlt": "Donkey Kong sin fondo, figura de Super Mario Bros",
+    "description": "Donkey Kong, el gorila de Nintendo: pelaje marrón, corbata roja con sus iniciales «DK» y un puño en alto. Mide 17,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Donkey Kong, el gorila de Nintendo: pelaje marrón, corbata roja con sus iniciales «DK» y un puño en alto. Mide 17,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-toadette",
+    "name": "Toadette · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Toadette"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 35,
+    "featured": false,
+    "image": "assets/products/super-mario-toadette-01.webp",
+    "gallery": [
+      "assets/products/super-mario-toadette-01.webp",
+      "assets/products/super-mario-toadette-02.webp",
+      "assets/products/super-mario-toadette-03.webp"
+    ],
+    "imageAlt": "Toadette sin fondo, figura de Super Mario Bros",
+    "description": "Toadette, la compañera de Toad: sombrero de hongo rosa con manchas blancas, trenzas rosadas, chaleco y falda, guiñando un ojo sobre su base de césped. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Toadette, la compañera de Toad: sombrero de hongo rosa con manchas blancas, trenzas rosadas, chaleco y falda, guiñando un ojo sobre su base de césped. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-toad",
+    "name": "Toad · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Toad"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 30,
+    "featured": false,
+    "image": "assets/products/super-mario-toad-01.webp",
+    "gallery": [
+      "assets/products/super-mario-toad-01.webp",
+      "assets/products/super-mario-toad-02.webp",
+      "assets/products/super-mario-toad-03.webp"
+    ],
+    "imageAlt": "Toad sin fondo, figura de Super Mario Bros",
+    "description": "Toad, el fiel ayudante de la princesa Peach: sombrero de hongo rojo con manchas blancas, chaleco azul y botas marrones. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Toad, el fiel ayudante de la princesa Peach: sombrero de hongo rojo con manchas blancas, chaleco azul y botas marrones. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-peach-mini",
+    "name": "Princesa Peach Mini · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Princesa Peach"
+    ],
+    "height": "15,6 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/super-mario-peach-mini-01.webp",
+    "gallery": [
+      "assets/products/super-mario-peach-mini-01.webp",
+      "assets/products/super-mario-peach-mini-02.webp",
+      "assets/products/super-mario-peach-mini-03.webp"
+    ],
+    "imageAlt": "Princesa Peach Mini sin fondo, figura de Super Mario Bros",
+    "description": "La princesa Peach en versión pequeña: su clásico vestido rosa, las manos sobre el pecho, cabello rubio largo y corona. Mide 15,6 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "La princesa Peach en versión pequeña: su clásico vestido rosa, las manos sobre el pecho, cabello rubio largo y corona. Mide 15,6 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-yoshi",
+    "name": "Yoshi · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Yoshi"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 65,
+    "featured": false,
+    "image": "assets/products/super-mario-yoshi-01.webp",
+    "gallery": [
+      "assets/products/super-mario-yoshi-01.webp",
+      "assets/products/super-mario-yoshi-02.webp",
+      "assets/products/super-mario-yoshi-03.webp",
+      "assets/products/super-mario-yoshi-04.webp"
+    ],
+    "imageAlt": "Yoshi sin fondo, figura de Super Mario Bros",
+    "description": "Yoshi sentado: dinosaurio verde con un huevo moteado entre los brazos, botas naranjas y silla roja. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Yoshi sentado: dinosaurio verde con un huevo moteado entre los brazos, botas naranjas y silla roja. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-luigi-asustado",
+    "name": "Luigi Asustado · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Luigi"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 35,
+    "featured": false,
+    "image": "assets/products/super-mario-luigi-asustado-01.webp",
+    "gallery": [
+      "assets/products/super-mario-luigi-asustado-01.webp",
+      "assets/products/super-mario-luigi-asustado-02.webp"
+    ],
+    "imageAlt": "Luigi Asustado sin fondo, figura de Super Mario Bros",
+    "description": "Luigi asustado: gorra verde con la «L», overol azul y los brazos abiertos con cara de pánico. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Luigi asustado: gorra verde con la «L», overol azul y los brazos abiertos con cara de pánico. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-bowser",
+    "name": "Bowser · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Bowser"
+    ],
+    "height": "17 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 105,
+    "featured": false,
+    "image": "assets/products/super-mario-bowser-01.webp",
+    "gallery": [
+      "assets/products/super-mario-bowser-01.webp",
+      "assets/products/super-mario-bowser-02.webp"
+    ],
+    "imageAlt": "Bowser sin fondo, figura de Super Mario Bros",
+    "description": "Bowser, el rey de los Koopa: caparazón verde con púas, melena roja, brazaletes con tachas y la boca abierta rugiendo. Mide 17 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Bowser, el rey de los Koopa: caparazón verde con púas, melena roja, brazaletes con tachas y la boca abierta rugiendo. Mide 17 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-mario-mini",
+    "name": "Mario Mini · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Mario"
+    ],
+    "height": "14 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 30,
+    "featured": false,
+    "image": "assets/products/super-mario-mario-mini-01.webp",
+    "gallery": [
+      "assets/products/super-mario-mario-mini-01.webp",
+      "assets/products/super-mario-mario-mini-02.webp"
+    ],
+    "imageAlt": "Mario Mini sin fondo, figura de Super Mario Bros",
+    "description": "Mario en versión pequeña: gorra roja con la «M», overol azul y una mano en alto saludando. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Mario en versión pequeña: gorra roja con la «M», overol azul y una mano en alto saludando. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
   }
 ]

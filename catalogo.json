@@ -11,7 +11,7 @@
     "facebook": "https://www.facebook.com/boom.art.873521/",
     "tiktok": "https://www.tiktok.com/@boomart.3d"
   },
-  "count": 268,
+  "count": 287,
   "products": [
     {
       "id": "skins-zelda-nintendo-switch-2",
@@ -9384,6 +9384,632 @@
       ],
       "url": "https://boomart.pe/producto/super-mario-wario/",
       "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Wario%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-mario-pelicula",
+      "name": "Mario de la película · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Mario"
+      ],
+      "description": "Mario en su versión de la película: gorra roja con la «M», overol azul, guantes blancos y los puños en posición de pelea. Mide 25,6 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 70,
+      "pricing": [
+        "Precio: S/70"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-mario-pelicula-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-mario-pelicula-01.webp",
+        "https://boomart.pe/assets/products/super-mario-mario-pelicula-02.webp",
+        "https://boomart.pe/assets/products/super-mario-mario-pelicula-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-mario-pelicula/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Mario%20de%20la%20pel%C3%ADcula%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-luigi-pelicula",
+      "name": "Luigi de la película · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Luigi"
+      ],
+      "description": "Luigi en su versión de la película: gorra verde con la «L», camisa verde, overol azul y los puños en posición de pelea. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 80,
+      "pricing": [
+        "Precio: S/80"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-luigi-pelicula-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-luigi-pelicula-01.webp",
+        "https://boomart.pe/assets/products/super-mario-luigi-pelicula-02.webp",
+        "https://boomart.pe/assets/products/super-mario-luigi-pelicula-03.webp",
+        "https://boomart.pe/assets/products/super-mario-luigi-pelicula-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-luigi-pelicula/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Luigi%20de%20la%20pel%C3%ADcula%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-peach-pelicula",
+      "name": "Princesa Peach de la película · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Princesa Peach"
+      ],
+      "description": "La princesa Peach en su versión de la película: vestido rosa con mangas abullonadas, corona, cabello rubio largo y las manos en la cintura. Mide 32 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 140,
+      "pricing": [
+        "Precio: S/140"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-peach-pelicula-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-peach-pelicula-01.webp",
+        "https://boomart.pe/assets/products/super-mario-peach-pelicula-02.webp",
+        "https://boomart.pe/assets/products/super-mario-peach-pelicula-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-peach-pelicula/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Princesa%20Peach%20de%20la%20pel%C3%ADcula%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-yoshi-pelicula",
+      "name": "Yoshi de la película · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Yoshi"
+      ],
+      "description": "Yoshi, el dinosaurio verde de Mario: nariz grande, ojos azules, silla roja, botas marrones y los brazos cruzados, sobre una base negra. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 140,
+      "pricing": [
+        "Precio: S/140"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-yoshi-pelicula-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-yoshi-pelicula-01.webp",
+        "https://boomart.pe/assets/products/super-mario-yoshi-pelicula-02.webp",
+        "https://boomart.pe/assets/products/super-mario-yoshi-pelicula-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-yoshi-pelicula/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Yoshi%20de%20la%20pel%C3%ADcula%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-bowser-jr-pelicula",
+      "name": "Bowser Jr. de la película · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Bowser Jr."
+      ],
+      "description": "Bowser Jr., el hijo de Bowser: babero blanco con boca dentada, caparazón verde con púas, cresta roja y las manos en la cintura. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 160,
+      "pricing": [
+        "Precio: S/160"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-bowser-jr-pelicula-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-bowser-jr-pelicula-01.webp",
+        "https://boomart.pe/assets/products/super-mario-bowser-jr-pelicula-02.webp",
+        "https://boomart.pe/assets/products/super-mario-bowser-jr-pelicula-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-bowser-jr-pelicula/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Bowser%20Jr.%20de%20la%20pel%C3%ADcula%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-rosalina-galaxy",
+      "name": "Princesa Rosalina · Super Mario Galaxy",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Princesa Rosalina"
+      ],
+      "description": "La princesa Rosalina de Super Mario Galaxy: vestido celeste con detalles blancos, cabello rubio sobre un ojo y corona. Mide 35 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 175,
+      "pricing": [
+        "Precio: S/175"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-rosalina-galaxy-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-rosalina-galaxy-01.webp",
+        "https://boomart.pe/assets/products/super-mario-rosalina-galaxy-02.webp",
+        "https://boomart.pe/assets/products/super-mario-rosalina-galaxy-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-rosalina-galaxy/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Princesa%20Rosalina%20%C2%B7%20Super%20Mario%20Galaxy"
+    },
+    {
+      "id": "super-mario-luma-galaxy",
+      "name": "Luma · Super Mario Galaxy",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Luma"
+      ],
+      "description": "Luma, la estrellita de Super Mario Galaxy: cuerpo amarillo, grandes ojos negros y una sonrisa enorme. Mide 10 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 45,
+      "pricing": [
+        "Precio: S/45"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-luma-galaxy-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-luma-galaxy-01.webp",
+        "https://boomart.pe/assets/products/super-mario-luma-galaxy-02.webp",
+        "https://boomart.pe/assets/products/super-mario-luma-galaxy-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-luma-galaxy/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Luma%20%C2%B7%20Super%20Mario%20Galaxy"
+    },
+    {
+      "id": "super-mario-pauline",
+      "name": "Pauline · Super Mario Odyssey",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Pauline"
+      ],
+      "description": "Pauline, la alcaldesa de New Donk City en Super Mario Odyssey: vestido rojo, sombrero rojo y micrófono dorado sobre su base. Mide 16,7 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 35,
+      "pricing": [
+        "Precio: S/35"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-pauline-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-pauline-01.webp",
+        "https://boomart.pe/assets/products/super-mario-pauline-02.webp",
+        "https://boomart.pe/assets/products/super-mario-pauline-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-pauline/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Pauline%20%C2%B7%20Super%20Mario%20Odyssey"
+    },
+    {
+      "id": "super-mario-daisy",
+      "name": "Princesa Daisy · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Princesa Daisy"
+      ],
+      "description": "La princesa Daisy: vestido amarillo y naranja, cabello castaño, corona y un guante blanco en alto. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 55,
+      "pricing": [
+        "Precio: S/55"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-daisy-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-daisy-01.webp",
+        "https://boomart.pe/assets/products/super-mario-daisy-02.webp",
+        "https://boomart.pe/assets/products/super-mario-daisy-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-daisy/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Princesa%20Daisy%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-wario-mini",
+      "name": "Wario Mini · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Wario"
+      ],
+      "description": "Wario, el rival de Mario, en versión pequeña: gorra amarilla con la «W», camiseta amarilla, overol morado, guantes blancos y botas verdes. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 60,
+      "pricing": [
+        "Precio: S/60"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-wario-mini-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-wario-mini-01.webp",
+        "https://boomart.pe/assets/products/super-mario-wario-mini-02.webp",
+        "https://boomart.pe/assets/products/super-mario-wario-mini-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-wario-mini/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Wario%20Mini%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-rosalina-mini",
+      "name": "Princesa Rosalina Mini · Super Mario Galaxy",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Princesa Rosalina"
+      ],
+      "description": "La princesa Rosalina en versión pequeña: vestido celeste, cabello rubio sobre un ojo, corona y una mano en alto saludando. Mide 15,6 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 45,
+      "pricing": [
+        "Precio: S/45"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-rosalina-mini-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-rosalina-mini-01.webp",
+        "https://boomart.pe/assets/products/super-mario-rosalina-mini-02.webp",
+        "https://boomart.pe/assets/products/super-mario-rosalina-mini-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-rosalina-mini/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Princesa%20Rosalina%20Mini%20%C2%B7%20Super%20Mario%20Galaxy"
+    },
+    {
+      "id": "super-mario-donkey-kong",
+      "name": "Donkey Kong · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Donkey Kong"
+      ],
+      "description": "Donkey Kong, el gorila de Nintendo: pelaje marrón, corbata roja con sus iniciales «DK» y un puño en alto. Mide 17,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 90,
+      "pricing": [
+        "Precio: S/90"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-donkey-kong-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-donkey-kong-01.webp",
+        "https://boomart.pe/assets/products/super-mario-donkey-kong-02.webp",
+        "https://boomart.pe/assets/products/super-mario-donkey-kong-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-donkey-kong/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Donkey%20Kong%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-toadette",
+      "name": "Toadette · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Toadette"
+      ],
+      "description": "Toadette, la compañera de Toad: sombrero de hongo rosa con manchas blancas, trenzas rosadas, chaleco y falda, guiñando un ojo sobre su base de césped. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 35,
+      "pricing": [
+        "Precio: S/35"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-toadette-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-toadette-01.webp",
+        "https://boomart.pe/assets/products/super-mario-toadette-02.webp",
+        "https://boomart.pe/assets/products/super-mario-toadette-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-toadette/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Toadette%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-toad",
+      "name": "Toad · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Toad"
+      ],
+      "description": "Toad, el fiel ayudante de la princesa Peach: sombrero de hongo rojo con manchas blancas, chaleco azul y botas marrones. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 30,
+      "pricing": [
+        "Precio: S/30"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-toad-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-toad-01.webp",
+        "https://boomart.pe/assets/products/super-mario-toad-02.webp",
+        "https://boomart.pe/assets/products/super-mario-toad-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-toad/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Toad%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-peach-mini",
+      "name": "Princesa Peach Mini · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Princesa Peach"
+      ],
+      "description": "La princesa Peach en versión pequeña: su clásico vestido rosa, las manos sobre el pecho, cabello rubio largo y corona. Mide 15,6 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 50,
+      "pricing": [
+        "Precio: S/50"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-peach-mini-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-peach-mini-01.webp",
+        "https://boomart.pe/assets/products/super-mario-peach-mini-02.webp",
+        "https://boomart.pe/assets/products/super-mario-peach-mini-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-peach-mini/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Princesa%20Peach%20Mini%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-yoshi",
+      "name": "Yoshi · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Yoshi"
+      ],
+      "description": "Yoshi sentado: dinosaurio verde con un huevo moteado entre los brazos, botas naranjas y silla roja. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 65,
+      "pricing": [
+        "Precio: S/65"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-yoshi-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-yoshi-01.webp",
+        "https://boomart.pe/assets/products/super-mario-yoshi-02.webp",
+        "https://boomart.pe/assets/products/super-mario-yoshi-03.webp",
+        "https://boomart.pe/assets/products/super-mario-yoshi-04.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-yoshi/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Yoshi%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-luigi-asustado",
+      "name": "Luigi Asustado · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Luigi"
+      ],
+      "description": "Luigi asustado: gorra verde con la «L», overol azul y los brazos abiertos con cara de pánico. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 35,
+      "pricing": [
+        "Precio: S/35"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-luigi-asustado-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-luigi-asustado-01.webp",
+        "https://boomart.pe/assets/products/super-mario-luigi-asustado-02.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-luigi-asustado/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Luigi%20Asustado%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-bowser",
+      "name": "Bowser · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Bowser"
+      ],
+      "description": "Bowser, el rey de los Koopa: caparazón verde con púas, melena roja, brazaletes con tachas y la boca abierta rugiendo. Mide 17 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 105,
+      "pricing": [
+        "Precio: S/105"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-bowser-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-bowser-01.webp",
+        "https://boomart.pe/assets/products/super-mario-bowser-02.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-bowser/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Bowser%20%C2%B7%20Super%20Mario%20Bros"
+    },
+    {
+      "id": "super-mario-mario-mini",
+      "name": "Mario Mini · Super Mario Bros",
+      "category": "Super Mario",
+      "tags": [
+        "Super Mario",
+        "Mario Bros",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Mario"
+      ],
+      "description": "Mario en versión pequeña: gorra roja con la «M», overol azul y una mano en alto saludando. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 30,
+      "pricing": [
+        "Precio: S/30"
+      ],
+      "image": "https://boomart.pe/assets/products/super-mario-mario-mini-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/super-mario-mario-mini-01.webp",
+        "https://boomart.pe/assets/products/super-mario-mario-mini-02.webp"
+      ],
+      "url": "https://boomart.pe/producto/super-mario-mario-mini/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Mario%20Mini%20%C2%B7%20Super%20Mario%20Bros"
     }
   ]
 }

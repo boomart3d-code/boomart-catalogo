@@ -16735,6 +16735,215 @@
       ]
     ]
   },
+  "assets/products/super-mario-bowser-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-bowser-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-bowser-01-fc3b6e6a03e4-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-bowser-01-fc3b6e6a03e4-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-bowser-01-fc3b6e6a03e4-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-bowser-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-bowser-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-bowser-02-757a0056e918-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-bowser-02-757a0056e918-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-bowser-02-757a0056e918-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-bowser-jr-pelicula-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-bowser-jr-pelicula-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-bowser-jr-pelicula-01-04c09d934e65-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-bowser-jr-pelicula-01-04c09d934e65-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-bowser-jr-pelicula-01-04c09d934e65-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-bowser-jr-pelicula-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-bowser-jr-pelicula-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-bowser-jr-pelicula-02-114c7c5f3370-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-bowser-jr-pelicula-02-114c7c5f3370-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-bowser-jr-pelicula-02-114c7c5f3370-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-bowser-jr-pelicula-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-bowser-jr-pelicula-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-bowser-jr-pelicula-03-fdd5927a74a9-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-bowser-jr-pelicula-03-fdd5927a74a9-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-bowser-jr-pelicula-03-fdd5927a74a9-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-daisy-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-daisy-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-daisy-01-2f656094fc85-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-daisy-01-2f656094fc85-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-daisy-01-2f656094fc85-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-daisy-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-daisy-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-daisy-02-dce850580c5e-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-daisy-02-dce850580c5e-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-daisy-02-dce850580c5e-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-daisy-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-daisy-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-daisy-03-22847250451c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-daisy-03-22847250451c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-daisy-03-22847250451c-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-donkey-kong-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-donkey-kong-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-donkey-kong-01-63af9c246d59-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-donkey-kong-01-63af9c246d59-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-donkey-kong-01-63af9c246d59-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-donkey-kong-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-donkey-kong-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-donkey-kong-02-46113fb33834-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-donkey-kong-02-46113fb33834-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-donkey-kong-02-46113fb33834-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-donkey-kong-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-donkey-kong-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-donkey-kong-03-d68592a2f671-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-donkey-kong-03-d68592a2f671-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-donkey-kong-03-d68592a2f671-720w.webp"
+      ]
+    ]
+  },
   "assets/products/super-mario-luigi-01.webp": {
     "w": 1200,
     "h": 1500,
@@ -16789,6 +16998,120 @@
       [
         720,
         "assets/responsive/products/super-mario-luigi-03-0fcefad03d88-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-asustado-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-asustado-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-asustado-01-296f9ba6d77a-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-asustado-01-296f9ba6d77a-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-asustado-01-296f9ba6d77a-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-asustado-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-asustado-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-asustado-02-bfadb81541a1-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-asustado-02-bfadb81541a1-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-asustado-02-bfadb81541a1-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-pelicula-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-pelicula-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-pelicula-01-91d41ef114f2-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-pelicula-01-91d41ef114f2-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-pelicula-01-91d41ef114f2-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-pelicula-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-pelicula-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-pelicula-02-4846801a6833-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-pelicula-02-4846801a6833-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-pelicula-02-4846801a6833-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-pelicula-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-pelicula-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-pelicula-03-45b124d2c145-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-pelicula-03-45b124d2c145-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-pelicula-03-45b124d2c145-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luigi-pelicula-04.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luigi-pelicula-04.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luigi-pelicula-04-3f17a7f92581-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luigi-pelicula-04-3f17a7f92581-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luigi-pelicula-04-3f17a7f92581-720w.webp"
       ]
     ]
   },
@@ -16868,6 +17191,63 @@
       ]
     ]
   },
+  "assets/products/super-mario-luma-galaxy-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luma-galaxy-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luma-galaxy-01-0a62b0b8a13e-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luma-galaxy-01-0a62b0b8a13e-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luma-galaxy-01-0a62b0b8a13e-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luma-galaxy-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luma-galaxy-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luma-galaxy-02-6b155ad4c9f1-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luma-galaxy-02-6b155ad4c9f1-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luma-galaxy-02-6b155ad4c9f1-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-luma-galaxy-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-luma-galaxy-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-luma-galaxy-03-eb226c5bf5e1-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-luma-galaxy-03-eb226c5bf5e1-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-luma-galaxy-03-eb226c5bf5e1-720w.webp"
+      ]
+    ]
+  },
   "assets/products/super-mario-mario-01.webp": {
     "w": 1200,
     "h": 1500,
@@ -16941,6 +17321,101 @@
       [
         720,
         "assets/responsive/products/super-mario-mario-04-f81dee54d8da-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-mini-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-mini-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-mini-01-0a97c355a1e9-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-mini-01-0a97c355a1e9-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-mini-01-0a97c355a1e9-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-mini-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-mini-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-mini-02-9f98441ede9e-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-mini-02-9f98441ede9e-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-mini-02-9f98441ede9e-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-pelicula-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-pelicula-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-pelicula-01-66f383aeb1b0-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-pelicula-01-66f383aeb1b0-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-pelicula-01-66f383aeb1b0-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-pelicula-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-pelicula-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-pelicula-02-e4c18833f75e-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-pelicula-02-e4c18833f75e-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-pelicula-02-e4c18833f75e-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-mario-pelicula-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-mario-pelicula-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-mario-pelicula-03-3e0256f794e3-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-mario-pelicula-03-3e0256f794e3-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-mario-pelicula-03-3e0256f794e3-720w.webp"
       ]
     ]
   },
@@ -17020,6 +17495,177 @@
       ]
     ]
   },
+  "assets/products/super-mario-pauline-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-pauline-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-pauline-01-b3dc2dfe5d4a-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-pauline-01-b3dc2dfe5d4a-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-pauline-01-b3dc2dfe5d4a-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-pauline-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-pauline-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-pauline-02-e680d0e7aa4c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-pauline-02-e680d0e7aa4c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-pauline-02-e680d0e7aa4c-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-pauline-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-pauline-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-pauline-03-226f193ba8ea-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-pauline-03-226f193ba8ea-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-pauline-03-226f193ba8ea-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-peach-mini-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-peach-mini-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-peach-mini-01-bfd72bef1d3f-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-peach-mini-01-bfd72bef1d3f-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-peach-mini-01-bfd72bef1d3f-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-peach-mini-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-peach-mini-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-peach-mini-02-30bca62d1071-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-peach-mini-02-30bca62d1071-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-peach-mini-02-30bca62d1071-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-peach-mini-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-peach-mini-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-peach-mini-03-93af4d8cdf13-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-peach-mini-03-93af4d8cdf13-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-peach-mini-03-93af4d8cdf13-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-peach-pelicula-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-peach-pelicula-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-peach-pelicula-01-64f85b31e998-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-peach-pelicula-01-64f85b31e998-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-peach-pelicula-01-64f85b31e998-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-peach-pelicula-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-peach-pelicula-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-peach-pelicula-02-0b649e2b635b-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-peach-pelicula-02-0b649e2b635b-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-peach-pelicula-02-0b649e2b635b-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-peach-pelicula-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-peach-pelicula-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-peach-pelicula-03-0c1d3049931c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-peach-pelicula-03-0c1d3049931c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-peach-pelicula-03-0c1d3049931c-720w.webp"
+      ]
+    ]
+  },
   "assets/products/super-mario-peach-traje-01.webp": {
     "w": 1200,
     "h": 1500,
@@ -17096,6 +17742,234 @@
       ]
     ]
   },
+  "assets/products/super-mario-rosalina-galaxy-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-rosalina-galaxy-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-rosalina-galaxy-01-abc6cd3f7173-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-rosalina-galaxy-01-abc6cd3f7173-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-rosalina-galaxy-01-abc6cd3f7173-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-rosalina-galaxy-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-rosalina-galaxy-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-rosalina-galaxy-02-37bc8bc46179-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-rosalina-galaxy-02-37bc8bc46179-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-rosalina-galaxy-02-37bc8bc46179-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-rosalina-galaxy-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-rosalina-galaxy-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-rosalina-galaxy-03-20897bb65347-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-rosalina-galaxy-03-20897bb65347-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-rosalina-galaxy-03-20897bb65347-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-rosalina-mini-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-rosalina-mini-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-rosalina-mini-01-31f588a8ee1c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-rosalina-mini-01-31f588a8ee1c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-rosalina-mini-01-31f588a8ee1c-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-rosalina-mini-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-rosalina-mini-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-rosalina-mini-02-88f20bcbf8c9-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-rosalina-mini-02-88f20bcbf8c9-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-rosalina-mini-02-88f20bcbf8c9-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-rosalina-mini-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-rosalina-mini-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-rosalina-mini-03-1492fa0d5236-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-rosalina-mini-03-1492fa0d5236-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-rosalina-mini-03-1492fa0d5236-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-toad-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-toad-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-toad-01-90321d4ee7a1-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-toad-01-90321d4ee7a1-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-toad-01-90321d4ee7a1-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-toad-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-toad-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-toad-02-23cb2cb721d1-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-toad-02-23cb2cb721d1-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-toad-02-23cb2cb721d1-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-toad-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-toad-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-toad-03-42adfcd9dcf3-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-toad-03-42adfcd9dcf3-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-toad-03-42adfcd9dcf3-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-toadette-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-toadette-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-toadette-01-d9a9fc7a0dae-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-toadette-01-d9a9fc7a0dae-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-toadette-01-d9a9fc7a0dae-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-toadette-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-toadette-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-toadette-02-e8e3f915c3c4-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-toadette-02-e8e3f915c3c4-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-toadette-02-e8e3f915c3c4-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-toadette-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-toadette-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-toadette-03-9eb8a482d3db-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-toadette-03-9eb8a482d3db-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-toadette-03-9eb8a482d3db-720w.webp"
+      ]
+    ]
+  },
   "assets/products/super-mario-wario-01.webp": {
     "w": 1200,
     "h": 1500,
@@ -17150,6 +18024,196 @@
       [
         720,
         "assets/responsive/products/super-mario-wario-03-41e0e85d7bf1-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-wario-mini-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-wario-mini-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-wario-mini-01-dfaf583c5c92-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-wario-mini-01-dfaf583c5c92-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-wario-mini-01-dfaf583c5c92-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-wario-mini-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-wario-mini-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-wario-mini-02-3d6429476c7c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-wario-mini-02-3d6429476c7c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-wario-mini-02-3d6429476c7c-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-wario-mini-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-wario-mini-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-wario-mini-03-f952a6d9f915-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-wario-mini-03-f952a6d9f915-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-wario-mini-03-f952a6d9f915-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-yoshi-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-yoshi-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-yoshi-01-fe282ed398a8-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-yoshi-01-fe282ed398a8-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-yoshi-01-fe282ed398a8-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-yoshi-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-yoshi-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-yoshi-02-81da015501cf-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-yoshi-02-81da015501cf-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-yoshi-02-81da015501cf-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-yoshi-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-yoshi-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-yoshi-03-b3875a9eca2f-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-yoshi-03-b3875a9eca2f-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-yoshi-03-b3875a9eca2f-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-yoshi-04.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-yoshi-04.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-yoshi-04-c082e249a593-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-yoshi-04-c082e249a593-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-yoshi-04-c082e249a593-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-yoshi-pelicula-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-yoshi-pelicula-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-yoshi-pelicula-01-c835f0779b1b-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-yoshi-pelicula-01-c835f0779b1b-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-yoshi-pelicula-01-c835f0779b1b-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-yoshi-pelicula-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-yoshi-pelicula-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-yoshi-pelicula-02-c3bf8240a751-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-yoshi-pelicula-02-c3bf8240a751-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-yoshi-pelicula-02-c3bf8240a751-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/super-mario-yoshi-pelicula-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/super-mario-yoshi-pelicula-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/super-mario-yoshi-pelicula-03-838c8effcb30-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/super-mario-yoshi-pelicula-03-838c8effcb30-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/super-mario-yoshi-pelicula-03-838c8effcb30-720w.webp"
       ]
     ]
   },
