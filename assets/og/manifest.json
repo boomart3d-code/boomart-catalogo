@@ -1874,5 +1874,138 @@
     "width": 960,
     "height": 1200,
     "bytes": 42705
+  },
+  "super-mario-mario-pelicula": {
+    "source": "assets/products/super-mario-mario-pelicula-01.webp",
+    "hash": "5a0b61a1426d09ef",
+    "width": 960,
+    "height": 1200,
+    "bytes": 47985
+  },
+  "super-mario-luigi-pelicula": {
+    "source": "assets/products/super-mario-luigi-pelicula-01.webp",
+    "hash": "b80ebdfa21e9746b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 51121
+  },
+  "super-mario-peach-pelicula": {
+    "source": "assets/products/super-mario-peach-pelicula-01.webp",
+    "hash": "bdcecda1ee5151bb",
+    "width": 960,
+    "height": 1200,
+    "bytes": 44841
+  },
+  "super-mario-yoshi-pelicula": {
+    "source": "assets/products/super-mario-yoshi-pelicula-01.webp",
+    "hash": "9bba42c6cf034704",
+    "width": 960,
+    "height": 1200,
+    "bytes": 42531
+  },
+  "super-mario-bowser-jr-pelicula": {
+    "source": "assets/products/super-mario-bowser-jr-pelicula-01.webp",
+    "hash": "cd54855043d89687",
+    "width": 960,
+    "height": 1200,
+    "bytes": 58134
+  },
+  "super-mario-rosalina-galaxy": {
+    "source": "assets/products/super-mario-rosalina-galaxy-01.webp",
+    "hash": "2b34e78ebee8c5a0",
+    "width": 960,
+    "height": 1200,
+    "bytes": 44448
+  },
+  "super-mario-luma-galaxy": {
+    "source": "assets/products/super-mario-luma-galaxy-01.webp",
+    "hash": "e3616ef64b480c7f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 34134
+  },
+  "super-mario-pauline": {
+    "source": "assets/products/super-mario-pauline-01.webp",
+    "hash": "dd1246eda053608c",
+    "width": 960,
+    "height": 1200,
+    "bytes": 42444
+  },
+  "super-mario-daisy": {
+    "source": "assets/products/super-mario-daisy-01.webp",
+    "hash": "0647b78b05d709ea",
+    "width": 960,
+    "height": 1200,
+    "bytes": 46011
+  },
+  "super-mario-wario-mini": {
+    "source": "assets/products/super-mario-wario-mini-01.webp",
+    "hash": "c0e1036e059c6dd4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 50273
+  },
+  "super-mario-rosalina-mini": {
+    "source": "assets/products/super-mario-rosalina-mini-01.webp",
+    "hash": "597a8f81f67dc063",
+    "width": 960,
+    "height": 1200,
+    "bytes": 41573
+  },
+  "super-mario-donkey-kong": {
+    "source": "assets/products/super-mario-donkey-kong-01.webp",
+    "hash": "144eb125829fcbe2",
+    "width": 960,
+    "height": 1200,
+    "bytes": 49004
+  },
+  "super-mario-toadette": {
+    "source": "assets/products/super-mario-toadette-01.webp",
+    "hash": "bfb2ad162a8ddcf1",
+    "width": 960,
+    "height": 1200,
+    "bytes": 40706
+  },
+  "super-mario-toad": {
+    "source": "assets/products/super-mario-toad-01.webp",
+    "hash": "ffd66f09d78991fb",
+    "width": 960,
+    "height": 1200,
+    "bytes": 34677
+  },
+  "super-mario-peach-mini": {
+    "source": "assets/products/super-mario-peach-mini-01.webp",
+    "hash": "3dd5eb5efeaa6e5c",
+    "width": 960,
+    "height": 1200,
+    "bytes": 36765
+  },
+  "super-mario-yoshi": {
+    "source": "assets/products/super-mario-yoshi-01.webp",
+    "hash": "e6de504705fc9aed",
+    "width": 960,
+    "height": 1200,
+    "bytes": 45033
+  },
+  "super-mario-luigi-asustado": {
+    "source": "assets/products/super-mario-luigi-asustado-01.webp",
+    "hash": "168d03bbeef6fbc3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43437
+  },
+  "super-mario-bowser": {
+    "source": "assets/products/super-mario-bowser-01.webp",
+    "hash": "01f4ee5d11236e83",
+    "width": 960,
+    "height": 1200,
+    "bytes": 63155
+  },
+  "super-mario-mario-mini": {
+    "source": "assets/products/super-mario-mario-mini-01.webp",
+    "hash": "8fb31aad9a52ae7b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 42080
   }
 }
