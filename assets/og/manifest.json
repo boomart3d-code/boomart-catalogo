@@ -2007,5 +2007,187 @@
     "width": 960,
     "height": 1200,
     "bytes": 42080
+  },
+  "pokemon-charmander": {
+    "source": "assets/products/pokemon-charmander-01.webp",
+    "hash": "54a0ea28e614542a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 42994
+  },
+  "pokemon-milotic": {
+    "source": "assets/products/pokemon-milotic-01.webp",
+    "hash": "c346d29490d40cef",
+    "width": 960,
+    "height": 1200,
+    "bytes": 67451
+  },
+  "pokemon-solgaleo": {
+    "source": "assets/products/pokemon-solgaleo-01.webp",
+    "hash": "e82a9b32eef11d69",
+    "width": 960,
+    "height": 1200,
+    "bytes": 67942
+  },
+  "pokemon-koraidon": {
+    "source": "assets/products/pokemon-koraidon-01.webp",
+    "hash": "faf1e770b6e2ad89",
+    "width": 960,
+    "height": 1200,
+    "bytes": 71032
+  },
+  "pokemon-tyrantrum": {
+    "source": "assets/products/pokemon-tyrantrum-01.webp",
+    "hash": "da39f18cdd8dcc75",
+    "width": 960,
+    "height": 1200,
+    "bytes": 64300
+  },
+  "pokemon-greninja-de-ash": {
+    "source": "assets/products/pokemon-greninja-de-ash-01.webp",
+    "hash": "4c0a8bf08068cb49",
+    "width": 960,
+    "height": 1200,
+    "bytes": 56395
+  },
+  "pokemon-swampert": {
+    "source": "assets/products/pokemon-swampert-01.webp",
+    "hash": "612f9d2c6ff4ce00",
+    "width": 960,
+    "height": 1200,
+    "bytes": 42532
+  },
+  "pokemon-sylveon-chibi": {
+    "source": "assets/products/pokemon-sylveon-chibi-01.webp",
+    "hash": "4ebc6c7a11d0181a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 61672
+  },
+  "pokemon-mega-charizard-y": {
+    "source": "assets/products/pokemon-mega-charizard-y-01.webp",
+    "hash": "e03eefaed1b5ffad",
+    "width": 960,
+    "height": 1200,
+    "bytes": 51115
+  },
+  "pokemon-noivern": {
+    "source": "assets/products/pokemon-noivern-01.webp",
+    "hash": "8d5e92cf8d4bef11",
+    "width": 960,
+    "height": 1200,
+    "bytes": 45791
+  },
+  "pokemon-zorua": {
+    "source": "assets/products/pokemon-zorua-01.webp",
+    "hash": "d73b90c446b91f51",
+    "width": 960,
+    "height": 1200,
+    "bytes": 53107
+  },
+  "pokemon-mega-absol": {
+    "source": "assets/products/pokemon-mega-absol-01.webp",
+    "hash": "79c5839e6c4855a3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 37150
+  },
+  "pokemon-zamazenta": {
+    "source": "assets/products/pokemon-zamazenta-01.webp",
+    "hash": "09f483507d56c2a8",
+    "width": 960,
+    "height": 1200,
+    "bytes": 79157
+  },
+  "pokemon-vaporeon-chibi": {
+    "source": "assets/products/pokemon-vaporeon-chibi-01.webp",
+    "hash": "afb0b373ecfb5217",
+    "width": 960,
+    "height": 1200,
+    "bytes": 70429
+  },
+  "pokemon-ninetales-de-alola": {
+    "source": "assets/products/pokemon-ninetales-de-alola-01.webp",
+    "hash": "42e9bbf1d0b6a77b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 60935
+  },
+  "pokemon-squirtle": {
+    "source": "assets/products/pokemon-squirtle-01.webp",
+    "hash": "23f8aeffa0dc7239",
+    "width": 960,
+    "height": 1200,
+    "bytes": 53588
+  },
+  "pokemon-leafeon-chibi": {
+    "source": "assets/products/pokemon-leafeon-chibi-01.webp",
+    "hash": "e83830415e6de4e7",
+    "width": 960,
+    "height": 1200,
+    "bytes": 63952
+  },
+  "pokemon-pikachu": {
+    "source": "assets/products/pokemon-pikachu-01.webp",
+    "hash": "675c26af1cbad57a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 37305
+  },
+  "pokemon-wartortle": {
+    "source": "assets/products/pokemon-wartortle-01.webp",
+    "hash": "38f6408df71963e1",
+    "width": 960,
+    "height": 1200,
+    "bytes": 49260
+  },
+  "pokemon-deoxys-forma-ataque": {
+    "source": "assets/products/pokemon-deoxys-forma-ataque-01.webp",
+    "hash": "ea03e3eebcc6cc68",
+    "width": 960,
+    "height": 1200,
+    "bytes": 48216
+  },
+  "pokemon-mega-blaziken": {
+    "source": "assets/products/pokemon-mega-blaziken-01.webp",
+    "hash": "9834d8012e8be8fd",
+    "width": 960,
+    "height": 1200,
+    "bytes": 67454
+  },
+  "pokemon-salamence": {
+    "source": "assets/products/pokemon-salamence-01.webp",
+    "hash": "a0b692e5695bfb11",
+    "width": 960,
+    "height": 1200,
+    "bytes": 38446
+  },
+  "pokemon-bulbasaur": {
+    "source": "assets/products/pokemon-bulbasaur-01.webp",
+    "hash": "7c79c9292cf8eccf",
+    "width": 960,
+    "height": 1200,
+    "bytes": 56028
+  },
+  "pokemon-flareon-chibi": {
+    "source": "assets/products/pokemon-flareon-chibi-01.webp",
+    "hash": "5728c2ae0e1db1be",
+    "width": 960,
+    "height": 1200,
+    "bytes": 73876
+  },
+  "pokemon-rayquaza": {
+    "source": "assets/products/pokemon-rayquaza-01.webp",
+    "hash": "45098e1ad70eddef",
+    "width": 960,
+    "height": 1200,
+    "bytes": 54011
+  },
+  "zelda-link-ocarina-of-time": {
+    "source": "assets/products/zelda-link-ocarina-of-time-01.webp",
+    "hash": "a7b3bc89aff9d4d2",
+    "width": 960,
+    "height": 1200,
+    "bytes": 64561
   }
 }
