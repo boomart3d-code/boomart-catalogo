@@ -1835,10 +1835,10 @@
   },
   "super-mario-mario": {
     "source": "assets/products/super-mario-mario-01.webp",
-    "hash": "930b175bc084d67e",
+    "hash": "399dfd79e0b4d367",
     "width": 960,
     "height": 1200,
-    "bytes": 43254
+    "bytes": 47356
   },
   "super-mario-luigi": {
     "source": "assets/products/super-mario-luigi-01.webp",
@@ -1870,9 +1870,9 @@
   },
   "super-mario-wario": {
     "source": "assets/products/super-mario-wario-01.webp",
-    "hash": "3520f9f8691ba878",
+    "hash": "f453f9e9374fae29",
     "width": 960,
     "height": 1200,
-    "bytes": 47003
+    "bytes": 42705
   }
 }
