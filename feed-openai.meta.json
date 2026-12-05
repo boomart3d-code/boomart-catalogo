@@ -2,11 +2,11 @@
   "version": 1,
   "generadoEl": "2026-12-05",
   "moneda": "PEN",
-  "productos": 313,
-  "filas": 370,
+  "productos": 340,
+  "filas": 397,
   "gruposDeVariantes": 17,
   "filasPorTema": {
-    "gaming": 68,
+    "gaming": 95,
     "anime": 176,
     "cine-y-series": 62,
     "cosplay": 24,
@@ -15,13 +15,13 @@
     "deportes": 5
   },
   "filasPorDisponibilidad": {
-    "backorder": 369,
+    "backorder": 396,
     "unknown": 1
   },
-  "filasElegiblesParaAnuncios": 369,
-  "sha256Jsonl": "f62a25807e0b97005843dc329d77f61eb9321dc2d51cf11404b1ae5a30daac5b",
-  "sha256Csv": "236d72c0874eaaee93d32c340cd6ef03f115f54f49d892b438bdc08d207d2550",
-  "sha256Txt": "cc8992eccb2faf52d82bb80364c4a460304306927585b82359bcb9f219ba7512",
+  "filasElegiblesParaAnuncios": 396,
+  "sha256Jsonl": "ef4f43be1a94c262b5ebd74906d72b35aaacc25147aac9b47f6baf954b0ea193",
+  "sha256Csv": "3fa40c7234d41417574f7cf15847f3c91321c5850cbae680388d63d8af66a2a4",
+  "sha256Txt": "91a895175b1b1c0a27f26a58b867b51efc07f346b6193e30da42b5c3e176cd23",
   "archivos": {
     "csv": "https://boomart.pe/feed-openai.csv",
     "txt": "https://boomart.pe/feed-openai.txt",

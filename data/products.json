@@ -9637,5 +9637,838 @@
       "Figuras Coleccionables",
       "Videojuegos"
     ]
+  },
+  {
+    "id": "pokemon-mega-mewtwo-y",
+    "name": "Mega Mewtwo Y · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Mega Mewtwo Y"
+    ],
+    "height": "19 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 350,
+    "featured": false,
+    "image": "assets/products/pokemon-mega-mewtwo-y-01.webp",
+    "gallery": [
+      "assets/products/pokemon-mega-mewtwo-y-01.webp",
+      "assets/products/pokemon-mega-mewtwo-y-02.webp",
+      "assets/products/pokemon-mega-mewtwo-y-03.webp"
+    ],
+    "imageAlt": "Mega Mewtwo Y sin fondo, figura de Pokémon",
+    "description": "Mega Mewtwo Y, Pokémon de tipo Psíquico: figura multicolor armada con piezas separadas. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Mega Mewtwo Y, Pokémon de tipo Psíquico: figura multicolor armada con piezas separadas. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-charizard",
+    "name": "Charizard · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Charizard"
+    ],
+    "height": "24 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 550,
+    "featured": false,
+    "image": "assets/products/pokemon-charizard-01.webp",
+    "gallery": [
+      "assets/products/pokemon-charizard-01.webp",
+      "assets/products/pokemon-charizard-02.webp",
+      "assets/products/pokemon-charizard-03.webp"
+    ],
+    "imageAlt": "Charizard sin fondo, figura de Pokémon",
+    "description": "Charizard, Pokémon de tipo Fuego y Volador: figura multicolor armada con piezas separadas. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Charizard, Pokémon de tipo Fuego y Volador: figura multicolor armada con piezas separadas. Mide 24 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-victreebel",
+    "name": "Victreebel · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Victreebel"
+    ],
+    "height": "11 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 205,
+    "featured": false,
+    "image": "assets/products/pokemon-victreebel-01.webp",
+    "gallery": [
+      "assets/products/pokemon-victreebel-01.webp",
+      "assets/products/pokemon-victreebel-02.webp",
+      "assets/products/pokemon-victreebel-03.webp"
+    ],
+    "imageAlt": "Victreebel sin fondo, figura de Pokémon",
+    "description": "Victreebel, Pokémon de tipo Planta y Veneno: figura multicolor armada con piezas separadas. Mide 11 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Victreebel, Pokémon de tipo Planta y Veneno: figura multicolor armada con piezas separadas. Mide 11 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-moltres-de-galar",
+    "name": "Moltres de Galar · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Moltres de Galar"
+    ],
+    "height": "19 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 325,
+    "featured": false,
+    "image": "assets/products/pokemon-moltres-de-galar-01.webp",
+    "gallery": [
+      "assets/products/pokemon-moltres-de-galar-01.webp",
+      "assets/products/pokemon-moltres-de-galar-02.webp",
+      "assets/products/pokemon-moltres-de-galar-03.webp"
+    ],
+    "imageAlt": "Moltres de Galar sin fondo, figura de Pokémon",
+    "description": "Moltres de Galar, Pokémon de tipo Siniestro y Volador: figura multicolor armada con piezas separadas. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Moltres de Galar, Pokémon de tipo Siniestro y Volador: figura multicolor armada con piezas separadas. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-ninetales",
+    "name": "Ninetales · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Ninetales"
+    ],
+    "height": "14 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 205,
+    "featured": false,
+    "image": "assets/products/pokemon-ninetales-01.webp",
+    "gallery": [
+      "assets/products/pokemon-ninetales-01.webp",
+      "assets/products/pokemon-ninetales-02.webp",
+      "assets/products/pokemon-ninetales-03.webp"
+    ],
+    "imageAlt": "Ninetales sin fondo, figura de Pokémon",
+    "description": "Ninetales, Pokémon de tipo Fuego: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Ninetales, Pokémon de tipo Fuego: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-zoroark-de-hisui",
+    "name": "Zoroark de Hisui · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Zoroark de Hisui"
+    ],
+    "height": "17 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 380,
+    "featured": false,
+    "image": "assets/products/pokemon-zoroark-de-hisui-01.webp",
+    "gallery": [
+      "assets/products/pokemon-zoroark-de-hisui-01.webp",
+      "assets/products/pokemon-zoroark-de-hisui-02.webp",
+      "assets/products/pokemon-zoroark-de-hisui-03.webp"
+    ],
+    "imageAlt": "Zoroark de Hisui sin fondo, figura de Pokémon",
+    "description": "Zoroark de Hisui, Pokémon de tipo Normal y Fantasma: figura multicolor armada con piezas separadas. Mide 17 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Zoroark de Hisui, Pokémon de tipo Normal y Fantasma: figura multicolor armada con piezas separadas. Mide 17 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-mega-lucario",
+    "name": "Mega Lucario · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Mega Lucario"
+    ],
+    "height": "18 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 595,
+    "featured": false,
+    "image": "assets/products/pokemon-mega-lucario-01.webp",
+    "gallery": [
+      "assets/products/pokemon-mega-lucario-01.webp",
+      "assets/products/pokemon-mega-lucario-02.webp",
+      "assets/products/pokemon-mega-lucario-03.webp"
+    ],
+    "imageAlt": "Mega Lucario sin fondo, figura de Pokémon",
+    "description": "Mega Lucario, Pokémon de tipo Lucha y Acero: figura multicolor armada con piezas separadas. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Mega Lucario, Pokémon de tipo Lucha y Acero: figura multicolor armada con piezas separadas. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-mega-charizard-x",
+    "name": "Mega Charizard X · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Mega Charizard X"
+    ],
+    "height": "aprox. 18 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 400,
+    "featured": false,
+    "image": "assets/products/pokemon-mega-charizard-x-01.webp",
+    "gallery": [
+      "assets/products/pokemon-mega-charizard-x-01.webp",
+      "assets/products/pokemon-mega-charizard-x-02.webp",
+      "assets/products/pokemon-mega-charizard-x-03.webp"
+    ],
+    "imageAlt": "Mega Charizard X sin fondo, figura de Pokémon",
+    "description": "Mega Charizard X, Pokémon de tipo Fuego y Dragón: figura multicolor armada con piezas separadas. Mide aprox. 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Mega Charizard X, Pokémon de tipo Fuego y Dragón: figura multicolor armada con piezas separadas. Mide aprox. 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-mega-banette",
+    "name": "Mega Banette · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Mega Banette"
+    ],
+    "height": "16 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 225,
+    "featured": false,
+    "image": "assets/products/pokemon-mega-banette-01.webp",
+    "gallery": [
+      "assets/products/pokemon-mega-banette-01.webp",
+      "assets/products/pokemon-mega-banette-02.webp"
+    ],
+    "imageAlt": "Mega Banette sin fondo, figura de Pokémon",
+    "description": "Mega Banette, Pokémon de tipo Fantasma: figura multicolor armada con piezas separadas. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Mega Banette, Pokémon de tipo Fantasma: figura multicolor armada con piezas separadas. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-deoxys-forma-defensa",
+    "name": "Deoxys forma defensa · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Deoxys forma defensa"
+    ],
+    "height": "17 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 190,
+    "featured": false,
+    "image": "assets/products/pokemon-deoxys-forma-defensa-01.webp",
+    "gallery": [
+      "assets/products/pokemon-deoxys-forma-defensa-01.webp",
+      "assets/products/pokemon-deoxys-forma-defensa-02.webp",
+      "assets/products/pokemon-deoxys-forma-defensa-03.webp"
+    ],
+    "imageAlt": "Deoxys forma defensa sin fondo, figura de Pokémon",
+    "description": "Deoxys forma defensa, Pokémon de tipo Psíquico: figura multicolor armada con piezas separadas. Mide 17 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Deoxys forma defensa, Pokémon de tipo Psíquico: figura multicolor armada con piezas separadas. Mide 17 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-feraligatr",
+    "name": "Feraligatr · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Feraligatr"
+    ],
+    "height": "17 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 210,
+    "featured": false,
+    "image": "assets/products/pokemon-feraligatr-01.webp",
+    "gallery": [
+      "assets/products/pokemon-feraligatr-01.webp",
+      "assets/products/pokemon-feraligatr-02.webp"
+    ],
+    "imageAlt": "Feraligatr sin fondo, figura de Pokémon",
+    "description": "Feraligatr, Pokémon de tipo Agua: figura multicolor armada con piezas separadas. Mide 17 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Feraligatr, Pokémon de tipo Agua: figura multicolor armada con piezas separadas. Mide 17 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-eevee",
+    "name": "Eevee · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Eevee"
+    ],
+    "height": "11,4 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 220,
+    "featured": false,
+    "image": "assets/products/pokemon-eevee-01.webp",
+    "gallery": [
+      "assets/products/pokemon-eevee-01.webp",
+      "assets/products/pokemon-eevee-02.webp",
+      "assets/products/pokemon-eevee-03.webp"
+    ],
+    "imageAlt": "Eevee sin fondo, figura de Pokémon",
+    "description": "Eevee, Pokémon de tipo Normal: figura multicolor armada con piezas separadas. Mide 11,4 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Eevee, Pokémon de tipo Normal: figura multicolor armada con piezas separadas. Mide 11,4 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-jolteon-chibi",
+    "name": "Jolteon chibi · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Jolteon chibi"
+    ],
+    "height": "14 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 335,
+    "featured": false,
+    "image": "assets/products/pokemon-jolteon-chibi-01.webp",
+    "gallery": [
+      "assets/products/pokemon-jolteon-chibi-01.webp",
+      "assets/products/pokemon-jolteon-chibi-02.webp",
+      "assets/products/pokemon-jolteon-chibi-03.webp"
+    ],
+    "imageAlt": "Jolteon chibi sin fondo, figura de Pokémon",
+    "description": "Jolteon chibi, Pokémon de tipo Eléctrico: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Jolteon chibi, Pokémon de tipo Eléctrico: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-umbreon-chibi",
+    "name": "Umbreon chibi · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Umbreon chibi"
+    ],
+    "height": "15 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 220,
+    "featured": false,
+    "image": "assets/products/pokemon-umbreon-chibi-01.webp",
+    "gallery": [
+      "assets/products/pokemon-umbreon-chibi-01.webp",
+      "assets/products/pokemon-umbreon-chibi-02.webp",
+      "assets/products/pokemon-umbreon-chibi-03.webp"
+    ],
+    "imageAlt": "Umbreon chibi sin fondo, figura de Pokémon",
+    "description": "Umbreon chibi, Pokémon de tipo Siniestro: figura multicolor armada con piezas separadas. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Umbreon chibi, Pokémon de tipo Siniestro: figura multicolor armada con piezas separadas. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-deoxys-forma-normal",
+    "name": "Deoxys forma normal · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Deoxys forma normal"
+    ],
+    "height": "18,5 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 255,
+    "featured": false,
+    "image": "assets/products/pokemon-deoxys-forma-normal-01.webp",
+    "gallery": [
+      "assets/products/pokemon-deoxys-forma-normal-01.webp",
+      "assets/products/pokemon-deoxys-forma-normal-02.webp",
+      "assets/products/pokemon-deoxys-forma-normal-03.webp"
+    ],
+    "imageAlt": "Deoxys forma normal sin fondo, figura de Pokémon",
+    "description": "Deoxys forma normal, Pokémon de tipo Psíquico: figura multicolor armada con piezas separadas. Mide 18,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Deoxys forma normal, Pokémon de tipo Psíquico: figura multicolor armada con piezas separadas. Mide 18,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-rapidash",
+    "name": "Rapidash · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Rapidash"
+    ],
+    "height": "18 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 400,
+    "featured": false,
+    "image": "assets/products/pokemon-rapidash-01.webp",
+    "gallery": [
+      "assets/products/pokemon-rapidash-01.webp",
+      "assets/products/pokemon-rapidash-02.webp",
+      "assets/products/pokemon-rapidash-03.webp"
+    ],
+    "imageAlt": "Rapidash sin fondo, figura de Pokémon",
+    "description": "Rapidash, Pokémon de tipo Fuego: figura multicolor armada con piezas separadas. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Rapidash, Pokémon de tipo Fuego: figura multicolor armada con piezas separadas. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-slaking",
+    "name": "Slaking · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Slaking"
+    ],
+    "height": "14 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 300,
+    "featured": false,
+    "image": "assets/products/pokemon-slaking-01.webp",
+    "gallery": [
+      "assets/products/pokemon-slaking-01.webp",
+      "assets/products/pokemon-slaking-02.webp"
+    ],
+    "imageAlt": "Slaking sin fondo, figura de Pokémon",
+    "description": "Slaking, Pokémon de tipo Normal: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Slaking, Pokémon de tipo Normal: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-luxray",
+    "name": "Luxray · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Luxray"
+    ],
+    "height": "14 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 240,
+    "featured": false,
+    "image": "assets/products/pokemon-luxray-01.webp",
+    "gallery": [
+      "assets/products/pokemon-luxray-01.webp",
+      "assets/products/pokemon-luxray-02.webp",
+      "assets/products/pokemon-luxray-03.webp"
+    ],
+    "imageAlt": "Luxray sin fondo, figura de Pokémon",
+    "description": "Luxray, Pokémon de tipo Eléctrico: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Luxray, Pokémon de tipo Eléctrico: figura multicolor armada con piezas separadas. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-vulpix-de-alola-chibi",
+    "name": "Vulpix de Alola chibi · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Vulpix de Alola chibi"
+    ],
+    "height": "15 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 355,
+    "featured": false,
+    "image": "assets/products/pokemon-vulpix-de-alola-chibi-01.webp",
+    "gallery": [
+      "assets/products/pokemon-vulpix-de-alola-chibi-01.webp",
+      "assets/products/pokemon-vulpix-de-alola-chibi-02.webp",
+      "assets/products/pokemon-vulpix-de-alola-chibi-03.webp"
+    ],
+    "imageAlt": "Vulpix de Alola chibi sin fondo, figura de Pokémon",
+    "description": "Vulpix de Alola chibi, Pokémon de tipo Hielo: figura multicolor armada con piezas separadas. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Vulpix de Alola chibi, Pokémon de tipo Hielo: figura multicolor armada con piezas separadas. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-espurr",
+    "name": "Espurr · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Espurr"
+    ],
+    "height": "11,1 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 75,
+    "featured": false,
+    "image": "assets/products/pokemon-espurr-01.webp",
+    "gallery": [
+      "assets/products/pokemon-espurr-01.webp",
+      "assets/products/pokemon-espurr-02.webp",
+      "assets/products/pokemon-espurr-03.webp"
+    ],
+    "imageAlt": "Espurr sin fondo, figura de Pokémon",
+    "description": "Espurr, Pokémon de tipo Psíquico: figura multicolor armada con piezas separadas. Mide 11,1 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Espurr, Pokémon de tipo Psíquico: figura multicolor armada con piezas separadas. Mide 11,1 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-aron",
+    "name": "Aron · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Aron"
+    ],
+    "height": "12,9 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 190,
+    "featured": false,
+    "image": "assets/products/pokemon-aron-01.webp",
+    "gallery": [
+      "assets/products/pokemon-aron-01.webp",
+      "assets/products/pokemon-aron-02.webp",
+      "assets/products/pokemon-aron-03.webp"
+    ],
+    "imageAlt": "Aron sin fondo, figura de Pokémon",
+    "description": "Aron, Pokémon de tipo Acero y Roca: figura multicolor armada con piezas separadas. Mide 12,9 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Aron, Pokémon de tipo Acero y Roca: figura multicolor armada con piezas separadas. Mide 12,9 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-deoxys-forma-velocidad",
+    "name": "Deoxys forma velocidad · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Deoxys forma velocidad"
+    ],
+    "height": "15 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 230,
+    "featured": false,
+    "image": "assets/products/pokemon-deoxys-forma-velocidad-01.webp",
+    "gallery": [
+      "assets/products/pokemon-deoxys-forma-velocidad-01.webp",
+      "assets/products/pokemon-deoxys-forma-velocidad-02.webp",
+      "assets/products/pokemon-deoxys-forma-velocidad-03.webp"
+    ],
+    "imageAlt": "Deoxys forma velocidad sin fondo, figura de Pokémon",
+    "description": "Deoxys forma velocidad, Pokémon de tipo Psíquico: figura multicolor armada con piezas separadas. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Deoxys forma velocidad, Pokémon de tipo Psíquico: figura multicolor armada con piezas separadas. Mide 15 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-zoroark",
+    "name": "Zoroark · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Zoroark"
+    ],
+    "height": "16,5 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 440,
+    "featured": false,
+    "image": "assets/products/pokemon-zoroark-01.webp",
+    "gallery": [
+      "assets/products/pokemon-zoroark-01.webp",
+      "assets/products/pokemon-zoroark-02.webp",
+      "assets/products/pokemon-zoroark-03.webp"
+    ],
+    "imageAlt": "Zoroark sin fondo, figura de Pokémon",
+    "description": "Zoroark, Pokémon de tipo Siniestro: figura multicolor armada con piezas separadas. Mide 16,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Zoroark, Pokémon de tipo Siniestro: figura multicolor armada con piezas separadas. Mide 16,5 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-frogadier",
+    "name": "Frogadier · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Frogadier"
+    ],
+    "height": "9 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 135,
+    "featured": false,
+    "image": "assets/products/pokemon-frogadier-01.webp",
+    "gallery": [
+      "assets/products/pokemon-frogadier-01.webp",
+      "assets/products/pokemon-frogadier-02.webp",
+      "assets/products/pokemon-frogadier-03.webp"
+    ],
+    "imageAlt": "Frogadier sin fondo, figura de Pokémon",
+    "description": "Frogadier, Pokémon de tipo Agua: figura multicolor armada con piezas separadas. Mide 9 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Frogadier, Pokémon de tipo Agua: figura multicolor armada con piezas separadas. Mide 9 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-lycanroc-forma-nocturna",
+    "name": "Lycanroc forma nocturna · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Lycanroc forma nocturna"
+    ],
+    "height": "16 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 280,
+    "featured": false,
+    "image": "assets/products/pokemon-lycanroc-forma-nocturna-01.webp",
+    "gallery": [
+      "assets/products/pokemon-lycanroc-forma-nocturna-01.webp",
+      "assets/products/pokemon-lycanroc-forma-nocturna-02.webp"
+    ],
+    "imageAlt": "Lycanroc forma nocturna sin fondo, figura de Pokémon",
+    "description": "Lycanroc forma nocturna, Pokémon de tipo Roca: figura multicolor armada con piezas separadas. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Lycanroc forma nocturna, Pokémon de tipo Roca: figura multicolor armada con piezas separadas. Mide 16 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-hydreigon",
+    "name": "Hydreigon · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Hydreigon"
+    ],
+    "height": "17 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 210,
+    "featured": false,
+    "image": "assets/products/pokemon-hydreigon-01.webp",
+    "gallery": [
+      "assets/products/pokemon-hydreigon-01.webp",
+      "assets/products/pokemon-hydreigon-02.webp",
+      "assets/products/pokemon-hydreigon-03.webp"
+    ],
+    "imageAlt": "Hydreigon sin fondo, figura de Pokémon",
+    "description": "Hydreigon, Pokémon de tipo Siniestro y Dragón: figura multicolor armada con piezas separadas. Mide 17 cm de alto. En las fotos, la mano sirve de referencia del tamaño. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Hydreigon, Pokémon de tipo Siniestro y Dragón: figura multicolor armada con piezas separadas. Mide 17 cm de alto. En las fotos, la mano sirve de referencia del tamaño. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "pokemon-mega-audino",
+    "name": "Mega Audino · Pokémon",
+    "category": "Pokémon",
+    "tags": [
+      "Pokémon",
+      "Anime",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Mega Audino"
+    ],
+    "height": "16,5 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 240,
+    "featured": false,
+    "image": "assets/products/pokemon-mega-audino-01.webp",
+    "gallery": [
+      "assets/products/pokemon-mega-audino-01.webp",
+      "assets/products/pokemon-mega-audino-02.webp",
+      "assets/products/pokemon-mega-audino-03.webp"
+    ],
+    "imageAlt": "Mega Audino sin fondo, figura de Pokémon",
+    "description": "Mega Audino, Pokémon de tipo Normal y Hada: figura multicolor armada con piezas separadas. Mide 16,5 cm de alto. En las fotos, la mano sirve de referencia del tamaño. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Mega Audino, Pokémon de tipo Normal y Hada: figura multicolor armada con piezas separadas. Mide 16,5 cm de alto. En las fotos, la mano sirve de referencia del tamaño. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
   }
 ]
