@@ -4,7 +4,7 @@
 
 ## Catalogo
 
-- [Catalogo completo (HTML, texto plano)](https://boomart.pe/catalogo.html): las 262 piezas con descripcion, material y precios.
+- [Catalogo completo (HTML, texto plano)](https://boomart.pe/catalogo.html): las 267 piezas con descripcion, material y precios.
 - [Catalogo en Markdown](https://boomart.pe/llms-full.txt): mismo contenido en un solo archivo de texto.
 - [Feed JSON](https://boomart.pe/catalogo.json): datos estructurados (precios, imagenes, categorias).
 - [Feed Google/Pinterest (XML)](https://boomart.pe/feed-google.xml): formato Google Merchant Center.
@@ -50,11 +50,11 @@ Herramientas gratuitas de BoomArt, sin registro. En Amigo Secreto, el modo Whats
 - Soportes de Mandos: 8 piezas
 - Series y Películas: 6 piezas
 - Zelda: 5 piezas
-- Videojuegos: 19 piezas
+- Videojuegos: 24 piezas
 - Saint Seiya: 40 piezas
 - 🎃 Halloween: 27 piezas
 - Harry Potter: 18 piezas
-- Figuras Coleccionables: 157 piezas
+- Figuras Coleccionables: 162 piezas
 - Marvel & DC: 9 piezas
 - Macetas: 8 piezas
 - Mundial de Fútbol: 5 piezas
@@ -63,6 +63,7 @@ Herramientas gratuitas de BoomArt, sin registro. En Amigo Secreto, el modo Whats
 - One Piece: 19 piezas
 - Tortugas Ninja: 9 piezas
 - Superhéroes: 32 piezas
+- Super Mario: 5 piezas
 
 ## Opiniones de clientes
 
@@ -83,7 +84,7 @@ Herramientas gratuitas de BoomArt, sin registro. En Amigo Secreto, el modo Whats
 - Facebook: https://www.facebook.com/boom.art.873521/
 - TikTok: https://www.tiktok.com/@boomart.3d
 - Ubicacion: Bellavista, Callao, Peru
-- Actualizado: 2026-12-03
+- Actualizado: 2026-12-05
 
 
 ## BoomArt Polos

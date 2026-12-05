@@ -8059,5 +8059,165 @@
     "extraCategories": [
       "Figuras Coleccionables"
     ]
+  },
+  {
+    "id": "super-mario-mario",
+    "name": "Mario · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Mario"
+    ],
+    "height": "28 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 105,
+    "featured": false,
+    "image": "assets/products/super-mario-mario-01.webp",
+    "gallery": [
+      "assets/products/super-mario-mario-01.webp",
+      "assets/products/super-mario-mario-02.webp",
+      "assets/products/super-mario-mario-03.webp",
+      "assets/products/super-mario-mario-04.webp"
+    ],
+    "imageAlt": "Mario sin fondo, figura de Super Mario Bros",
+    "description": "Mario, el fontanero más famoso de los videojuegos: gorra roja con la «M», overol azul con botones amarillos, guantes blancos y las manos en la cintura. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Mario, el fontanero más famoso de los videojuegos: gorra roja con la «M», overol azul con botones amarillos, guantes blancos y las manos en la cintura. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-luigi",
+    "name": "Luigi · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Luigi"
+    ],
+    "height": "33 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 100,
+    "featured": false,
+    "image": "assets/products/super-mario-luigi-01.webp",
+    "gallery": [
+      "assets/products/super-mario-luigi-01.webp",
+      "assets/products/super-mario-luigi-02.webp",
+      "assets/products/super-mario-luigi-03.webp",
+      "assets/products/super-mario-luigi-04.webp"
+    ],
+    "imageAlt": "Luigi sin fondo, figura de Super Mario Bros",
+    "description": "Luigi, el hermano de Mario: gorra verde con la «L», camisa verde, overol azul con botones amarillos y guantes blancos, con las manos en la cintura. Mide 33 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Luigi, el hermano de Mario: gorra verde con la «L», camisa verde, overol azul con botones amarillos y guantes blancos, con las manos en la cintura. Mide 33 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-mario-traje",
+    "name": "Mario con traje · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Mario"
+    ],
+    "height": "28 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 135,
+    "featured": false,
+    "image": "assets/products/super-mario-mario-traje-01.webp",
+    "gallery": [
+      "assets/products/super-mario-mario-traje-01.webp",
+      "assets/products/super-mario-mario-traje-02.webp",
+      "assets/products/super-mario-mario-traje-03.webp",
+      "assets/products/super-mario-mario-traje-04.webp"
+    ],
+    "imageAlt": "Mario con traje sin fondo, figura de Super Mario Bros",
+    "description": "Mario en estilo gánster de los años 20: abrigo largo negro, boina, escopeta al hombro y un pie sobre una bolsa de monedas de oro. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Mario en estilo gánster de los años 20: abrigo largo negro, boina, escopeta al hombro y un pie sobre una bolsa de monedas de oro. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-luigi-traje",
+    "name": "Luigi con traje · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Luigi"
+    ],
+    "height": "31 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 120,
+    "featured": false,
+    "image": "assets/products/super-mario-luigi-traje-01.webp",
+    "gallery": [
+      "assets/products/super-mario-luigi-traje-01.webp",
+      "assets/products/super-mario-luigi-traje-02.webp",
+      "assets/products/super-mario-luigi-traje-03.webp",
+      "assets/products/super-mario-luigi-traje-04.webp"
+    ],
+    "imageAlt": "Luigi con traje sin fondo, figura de Super Mario Bros",
+    "description": "Luigi en estilo gánster de los años 20: abrigo largo negro con chaleco, boina y un revólver en alto, con una mano en el bolsillo. Mide 31 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Luigi en estilo gánster de los años 20: abrigo largo negro con chaleco, boina y un revólver en alto, con una mano en el bolsillo. Mide 31 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-peach-traje",
+    "name": "Princesa Peach con traje · Super Mario Bros",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Princesa Peach"
+    ],
+    "height": "33 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 70,
+    "featured": false,
+    "image": "assets/products/super-mario-peach-traje-01.webp",
+    "gallery": [
+      "assets/products/super-mario-peach-traje-01.webp",
+      "assets/products/super-mario-peach-traje-02.webp",
+      "assets/products/super-mario-peach-traje-03.webp",
+      "assets/products/super-mario-peach-traje-04.webp"
+    ],
+    "imageAlt": "Princesa Peach con traje sin fondo, figura de Super Mario Bros",
+    "description": "La princesa Peach con traje negro de chaqueta y falda, sombrero de copa con su corona, tacones y su larga cabellera ondulada, con un revólver en alto y una mano en la cintura. Mide 33 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "La princesa Peach con traje negro de chaqueta y falda, sombrero de copa con su corona, tacones y su larga cabellera ondulada, con un revólver en alto y una mano en la cintura. Mide 33 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
   }
 ]

@@ -3,7 +3,7 @@
   <channel>
     <title>BoomArt - Catalogo de productos</title>
     <link>https://boomart.pe/</link>
-    <description>Figuras coleccionables y decoracion impresa en 3D, hechas a pedido en Peru. Actualizado 2026-12-03.</description>
+    <description>Figuras coleccionables y decoracion impresa en 3D, hechas a pedido en Peru. Actualizado 2026-12-05.</description>
     <item>
       <g:id>skins-zelda-nintendo-switch-2</g:id>
       <g:title>Skins 3D Zelda para base de carga Nintendo Switch 2 · Colección Hyrule</g:title>
@@ -6642,6 +6642,146 @@
       <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Tema</g:attribute_name><g:attribute_value>Dragon Ball</g:attribute_value></g:product_detail>
       <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Edad recomendada</g:attribute_name><g:attribute_value>14 años o más (no es un juguete)</g:attribute_value></g:product_detail>
       <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Material</g:attribute_name><g:attribute_value>PLA</g:attribute_value></g:product_detail>
+    </item>
+    <item>
+      <g:id>super-mario-mario</g:id>
+      <g:title>Mario · Super Mario Bros</g:title>
+      <g:description>Mario, el fontanero más famoso de los videojuegos: gorra roja con la «M», overol azul con botones amarillos, guantes blancos y las manos en la cintura. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú. Tipo: figura decorativa de colección. Tema: Super Mario Bros. Personaje: Mario. Recomendado para mayores de 14 años, no es un juguete. Fabricado bajo pedido en impresión 3D (PLA). Fabricacion: 24 a 48 horas. Envíos a todo el Perú.</g:description>
+      <g:link>https://boomart.pe/producto/super-mario-mario/</g:link>
+      <g:image_link>https://boomart.pe/assets/products/super-mario-mario-01.webp</g:image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-mario-02.webp</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-mario-03.webp</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-mario-04.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>105.00 PEN</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>BoomArt</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Arts &amp; Entertainment &gt; Hobbies &amp; Creative Arts &gt; Collectibles</g:google_product_category>
+      <g:product_type>Super Mario</g:product_type>
+      <g:age_group>adult</g:age_group>
+      <g:product_highlight>Hecho a pedido en impresión 3D (PLA)</g:product_highlight>
+      <g:product_highlight>Mide 28 cm de alto</g:product_highlight>
+      <g:product_highlight>Fabricación: 24 a 48 horas</g:product_highlight>
+      <g:product_highlight>Envíos a todo el Perú</g:product_highlight>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Tipo</g:attribute_name><g:attribute_value>Figura decorativa de colección</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Tema</g:attribute_name><g:attribute_value>Super Mario Bros</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Personaje</g:attribute_name><g:attribute_value>Mario</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Edad recomendada</g:attribute_name><g:attribute_value>14 años o más (no es un juguete)</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Material</g:attribute_name><g:attribute_value>PLA</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Altura</g:attribute_name><g:attribute_value>28 cm</g:attribute_value></g:product_detail>
+    </item>
+    <item>
+      <g:id>super-mario-luigi</g:id>
+      <g:title>Luigi · Super Mario Bros</g:title>
+      <g:description>Luigi, el hermano de Mario: gorra verde con la «L», camisa verde, overol azul con botones amarillos y guantes blancos, con las manos en la cintura. Mide 33 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú. Tipo: figura decorativa de colección. Tema: Super Mario Bros. Personaje: Luigi. Recomendado para mayores de 14 años, no es un juguete. Fabricado bajo pedido en impresión 3D (PLA). Fabricacion: 24 a 48 horas. Envíos a todo el Perú.</g:description>
+      <g:link>https://boomart.pe/producto/super-mario-luigi/</g:link>
+      <g:image_link>https://boomart.pe/assets/products/super-mario-luigi-01.webp</g:image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-luigi-02.webp</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-luigi-03.webp</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-luigi-04.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>100.00 PEN</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>BoomArt</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Arts &amp; Entertainment &gt; Hobbies &amp; Creative Arts &gt; Collectibles</g:google_product_category>
+      <g:product_type>Super Mario</g:product_type>
+      <g:age_group>adult</g:age_group>
+      <g:product_highlight>Hecho a pedido en impresión 3D (PLA)</g:product_highlight>
+      <g:product_highlight>Mide 33 cm de alto</g:product_highlight>
+      <g:product_highlight>Fabricación: 24 a 48 horas</g:product_highlight>
+      <g:product_highlight>Envíos a todo el Perú</g:product_highlight>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Tipo</g:attribute_name><g:attribute_value>Figura decorativa de colección</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Tema</g:attribute_name><g:attribute_value>Super Mario Bros</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Personaje</g:attribute_name><g:attribute_value>Luigi</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Edad recomendada</g:attribute_name><g:attribute_value>14 años o más (no es un juguete)</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Material</g:attribute_name><g:attribute_value>PLA</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Altura</g:attribute_name><g:attribute_value>33 cm</g:attribute_value></g:product_detail>
+    </item>
+    <item>
+      <g:id>super-mario-mario-traje</g:id>
+      <g:title>Mario con traje · Super Mario Bros</g:title>
+      <g:description>Mario en estilo gánster de los años 20: abrigo largo negro, boina, escopeta al hombro y un pie sobre una bolsa de monedas de oro. Mide 28 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú. Tipo: figura decorativa de colección. Tema: Super Mario Bros. Personaje: Mario con traje. Recomendado para mayores de 14 años, no es un juguete. Fabricado bajo pedido en impresión 3D (PLA). Fabricacion: 24 a 48 horas. Envíos a todo el Perú.</g:description>
+      <g:link>https://boomart.pe/producto/super-mario-mario-traje/</g:link>
+      <g:image_link>https://boomart.pe/assets/products/super-mario-mario-traje-01.webp</g:image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-mario-traje-02.webp</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-mario-traje-03.webp</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-mario-traje-04.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>135.00 PEN</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>BoomArt</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Arts &amp; Entertainment &gt; Hobbies &amp; Creative Arts &gt; Collectibles</g:google_product_category>
+      <g:product_type>Super Mario</g:product_type>
+      <g:age_group>adult</g:age_group>
+      <g:product_highlight>Hecho a pedido en impresión 3D (PLA)</g:product_highlight>
+      <g:product_highlight>Mide 28 cm de alto</g:product_highlight>
+      <g:product_highlight>Fabricación: 24 a 48 horas</g:product_highlight>
+      <g:product_highlight>Envíos a todo el Perú</g:product_highlight>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Tipo</g:attribute_name><g:attribute_value>Figura decorativa de colección</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Tema</g:attribute_name><g:attribute_value>Super Mario Bros</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Personaje</g:attribute_name><g:attribute_value>Mario con traje</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Edad recomendada</g:attribute_name><g:attribute_value>14 años o más (no es un juguete)</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Material</g:attribute_name><g:attribute_value>PLA</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Altura</g:attribute_name><g:attribute_value>28 cm</g:attribute_value></g:product_detail>
+    </item>
+    <item>
+      <g:id>super-mario-luigi-traje</g:id>
+      <g:title>Luigi con traje · Super Mario Bros</g:title>
+      <g:description>Luigi en estilo gánster de los años 20: abrigo largo negro con chaleco, boina y un revólver en alto, con una mano en el bolsillo. Mide 31 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú. Tipo: figura decorativa de colección. Tema: Super Mario Bros. Personaje: Luigi con traje. Recomendado para mayores de 14 años, no es un juguete. Fabricado bajo pedido en impresión 3D (PLA). Fabricacion: 24 a 48 horas. Envíos a todo el Perú.</g:description>
+      <g:link>https://boomart.pe/producto/super-mario-luigi-traje/</g:link>
+      <g:image_link>https://boomart.pe/assets/products/super-mario-luigi-traje-01.webp</g:image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-luigi-traje-02.webp</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-luigi-traje-03.webp</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-luigi-traje-04.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>120.00 PEN</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>BoomArt</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Arts &amp; Entertainment &gt; Hobbies &amp; Creative Arts &gt; Collectibles</g:google_product_category>
+      <g:product_type>Super Mario</g:product_type>
+      <g:age_group>adult</g:age_group>
+      <g:product_highlight>Hecho a pedido en impresión 3D (PLA)</g:product_highlight>
+      <g:product_highlight>Mide 31 cm de alto</g:product_highlight>
+      <g:product_highlight>Fabricación: 24 a 48 horas</g:product_highlight>
+      <g:product_highlight>Envíos a todo el Perú</g:product_highlight>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Tipo</g:attribute_name><g:attribute_value>Figura decorativa de colección</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Tema</g:attribute_name><g:attribute_value>Super Mario Bros</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Personaje</g:attribute_name><g:attribute_value>Luigi con traje</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Edad recomendada</g:attribute_name><g:attribute_value>14 años o más (no es un juguete)</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Material</g:attribute_name><g:attribute_value>PLA</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Altura</g:attribute_name><g:attribute_value>31 cm</g:attribute_value></g:product_detail>
+    </item>
+    <item>
+      <g:id>super-mario-peach-traje</g:id>
+      <g:title>Princesa Peach con traje · Super Mario Bros</g:title>
+      <g:description>La princesa Peach con traje negro de chaqueta y falda, sombrero de copa con su corona, tacones y su larga cabellera ondulada, con un revólver en alto y una mano en la cintura. Mide 33 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú. Tipo: figura decorativa de colección. Tema: Super Mario Bros. Personaje: Princesa Peach con traje. Recomendado para mayores de 14 años, no es un juguete. Fabricado bajo pedido en impresión 3D (PLA). Fabricacion: 24 a 48 horas. Envíos a todo el Perú.</g:description>
+      <g:link>https://boomart.pe/producto/super-mario-peach-traje/</g:link>
+      <g:image_link>https://boomart.pe/assets/products/super-mario-peach-traje-01.webp</g:image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-peach-traje-02.webp</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-peach-traje-03.webp</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/super-mario-peach-traje-04.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>70.00 PEN</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>BoomArt</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Arts &amp; Entertainment &gt; Hobbies &amp; Creative Arts &gt; Collectibles</g:google_product_category>
+      <g:product_type>Super Mario</g:product_type>
+      <g:age_group>adult</g:age_group>
+      <g:product_highlight>Hecho a pedido en impresión 3D (PLA)</g:product_highlight>
+      <g:product_highlight>Mide 33 cm de alto</g:product_highlight>
+      <g:product_highlight>Fabricación: 24 a 48 horas</g:product_highlight>
+      <g:product_highlight>Envíos a todo el Perú</g:product_highlight>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Tipo</g:attribute_name><g:attribute_value>Figura decorativa de colección</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Tema</g:attribute_name><g:attribute_value>Super Mario Bros</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Personaje</g:attribute_name><g:attribute_value>Princesa Peach con traje</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Edad recomendada</g:attribute_name><g:attribute_value>14 años o más (no es un juguete)</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Material</g:attribute_name><g:attribute_value>PLA</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Altura</g:attribute_name><g:attribute_value>33 cm</g:attribute_value></g:product_detail>
     </item>
   </channel>
 </rss>
