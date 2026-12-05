@@ -1017,7 +1017,7 @@
       "sugerenciaContexto": "Personas que decoran su casa, escritorio o mesa con piezas tematicas, macetas o decoracion navidena.",
       "productos": 72,
       "filas": 120,
-      "precioMinPEN": 35,
+      "precioMinPEN": 44,
       "precioMaxPEN": 1500,
       "filtroItemId": {
         "field": "item_id",
@@ -2199,7 +2199,7 @@
       "sugerenciaContexto": "Fans de Harry Potter, Marvel, DC o Star Wars que buscan piezas de coleccion o decoracion.",
       "productos": 79,
       "filas": 80,
-      "precioMinPEN": 20,
+      "precioMinPEN": 44,
       "precioMaxPEN": 398,
       "filtroItemId": {
         "field": "item_id",
@@ -2404,7 +2404,7 @@
       "sugerenciaContexto": "Personas que preparan la decoracion o la mesa de Navidad.",
       "productos": 25,
       "filas": 25,
-      "precioMinPEN": 35,
+      "precioMinPEN": 45,
       "precioMaxPEN": 220,
       "filtroItemId": {
         "field": "item_id",

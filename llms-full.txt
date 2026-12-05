@@ -671,7 +671,7 @@ La princesa Rosalina de Super Mario Galaxy: vestido celeste con detalles blancos
 ### Luma · Super Mario Galaxy
 
 - Categoria: Super Mario
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -684,7 +684,7 @@ Luma, la estrellita de Super Mario Galaxy: cuerpo amarillo, grandes ojos negros 
 ### Pauline · Super Mario Odyssey
 
 - Categoria: Super Mario
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -723,7 +723,7 @@ Wario, el rival de Mario, en versión pequeña: gorra amarilla con la «W», cam
 ### Princesa Rosalina Mini · Super Mario Galaxy
 
 - Categoria: Super Mario
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -749,7 +749,7 @@ Donkey Kong, el gorila de Nintendo: pelaje marrón, corbata roja con sus inicial
 ### Toadette · Super Mario Bros
 
 - Categoria: Super Mario
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -762,7 +762,7 @@ Toadette, la compañera de Toad: sombrero de hongo rosa con manchas blancas, tre
 ### Toad · Super Mario Bros
 
 - Categoria: Super Mario
-- Precio: S/30
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -801,7 +801,7 @@ Yoshi sentado: dinosaurio verde con un huevo moteado entre los brazos, botas nar
 ### Luigi Asustado · Super Mario Bros
 
 - Categoria: Super Mario
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -827,7 +827,7 @@ Bowser, el rey de los Koopa: caparazón verde con púas, melena roja, brazaletes
 ### Mario Mini · Super Mario Bros
 
 - Categoria: Super Mario
-- Precio: S/30
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -2239,7 +2239,7 @@ Gargamel con traje y gorro de Papá Noel, botas marrones y un regalo verde en la
 ### Azrael navideño · Navidad
 
 - Categoria: Navidad
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -2512,7 +2512,7 @@ Goku adulto de Dragon Ball Daima en su forma base, con cabello negro, uniforme n
 ### Vegeta mini · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -2746,7 +2746,7 @@ Kyros como Soldado del Trueno: soldado de juguete con uniforme rojo de botones d
 ### Zeus, la Nube de Nami · One Piece
 
 - Categoria: One Piece
-- Precio: S/25
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -2837,7 +2837,7 @@ Vergo con el Haki de armadura en todo el cuerpo: piel morada brillante, pantaló
 ### Perona Fantasma Negativo · One Piece
 
 - Categoria: One Piece
-- Precio: S/25
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -2863,7 +2863,7 @@ Garp, Héroe de la Marina: brazos cruzados, abrigo blanco con la palabra «justi
 ### Pandaman · One Piece
 
 - Categoria: One Piece
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -2876,7 +2876,7 @@ Pandaman, la leyenda esquiva: máscara de panda, corazones rosados en el pecho, 
 ### Monsieur Pappag · One Piece
 
 - Categoria: One Piece
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -2941,7 +2941,7 @@ Michelangelo, la tortuga ninja de la banda naranja: nunchakus con cadena en las 
 ### Maestro Splinter · Tortugas Ninja
 
 - Categoria: Tortugas Ninja
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -2967,7 +2967,7 @@ Bebop, el jabalí mutante punk: cresta morada, lentes oscuros, chaleco rojo, hom
 ### April O'Neil · Tortugas Ninja
 
 - Categoria: Tortugas Ninja
-- Precio: S/25
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -2980,7 +2980,7 @@ April O'Neil, la reportera amiga de las tortugas: cabello rojo, overol amarillo 
 ### Krang con cuerpo androide · Tortugas Ninja
 
 - Categoria: Tortugas Ninja
-- Precio: S/30
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -2993,7 +2993,7 @@ Krang en su cuerpo androide: el cerebro rosado asoma del compartimento amarillo 
 ### Shredder · Tortugas Ninja
 
 - Categoria: Tortugas Ninja
-- Precio: S/25
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3032,7 +3032,7 @@ Robin, el compañero de Batman, con su chaleco rojo, capa amarilla, guantes verd
 ### Linterna Verde · DC Comics
 
 - Categoria: Superhéroes
-- Precio: S/20
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3071,7 +3071,7 @@ Batman en pose de combate: traje gris y negro, capa amplia, cinturón de utilida
 ### Batman de pie · DC Comics
 
 - Categoria: Superhéroes
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3084,7 +3084,7 @@ Batman de pie con la capa abierta: traje gris y negro, cinturón de utilidades y
 ### Flash · DC Comics
 
 - Categoria: Superhéroes
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3097,7 +3097,7 @@ Flash, el hombre más rápido del mundo: traje rojo con detalles dorados, botas 
 ### Aquaman chibi · DC Comics
 
 - Categoria: Superhéroes
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3110,7 +3110,7 @@ Aquaman en versión chibi: traje dorado y verde, cabello largo ondulado, barba y
 ### Batman chibi · DC Comics
 
 - Categoria: Superhéroes
-- Precio: S/30
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3123,7 +3123,7 @@ Batman en versión chibi: cabeza grande, capucha con orejas, traje gris, cintur�
 ### Superman chibi · DC Comics
 
 - Categoria: Superhéroes
-- Precio: S/30
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3136,7 +3136,7 @@ Superman en versión chibi: cabeza grande, traje azul, capa roja y el emblema de
 ### Coloso · Marvel X-Men
 
 - Categoria: Superhéroes
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3253,7 +3253,7 @@ Spider-Man agazapado en su clásica pose de trepador: traje rojo y azul con tela
 ### Viuda Negra chibi · Marvel
 
 - Categoria: Superhéroes
-- Precio: S/25
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3266,7 +3266,7 @@ La Viuda Negra en versión chibi: cabeza grande, cabello castaño rizado, traje 
 ### Hulk chibi · Marvel
 
 - Categoria: Superhéroes
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3370,7 +3370,7 @@ Pikachu disfrazado de Batman: capucha con orejas, mejillas rojas, traje gris, ci
 ### Correcaminos como Flash
 
 - Categoria: Superhéroes
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3396,7 +3396,7 @@ El Demonio de Tasmania como Flash: traje rojo con el rayo dorado en el pecho y e
 ### Wolverine kryptoniano · Cruce
 
 - Categoria: Superhéroes
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3591,7 +3591,7 @@ Androide 17: cabello negro largo, camisa negra con bufanda naranja, mangas blanc
 ### Goku Ultra Instinto dominado · Dragon Ball Super
 
 - Categoria: Dragon Ball
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3630,7 +3630,7 @@ Gohan Super Saiyajin 2: cabello dorado en punta, uniforme morado, faja y muñequ
 ### Majin Buu · Dragon Ball Z
 
 - Categoria: Dragon Ball
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3669,7 +3669,7 @@ Goku Super Saiyajin 3: larguísima cabellera dorada, uniforme naranja con camise
 ### Goku Black Rosé · Dragon Ball Super
 
 - Categoria: Dragon Ball
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3695,7 +3695,7 @@ Goku de Dragon Ball GT: cabello negro, camiseta azul con faja blanca, pantalón 
 ### Gohan adulto del futuro · Dragon Ball Z
 
 - Categoria: Dragon Ball
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -3734,7 +3734,7 @@ Broly en estado base: cabello negro largo, torso gris musculoso, faja y botas ve
 ### Gohan Bestia · Dragon Ball Super
 
 - Categoria: Dragon Ball
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -4150,7 +4150,7 @@ La princesa Rosalina de Super Mario Galaxy: vestido celeste con detalles blancos
 ### Luma · Super Mario Galaxy
 
 - Categoria: Super Mario
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -4163,7 +4163,7 @@ Luma, la estrellita de Super Mario Galaxy: cuerpo amarillo, grandes ojos negros 
 ### Pauline · Super Mario Odyssey
 
 - Categoria: Super Mario
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -4202,7 +4202,7 @@ Wario, el rival de Mario, en versión pequeña: gorra amarilla con la «W», cam
 ### Princesa Rosalina Mini · Super Mario Galaxy
 
 - Categoria: Super Mario
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -4228,7 +4228,7 @@ Donkey Kong, el gorila de Nintendo: pelaje marrón, corbata roja con sus inicial
 ### Toadette · Super Mario Bros
 
 - Categoria: Super Mario
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -4241,7 +4241,7 @@ Toadette, la compañera de Toad: sombrero de hongo rosa con manchas blancas, tre
 ### Toad · Super Mario Bros
 
 - Categoria: Super Mario
-- Precio: S/30
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -4280,7 +4280,7 @@ Yoshi sentado: dinosaurio verde con un huevo moteado entre los brazos, botas nar
 ### Luigi Asustado · Super Mario Bros
 
 - Categoria: Super Mario
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -4306,7 +4306,7 @@ Bowser, el rey de los Koopa: caparazón verde con púas, melena roja, brazaletes
 ### Mario Mini · Super Mario Bros
 
 - Categoria: Super Mario
-- Precio: S/30
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -4925,7 +4925,7 @@ Gargamel con traje y gorro de Papá Noel, botas marrones y un regalo verde en la
 ### Azrael navideño · Navidad
 
 - Categoria: Navidad
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -5057,7 +5057,7 @@ Goku adulto de Dragon Ball Daima en su forma base, con cabello negro, uniforme n
 ### Vegeta mini · Dragon Ball Daima
 
 - Categoria: Dragon Ball
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -5356,7 +5356,7 @@ Androide 17: cabello negro largo, camisa negra con bufanda naranja, mangas blanc
 ### Goku Ultra Instinto dominado · Dragon Ball Super
 
 - Categoria: Dragon Ball
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -5395,7 +5395,7 @@ Gohan Super Saiyajin 2: cabello dorado en punta, uniforme morado, faja y muñequ
 ### Majin Buu · Dragon Ball Z
 
 - Categoria: Dragon Ball
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -5434,7 +5434,7 @@ Goku Super Saiyajin 3: larguísima cabellera dorada, uniforme naranja con camise
 ### Goku Black Rosé · Dragon Ball Super
 
 - Categoria: Dragon Ball
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -5460,7 +5460,7 @@ Goku de Dragon Ball GT: cabello negro, camiseta azul con faja blanca, pantalón 
 ### Gohan adulto del futuro · Dragon Ball Z
 
 - Categoria: Dragon Ball
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -5499,7 +5499,7 @@ Broly en estado base: cabello negro largo, torso gris musculoso, faja y botas ve
 ### Gohan Bestia · Dragon Ball Super
 
 - Categoria: Dragon Ball
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -5865,7 +5865,7 @@ Kyros como Soldado del Trueno: soldado de juguete con uniforme rojo de botones d
 ### Zeus, la Nube de Nami · One Piece
 
 - Categoria: One Piece
-- Precio: S/25
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -5956,7 +5956,7 @@ Vergo con el Haki de armadura en todo el cuerpo: piel morada brillante, pantaló
 ### Perona Fantasma Negativo · One Piece
 
 - Categoria: One Piece
-- Precio: S/25
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -5982,7 +5982,7 @@ Garp, Héroe de la Marina: brazos cruzados, abrigo blanco con la palabra «justi
 ### Pandaman · One Piece
 
 - Categoria: One Piece
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -5995,7 +5995,7 @@ Pandaman, la leyenda esquiva: máscara de panda, corazones rosados en el pecho, 
 ### Monsieur Pappag · One Piece
 
 - Categoria: One Piece
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6062,7 +6062,7 @@ Michelangelo, la tortuga ninja de la banda naranja: nunchakus con cadena en las 
 ### Maestro Splinter · Tortugas Ninja
 
 - Categoria: Tortugas Ninja
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6088,7 +6088,7 @@ Bebop, el jabalí mutante punk: cresta morada, lentes oscuros, chaleco rojo, hom
 ### April O'Neil · Tortugas Ninja
 
 - Categoria: Tortugas Ninja
-- Precio: S/25
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6101,7 +6101,7 @@ April O'Neil, la reportera amiga de las tortugas: cabello rojo, overol amarillo 
 ### Krang con cuerpo androide · Tortugas Ninja
 
 - Categoria: Tortugas Ninja
-- Precio: S/30
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6114,7 +6114,7 @@ Krang en su cuerpo androide: el cerebro rosado asoma del compartimento amarillo 
 ### Shredder · Tortugas Ninja
 
 - Categoria: Tortugas Ninja
-- Precio: S/25
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6155,7 +6155,7 @@ Robin, el compañero de Batman, con su chaleco rojo, capa amarilla, guantes verd
 ### Linterna Verde · DC Comics
 
 - Categoria: Superhéroes
-- Precio: S/20
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6194,7 +6194,7 @@ Batman en pose de combate: traje gris y negro, capa amplia, cinturón de utilida
 ### Batman de pie · DC Comics
 
 - Categoria: Superhéroes
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6207,7 +6207,7 @@ Batman de pie con la capa abierta: traje gris y negro, cinturón de utilidades y
 ### Flash · DC Comics
 
 - Categoria: Superhéroes
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6220,7 +6220,7 @@ Flash, el hombre más rápido del mundo: traje rojo con detalles dorados, botas 
 ### Aquaman chibi · DC Comics
 
 - Categoria: Superhéroes
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6233,7 +6233,7 @@ Aquaman en versión chibi: traje dorado y verde, cabello largo ondulado, barba y
 ### Batman chibi · DC Comics
 
 - Categoria: Superhéroes
-- Precio: S/30
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6246,7 +6246,7 @@ Batman en versión chibi: cabeza grande, capucha con orejas, traje gris, cintur�
 ### Superman chibi · DC Comics
 
 - Categoria: Superhéroes
-- Precio: S/30
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6259,7 +6259,7 @@ Superman en versión chibi: cabeza grande, traje azul, capa roja y el emblema de
 ### Coloso · Marvel X-Men
 
 - Categoria: Superhéroes
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6376,7 +6376,7 @@ Spider-Man agazapado en su clásica pose de trepador: traje rojo y azul con tela
 ### Viuda Negra chibi · Marvel
 
 - Categoria: Superhéroes
-- Precio: S/25
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6389,7 +6389,7 @@ La Viuda Negra en versión chibi: cabeza grande, cabello castaño rizado, traje 
 ### Hulk chibi · Marvel
 
 - Categoria: Superhéroes
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6493,7 +6493,7 @@ Pikachu disfrazado de Batman: capucha con orejas, mejillas rojas, traje gris, ci
 ### Correcaminos como Flash
 
 - Categoria: Superhéroes
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6519,7 +6519,7 @@ El Demonio de Tasmania como Flash: traje rojo con el rayo dorado en el pecho y e
 ### Wolverine kryptoniano · Cruce
 
 - Categoria: Superhéroes
-- Precio: S/40
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6703,7 +6703,7 @@ La princesa Rosalina de Super Mario Galaxy: vestido celeste con detalles blancos
 ### Luma · Super Mario Galaxy
 
 - Categoria: Super Mario
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6716,7 +6716,7 @@ Luma, la estrellita de Super Mario Galaxy: cuerpo amarillo, grandes ojos negros 
 ### Pauline · Super Mario Odyssey
 
 - Categoria: Super Mario
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6755,7 +6755,7 @@ Wario, el rival de Mario, en versión pequeña: gorra amarilla con la «W», cam
 ### Princesa Rosalina Mini · Super Mario Galaxy
 
 - Categoria: Super Mario
-- Precio: S/45
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6781,7 +6781,7 @@ Donkey Kong, el gorila de Nintendo: pelaje marrón, corbata roja con sus inicial
 ### Toadette · Super Mario Bros
 
 - Categoria: Super Mario
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6794,7 +6794,7 @@ Toadette, la compañera de Toad: sombrero de hongo rosa con manchas blancas, tre
 ### Toad · Super Mario Bros
 
 - Categoria: Super Mario
-- Precio: S/30
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6833,7 +6833,7 @@ Yoshi sentado: dinosaurio verde con un huevo moteado entre los brazos, botas nar
 ### Luigi Asustado · Super Mario Bros
 
 - Categoria: Super Mario
-- Precio: S/35
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
@@ -6859,7 +6859,7 @@ Bowser, el rey de los Koopa: caparazón verde con púas, melena roja, brazaletes
 ### Mario Mini · Super Mario Bros
 
 - Categoria: Super Mario
-- Precio: S/30
+- Precio: S/50
 - Material: PLA
 - Disponibilidad: A pedido
 - Fabricación bajo pedido: 24 a 48 horas
