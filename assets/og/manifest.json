@@ -2189,5 +2189,194 @@
     "width": 960,
     "height": 1200,
     "bytes": 64561
+  },
+  "pokemon-mega-mewtwo-y": {
+    "source": "assets/products/pokemon-mega-mewtwo-y-01.webp",
+    "hash": "61b2d3bc79172009",
+    "width": 960,
+    "height": 1200,
+    "bytes": 62499
+  },
+  "pokemon-charizard": {
+    "source": "assets/products/pokemon-charizard-01.webp",
+    "hash": "aa5afe80d7a7c4d4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 44449
+  },
+  "pokemon-victreebel": {
+    "source": "assets/products/pokemon-victreebel-01.webp",
+    "hash": "3603d868f8fb6146",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43866
+  },
+  "pokemon-moltres-de-galar": {
+    "source": "assets/products/pokemon-moltres-de-galar-01.webp",
+    "hash": "0211d70ace279ec4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 71235
+  },
+  "pokemon-ninetales": {
+    "source": "assets/products/pokemon-ninetales-01.webp",
+    "hash": "d3c306a65a62b5c3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 51268
+  },
+  "pokemon-zoroark-de-hisui": {
+    "source": "assets/products/pokemon-zoroark-de-hisui-01.webp",
+    "hash": "cc889a36946f939d",
+    "width": 960,
+    "height": 1200,
+    "bytes": 64212
+  },
+  "pokemon-mega-lucario": {
+    "source": "assets/products/pokemon-mega-lucario-01.webp",
+    "hash": "11e8b020e9fb8610",
+    "width": 960,
+    "height": 1200,
+    "bytes": 89530
+  },
+  "pokemon-mega-charizard-x": {
+    "source": "assets/products/pokemon-mega-charizard-x-01.webp",
+    "hash": "3f604094b5c64055",
+    "width": 960,
+    "height": 1200,
+    "bytes": 41443
+  },
+  "pokemon-mega-banette": {
+    "source": "assets/products/pokemon-mega-banette-01.webp",
+    "hash": "120337bc55861291",
+    "width": 960,
+    "height": 1200,
+    "bytes": 56670
+  },
+  "pokemon-deoxys-forma-defensa": {
+    "source": "assets/products/pokemon-deoxys-forma-defensa-01.webp",
+    "hash": "1c436286081b707d",
+    "width": 960,
+    "height": 1200,
+    "bytes": 57337
+  },
+  "pokemon-feraligatr": {
+    "source": "assets/products/pokemon-feraligatr-01.webp",
+    "hash": "e769b83df29c5c54",
+    "width": 960,
+    "height": 1200,
+    "bytes": 52468
+  },
+  "pokemon-eevee": {
+    "source": "assets/products/pokemon-eevee-01.webp",
+    "hash": "799a0c3d528b38e1",
+    "width": 960,
+    "height": 1200,
+    "bytes": 71604
+  },
+  "pokemon-jolteon-chibi": {
+    "source": "assets/products/pokemon-jolteon-chibi-01.webp",
+    "hash": "82c8688baf1c7165",
+    "width": 960,
+    "height": 1200,
+    "bytes": 68871
+  },
+  "pokemon-umbreon-chibi": {
+    "source": "assets/products/pokemon-umbreon-chibi-01.webp",
+    "hash": "f0273e12f8c44d4b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 62571
+  },
+  "pokemon-deoxys-forma-normal": {
+    "source": "assets/products/pokemon-deoxys-forma-normal-01.webp",
+    "hash": "aa6736176119abf7",
+    "width": 960,
+    "height": 1200,
+    "bytes": 62208
+  },
+  "pokemon-rapidash": {
+    "source": "assets/products/pokemon-rapidash-01.webp",
+    "hash": "9a40865afc11c528",
+    "width": 960,
+    "height": 1200,
+    "bytes": 74237
+  },
+  "pokemon-slaking": {
+    "source": "assets/products/pokemon-slaking-01.webp",
+    "hash": "a8abc13042cb75f7",
+    "width": 960,
+    "height": 1200,
+    "bytes": 60534
+  },
+  "pokemon-luxray": {
+    "source": "assets/products/pokemon-luxray-01.webp",
+    "hash": "87daddec571d7e14",
+    "width": 960,
+    "height": 1200,
+    "bytes": 59901
+  },
+  "pokemon-vulpix-de-alola-chibi": {
+    "source": "assets/products/pokemon-vulpix-de-alola-chibi-01.webp",
+    "hash": "e189643e3821c400",
+    "width": 960,
+    "height": 1200,
+    "bytes": 64226
+  },
+  "pokemon-espurr": {
+    "source": "assets/products/pokemon-espurr-01.webp",
+    "hash": "c6d83c11f6117a95",
+    "width": 960,
+    "height": 1200,
+    "bytes": 55925
+  },
+  "pokemon-aron": {
+    "source": "assets/products/pokemon-aron-01.webp",
+    "hash": "c3a966445d7050ba",
+    "width": 960,
+    "height": 1200,
+    "bytes": 46859
+  },
+  "pokemon-deoxys-forma-velocidad": {
+    "source": "assets/products/pokemon-deoxys-forma-velocidad-01.webp",
+    "hash": "abc7452095ac6f3e",
+    "width": 960,
+    "height": 1200,
+    "bytes": 40047
+  },
+  "pokemon-zoroark": {
+    "source": "assets/products/pokemon-zoroark-01.webp",
+    "hash": "f45cfc98d9236b08",
+    "width": 960,
+    "height": 1200,
+    "bytes": 73779
+  },
+  "pokemon-frogadier": {
+    "source": "assets/products/pokemon-frogadier-01.webp",
+    "hash": "d58432696690b963",
+    "width": 960,
+    "height": 1200,
+    "bytes": 42629
+  },
+  "pokemon-lycanroc-forma-nocturna": {
+    "source": "assets/products/pokemon-lycanroc-forma-nocturna-01.webp",
+    "hash": "2856e90bb4c407d9",
+    "width": 960,
+    "height": 1200,
+    "bytes": 63184
+  },
+  "pokemon-hydreigon": {
+    "source": "assets/products/pokemon-hydreigon-01.webp",
+    "hash": "db477fd28c5340e2",
+    "width": 960,
+    "height": 1200,
+    "bytes": 41900
+  },
+  "pokemon-mega-audino": {
+    "source": "assets/products/pokemon-mega-audino-01.webp",
+    "hash": "83fd0c782d6f768b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 38100
   }
 }
