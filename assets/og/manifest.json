@@ -2742,5 +2742,61 @@
     "width": 960,
     "height": 1200,
     "bytes": 81339
+  },
+  "zelda-link-adulto": {
+    "source": "assets/products/zelda-link-adulto-01.webp",
+    "hash": "142dcb7a67418955",
+    "width": 960,
+    "height": 1200,
+    "bytes": 34198
+  },
+  "zelda-link-joven": {
+    "source": "assets/products/zelda-link-joven-01.webp",
+    "hash": "a7e02d7ee256651b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 33307
+  },
+  "zelda-lynel-crin-blanca": {
+    "source": "assets/products/zelda-lynel-crin-blanca-01.webp",
+    "hash": "473130fcbc7fb4b6",
+    "width": 960,
+    "height": 1200,
+    "bytes": 39423
+  },
+  "zelda-lynel-maestro": {
+    "source": "assets/products/zelda-lynel-maestro-01.webp",
+    "hash": "49c9e911de7213a2",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43877
+  },
+  "zelda-link-suenos": {
+    "source": "assets/products/zelda-link-suenos-01.webp",
+    "hash": "d3ea520bc314e36f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 44241
+  },
+  "zelda-zelda-chibi": {
+    "source": "assets/products/zelda-zelda-chibi-01.webp",
+    "hash": "6d6f187d7b68fd58",
+    "width": 960,
+    "height": 1200,
+    "bytes": 41290
+  },
+  "zelda-link-wind-waker": {
+    "source": "assets/products/zelda-link-wind-waker-01.webp",
+    "hash": "0a74ea186b73baa4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 34824
+  },
+  "zelda-link-wind-waker-escudo": {
+    "source": "assets/products/zelda-link-wind-waker-escudo-01.webp",
+    "hash": "facbb1d24a13a686",
+    "width": 960,
+    "height": 1200,
+    "bytes": 47472
   }
 }
