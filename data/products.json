@@ -12449,5 +12449,995 @@
       "Figuras Coleccionables",
       "Videojuegos"
     ]
+  },
+  {
+    "id": "navidad-et-maromba-mama-noel",
+    "name": "Etzinha Maromba Mamá Noel · Navidad",
+    "category": "Navidad",
+    "tags": [
+      "Navidad",
+      "Figuras",
+      "Coleccionables",
+      "Decoración navideña",
+      "Regalos",
+      "Alien"
+    ],
+    "height": "27 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 75,
+    "featured": false,
+    "image": "assets/products/navidad-et-maromba-mama-noel-01.webp",
+    "gallery": [
+      "assets/products/navidad-et-maromba-mama-noel-01.webp",
+      "assets/products/navidad-et-maromba-mama-noel-02.webp",
+      "assets/products/navidad-et-maromba-mama-noel-03.webp"
+    ],
+    "imageAlt": "Etzinha Maromba Mamá Noel sin fondo, figura decorativa",
+    "description": "Extraterrestre verde y musculosa vestida de Mamá Noel, con gorro navideño y botas negras. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Extraterrestre verde y musculosa vestida de Mamá Noel, con gorro navideño y botas negras. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "navidad-et-maromba-santa-rebelde",
+    "name": "ET Maromba Santa Rebelde · Navidad",
+    "category": "Navidad",
+    "tags": [
+      "Navidad",
+      "Figuras",
+      "Coleccionables",
+      "Decoración navideña",
+      "Regalos",
+      "Alien"
+    ],
+    "height": "30 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 150,
+    "featured": false,
+    "image": "assets/products/navidad-et-maromba-santa-rebelde-01.webp",
+    "gallery": [
+      "assets/products/navidad-et-maromba-santa-rebelde-01.webp",
+      "assets/products/navidad-et-maromba-santa-rebelde-02.webp",
+      "assets/products/navidad-et-maromba-santa-rebelde-03.webp"
+    ],
+    "imageAlt": "ET Maromba Santa Rebelde sin fondo, figura decorativa",
+    "description": "Extraterrestre verde y musculoso vestido de Papá Noel, con su saco de regalos y gesto rebelde. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Extraterrestre verde y musculoso vestido de Papá Noel, con su saco de regalos y gesto rebelde. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "navidad-et-maromba-santa-claus",
+    "name": "ET Maromba Santa Claus · Navidad",
+    "category": "Navidad",
+    "tags": [
+      "Navidad",
+      "Figuras",
+      "Coleccionables",
+      "Decoración navideña",
+      "Regalos",
+      "Alien"
+    ],
+    "height": "30 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 115,
+    "featured": false,
+    "image": "assets/products/navidad-et-maromba-santa-claus-01.webp",
+    "gallery": [
+      "assets/products/navidad-et-maromba-santa-claus-01.webp",
+      "assets/products/navidad-et-maromba-santa-claus-02.webp",
+      "assets/products/navidad-et-maromba-santa-claus-03.webp"
+    ],
+    "imageAlt": "ET Maromba Santa Claus sin fondo, figura decorativa",
+    "description": "Extraterrestre verde y musculoso vestido de Santa Claus, marcando músculo y con pantuflas de reno. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Extraterrestre verde y musculoso vestido de Santa Claus, marcando músculo y con pantuflas de reno. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "navidad-grinch-diorama",
+    "name": "El Grinch roba la Navidad · Diorama",
+    "category": "Navidad",
+    "tags": [
+      "Navidad",
+      "Figuras",
+      "Coleccionables",
+      "Decoración navideña",
+      "Regalos",
+      "Grinch"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 195,
+    "featured": false,
+    "image": "assets/products/navidad-grinch-diorama-01.webp",
+    "gallery": [
+      "assets/products/navidad-grinch-diorama-01.webp",
+      "assets/products/navidad-grinch-diorama-02.webp",
+      "assets/products/navidad-grinch-diorama-03.webp"
+    ],
+    "imageAlt": "El Grinch roba la Navidad sin fondo, figura decorativa",
+    "description": "Diorama del Grinch cargando su saco de regalos junto a un árbol de Navidad nevado, sobre una base circular. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Diorama del Grinch cargando su saco de regalos junto a un árbol de Navidad nevado, sobre una base circular. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "dragon-ball-majin-vegeta-diorama",
+    "name": "Majin Vegeta Super Saiyajin · Diorama",
+    "category": "Dragon Ball",
+    "tags": [
+      "Dragon Ball",
+      "Anime",
+      "Figuras",
+      "Coleccionables",
+      "Vegeta"
+    ],
+    "height": "30 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 135,
+    "featured": false,
+    "image": "assets/products/dragon-ball-majin-vegeta-diorama-01.webp",
+    "gallery": [
+      "assets/products/dragon-ball-majin-vegeta-diorama-01.webp",
+      "assets/products/dragon-ball-majin-vegeta-diorama-02.webp",
+      "assets/products/dragon-ball-majin-vegeta-diorama-03.webp"
+    ],
+    "imageAlt": "Majin Vegeta Super Saiyajin sin fondo, figura decorativa",
+    "description": "Majin Vegeta en su forma Super Saiyajin, en pose de combate sobre una base de roca. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Majin Vegeta en su forma Super Saiyajin, en pose de combate sobre una base de roca. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "super-mario-que-mario-diorama",
+    "name": "¿Qué Mario? · Diorama",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Mario",
+      "Luigi"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 260,
+    "featured": false,
+    "image": "assets/products/super-mario-que-mario-diorama-01.webp",
+    "gallery": [
+      "assets/products/super-mario-que-mario-diorama-01.webp",
+      "assets/products/super-mario-que-mario-diorama-02.webp",
+      "assets/products/super-mario-que-mario-diorama-03.webp"
+    ],
+    "imageAlt": "¿Qué Mario? sin fondo, figura decorativa",
+    "description": "Diorama de Mario y Luigi asomándose desde un armario con una linterna, sobre una base con el letrero «Que Mario?». Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Diorama de Mario y Luigi asomándose desde un armario con una linterna, sobre una base con el letrero «Que Mario?». Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-luigi-urbano",
+    "name": "Luigi Urbano · Street Style",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Luigi",
+      "Urbano"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 330,
+    "featured": false,
+    "image": "assets/products/super-mario-luigi-urbano-01.webp",
+    "gallery": [
+      "assets/products/super-mario-luigi-urbano-01.webp",
+      "assets/products/super-mario-luigi-urbano-02.webp",
+      "assets/products/super-mario-luigi-urbano-03.webp"
+    ],
+    "imageAlt": "Luigi Urbano sin fondo, figura decorativa",
+    "description": "Luigi en versión urbana: ropa negra, gorra con la L, lentes oscuros, guantes blancos y zapatillas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Luigi en versión urbana: ropa negra, gorra con la L, lentes oscuros, guantes blancos y zapatillas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "super-mario-mario-gato-volador",
+    "name": "Mario Gato Volador · Edición especial",
+    "category": "Super Mario",
+    "tags": [
+      "Super Mario",
+      "Mario Bros",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Mario"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 205,
+    "featured": false,
+    "image": "assets/products/super-mario-mario-gato-volador-01.webp",
+    "gallery": [
+      "assets/products/super-mario-mario-gato-volador-01.webp",
+      "assets/products/super-mario-mario-gato-volador-02.webp",
+      "assets/products/super-mario-mario-gato-volador-03.webp"
+    ],
+    "imageAlt": "Mario Gato Volador sin fondo, figura decorativa",
+    "description": "Mario con su traje de gato blanco y los brazos en alto, sobre una base blanca. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Mario con su traje de gato blanco y los brazos en alto, sobre una base blanca. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "superheroes-spider-man-mini-heroe",
+    "name": "Spider-Man · Mini Héroe",
+    "category": "Superhéroes",
+    "tags": [
+      "Superhéroes",
+      "Marvel",
+      "Figuras",
+      "Coleccionables",
+      "Spider-Man"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 95,
+    "featured": false,
+    "image": "assets/products/superheroes-spider-man-mini-heroe-01.webp",
+    "gallery": [
+      "assets/products/superheroes-spider-man-mini-heroe-01.webp",
+      "assets/products/superheroes-spider-man-mini-heroe-02.webp",
+      "assets/products/superheroes-spider-man-mini-heroe-03.webp"
+    ],
+    "imageAlt": "Spider-Man sin fondo, figura decorativa",
+    "description": "Spider-Man en versión mini héroe: traje azul con capucha y pose de acción sobre una base. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Spider-Man en versión mini héroe: traje azul con capucha y pose de acción sobre una base. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "videojuegos-crash-bandicoot",
+    "name": "Crash Bandicoot · Doble pulgar arriba",
+    "category": "Videojuegos",
+    "tags": [
+      "Crash Bandicoot",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 110,
+    "featured": false,
+    "image": "assets/products/videojuegos-crash-bandicoot-01.webp",
+    "gallery": [
+      "assets/products/videojuegos-crash-bandicoot-01.webp",
+      "assets/products/videojuegos-crash-bandicoot-02.webp",
+      "assets/products/videojuegos-crash-bandicoot-03.webp"
+    ],
+    "imageAlt": "Crash Bandicoot sin fondo, figura decorativa",
+    "description": "Crash Bandicoot con ambos pulgares arriba, su gran sonrisa y sus zapatillas rojas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Crash Bandicoot con ambos pulgares arriba, su gran sonrisa y sus zapatillas rojas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "videojuegos-gta-trevor-philips",
+    "name": "Trevor Philips · GTA V",
+    "category": "Videojuegos",
+    "tags": [
+      "GTA",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Trevor Philips"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/videojuegos-gta-trevor-philips-01.webp",
+    "gallery": [
+      "assets/products/videojuegos-gta-trevor-philips-01.webp",
+      "assets/products/videojuegos-gta-trevor-philips-02.webp",
+      "assets/products/videojuegos-gta-trevor-philips-03.webp"
+    ],
+    "imageAlt": "Trevor Philips sin fondo, figura decorativa",
+    "description": "Trevor Philips, el personaje de GTA V, con su camiseta clara y pantalón verde, en versión caricatura. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Trevor Philips, el personaje de GTA V, con su camiseta clara y pantalón verde, en versión caricatura. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "videojuegos-gta-michael-de-santa",
+    "name": "Michael De Santa · GTA V",
+    "category": "Videojuegos",
+    "tags": [
+      "GTA",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Michael De Santa"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 75,
+    "featured": false,
+    "image": "assets/products/videojuegos-gta-michael-de-santa-01.webp",
+    "gallery": [
+      "assets/products/videojuegos-gta-michael-de-santa-01.webp",
+      "assets/products/videojuegos-gta-michael-de-santa-02.webp",
+      "assets/products/videojuegos-gta-michael-de-santa-03.webp"
+    ],
+    "imageAlt": "Michael De Santa sin fondo, figura decorativa",
+    "description": "Michael De Santa, el personaje de GTA V, con traje gris y camisa clara, en versión caricatura. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Michael De Santa, el personaje de GTA V, con traje gris y camisa clara, en versión caricatura. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "videojuegos-gta-franklin",
+    "name": "Franklin · GTA V",
+    "category": "Videojuegos",
+    "tags": [
+      "GTA",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Franklin"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 145,
+    "featured": false,
+    "image": "assets/products/videojuegos-gta-franklin-01.webp",
+    "gallery": [
+      "assets/products/videojuegos-gta-franklin-01.webp",
+      "assets/products/videojuegos-gta-franklin-02.webp",
+      "assets/products/videojuegos-gta-franklin-03.webp"
+    ],
+    "imageAlt": "Franklin sin fondo, figura decorativa",
+    "description": "Franklin, el personaje de GTA V, con casaca negra, polo blanco y pantalón cargo, en versión caricatura. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Franklin, el personaje de GTA V, con casaca negra, polo blanco y pantalón cargo, en versión caricatura. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "figuras-et-maromba-hang-loose",
+    "name": "ET Maromba Hang Loose",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Alien",
+      "Streetwear",
+      "Art Toy",
+      "Urbano",
+      "Coleccionables"
+    ],
+    "height": "30 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 100,
+    "featured": false,
+    "image": "assets/products/figuras-et-maromba-hang-loose-01.webp",
+    "gallery": [
+      "assets/products/figuras-et-maromba-hang-loose-01.webp",
+      "assets/products/figuras-et-maromba-hang-loose-02.webp",
+      "assets/products/figuras-et-maromba-hang-loose-03.webp"
+    ],
+    "imageAlt": "ET Maromba Hang Loose sin fondo, figura decorativa",
+    "description": "Extraterrestre verde y musculoso con sombrero bucket, short negro y sandalias, haciendo la señal hang loose. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Extraterrestre verde y musculoso con sombrero bucket, short negro y sandalias, haciendo la señal hang loose. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "figuras-et-urbano-hip-hop",
+    "name": "ET Urbano · Hip Hop",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Alien",
+      "Streetwear",
+      "Art Toy",
+      "Urbano",
+      "Coleccionables",
+      "Hip Hop"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 190,
+    "featured": false,
+    "image": "assets/products/figuras-et-urbano-hip-hop-01.webp",
+    "gallery": [
+      "assets/products/figuras-et-urbano-hip-hop-01.webp",
+      "assets/products/figuras-et-urbano-hip-hop-02.webp",
+      "assets/products/figuras-et-urbano-hip-hop-03.webp"
+    ],
+    "imageAlt": "ET Urbano sin fondo, figura decorativa",
+    "description": "E.T. el extraterrestre en versión hip hop: gorra, casaca negra, cadena dorada y zapatillas blancas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "E.T. el extraterrestre en versión hip hop: gorra, casaca negra, cadena dorada y zapatillas blancas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "figuras-et-street-alien-urbano",
+    "name": "ET Street · Alien urbano",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Alien",
+      "Streetwear",
+      "Art Toy",
+      "Urbano",
+      "Coleccionables"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 370,
+    "featured": false,
+    "image": "assets/products/figuras-et-street-alien-urbano-01.webp",
+    "gallery": [
+      "assets/products/figuras-et-street-alien-urbano-01.webp",
+      "assets/products/figuras-et-street-alien-urbano-02.webp",
+      "assets/products/figuras-et-street-alien-urbano-03.webp"
+    ],
+    "imageAlt": "ET Street sin fondo, figura decorativa",
+    "description": "Alien verde con gorra blanca, polo turquesa y zapatillas, haciendo la señal de paz. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Alien verde con gorra blanca, polo turquesa y zapatillas, haciendo la señal de paz. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "figuras-et-maromba-alien-musculoso",
+    "name": "ET Maromba · Alien musculoso",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Alien",
+      "Streetwear",
+      "Art Toy",
+      "Urbano",
+      "Coleccionables"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/figuras-et-maromba-alien-musculoso-01.webp",
+    "gallery": [
+      "assets/products/figuras-et-maromba-alien-musculoso-01.webp",
+      "assets/products/figuras-et-maromba-alien-musculoso-02.webp",
+      "assets/products/figuras-et-maromba-alien-musculoso-03.webp"
+    ],
+    "imageAlt": "ET Maromba sin fondo, figura decorativa",
+    "description": "Alien verde y musculoso de brazos cruzados, con sombrero bucket y sandalias. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Alien verde y musculoso de brazos cruzados, con sombrero bucket y sandalias. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "figuras-gato-estatua-de-la-libertad",
+    "name": "Gato Estatua de la Libertad",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Gato",
+      "Art Toy",
+      "Coleccionables",
+      "Decoración"
+    ],
+    "height": "20 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 60,
+    "featured": false,
+    "image": "assets/products/figuras-gato-estatua-de-la-libertad-01.webp",
+    "gallery": [
+      "assets/products/figuras-gato-estatua-de-la-libertad-01.webp",
+      "assets/products/figuras-gato-estatua-de-la-libertad-02.webp",
+      "assets/products/figuras-gato-estatua-de-la-libertad-03.webp"
+    ],
+    "imageAlt": "Gato Estatua de la Libertad sin fondo, figura decorativa",
+    "description": "Gato turquesa vestido como la Estatua de la Libertad, con corona, antorcha y una esfera dorada. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Gato turquesa vestido como la Estatua de la Libertad, con corona, antorcha y una esfera dorada. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "figuras-hello-kitty-estatua-de-la-libertad",
+    "name": "Hello Kitty Estatua de la Libertad",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Hello Kitty",
+      "Art Toy",
+      "Coleccionables",
+      "Decoración"
+    ],
+    "height": "20 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 70,
+    "featured": false,
+    "image": "assets/products/figuras-hello-kitty-estatua-de-la-libertad-01.webp",
+    "gallery": [
+      "assets/products/figuras-hello-kitty-estatua-de-la-libertad-01.webp",
+      "assets/products/figuras-hello-kitty-estatua-de-la-libertad-02.webp",
+      "assets/products/figuras-hello-kitty-estatua-de-la-libertad-03.webp"
+    ],
+    "imageAlt": "Hello Kitty Estatua de la Libertad sin fondo, figura decorativa",
+    "description": "Hello Kitty rosada vestida como la Estatua de la Libertad, con corona y antorcha dorada. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Hello Kitty rosada vestida como la Estatua de la Libertad, con corona y antorcha dorada. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "figuras-angel-gangster-de-la-fe",
+    "name": "Ángel Gangster de la Fe · Diorama",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Ángel",
+      "Gangster",
+      "Art Toy",
+      "Coleccionables",
+      "Diorama"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 200,
+    "featured": false,
+    "image": "assets/products/figuras-angel-gangster-de-la-fe-01.webp",
+    "gallery": [
+      "assets/products/figuras-angel-gangster-de-la-fe-01.webp",
+      "assets/products/figuras-angel-gangster-de-la-fe-02.webp",
+      "assets/products/figuras-angel-gangster-de-la-fe-03.webp"
+    ],
+    "imageAlt": "Ángel Gangster de la Fe sin fondo, figura decorativa",
+    "description": "Ángel con alas doradas, pistolas y cadena, sobre una nube con el letrero «Fe» en una base iluminada. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Ángel con alas doradas, pistolas y cadena, sobre una nube con el letrero «Fe» en una base iluminada. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "figuras-capibara-urbano",
+    "name": "Capibara Urbano · Street Style",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Capibara",
+      "Streetwear",
+      "Art Toy",
+      "Urbano",
+      "Coleccionables"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 110,
+    "featured": false,
+    "image": "assets/products/figuras-capibara-urbano-01.webp",
+    "gallery": [
+      "assets/products/figuras-capibara-urbano-01.webp",
+      "assets/products/figuras-capibara-urbano-02.webp",
+      "assets/products/figuras-capibara-urbano-03.webp"
+    ],
+    "imageAlt": "Capibara Urbano sin fondo, figura decorativa",
+    "description": "Capibara con gorra roja, casaca negra con capucha y short rojo, en estilo urbano. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Capibara con gorra roja, casaca negra con capucha y short rojo, en estilo urbano. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "figuras-jesus-y-el-sepulcro",
+    "name": "Jesús y el Sepulcro · Resurrección",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Religioso",
+      "Pascua",
+      "Coleccionables",
+      "Diorama",
+      "Decoración"
+    ],
+    "height": "20 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 245,
+    "featured": false,
+    "image": "assets/products/figuras-jesus-y-el-sepulcro-01.webp",
+    "gallery": [
+      "assets/products/figuras-jesus-y-el-sepulcro-01.webp",
+      "assets/products/figuras-jesus-y-el-sepulcro-02.webp",
+      "assets/products/figuras-jesus-y-el-sepulcro-03.webp"
+    ],
+    "imageAlt": "Jesús y el Sepulcro sin fondo, figura decorativa",
+    "description": "Diorama de Jesús resucitado frente al sepulcro abierto, con su túnica blanca y manto rojo, entre rocas y plantas. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Diorama de Jesús resucitado frente al sepulcro abierto, con su túnica blanca y manto rojo, entre rocas y plantas. Mide 20 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "figuras-michael-jackson-thriller",
+    "name": "Michael Jackson · Thriller",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Música",
+      "Michael Jackson",
+      "Thriller",
+      "Coleccionables"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 60,
+    "featured": false,
+    "image": "assets/products/figuras-michael-jackson-thriller-01.webp",
+    "gallery": [
+      "assets/products/figuras-michael-jackson-thriller-01.webp",
+      "assets/products/figuras-michael-jackson-thriller-02.webp",
+      "assets/products/figuras-michael-jackson-thriller-03.webp"
+    ],
+    "imageAlt": "Michael Jackson sin fondo, figura decorativa",
+    "description": "Figura caricatura de Michael Jackson con la chaqueta roja de Thriller, en pose de baile. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Figura caricatura de Michael Jackson con la chaqueta roja de Thriller, en pose de baile. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "figuras-eminem-rap-legend",
+    "name": "Eminem · Rap Legend",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Música",
+      "Rap",
+      "Eminem",
+      "Coleccionables"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 385,
+    "featured": false,
+    "image": "assets/products/figuras-eminem-rap-legend-01.webp",
+    "gallery": [
+      "assets/products/figuras-eminem-rap-legend-01.webp",
+      "assets/products/figuras-eminem-rap-legend-02.webp",
+      "assets/products/figuras-eminem-rap-legend-03.webp"
+    ],
+    "imageAlt": "Eminem sin fondo, figura decorativa",
+    "description": "Figura caricatura de Eminem cantando con micrófono, polo blanco y pantalón beige. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Figura caricatura de Eminem cantando con micrófono, polo blanco y pantalón beige. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "figuras-mano-brown-street-legend",
+    "name": "Mano Brown · Street Legend",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Música",
+      "Rap",
+      "Mano Brown",
+      "Coleccionables"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 320,
+    "featured": false,
+    "image": "assets/products/figuras-mano-brown-street-legend-01.webp",
+    "gallery": [
+      "assets/products/figuras-mano-brown-street-legend-01.webp",
+      "assets/products/figuras-mano-brown-street-legend-02.webp",
+      "assets/products/figuras-mano-brown-street-legend-03.webp"
+    ],
+    "imageAlt": "Mano Brown sin fondo, figura decorativa",
+    "description": "Figura caricatura de Mano Brown con gorra negra, casaca blanca con cadena dorada y zapatillas, en estilo urbano. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Figura caricatura de Mano Brown con gorra negra, casaca blanca con cadena dorada y zapatillas, en estilo urbano. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "series-homer-simpson-gangster",
+    "name": "Homer Simpson Gangster · El jefe del crimen",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Los Simpson",
+      "Series",
+      "Gangster",
+      "Coleccionables",
+      "Homer Simpson"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 65,
+    "featured": false,
+    "image": "assets/products/series-homer-simpson-gangster-01.webp",
+    "gallery": [
+      "assets/products/series-homer-simpson-gangster-01.webp",
+      "assets/products/series-homer-simpson-gangster-02.webp",
+      "assets/products/series-homer-simpson-gangster-03.webp"
+    ],
+    "imageAlt": "Homer Simpson Gangster sin fondo, figura decorativa",
+    "description": "Homer Simpson en versión gangster, con chaqueta de cuero negra y un bate en la mano. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Homer Simpson en versión gangster, con chaqueta de cuero negra y un bate en la mano. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Series y Películas"
+    ]
+  },
+  {
+    "id": "series-bart-simpson-barbero",
+    "name": "Bart Simpson Barbero · Barber Shop",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Los Simpson",
+      "Series",
+      "Barbería",
+      "Coleccionables",
+      "Bart Simpson"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 550,
+    "featured": false,
+    "image": "assets/products/series-bart-simpson-barbero-01.webp",
+    "gallery": [
+      "assets/products/series-bart-simpson-barbero-01.webp",
+      "assets/products/series-bart-simpson-barbero-02.webp",
+      "assets/products/series-bart-simpson-barbero-03.webp"
+    ],
+    "imageAlt": "Bart Simpson Barbero sin fondo, figura decorativa",
+    "description": "Bart Simpson sentado en un sillón de barbero, con lentes oscuros, delantal y tijeras en la mano. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Bart Simpson sentado en un sillón de barbero, con lentes oscuros, delantal y tijeras en la mano. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Series y Películas"
+    ]
+  },
+  {
+    "id": "series-valiente-el-perro-cobarde-diorama",
+    "name": "Valiente, el perro cobarde · Diorama",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Series",
+      "Dibujos animados",
+      "Coleccionables",
+      "Diorama",
+      "Valiente"
+    ],
+    "height": "23 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 335,
+    "featured": false,
+    "image": "assets/products/series-valiente-el-perro-cobarde-diorama-01.webp",
+    "gallery": [
+      "assets/products/series-valiente-el-perro-cobarde-diorama-01.webp",
+      "assets/products/series-valiente-el-perro-cobarde-diorama-02.webp",
+      "assets/products/series-valiente-el-perro-cobarde-diorama-03.webp"
+    ],
+    "imageAlt": "Valiente, el perro cobarde sin fondo, figura decorativa",
+    "description": "Diorama de Valiente, el perro cobarde, junto a un cactus y un cráneo, sobre un tronco. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Diorama de Valiente, el perro cobarde, junto a un cactus y un cráneo, sobre un tronco. Mide 23 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Series y Películas"
+    ]
+  },
+  {
+    "id": "series-goofy-gangster-1930",
+    "name": "Goofy Gangster · Edición clásica 1930",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Disney",
+      "Series",
+      "Gangster",
+      "Coleccionables",
+      "Goofy"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 355,
+    "featured": false,
+    "image": "assets/products/series-goofy-gangster-1930-01.webp",
+    "gallery": [
+      "assets/products/series-goofy-gangster-1930-01.webp",
+      "assets/products/series-goofy-gangster-1930-02.webp",
+      "assets/products/series-goofy-gangster-1930-03.webp"
+    ],
+    "imageAlt": "Goofy Gangster sin fondo, figura decorativa",
+    "description": "Goofy en versión gangster de los años 30, con sombrero, chaleco rojo y un revólver. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Goofy en versión gangster de los años 30, con sombrero, chaleco rojo y un revólver. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Series y Películas"
+    ]
+  },
+  {
+    "id": "series-bugs-bunny-mafioso",
+    "name": "Bugs Bunny Mafioso · Gangster",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Looney Tunes",
+      "Series",
+      "Gangster",
+      "Coleccionables",
+      "Bugs Bunny"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 135,
+    "featured": false,
+    "image": "assets/products/series-bugs-bunny-mafioso-01.webp",
+    "gallery": [
+      "assets/products/series-bugs-bunny-mafioso-01.webp",
+      "assets/products/series-bugs-bunny-mafioso-02.webp",
+      "assets/products/series-bugs-bunny-mafioso-03.webp"
+    ],
+    "imageAlt": "Bugs Bunny Mafioso sin fondo, figura decorativa",
+    "description": "Bugs Bunny en versión mafioso, apoyado en un farol con abrigo marrón y corbata roja. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Bugs Bunny en versión mafioso, apoyado en un farol con abrigo marrón y corbata roja. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Series y Películas"
+    ]
+  },
+  {
+    "id": "series-bob-esponja-jefe-de-la-mafia",
+    "name": "Bob Esponja · Jefe de la mafia",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Bob Esponja",
+      "Series",
+      "Gangster",
+      "Coleccionables"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 430,
+    "featured": false,
+    "image": "assets/products/series-bob-esponja-jefe-de-la-mafia-01.webp",
+    "gallery": [
+      "assets/products/series-bob-esponja-jefe-de-la-mafia-01.webp",
+      "assets/products/series-bob-esponja-jefe-de-la-mafia-02.webp",
+      "assets/products/series-bob-esponja-jefe-de-la-mafia-03.webp"
+    ],
+    "imageAlt": "Bob Esponja sin fondo, figura decorativa",
+    "description": "Bob Esponja en versión jefe de la mafia, con traje blanco, sombrero y un puro. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Bob Esponja en versión jefe de la mafia, con traje blanco, sombrero y un puro. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Series y Películas"
+    ]
+  },
+  {
+    "id": "series-pato-donald-gangster",
+    "name": "Pato Donald Gangster · Edición clásica",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Disney",
+      "Series",
+      "Gangster",
+      "Coleccionables",
+      "Pato Donald"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 105,
+    "featured": false,
+    "image": "assets/products/series-pato-donald-gangster-01.webp",
+    "gallery": [
+      "assets/products/series-pato-donald-gangster-01.webp",
+      "assets/products/series-pato-donald-gangster-02.webp",
+      "assets/products/series-pato-donald-gangster-03.webp"
+    ],
+    "imageAlt": "Pato Donald Gangster sin fondo, figura decorativa",
+    "description": "Pato Donald en versión gangster clásica, con abrigo de cuero, sombrero y metralleta. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Pato Donald en versión gangster clásica, con abrigo de cuero, sombrero y metralleta. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Series y Películas"
+    ]
+  },
+  {
+    "id": "series-daisy-mafia",
+    "name": "Daisy Mafia Lady · Edición mafia",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Disney",
+      "Series",
+      "Gangster",
+      "Coleccionables",
+      "Daisy"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 80,
+    "featured": false,
+    "image": "assets/products/series-daisy-mafia-01.webp",
+    "gallery": [
+      "assets/products/series-daisy-mafia-01.webp",
+      "assets/products/series-daisy-mafia-02.webp",
+      "assets/products/series-daisy-mafia-03.webp"
+    ],
+    "imageAlt": "Daisy Mafia Lady sin fondo, figura decorativa",
+    "description": "Daisy en versión mafia, con chaqueta de cuero negra, sombrero rosado y mirada desafiante. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Daisy en versión mafia, con chaqueta de cuero negra, sombrero rosado y mirada desafiante. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Series y Películas"
+    ]
+  },
+  {
+    "id": "series-piolin-maromba",
+    "name": "Piolín Maromba · Muscle Edition",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Looney Tunes",
+      "Series",
+      "Coleccionables",
+      "Piolín"
+    ],
+    "height": "34 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 100,
+    "featured": false,
+    "image": "assets/products/series-piolin-maromba-01.webp",
+    "gallery": [
+      "assets/products/series-piolin-maromba-01.webp",
+      "assets/products/series-piolin-maromba-02.webp",
+      "assets/products/series-piolin-maromba-03.webp"
+    ],
+    "imageAlt": "Piolín Maromba sin fondo, figura decorativa",
+    "description": "Piolín dorado y musculoso, con cadena, short negro y zapatillas blancas. Mide 34 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Piolín dorado y musculoso, con cadena, short negro y zapatillas blancas. Mide 34 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Series y Películas"
+    ]
+  },
+  {
+    "id": "figuras-et-maromba-distraido",
+    "name": "ET Maromba Distraído · Edición baño",
+    "category": "Figuras Coleccionables",
+    "tags": [
+      "Alien",
+      "Streetwear",
+      "Art Toy",
+      "Urbano",
+      "Coleccionables"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 190,
+    "featured": false,
+    "image": "assets/products/figuras-et-maromba-distraido-01.webp",
+    "gallery": [
+      "assets/products/figuras-et-maromba-distraido-01.webp",
+      "assets/products/figuras-et-maromba-distraido-02.webp",
+      "assets/products/figuras-et-maromba-distraido-03.webp"
+    ],
+    "imageAlt": "ET Maromba Distraído sin fondo, figura decorativa",
+    "description": "Extraterrestre verde y musculoso con sombrero de ala ancha, sentado en un inodoro y distraído con su celular, sobre una base de tablero ajedrezado. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Extraterrestre verde y musculoso con sombrero de ala ancha, sentado en un inodoro y distraído con su celular, sobre una base de tablero ajedrezado. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
   }
 ]

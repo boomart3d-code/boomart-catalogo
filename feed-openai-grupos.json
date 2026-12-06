@@ -6,7 +6,7 @@
   "temas": [
     {
       "tema": "gaming",
-      "productos": 158,
+      "productos": 165,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
@@ -17,7 +17,7 @@
     },
     {
       "tema": "anime",
-      "productos": 122,
+      "productos": 123,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
@@ -28,7 +28,7 @@
     },
     {
       "tema": "cine-y-series",
-      "productos": 62,
+      "productos": 63,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
@@ -39,12 +39,23 @@
     },
     {
       "tema": "decoracion",
-      "productos": 34,
+      "productos": 38,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
         "values": [
           "decoracion"
+        ]
+      }
+    },
+    {
+      "tema": "coleccionables",
+      "productos": 23,
+      "filtroEtiqueta": {
+        "field": "ads_metadata.custom_label_0",
+        "operator": "in",
+        "values": [
+          "coleccionables"
         ]
       }
     },
@@ -69,23 +80,12 @@
           "deportes"
         ]
       }
-    },
-    {
-      "tema": "coleccionables",
-      "productos": 1,
-      "filtroEtiqueta": {
-        "field": "ads_metadata.custom_label_0",
-        "operator": "in",
-        "values": [
-          "coleccionables"
-        ]
-      }
     }
   ],
   "categorias": [
     {
       "product_category": "Anime > Dragon Ball",
-      "productos": 63,
+      "productos": 64,
       "item_ids": [
         "dragon-ball-goku-nino-ssj3-daima",
         "dragon-ball-goku-adulto-ssj4-daima",
@@ -149,7 +149,8 @@
         "dragon-ball-perfect-cell",
         "dragon-ball-jiren-gran-formato",
         "dragon-ball-freezer-forma-final",
-        "dragon-ball-diorama-kame-house"
+        "dragon-ball-diorama-kame-house",
+        "dragon-ball-majin-vegeta-diorama"
       ]
     },
     {
@@ -354,7 +355,7 @@
     },
     {
       "product_category": "Cine y series > Superheroes",
-      "productos": 32,
+      "productos": 33,
       "item_ids": [
         "superheroes-batgirl",
         "superheroes-robin",
@@ -387,7 +388,8 @@
         "superheroes-correcaminos-flash",
         "superheroes-taz-flash",
         "superheroes-wolverine-kryptoniano",
-        "superheroes-sr-increible-jack-jack"
+        "superheroes-sr-increible-jack-jack",
+        "superheroes-spider-man-mini-heroe"
       ]
     },
     {
@@ -407,9 +409,31 @@
     },
     {
       "product_category": "Coleccionables > Figuras de arte",
-      "productos": 1,
+      "productos": 23,
       "item_ids": [
-        "zkull-urban"
+        "zkull-urban",
+        "figuras-et-maromba-hang-loose",
+        "figuras-et-urbano-hip-hop",
+        "figuras-et-street-alien-urbano",
+        "figuras-et-maromba-alien-musculoso",
+        "figuras-gato-estatua-de-la-libertad",
+        "figuras-hello-kitty-estatua-de-la-libertad",
+        "figuras-angel-gangster-de-la-fe",
+        "figuras-capibara-urbano",
+        "figuras-jesus-y-el-sepulcro",
+        "figuras-michael-jackson-thriller",
+        "figuras-eminem-rap-legend",
+        "figuras-mano-brown-street-legend",
+        "series-homer-simpson-gangster",
+        "series-bart-simpson-barbero",
+        "series-valiente-el-perro-cobarde-diorama",
+        "series-goofy-gangster-1930",
+        "series-bugs-bunny-mafioso",
+        "series-bob-esponja-jefe-de-la-mafia",
+        "series-pato-donald-gangster",
+        "series-daisy-mafia",
+        "series-piolin-maromba",
+        "figuras-et-maromba-distraido"
       ]
     },
     {
@@ -476,7 +500,7 @@
     },
     {
       "product_category": "Decoracion > Navidad",
-      "productos": 25,
+      "productos": 29,
       "item_ids": [
         "tazon-de-galletas-santa",
         "bandeja-dulces-arbol-navideno",
@@ -502,7 +526,11 @@
         "navidad-garfield-odie",
         "navidad-sonic",
         "navidad-gargamel",
-        "navidad-azrael"
+        "navidad-azrael",
+        "navidad-et-maromba-mama-noel",
+        "navidad-et-maromba-santa-rebelde",
+        "navidad-et-maromba-santa-claus",
+        "navidad-grinch-diorama"
       ]
     },
     {
@@ -538,7 +566,7 @@
     },
     {
       "product_category": "Gaming > Videojuegos",
-      "productos": 133,
+      "productos": 140,
       "item_ids": [
         "palomera-yoshi-super-mario",
         "palomera-koopa-bowser-super-mario",
@@ -672,7 +700,14 @@
         "pokemon-manectric",
         "pokemon-finneon",
         "pokemon-mienshao",
-        "pokemon-beautifly"
+        "pokemon-beautifly",
+        "super-mario-que-mario-diorama",
+        "super-mario-luigi-urbano",
+        "super-mario-mario-gato-volador",
+        "videojuegos-crash-bandicoot",
+        "videojuegos-gta-trevor-philips",
+        "videojuegos-gta-michael-de-santa",
+        "videojuegos-gta-franklin"
       ]
     },
     {
@@ -707,8 +742,8 @@
       "nombre": "Anime: Saint Seiya, Dragon Ball y One Piece",
       "descripcion": "Figuras y combos de Dragon Ball y One Piece, templos del Zodiaco, altares exhibidores, Pandora Box, cascos y tiaras de Saint Seiya.",
       "sugerenciaContexto": "Personas que buscan figuras, decoracion o regalos de Saint Seiya (Caballeros del Zodiaco) y anime clasico en Peru.",
-      "productos": 122,
-      "filas": 176,
+      "productos": 123,
+      "filas": 177,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -890,7 +925,8 @@
           "dragon-ball-perfect-cell",
           "dragon-ball-jiren-gran-formato",
           "dragon-ball-freezer-forma-final",
-          "dragon-ball-diorama-kame-house"
+          "dragon-ball-diorama-kame-house",
+          "dragon-ball-majin-vegeta-diorama"
         ]
       },
       "productIds": [
@@ -1015,7 +1051,8 @@
         "dragon-ball-perfect-cell",
         "dragon-ball-jiren-gran-formato",
         "dragon-ball-freezer-forma-final",
-        "dragon-ball-diorama-kame-house"
+        "dragon-ball-diorama-kame-house",
+        "dragon-ball-majin-vegeta-diorama"
       ]
     },
     {
@@ -1023,8 +1060,8 @@
       "nombre": "Gaming",
       "descripcion": "Videojuegos: Super Mario, God of War y Zelda, soportes de mando y skins para Nintendo Switch 2.",
       "sugerenciaContexto": "Jugadores que organizan su setup o buscan accesorios y piezas de videojuegos como Zelda, GTA o The Last of Us.",
-      "productos": 162,
-      "filas": 163,
+      "productos": 169,
+      "filas": 170,
       "precioMinPEN": 25,
       "precioMaxPEN": 880,
       "filtroItemId": {
@@ -1193,7 +1230,14 @@
           "zelda-lynel-plateado",
           "zelda-mascara-bokoblin",
           "zelda-ezlo-gorro-encogedor",
-          "zelda-poni-suenos"
+          "zelda-poni-suenos",
+          "super-mario-que-mario-diorama",
+          "super-mario-luigi-urbano",
+          "super-mario-mario-gato-volador",
+          "videojuegos-crash-bandicoot",
+          "videojuegos-gta-trevor-philips",
+          "videojuegos-gta-michael-de-santa",
+          "videojuegos-gta-franklin"
         ]
       },
       "productIds": [
@@ -1358,7 +1402,14 @@
         "zelda-lynel-plateado",
         "zelda-mascara-bokoblin",
         "zelda-ezlo-gorro-encogedor",
-        "zelda-poni-suenos"
+        "zelda-poni-suenos",
+        "super-mario-que-mario-diorama",
+        "super-mario-luigi-urbano",
+        "super-mario-mario-gato-volador",
+        "videojuegos-crash-bandicoot",
+        "videojuegos-gta-trevor-philips",
+        "videojuegos-gta-michael-de-santa",
+        "videojuegos-gta-franklin"
       ]
     },
     {
@@ -1366,8 +1417,8 @@
       "nombre": "Decoracion",
       "descripcion": "Macetas, decoracion navidena, lamparas y piezas de exhibicion para el hogar.",
       "sugerenciaContexto": "Personas que decoran su casa, escritorio o mesa con piezas tematicas, macetas o decoracion navidena.",
-      "productos": 72,
-      "filas": 120,
+      "productos": 79,
+      "filas": 127,
       "precioMinPEN": 44,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1493,7 +1544,14 @@
           "navidad-garfield-odie",
           "navidad-sonic",
           "navidad-gargamel",
-          "navidad-azrael"
+          "navidad-azrael",
+          "navidad-et-maromba-mama-noel",
+          "navidad-et-maromba-santa-rebelde",
+          "navidad-et-maromba-santa-claus",
+          "navidad-grinch-diorama",
+          "figuras-gato-estatua-de-la-libertad",
+          "figuras-hello-kitty-estatua-de-la-libertad",
+          "figuras-jesus-y-el-sepulcro"
         ]
       },
       "productIds": [
@@ -1568,7 +1626,14 @@
         "navidad-garfield-odie",
         "navidad-sonic",
         "navidad-gargamel",
-        "navidad-azrael"
+        "navidad-azrael",
+        "navidad-et-maromba-mama-noel",
+        "navidad-et-maromba-santa-rebelde",
+        "navidad-et-maromba-santa-claus",
+        "navidad-grinch-diorama",
+        "figuras-gato-estatua-de-la-libertad",
+        "figuras-hello-kitty-estatua-de-la-libertad",
+        "figuras-jesus-y-el-sepulcro"
       ]
     },
     {
@@ -1576,8 +1641,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 333,
-      "filas": 382,
+      "productos": 368,
+      "filas": 417,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1965,7 +2030,42 @@
           "zelda-lynel-plateado",
           "zelda-mascara-bokoblin",
           "zelda-ezlo-gorro-encogedor",
-          "zelda-poni-suenos"
+          "zelda-poni-suenos",
+          "navidad-et-maromba-mama-noel",
+          "navidad-et-maromba-santa-rebelde",
+          "navidad-et-maromba-santa-claus",
+          "navidad-grinch-diorama",
+          "dragon-ball-majin-vegeta-diorama",
+          "super-mario-que-mario-diorama",
+          "super-mario-luigi-urbano",
+          "super-mario-mario-gato-volador",
+          "superheroes-spider-man-mini-heroe",
+          "videojuegos-crash-bandicoot",
+          "videojuegos-gta-trevor-philips",
+          "videojuegos-gta-michael-de-santa",
+          "videojuegos-gta-franklin",
+          "figuras-et-maromba-hang-loose",
+          "figuras-et-urbano-hip-hop",
+          "figuras-et-street-alien-urbano",
+          "figuras-et-maromba-alien-musculoso",
+          "figuras-gato-estatua-de-la-libertad",
+          "figuras-hello-kitty-estatua-de-la-libertad",
+          "figuras-angel-gangster-de-la-fe",
+          "figuras-capibara-urbano",
+          "figuras-jesus-y-el-sepulcro",
+          "figuras-michael-jackson-thriller",
+          "figuras-eminem-rap-legend",
+          "figuras-mano-brown-street-legend",
+          "series-homer-simpson-gangster",
+          "series-bart-simpson-barbero",
+          "series-valiente-el-perro-cobarde-diorama",
+          "series-goofy-gangster-1930",
+          "series-bugs-bunny-mafioso",
+          "series-bob-esponja-jefe-de-la-mafia",
+          "series-pato-donald-gangster",
+          "series-daisy-mafia",
+          "series-piolin-maromba",
+          "figuras-et-maromba-distraido"
         ]
       },
       "productIds": [
@@ -2301,7 +2401,42 @@
         "zelda-lynel-plateado",
         "zelda-mascara-bokoblin",
         "zelda-ezlo-gorro-encogedor",
-        "zelda-poni-suenos"
+        "zelda-poni-suenos",
+        "navidad-et-maromba-mama-noel",
+        "navidad-et-maromba-santa-rebelde",
+        "navidad-et-maromba-santa-claus",
+        "navidad-grinch-diorama",
+        "dragon-ball-majin-vegeta-diorama",
+        "super-mario-que-mario-diorama",
+        "super-mario-luigi-urbano",
+        "super-mario-mario-gato-volador",
+        "superheroes-spider-man-mini-heroe",
+        "videojuegos-crash-bandicoot",
+        "videojuegos-gta-trevor-philips",
+        "videojuegos-gta-michael-de-santa",
+        "videojuegos-gta-franklin",
+        "figuras-et-maromba-hang-loose",
+        "figuras-et-urbano-hip-hop",
+        "figuras-et-street-alien-urbano",
+        "figuras-et-maromba-alien-musculoso",
+        "figuras-gato-estatua-de-la-libertad",
+        "figuras-hello-kitty-estatua-de-la-libertad",
+        "figuras-angel-gangster-de-la-fe",
+        "figuras-capibara-urbano",
+        "figuras-jesus-y-el-sepulcro",
+        "figuras-michael-jackson-thriller",
+        "figuras-eminem-rap-legend",
+        "figuras-mano-brown-street-legend",
+        "series-homer-simpson-gangster",
+        "series-bart-simpson-barbero",
+        "series-valiente-el-perro-cobarde-diorama",
+        "series-goofy-gangster-1930",
+        "series-bugs-bunny-mafioso",
+        "series-bob-esponja-jefe-de-la-mafia",
+        "series-pato-donald-gangster",
+        "series-daisy-mafia",
+        "series-piolin-maromba",
+        "figuras-et-maromba-distraido"
       ]
     },
     {
@@ -2309,8 +2444,8 @@
       "nombre": "Ideas de regalo",
       "descripcion": "Piezas hasta S/100, toda la categoria Navidad y productos marcados como regalo.",
       "sugerenciaContexto": "Personas que buscan un regalo original para fans de anime, videojuegos, cine o decoracion.",
-      "productos": 194,
-      "filas": 203,
+      "productos": 209,
+      "filas": 218,
       "precioMinPEN": 20,
       "precioMaxPEN": 220,
       "filtroItemId": {
@@ -2519,7 +2654,22 @@
           "zelda-link-wind-waker",
           "zelda-link-wind-waker-escudo",
           "zelda-ezlo-gorro-encogedor",
-          "zelda-poni-suenos"
+          "zelda-poni-suenos",
+          "navidad-et-maromba-mama-noel",
+          "navidad-et-maromba-santa-rebelde",
+          "navidad-et-maromba-santa-claus",
+          "navidad-grinch-diorama",
+          "superheroes-spider-man-mini-heroe",
+          "videojuegos-gta-trevor-philips",
+          "videojuegos-gta-michael-de-santa",
+          "figuras-et-maromba-hang-loose",
+          "figuras-et-maromba-alien-musculoso",
+          "figuras-gato-estatua-de-la-libertad",
+          "figuras-hello-kitty-estatua-de-la-libertad",
+          "figuras-michael-jackson-thriller",
+          "series-homer-simpson-gangster",
+          "series-daisy-mafia",
+          "series-piolin-maromba"
         ]
       },
       "productIds": [
@@ -2716,7 +2866,22 @@
         "zelda-link-wind-waker",
         "zelda-link-wind-waker-escudo",
         "zelda-ezlo-gorro-encogedor",
-        "zelda-poni-suenos"
+        "zelda-poni-suenos",
+        "navidad-et-maromba-mama-noel",
+        "navidad-et-maromba-santa-rebelde",
+        "navidad-et-maromba-santa-claus",
+        "navidad-grinch-diorama",
+        "superheroes-spider-man-mini-heroe",
+        "videojuegos-gta-trevor-philips",
+        "videojuegos-gta-michael-de-santa",
+        "figuras-et-maromba-hang-loose",
+        "figuras-et-maromba-alien-musculoso",
+        "figuras-gato-estatua-de-la-libertad",
+        "figuras-hello-kitty-estatua-de-la-libertad",
+        "figuras-michael-jackson-thriller",
+        "series-homer-simpson-gangster",
+        "series-daisy-mafia",
+        "series-piolin-maromba"
       ]
     },
     {
@@ -2802,10 +2967,10 @@
       "nombre": "Cine y series",
       "descripcion": "Harry Potter, Marvel, DC, superheroes, Tortugas Ninja, Star Wars y otras piezas de cine y series.",
       "sugerenciaContexto": "Fans de Harry Potter, Marvel, DC o Star Wars que buscan piezas de coleccion o decoracion.",
-      "productos": 79,
-      "filas": 80,
+      "productos": 89,
+      "filas": 90,
       "precioMinPEN": 44,
-      "precioMaxPEN": 398,
+      "precioMaxPEN": 550,
       "filtroItemId": {
         "field": "item_id",
         "operator": "in",
@@ -2889,7 +3054,17 @@
           "superheroes-correcaminos-flash",
           "superheroes-taz-flash",
           "superheroes-wolverine-kryptoniano",
-          "superheroes-sr-increible-jack-jack"
+          "superheroes-sr-increible-jack-jack",
+          "superheroes-spider-man-mini-heroe",
+          "series-homer-simpson-gangster",
+          "series-bart-simpson-barbero",
+          "series-valiente-el-perro-cobarde-diorama",
+          "series-goofy-gangster-1930",
+          "series-bugs-bunny-mafioso",
+          "series-bob-esponja-jefe-de-la-mafia",
+          "series-pato-donald-gangster",
+          "series-daisy-mafia",
+          "series-piolin-maromba"
         ]
       },
       "productIds": [
@@ -2971,7 +3146,17 @@
         "superheroes-correcaminos-flash",
         "superheroes-taz-flash",
         "superheroes-wolverine-kryptoniano",
-        "superheroes-sr-increible-jack-jack"
+        "superheroes-sr-increible-jack-jack",
+        "superheroes-spider-man-mini-heroe",
+        "series-homer-simpson-gangster",
+        "series-bart-simpson-barbero",
+        "series-valiente-el-perro-cobarde-diorama",
+        "series-goofy-gangster-1930",
+        "series-bugs-bunny-mafioso",
+        "series-bob-esponja-jefe-de-la-mafia",
+        "series-pato-donald-gangster",
+        "series-daisy-mafia",
+        "series-piolin-maromba"
       ]
     },
     {
@@ -3007,8 +3192,8 @@
       "nombre": "Temporada: Navidad",
       "descripcion": "Toda la categoria Navidad (nacimientos, pesebres, cascanueces, mesa navidena).",
       "sugerenciaContexto": "Personas que preparan la decoracion o la mesa de Navidad.",
-      "productos": 25,
-      "filas": 25,
+      "productos": 29,
+      "filas": 29,
       "precioMinPEN": 45,
       "precioMaxPEN": 220,
       "filtroItemId": {
@@ -3039,7 +3224,11 @@
           "navidad-garfield-odie",
           "navidad-sonic",
           "navidad-gargamel",
-          "navidad-azrael"
+          "navidad-azrael",
+          "navidad-et-maromba-mama-noel",
+          "navidad-et-maromba-santa-rebelde",
+          "navidad-et-maromba-santa-claus",
+          "navidad-grinch-diorama"
         ]
       },
       "productIds": [
@@ -3067,7 +3256,11 @@
         "navidad-garfield-odie",
         "navidad-sonic",
         "navidad-gargamel",
-        "navidad-azrael"
+        "navidad-azrael",
+        "navidad-et-maromba-mama-noel",
+        "navidad-et-maromba-santa-rebelde",
+        "navidad-et-maromba-santa-claus",
+        "navidad-grinch-diorama"
       ]
     },
     {
