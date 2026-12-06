@@ -2378,5 +2378,194 @@
     "width": 960,
     "height": 1200,
     "bytes": 38100
+  },
+  "pokemon-aggron": {
+    "source": "assets/products/pokemon-aggron-01.webp",
+    "hash": "4eb61a08ba270ae1",
+    "width": 960,
+    "height": 1200,
+    "bytes": 73634
+  },
+  "pokemon-meowscarada": {
+    "source": "assets/products/pokemon-meowscarada-01.webp",
+    "hash": "4baf4df661cb023f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 45518
+  },
+  "pokemon-glaceon-chibi": {
+    "source": "assets/products/pokemon-glaceon-chibi-01.webp",
+    "hash": "15101dd7c77176bc",
+    "width": 960,
+    "height": 1200,
+    "bytes": 64895
+  },
+  "pokemon-hoopa": {
+    "source": "assets/products/pokemon-hoopa-01.webp",
+    "hash": "5aea8aeee9de962e",
+    "width": 960,
+    "height": 1200,
+    "bytes": 46798
+  },
+  "pokemon-electabuzz": {
+    "source": "assets/products/pokemon-electabuzz-01.webp",
+    "hash": "688e0cc5106d04ab",
+    "width": 960,
+    "height": 1200,
+    "bytes": 46453
+  },
+  "pokemon-shaymin": {
+    "source": "assets/products/pokemon-shaymin-01.webp",
+    "hash": "c117efc7982e8be8",
+    "width": 960,
+    "height": 1200,
+    "bytes": 62421
+  },
+  "pokemon-nidoking": {
+    "source": "assets/products/pokemon-nidoking-01.webp",
+    "hash": "3d3a7228abadef92",
+    "width": 960,
+    "height": 1200,
+    "bytes": 35927
+  },
+  "pokemon-nidoran": {
+    "source": "assets/products/pokemon-nidoran-01.webp",
+    "hash": "d4d519bbf1402db8",
+    "width": 960,
+    "height": 1200,
+    "bytes": 41704
+  },
+  "pokemon-rockruff-disfrazado-de-zacian": {
+    "source": "assets/products/pokemon-rockruff-disfrazado-de-zacian-01.webp",
+    "hash": "27312732c7cf29b4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 65143
+  },
+  "pokemon-lairon": {
+    "source": "assets/products/pokemon-lairon-01.webp",
+    "hash": "d8cdb6b1a301b48c",
+    "width": 960,
+    "height": 1200,
+    "bytes": 39623
+  },
+  "pokemon-delphox": {
+    "source": "assets/products/pokemon-delphox-01.webp",
+    "hash": "fd8f37b8dde27099",
+    "width": 960,
+    "height": 1200,
+    "bytes": 67436
+  },
+  "pokemon-fennekin": {
+    "source": "assets/products/pokemon-fennekin-01.webp",
+    "hash": "ab182d2a580ba88c",
+    "width": 960,
+    "height": 1200,
+    "bytes": 52470
+  },
+  "pokemon-mega-aggron": {
+    "source": "assets/products/pokemon-mega-aggron-01.webp",
+    "hash": "c06f79c877a81b2b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 48794
+  },
+  "pokemon-staraptor": {
+    "source": "assets/products/pokemon-staraptor-01.webp",
+    "hash": "7c6679d7600e134c",
+    "width": 960,
+    "height": 1200,
+    "bytes": 52692
+  },
+  "pokemon-primarina": {
+    "source": "assets/products/pokemon-primarina-01.webp",
+    "hash": "e3efe912a8192835",
+    "width": 960,
+    "height": 1200,
+    "bytes": 54902
+  },
+  "pokemon-espeon-version-2": {
+    "source": "assets/products/pokemon-espeon-version-2-01.webp",
+    "hash": "523ab8db2020ea86",
+    "width": 960,
+    "height": 1200,
+    "bytes": 65611
+  },
+  "pokemon-froakie": {
+    "source": "assets/products/pokemon-froakie-01.webp",
+    "hash": "e88c7686a3103d80",
+    "width": 960,
+    "height": 1200,
+    "bytes": 66934
+  },
+  "pokemon-cobalion": {
+    "source": "assets/products/pokemon-cobalion-01.webp",
+    "hash": "53e341e38ef88864",
+    "width": 960,
+    "height": 1200,
+    "bytes": 50420
+  },
+  "pokemon-virizion": {
+    "source": "assets/products/pokemon-virizion-01.webp",
+    "hash": "b87624d9219579ff",
+    "width": 960,
+    "height": 1200,
+    "bytes": 65704
+  },
+  "pokemon-mega-altaria": {
+    "source": "assets/products/pokemon-mega-altaria-01.webp",
+    "hash": "fa80ac872334126f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 29806
+  },
+  "pokemon-sableye": {
+    "source": "assets/products/pokemon-sableye-01.webp",
+    "hash": "f410844ef7aedbaf",
+    "width": 960,
+    "height": 1200,
+    "bytes": 54841
+  },
+  "pokemon-sudowoodo": {
+    "source": "assets/products/pokemon-sudowoodo-01.webp",
+    "hash": "de17c4f2c188690c",
+    "width": 960,
+    "height": 1200,
+    "bytes": 55499
+  },
+  "pokemon-aurorus": {
+    "source": "assets/products/pokemon-aurorus-01.webp",
+    "hash": "d11a19b8db66961b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 51919
+  },
+  "pokemon-spritzee": {
+    "source": "assets/products/pokemon-spritzee-01.webp",
+    "hash": "64f8fb64fad3bf59",
+    "width": 960,
+    "height": 1200,
+    "bytes": 46140
+  },
+  "pokemon-rockruff": {
+    "source": "assets/products/pokemon-rockruff-01.webp",
+    "hash": "9b33460329602feb",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43086
+  },
+  "pokemon-sprigatito": {
+    "source": "assets/products/pokemon-sprigatito-01.webp",
+    "hash": "f555817d6fd88034",
+    "width": 960,
+    "height": 1200,
+    "bytes": 48335
+  },
+  "pokemon-cinderace": {
+    "source": "assets/products/pokemon-cinderace-01.webp",
+    "hash": "9224dc0854764dc7",
+    "width": 960,
+    "height": 1200,
+    "bytes": 42833
   }
 }
