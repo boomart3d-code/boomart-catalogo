@@ -2798,5 +2798,33 @@
     "width": 960,
     "height": 1200,
     "bytes": 47472
+  },
+  "zelda-lynel-plateado": {
+    "source": "assets/products/zelda-lynel-plateado-01.webp",
+    "hash": "5acade3749d4986b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 57852
+  },
+  "zelda-mascara-bokoblin": {
+    "source": "assets/products/zelda-mascara-bokoblin-01.webp",
+    "hash": "156a92ab393f5ff9",
+    "width": 960,
+    "height": 1200,
+    "bytes": 30194
+  },
+  "zelda-ezlo-gorro-encogedor": {
+    "source": "assets/products/zelda-ezlo-gorro-encogedor-01.webp",
+    "hash": "57bebdf7eea8ff7a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 28307
+  },
+  "zelda-poni-suenos": {
+    "source": "assets/products/zelda-poni-suenos-01.webp",
+    "hash": "ba04d56ee6d72dc9",
+    "width": 960,
+    "height": 1200,
+    "bytes": 29507
   }
 }
