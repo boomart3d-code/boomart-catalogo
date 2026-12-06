@@ -5,6 +5,17 @@
   "campos": "ads_metadata.custom_label_0 = tematica principal (cada tema trae su filtroEtiqueta: ads_metadata.custom_label_0 in [tema]); product_category = ruta (filtrable con 'in', texto exacto); filtroItemId = lista de item_id lista para pegar en un grupo de anuncios.",
   "temas": [
     {
+      "tema": "gaming",
+      "productos": 146,
+      "filtroEtiqueta": {
+        "field": "ads_metadata.custom_label_0",
+        "operator": "in",
+        "values": [
+          "gaming"
+        ]
+      }
+    },
+    {
       "tema": "anime",
       "productos": 122,
       "filtroEtiqueta": {
@@ -12,17 +23,6 @@
         "operator": "in",
         "values": [
           "anime"
-        ]
-      }
-    },
-    {
-      "tema": "gaming",
-      "productos": 121,
-      "filtroEtiqueta": {
-        "field": "ads_metadata.custom_label_0",
-        "operator": "in",
-        "values": [
-          "gaming"
         ]
       }
     },
@@ -538,7 +538,7 @@
     },
     {
       "product_category": "Gaming > Videojuegos",
-      "productos": 108,
+      "productos": 133,
       "item_ids": [
         "palomera-yoshi-super-mario",
         "palomera-koopa-bowser-super-mario",
@@ -647,7 +647,32 @@
         "pokemon-spritzee",
         "pokemon-rockruff",
         "pokemon-sprigatito",
-        "pokemon-cinderace"
+        "pokemon-cinderace",
+        "pokemon-espeon-chibi",
+        "pokemon-volcanion",
+        "pokemon-zorua-de-hisui",
+        "pokemon-diancie",
+        "pokemon-roserade",
+        "pokemon-floragato",
+        "pokemon-sliggoo",
+        "pokemon-elekid",
+        "pokemon-plusle",
+        "pokemon-goomy",
+        "pokemon-spearow",
+        "pokemon-pikachu-te-elijo-a-ti",
+        "pokemon-minun",
+        "pokemon-braixen",
+        "pokemon-chespin",
+        "pokemon-weezing-de-galar",
+        "pokemon-alcremie-tricolor",
+        "pokemon-lumineon",
+        "pokemon-meowstic-macho",
+        "pokemon-togedemaru",
+        "pokemon-pichu",
+        "pokemon-manectric",
+        "pokemon-finneon",
+        "pokemon-mienshao",
+        "pokemon-beautifly"
       ]
     },
     {
@@ -986,8 +1011,8 @@
       "nombre": "Gaming",
       "descripcion": "Videojuegos: Super Mario, God of War y Zelda, soportes de mando y skins para Nintendo Switch 2.",
       "sugerenciaContexto": "Jugadores que organizan su setup o buscan accesorios y piezas de videojuegos como Zelda, GTA o The Last of Us.",
-      "productos": 125,
-      "filas": 126,
+      "productos": 150,
+      "filas": 151,
       "precioMinPEN": 25,
       "precioMaxPEN": 800,
       "filtroItemId": {
@@ -1119,7 +1144,32 @@
           "pokemon-spritzee",
           "pokemon-rockruff",
           "pokemon-sprigatito",
-          "pokemon-cinderace"
+          "pokemon-cinderace",
+          "pokemon-espeon-chibi",
+          "pokemon-volcanion",
+          "pokemon-zorua-de-hisui",
+          "pokemon-diancie",
+          "pokemon-roserade",
+          "pokemon-floragato",
+          "pokemon-sliggoo",
+          "pokemon-elekid",
+          "pokemon-plusle",
+          "pokemon-goomy",
+          "pokemon-spearow",
+          "pokemon-pikachu-te-elijo-a-ti",
+          "pokemon-minun",
+          "pokemon-braixen",
+          "pokemon-chespin",
+          "pokemon-weezing-de-galar",
+          "pokemon-alcremie-tricolor",
+          "pokemon-lumineon",
+          "pokemon-meowstic-macho",
+          "pokemon-togedemaru",
+          "pokemon-pichu",
+          "pokemon-manectric",
+          "pokemon-finneon",
+          "pokemon-mienshao",
+          "pokemon-beautifly"
         ]
       },
       "productIds": [
@@ -1247,7 +1297,32 @@
         "pokemon-spritzee",
         "pokemon-rockruff",
         "pokemon-sprigatito",
-        "pokemon-cinderace"
+        "pokemon-cinderace",
+        "pokemon-espeon-chibi",
+        "pokemon-volcanion",
+        "pokemon-zorua-de-hisui",
+        "pokemon-diancie",
+        "pokemon-roserade",
+        "pokemon-floragato",
+        "pokemon-sliggoo",
+        "pokemon-elekid",
+        "pokemon-plusle",
+        "pokemon-goomy",
+        "pokemon-spearow",
+        "pokemon-pikachu-te-elijo-a-ti",
+        "pokemon-minun",
+        "pokemon-braixen",
+        "pokemon-chespin",
+        "pokemon-weezing-de-galar",
+        "pokemon-alcremie-tricolor",
+        "pokemon-lumineon",
+        "pokemon-meowstic-macho",
+        "pokemon-togedemaru",
+        "pokemon-pichu",
+        "pokemon-manectric",
+        "pokemon-finneon",
+        "pokemon-mienshao",
+        "pokemon-beautifly"
       ]
     },
     {
@@ -1465,8 +1540,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 296,
-      "filas": 345,
+      "productos": 321,
+      "filas": 370,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1817,7 +1892,32 @@
           "pokemon-spritzee",
           "pokemon-rockruff",
           "pokemon-sprigatito",
-          "pokemon-cinderace"
+          "pokemon-cinderace",
+          "pokemon-espeon-chibi",
+          "pokemon-volcanion",
+          "pokemon-zorua-de-hisui",
+          "pokemon-diancie",
+          "pokemon-roserade",
+          "pokemon-floragato",
+          "pokemon-sliggoo",
+          "pokemon-elekid",
+          "pokemon-plusle",
+          "pokemon-goomy",
+          "pokemon-spearow",
+          "pokemon-pikachu-te-elijo-a-ti",
+          "pokemon-minun",
+          "pokemon-braixen",
+          "pokemon-chespin",
+          "pokemon-weezing-de-galar",
+          "pokemon-alcremie-tricolor",
+          "pokemon-lumineon",
+          "pokemon-meowstic-macho",
+          "pokemon-togedemaru",
+          "pokemon-pichu",
+          "pokemon-manectric",
+          "pokemon-finneon",
+          "pokemon-mienshao",
+          "pokemon-beautifly"
         ]
       },
       "productIds": [
@@ -2116,7 +2216,32 @@
         "pokemon-spritzee",
         "pokemon-rockruff",
         "pokemon-sprigatito",
-        "pokemon-cinderace"
+        "pokemon-cinderace",
+        "pokemon-espeon-chibi",
+        "pokemon-volcanion",
+        "pokemon-zorua-de-hisui",
+        "pokemon-diancie",
+        "pokemon-roserade",
+        "pokemon-floragato",
+        "pokemon-sliggoo",
+        "pokemon-elekid",
+        "pokemon-plusle",
+        "pokemon-goomy",
+        "pokemon-spearow",
+        "pokemon-pikachu-te-elijo-a-ti",
+        "pokemon-minun",
+        "pokemon-braixen",
+        "pokemon-chespin",
+        "pokemon-weezing-de-galar",
+        "pokemon-alcremie-tricolor",
+        "pokemon-lumineon",
+        "pokemon-meowstic-macho",
+        "pokemon-togedemaru",
+        "pokemon-pichu",
+        "pokemon-manectric",
+        "pokemon-finneon",
+        "pokemon-mienshao",
+        "pokemon-beautifly"
       ]
     },
     {
