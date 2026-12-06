@@ -2567,5 +2567,180 @@
     "width": 960,
     "height": 1200,
     "bytes": 42833
+  },
+  "pokemon-espeon-chibi": {
+    "source": "assets/products/pokemon-espeon-chibi-01.webp",
+    "hash": "ddbd49b28c3ab609",
+    "width": 960,
+    "height": 1200,
+    "bytes": 62958
+  },
+  "pokemon-volcanion": {
+    "source": "assets/products/pokemon-volcanion-01.webp",
+    "hash": "5ff6312cd6e748da",
+    "width": 960,
+    "height": 1200,
+    "bytes": 79919
+  },
+  "pokemon-zorua-de-hisui": {
+    "source": "assets/products/pokemon-zorua-de-hisui-01.webp",
+    "hash": "5081de7575c739e8",
+    "width": 960,
+    "height": 1200,
+    "bytes": 48030
+  },
+  "pokemon-diancie": {
+    "source": "assets/products/pokemon-diancie-01.webp",
+    "hash": "edd63ccff627917c",
+    "width": 960,
+    "height": 1200,
+    "bytes": 58072
+  },
+  "pokemon-roserade": {
+    "source": "assets/products/pokemon-roserade-01.webp",
+    "hash": "8467f60702e7acf3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 75151
+  },
+  "pokemon-floragato": {
+    "source": "assets/products/pokemon-floragato-01.webp",
+    "hash": "d90c43615d21e61b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 46343
+  },
+  "pokemon-sliggoo": {
+    "source": "assets/products/pokemon-sliggoo-01.webp",
+    "hash": "f3f7ae2224ef6a79",
+    "width": 960,
+    "height": 1200,
+    "bytes": 49534
+  },
+  "pokemon-elekid": {
+    "source": "assets/products/pokemon-elekid-01.webp",
+    "hash": "3a42b32566af6f45",
+    "width": 960,
+    "height": 1200,
+    "bytes": 64452
+  },
+  "pokemon-plusle": {
+    "source": "assets/products/pokemon-plusle-01.webp",
+    "hash": "2c1076e68091903f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 33367
+  },
+  "pokemon-goomy": {
+    "source": "assets/products/pokemon-goomy-01.webp",
+    "hash": "d47c3b09b968266a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 50310
+  },
+  "pokemon-spearow": {
+    "source": "assets/products/pokemon-spearow-01.webp",
+    "hash": "19cb6184d37446d2",
+    "width": 960,
+    "height": 1200,
+    "bytes": 60774
+  },
+  "pokemon-pikachu-te-elijo-a-ti": {
+    "source": "assets/products/pokemon-pikachu-te-elijo-a-ti-01.webp",
+    "hash": "ff4329a6201f8c95",
+    "width": 960,
+    "height": 1200,
+    "bytes": 41690
+  },
+  "pokemon-minun": {
+    "source": "assets/products/pokemon-minun-01.webp",
+    "hash": "fc6ffff7365f165a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 38271
+  },
+  "pokemon-braixen": {
+    "source": "assets/products/pokemon-braixen-01.webp",
+    "hash": "c6ae37d01ad4d75b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 45825
+  },
+  "pokemon-chespin": {
+    "source": "assets/products/pokemon-chespin-01.webp",
+    "hash": "e70072887dfc77fb",
+    "width": 960,
+    "height": 1200,
+    "bytes": 68148
+  },
+  "pokemon-weezing-de-galar": {
+    "source": "assets/products/pokemon-weezing-de-galar-01.webp",
+    "hash": "3c656a3d5b80b808",
+    "width": 960,
+    "height": 1200,
+    "bytes": 55655
+  },
+  "pokemon-alcremie-tricolor": {
+    "source": "assets/products/pokemon-alcremie-tricolor-01.webp",
+    "hash": "ac096627ab5f6bb6",
+    "width": 960,
+    "height": 1200,
+    "bytes": 53759
+  },
+  "pokemon-lumineon": {
+    "source": "assets/products/pokemon-lumineon-01.webp",
+    "hash": "b24016d5c4dc1891",
+    "width": 960,
+    "height": 1200,
+    "bytes": 33780
+  },
+  "pokemon-meowstic-macho": {
+    "source": "assets/products/pokemon-meowstic-macho-01.webp",
+    "hash": "db9d0d6e33f6066f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 44266
+  },
+  "pokemon-togedemaru": {
+    "source": "assets/products/pokemon-togedemaru-01.webp",
+    "hash": "fa69f5a45664a822",
+    "width": 960,
+    "height": 1200,
+    "bytes": 55501
+  },
+  "pokemon-pichu": {
+    "source": "assets/products/pokemon-pichu-01.webp",
+    "hash": "794b2f63d419c3f3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 48318
+  },
+  "pokemon-manectric": {
+    "source": "assets/products/pokemon-manectric-01.webp",
+    "hash": "bd1f2e2921e66454",
+    "width": 960,
+    "height": 1200,
+    "bytes": 46316
+  },
+  "pokemon-finneon": {
+    "source": "assets/products/pokemon-finneon-01.webp",
+    "hash": "2a23788c2d8280e3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 37470
+  },
+  "pokemon-mienshao": {
+    "source": "assets/products/pokemon-mienshao-01.webp",
+    "hash": "617e8a5dc30fc376",
+    "width": 960,
+    "height": 1200,
+    "bytes": 41653
+  },
+  "pokemon-beautifly": {
+    "source": "assets/products/pokemon-beautifly-01.webp",
+    "hash": "e0dad468f4a57427",
+    "width": 960,
+    "height": 1200,
+    "bytes": 81339
   }
 }
