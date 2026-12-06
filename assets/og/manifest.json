@@ -2826,5 +2826,250 @@
     "width": 960,
     "height": 1200,
     "bytes": 29507
+  },
+  "navidad-et-maromba-mama-noel": {
+    "source": "assets/products/navidad-et-maromba-mama-noel-01.webp",
+    "hash": "de237ca34286b187",
+    "width": 960,
+    "height": 1200,
+    "bytes": 61072
+  },
+  "navidad-et-maromba-santa-rebelde": {
+    "source": "assets/products/navidad-et-maromba-santa-rebelde-01.webp",
+    "hash": "089f3d4ed17851fb",
+    "width": 960,
+    "height": 1200,
+    "bytes": 80746
+  },
+  "navidad-et-maromba-santa-claus": {
+    "source": "assets/products/navidad-et-maromba-santa-claus-01.webp",
+    "hash": "961e9c0363a5ae69",
+    "width": 960,
+    "height": 1200,
+    "bytes": 81580
+  },
+  "navidad-grinch-diorama": {
+    "source": "assets/products/navidad-grinch-diorama-01.webp",
+    "hash": "36e287395aa4bf4e",
+    "width": 960,
+    "height": 1200,
+    "bytes": 62828
+  },
+  "dragon-ball-majin-vegeta-diorama": {
+    "source": "assets/products/dragon-ball-majin-vegeta-diorama-01.webp",
+    "hash": "083b1c586a4807b4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 55656
+  },
+  "super-mario-que-mario-diorama": {
+    "source": "assets/products/super-mario-que-mario-diorama-01.webp",
+    "hash": "8b7a5cc8f4aa4703",
+    "width": 960,
+    "height": 1200,
+    "bytes": 56782
+  },
+  "super-mario-luigi-urbano": {
+    "source": "assets/products/super-mario-luigi-urbano-01.webp",
+    "hash": "d1b429814cf20f5e",
+    "width": 960,
+    "height": 1200,
+    "bytes": 40867
+  },
+  "super-mario-mario-gato-volador": {
+    "source": "assets/products/super-mario-mario-gato-volador-01.webp",
+    "hash": "02ad8bff4b8c1a3f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 40627
+  },
+  "superheroes-spider-man-mini-heroe": {
+    "source": "assets/products/superheroes-spider-man-mini-heroe-01.webp",
+    "hash": "d425d9de844fe0e6",
+    "width": 960,
+    "height": 1200,
+    "bytes": 52043
+  },
+  "videojuegos-crash-bandicoot": {
+    "source": "assets/products/videojuegos-crash-bandicoot-01.webp",
+    "hash": "88516529db7098e6",
+    "width": 960,
+    "height": 1200,
+    "bytes": 55108
+  },
+  "videojuegos-gta-trevor-philips": {
+    "source": "assets/products/videojuegos-gta-trevor-philips-01.webp",
+    "hash": "926364a03bd6a69c",
+    "width": 960,
+    "height": 1200,
+    "bytes": 49168
+  },
+  "videojuegos-gta-michael-de-santa": {
+    "source": "assets/products/videojuegos-gta-michael-de-santa-01.webp",
+    "hash": "173fccf28447d239",
+    "width": 960,
+    "height": 1200,
+    "bytes": 44451
+  },
+  "videojuegos-gta-franklin": {
+    "source": "assets/products/videojuegos-gta-franklin-01.webp",
+    "hash": "7463442ec0228c35",
+    "width": 960,
+    "height": 1200,
+    "bytes": 47182
+  },
+  "figuras-et-maromba-hang-loose": {
+    "source": "assets/products/figuras-et-maromba-hang-loose-01.webp",
+    "hash": "b92e0ebf28bec145",
+    "width": 960,
+    "height": 1200,
+    "bytes": 50263
+  },
+  "figuras-et-urbano-hip-hop": {
+    "source": "assets/products/figuras-et-urbano-hip-hop-01.webp",
+    "hash": "5f2d6d8e19ae9771",
+    "width": 960,
+    "height": 1200,
+    "bytes": 65616
+  },
+  "figuras-et-street-alien-urbano": {
+    "source": "assets/products/figuras-et-street-alien-urbano-01.webp",
+    "hash": "a2980325772adb7b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 46884
+  },
+  "figuras-et-maromba-alien-musculoso": {
+    "source": "assets/products/figuras-et-maromba-alien-musculoso-01.webp",
+    "hash": "d8a80dac21a58335",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43422
+  },
+  "figuras-gato-estatua-de-la-libertad": {
+    "source": "assets/products/figuras-gato-estatua-de-la-libertad-01.webp",
+    "hash": "f8be0e83c7edaad6",
+    "width": 960,
+    "height": 1200,
+    "bytes": 71959
+  },
+  "figuras-hello-kitty-estatua-de-la-libertad": {
+    "source": "assets/products/figuras-hello-kitty-estatua-de-la-libertad-01.webp",
+    "hash": "65d11d08db689600",
+    "width": 960,
+    "height": 1200,
+    "bytes": 76479
+  },
+  "figuras-angel-gangster-de-la-fe": {
+    "source": "assets/products/figuras-angel-gangster-de-la-fe-01.webp",
+    "hash": "c5d114a3c0211caa",
+    "width": 960,
+    "height": 1200,
+    "bytes": 108940
+  },
+  "figuras-capibara-urbano": {
+    "source": "assets/products/figuras-capibara-urbano-01.webp",
+    "hash": "10f4213d1d594eb9",
+    "width": 960,
+    "height": 1200,
+    "bytes": 64901
+  },
+  "figuras-jesus-y-el-sepulcro": {
+    "source": "assets/products/figuras-jesus-y-el-sepulcro-01.webp",
+    "hash": "a1f62d1769783e9e",
+    "width": 960,
+    "height": 1200,
+    "bytes": 69914
+  },
+  "figuras-michael-jackson-thriller": {
+    "source": "assets/products/figuras-michael-jackson-thriller-01.webp",
+    "hash": "9f46ccf5dea80087",
+    "width": 960,
+    "height": 1200,
+    "bytes": 64038
+  },
+  "figuras-eminem-rap-legend": {
+    "source": "assets/products/figuras-eminem-rap-legend-01.webp",
+    "hash": "8bdad4ba5b3658ef",
+    "width": 960,
+    "height": 1200,
+    "bytes": 49560
+  },
+  "figuras-mano-brown-street-legend": {
+    "source": "assets/products/figuras-mano-brown-street-legend-01.webp",
+    "hash": "d53c11dd4d7e60c6",
+    "width": 960,
+    "height": 1200,
+    "bytes": 43231
+  },
+  "series-homer-simpson-gangster": {
+    "source": "assets/products/series-homer-simpson-gangster-01.webp",
+    "hash": "3391cc60f11571cd",
+    "width": 960,
+    "height": 1200,
+    "bytes": 45794
+  },
+  "series-bart-simpson-barbero": {
+    "source": "assets/products/series-bart-simpson-barbero-01.webp",
+    "hash": "7b8ea6c77ef5ac8b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 59221
+  },
+  "series-valiente-el-perro-cobarde-diorama": {
+    "source": "assets/products/series-valiente-el-perro-cobarde-diorama-01.webp",
+    "hash": "b1021fa9729fe53b",
+    "width": 960,
+    "height": 1200,
+    "bytes": 70037
+  },
+  "series-goofy-gangster-1930": {
+    "source": "assets/products/series-goofy-gangster-1930-01.webp",
+    "hash": "b07783eb52de6ce7",
+    "width": 960,
+    "height": 1200,
+    "bytes": 76671
+  },
+  "series-bugs-bunny-mafioso": {
+    "source": "assets/products/series-bugs-bunny-mafioso-01.webp",
+    "hash": "a43910f9da804abe",
+    "width": 960,
+    "height": 1200,
+    "bytes": 54873
+  },
+  "series-bob-esponja-jefe-de-la-mafia": {
+    "source": "assets/products/series-bob-esponja-jefe-de-la-mafia-01.webp",
+    "hash": "51339048a3b2b42d",
+    "width": 960,
+    "height": 1200,
+    "bytes": 61445
+  },
+  "series-pato-donald-gangster": {
+    "source": "assets/products/series-pato-donald-gangster-01.webp",
+    "hash": "a6c97cacbabf5b12",
+    "width": 960,
+    "height": 1200,
+    "bytes": 70607
+  },
+  "series-daisy-mafia": {
+    "source": "assets/products/series-daisy-mafia-01.webp",
+    "hash": "b5bdfd67c25ebc78",
+    "width": 960,
+    "height": 1200,
+    "bytes": 54174
+  },
+  "series-piolin-maromba": {
+    "source": "assets/products/series-piolin-maromba-01.webp",
+    "hash": "babe31a226ca13d5",
+    "width": 960,
+    "height": 1200,
+    "bytes": 52348
+  },
+  "figuras-et-maromba-distraido": {
+    "source": "assets/products/figuras-et-maromba-distraido-01.webp",
+    "hash": "0dd675c151b52f68",
+    "width": 960,
+    "height": 1200,
+    "bytes": 70682
   }
 }
