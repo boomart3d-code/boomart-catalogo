@@ -10,21 +10,27 @@
     <meta property="og:title" content="Cuarenta años del anime clásico de Saint Seiya">
     <meta property="og:description" content="Toei fecha la producción de la serie original en 1986. Volvemos al comienzo y a sus 114 episodios.">
     <meta property="og:url" content="https://boomart.pe/radar/cuarenta-anos-anime-saint-seiya/">
-    <meta property="og:image" content="https://www.toei-animation.com/wp-content/uploads/2019/02/saint_seiya_product.jpg">
+    <meta name="robots" content="max-image-preview:large">
+    <meta property="og:image" content="https://boomart.pe/assets/radar/prensa/archivo-f0d38fffc8bbcf13-share.jpg">
     <meta property="og:image:alt" content="Seiya, Shiryu, Hyoga, Shun e Ikki en una ilustración promocional del anime clásico Saint Seiya">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:locale" content="es_PE">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" type="application/rss+xml" title="Radar Saint Seiya Perú" href="/radar/feed.xml">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cuarenta años del anime clásico de Saint Seiya","description":"Toei fecha la producción de la serie original en 1986. Volvemos al comienzo y a sus 114 episodios.","image":["https://www.toei-animation.com/wp-content/uploads/2019/02/saint_seiya_product.jpg"],"datePublished":"2026-11-27","inLanguage":"es-PE","author":{"@type":"Organization","name":"BoomArt","url":"https://boomart.pe/"},"publisher":{"@type":"Organization","name":"BoomArt","url":"https://boomart.pe/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://boomart.pe/radar/cuarenta-anos-anime-saint-seiya/"},"about":"Saint Seiya","citation":["https://www.toei-animation.com/catalog/saint-seiya/","https://www.toei-animation.com/catalog/"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cuarenta años del anime clásico de Saint Seiya","description":"Toei fecha la producción de la serie original en 1986. Volvemos al comienzo y a sus 114 episodios.","image":["https://boomart.pe/assets/radar/prensa/archivo-f0d38fffc8bbcf13.webp"],"datePublished":"2026-11-27","inLanguage":"es-PE","author":{"@type":"Organization","name":"BoomArt","url":"https://boomart.pe/"},"publisher":{"@type":"Organization","name":"BoomArt","url":"https://boomart.pe/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://boomart.pe/radar/cuarenta-anos-anime-saint-seiya/"},"about":"Saint Seiya","citation":["https://www.toei-animation.com/catalog/saint-seiya/","https://www.toei-animation.com/catalog/"]}</script>
     <link rel="icon" type="image/svg+xml" href="/assets/boomart-mark.svg?v=8">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/styles.css?v=73">
-    <link rel="stylesheet" href="/src/radar.css?v=5">
+    <link rel="stylesheet" href="/src/tema-calido.css?v=8">
+    <link rel="stylesheet" href="/src/radar.css?v=6">
     <script src="/vitrina/vendor/supabase-js-2.117.2.umd.js" defer></script>
     <script src="/src/supabase-config.js" defer></script>
-    <script type="module" src="/src/radar-comunidad.js?v=3"></script>
+    <script type="module" src="/src/radar-comunidad.js?v=4"></script>
+    <script type="module" src="/src/radar-fotos.js?v=4"></script>
+    <script src="/src/track.js?v=7" defer></script>
   </head>
   <body class="radar-site">
     <a class="radar-skip" href="#contenido">Ir al contenido</a>
@@ -45,11 +51,13 @@
             <p class="radar-label">Aniversarios · Aniversario</p>
             <h1>Cuarenta años del anime clásico de Saint Seiya</h1>
             <p class="radar-lead">Toei fecha la producción de la serie original en 1986. Volvemos al comienzo y a sus 114 episodios.</p>
+            <nav class="radar-article-jumps" aria-label="Explorar la nota"><span>1 min de lectura</span><a href="#comunidad">Conversar con otros fans ↓</a></nav>
             <p class="radar-byline">Redacción BoomArt · <time datetime="2026-11-27">27 de noviembre de 2026</time></p>
           </header>
 
+
           <figure class="radar-article-cover">
-      <img src="https://www.toei-animation.com/wp-content/uploads/2019/02/saint_seiya_product.jpg" width="540" height="432" alt="Seiya, Shiryu, Hyoga, Shun e Ikki en una ilustración promocional del anime clásico Saint Seiya" fetchpriority="high">
+      <button class="radar-figure-zoom" type="button" data-photo="/assets/radar/prensa/archivo-f0d38fffc8bbcf13.webp" aria-label="Ampliar: Seiya, Shiryu, Hyoga, Shun e Ikki en una ilustración promocional del anime clásico Saint Seiya"><img src="/assets/radar/prensa/archivo-f0d38fffc8bbcf13.webp"  width="540" height="432" alt="Seiya, Shiryu, Hyoga, Shun e Ikki en una ilustración promocional del anime clásico Saint Seiya" fetchpriority="high" decoding="async"><span class="radar-zoom-hint">Ampliar fotografía ↗</span></button>
       <figcaption>Arte del catálogo oficial de Toei Animation para el anime de televisión estrenado en 1986. Toei Animation · © Masami Kurumada / Shueisha</figcaption>
     </figure>
           <div class="radar-prose"><p>En 2026 se cumplen cuarenta años del anime clásico de Saint Seiya. Toei Animation sitúa su producción en 1986 y registra 114 episodios en la ficha de la serie.</p>
@@ -63,7 +71,8 @@
           </section>
           <nav class="radar-share" aria-label="Compartir la nota">
             <strong>Compartir</strong>
-
+            <a href="https://wa.me/?text=Cuarenta%20a%C3%B1os%20del%20anime%20cl%C3%A1sico%20de%20Saint%20Seiya%20https%3A%2F%2Fboomart.pe%2Fradar%2Fcuarenta-anos-anime-saint-seiya%2F%3Futm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Dradar" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fboomart.pe%2Fradar%2Fcuarenta-anos-anime-saint-seiya%2F%3Futm_source%3Dfacebook%26utm_medium%3Dshare%26utm_campaign%3Dradar" target="_blank" rel="noopener noreferrer">Facebook</a>
             <button class="radar-text-button" type="button" data-copy-link data-url="https://boomart.pe/radar/cuarenta-anos-anime-saint-seiya/" hidden>Copiar enlace</button><span data-copy-status role="status"></span>
           </nav>
         </article>
@@ -108,12 +117,34 @@
       </section>
     </div>
   </section>
+        <section class="radar-folio" aria-labelledby="titulo-relacionadas"><p class="radar-label">Sigue explorando</p><h2 id="titulo-relacionadas">Más Cosmos para tu vitrina</h2><div class="radar-cards"><article class="radar-card" data-section="aniversarios">
+    <a class="radar-card-image" href="/radar/galeria-saint-seiya-tamashii-nation-2026-akihabara/" aria-label="Leer: Tamashii Nation publica su galería tras la exposición de Akihabara"><img class="radar-card-photo" src="/assets/radar/prensa/saint-seiya-tamashii-nation-2026.jpg"  width="580" height="326" alt="Fotografía de un cuerpo de figura con traje rojo sobre bocetos de diseño de Saint Seiya" loading="lazy" decoding="async"><span class="radar-photo-count">1 imagen</span></a>
+    <div class="radar-card-copy"><p class="radar-label">Aniversarios · Galería oficial</p>
+    <h3><a href="/radar/galeria-saint-seiya-tamashii-nation-2026-akihabara/">Tamashii Nation publica su galería tras la exposición de Akihabara</a></h3>
+    <p>Bandai Spirits dedicó un espacio a Saint Seiya en su evento del 13 al 15 de noviembre y publicó la galería de la exhibición el día 20.</p>
+    <p class="radar-meta"><time datetime="2026-11-27">27 de noviembre de 2026</time> · 1 min</p></div>
+  </article>
+<article class="radar-card" data-section="figuras">
+    <a class="radar-card-image" href="/radar/seiya-touche-metallique-opening-diciembre-2026/" aria-label="Leer: El opening de Saint Seiya se convierte en una estatua de Seiya"><img class="radar-card-photo" src="/assets/radar/prensa/seiya-statue-00.webp" srcset="/assets/radar/prensa/seiya-statue-00-600.webp 600w, /assets/radar/prensa/seiya-statue-00.webp 960w" sizes="(max-width: 600px) 90vw, (max-width: 840px) 45vw, 360px" width="960" height="1200" alt="Estatua oficial de Seiya con Pegaso alado y base con el logotipo del anime" loading="lazy" decoding="async"><span class="radar-photo-count">6 imágenes</span></a>
+    <div class="radar-card-copy"><p class="radar-label">Figuras · Lanzamiento de diciembre</p>
+    <h3><a href="/radar/seiya-touche-metallique-opening-diciembre-2026/">El opening de Saint Seiya se convierte en una estatua de Seiya</a></h3>
+    <p>Pegaso alado, armadura metalizada y una base que evoca el título del anime: mira sus seis vistas oficiales.</p>
+    <p class="radar-meta"><time datetime="2026-12-06">6 de diciembre de 2026</time> · 1 min</p></div>
+  </article>
+<article class="radar-card" data-section="curiosidades">
+    <a class="radar-card-image" href="/radar/jump-festa-2027-bronce-atena-chugai/" aria-label="Leer: Seiya y Atena estrenan ilustración para Jump Festa 2027"><img class="radar-card-photo" src="/assets/radar/prensa/chugai-00.webp" srcset="/assets/radar/prensa/chugai-00-600.webp 600w, /assets/radar/prensa/chugai-00.webp 1130w" sizes="(max-width: 600px) 90vw, (max-width: 840px) 45vw, 360px" width="1130" height="1600" alt="Ilustración oficial de Seiya, Shiryu, Hyoga, Shun, Ikki y Atena para Jump Festa 2027" loading="lazy" decoding="async"><span class="radar-photo-count">5 imágenes</span></a>
+    <div class="radar-card-copy"><p class="radar-label">Curiosidades · Nuevo arte oficial</p>
+    <h3><a href="/radar/jump-festa-2027-bronce-atena-chugai/">Seiya y Atena estrenan ilustración para Jump Festa 2027</a></h3>
+    <p>Los cinco Caballeros de Bronce protagonizan una nueva colección de Chugai Mining. Recorre el arte y sus productos.</p>
+    <p class="radar-meta"><time datetime="2026-12-06">6 de diciembre de 2026</time> · 1 min</p></div>
+  </article></div></section>
+        <dialog class="radar-photo-dialog radar-editorial-dialog" aria-label="Galería de fotografías"><div class="radar-photo-toolbar"><span data-photo-position aria-live="polite"></span><button type="button" data-photo-close aria-label="Cerrar fotografía">Cerrar ×</button></div><img alt=""><p data-photo-caption></p><div class="radar-photo-controls"><button type="button" data-photo-prev aria-label="Fotografía anterior">← Anterior</button><button type="button" data-photo-next aria-label="Fotografía siguiente">Siguiente →</button></div></dialog>
       </div>
     </main>
     <footer class="radar-footer">
       <div class="radar-wrap">
         <p>Radar Saint Seiya Perú · Un proyecto editorial independiente de BoomArt</p>
-        <nav aria-label="Enlaces del Radar"><a href="/nosotros.html">Conoce BoomArt</a><a href="/radar/feed.xml">Suscríbete por RSS</a><a href="/politicas.html">Privacidad</a><a href="mailto:contacto@boomart.pe">Contacta a la redacción</a></nav>
+        <nav aria-label="Enlaces del Radar"><a href="/nosotros.html">Conoce BoomArt</a><a href="/radar/feed.xml">Suscríbete por RSS</a><a href="/politicas.html">Privacidad</a><a href="mailto:contacto@boomart.pe">Contacta a la redacción</a><a href="https://wa.me/51925666542" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a></nav>
       </div>
     </footer>
   </body>

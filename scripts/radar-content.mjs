@@ -29,6 +29,12 @@ const isDate = (value) => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.tes
 const validLink = ({ url, label }) => typeof label === "string" && label.trim() && hasHttps(url);
 
 const imageUrl = (image) => new URL(image.src, SITE).href;
+const shareUrl = (image) => new URL(image.share || image.src, SITE).href;
+const responsivePhoto = (photo, sizes = "(max-width: 600px) 92vw, 600px") => photo.thumb
+  ? `srcset="${escape(photo.thumb)} ${photo.thumbWidth}w, ${escape(photo.src)} ${photo.width}w" sizes="${sizes}"` : "";
+const isGuide = (post) => post.kind === "guide";
+const photoCount = (post) => 1 + (post.gallery?.length || 0);
+const readingTime = (post) => Math.max(1, Math.ceil(post.paragraphs.join(" ").split(/\s+/).length / 200));
 
 function validImage(image) {
   if (!image || !image.alt || !image.caption || !image.credit || !hasHttps(image.source)) return false;
@@ -63,7 +69,7 @@ async function readRadarFigures(root) {
   const figures = JSON.parse(await readFile(path.join(root, "data/radar-figuras.json"), "utf8"));
   if (!Array.isArray(figures) || !figures.length) throw new Error("El Radar necesita al menos una ficha de figura.");
   const ids = new Set();
-  const validPhoto = (photo) => photo?.alt && hasHttps(photo.src)
+  const validPhoto = (photo) => photo?.alt && (hasHttps(photo.src) || /^\/assets\/radar\/prensa\/[\w.-]+$/.test(photo.src))
     && Number.isInteger(photo.width) && Number.isInteger(photo.height) && photo.width > 0 && photo.height > 0;
   const validPrice = (price) => Number.isFinite(price) && price > 0;
   const validListing = (listing) => listing?.seller && listing.status;
@@ -130,7 +136,8 @@ function siteFrame({ title, description, url, schema, content, cover, modules = 
     <meta property="og:title" content="${escape(title)}">
     <meta property="og:description" content="${escape(description)}">
     <meta property="og:url" content="${SITE + url}">
-    <meta property="og:image" content="${escape(cover ? imageUrl(cover) : SITE + SOCIAL_IMAGE)}">${cover ? `\n    <meta property="og:image:alt" content="${escape(cover.alt)}">` : ""}
+    <meta name="robots" content="max-image-preview:large">
+    <meta property="og:image" content="${escape(cover ? shareUrl(cover) : SITE + SOCIAL_IMAGE)}">${cover ? `\n    <meta property="og:image:alt" content="${escape(cover.alt)}">${cover.share ? '\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">' : ""}` : ""}
     <meta property="og:locale" content="es_PE">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" type="application/rss+xml" title="Radar Saint Seiya Perú" href="/radar/feed.xml">
@@ -138,7 +145,8 @@ function siteFrame({ title, description, url, schema, content, cover, modules = 
   const needsCommunity = modules.includes("radar-comunidad") || modules.includes("radar-moderar");
   const scripts = [
     ...(needsCommunity ? ['<script src="/vitrina/vendor/supabase-js-2.117.2.umd.js" defer></script>', '<script src="/src/supabase-config.js" defer></script>'] : []),
-    ...modules.map(name => `<script type="module" src="/src/${name}.js?v=${name === "radar-moderar" ? 2 : 3}"></script>`),
+    ...modules.map(name => `<script type="module" src="/src/${name}.js?v=${name === "radar-moderar" ? 2 : 4}"></script>`),
+    ...(!privatePage ? ['<script src="/src/track.js?v=7" defer></script>'] : []),
   ].join("\n    ");
   return `<!doctype html>
 <html lang="es-PE">
@@ -153,7 +161,8 @@ function siteFrame({ title, description, url, schema, content, cover, modules = 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/styles.css?v=73">
-    <link rel="stylesheet" href="/src/radar.css?v=5">
+    <link rel="stylesheet" href="/src/tema-calido.css?v=8">
+    <link rel="stylesheet" href="/src/radar.css?v=6">
     ${scripts}
   </head>
   <body class="radar-site">
@@ -171,7 +180,7 @@ function siteFrame({ title, description, url, schema, content, cover, modules = 
     <footer class="radar-footer">
       <div class="radar-wrap">
         <p>Radar Saint Seiya Perú · Un proyecto editorial independiente de BoomArt</p>
-        <nav aria-label="Enlaces del Radar"><a href="/nosotros.html">Conoce BoomArt</a><a href="/radar/feed.xml">Suscríbete por RSS</a><a href="/politicas.html">Privacidad</a><a href="mailto:contacto@boomart.pe">Contacta a la redacción</a></nav>
+        <nav aria-label="Enlaces del Radar"><a href="/nosotros.html">Conoce BoomArt</a><a href="/radar/feed.xml">Suscríbete por RSS</a><a href="/politicas.html">Privacidad</a><a href="mailto:contacto@boomart.pe">Contacta a la redacción</a><a href="https://wa.me/51925666542" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a></nav>
       </div>
     </footer>
   </body>
@@ -179,10 +188,10 @@ function siteFrame({ title, description, url, schema, content, cover, modules = 
 `;
 }
 
-function editorialImage(photo, className, priority = false) {
+function editorialImage(photo, className, priority = false, zoom = false) {
   const loading = priority ? 'fetchpriority="high"' : 'loading="lazy"';
   return `<figure class="${className}">
-      <img src="${escape(photo.src)}" width="${photo.width}" height="${photo.height}" alt="${escape(photo.alt)}" ${loading}>
+      ${zoom ? `<button class="radar-figure-zoom" type="button" data-photo="${escape(photo.src)}" aria-label="Ampliar: ${escape(photo.alt)}">` : ""}<img src="${escape(photo.src)}" ${responsivePhoto(photo)} width="${photo.width}" height="${photo.height}" alt="${escape(photo.alt)}" ${loading} decoding="async">${zoom ? '<span class="radar-zoom-hint">Ampliar fotografía ↗</span></button>' : ""}
       <figcaption>${escape(photo.caption)} ${escape(photo.credit)}</figcaption>
     </figure>`;
 }
@@ -190,45 +199,65 @@ function editorialImage(photo, className, priority = false) {
 function feature(post) {
   return `<article class="radar-feature">
     <div class="radar-feature-copy">
-      <p class="radar-label">${escape(post.type)}</p>
+      <p class="radar-label">En primer plano · ${escape(post.type)}</p>
       <h2><a href="${route(post)}">${escape(post.title)}</a></h2>
       <p>${escape(post.description)}</p>
+      <p class="radar-meta">${photoCount(post)} imágenes · ${readingTime(post)} min de lectura</p>
       <a class="radar-action" href="${route(post)}">Leer la nota <span aria-hidden="true">→</span></a>
     </div>
     ${editorialImage(post.cover, "radar-feature-photo", true)}
   </article>`;
 }
 
+function postCard(post) {
+  return `<article class="radar-card" data-section="${post.category}">
+    <a class="radar-card-image" href="${route(post)}" aria-label="Leer: ${escape(post.title)}"><img class="radar-card-photo" src="${escape(post.cover.src)}" ${responsivePhoto(post.cover, "(max-width: 600px) 90vw, (max-width: 840px) 45vw, 360px")} width="${post.cover.width}" height="${post.cover.height}" alt="${escape(post.cover.alt)}" loading="lazy" decoding="async"><span class="radar-photo-count">${photoCount(post)} ${photoCount(post) === 1 ? "imagen" : "imágenes"}</span></a>
+    <div class="radar-card-copy"><p class="radar-label">${SECTIONS[post.category]} · ${escape(post.type)}</p>
+    <h3><a href="${route(post)}">${escape(post.title)}</a></h3>
+    <p>${escape(post.description)}</p>
+    <p class="radar-meta"><time datetime="${post.date}">${dateText(post.date)}</time> · ${readingTime(post)} min</p></div>
+  </article>`;
+}
+
 function homepage(posts) {
-  const calendar = posts.filter(post => post.release).sort((a, b) => a.release.localeCompare(b.release));
+  const referenceMonth = posts[0].date.slice(0, 7);
+  const calendar = posts.filter(post => post.release && post.release >= referenceMonth).sort((a, b) => a.release.localeCompare(b.release));
+  const lead = posts.find(post => post.featured) || posts[0];
+  const visual = posts.filter(post => post.visualPick || post.slug === "caballeros-dorados-perfumes-fairytail").slice(0, 2);
+  const guides = posts.filter(isGuide);
+  const latest = posts.filter(post => !isGuide(post));
   return siteFrame({
-    title: "Radar Saint Seiya Perú", url: "/radar/", cover: posts[0].cover,
+    title: "Radar Saint Seiya Perú", url: "/radar/", cover: lead.cover,
     description: "Noticias de Saint Seiya para coleccionistas de Perú. Nuevas figuras, manga, anime, cine, videojuegos, aniversarios y curiosidades.",
     schema: { "@type": "Blog", name: "Radar Saint Seiya Perú", url: `${SITE}/radar/`, inLanguage: "es-PE", publisher },
     modules: ["radar-indice"],
     content: `<main id="contenido" class="radar">
       <div class="radar-wrap">
         <div class="radar-masthead">
+          <p class="radar-label">Los Caballeros del Zodiaco · Novedades, imágenes y coleccionismo</p>
           <h1>Radar Saint Seiya <span>Perú</span></h1>
-          <p>Noticias, fechas y hallazgos para quienes coleccionan, leen y siguen Los Caballeros del Zodiaco.</p>
-          <nav aria-label="En esta página"><a href="#ultimas-notas">Últimas notas</a><a href="#calendario">Calendario</a><a href="${FIGURE_GALLERY}">Galería de figuras</a></nav>
+          <p>Vuelve a sentir el Cosmos. Descubre lo nuevo, mira cada detalle y comparte lo que hace especial a tu colección.</p>
+          <nav aria-label="En esta página"><a href="#ultimas-notas">Novedades</a><a href="#guias">Para coleccionistas</a><a href="#calendario">Calendario</a><a href="${FIGURE_GALLERY}">Galería de figuras</a></nav>
+          <p class="radar-small">Última publicación: <time datetime="${posts[0].date}">${dateText(posts[0].date)}</time> · Fuentes japonesas y chinas, explicadas desde Perú.</p>
         </div>
-        ${feature(posts[0])}
+        ${feature(lead)}
+        <section class="radar-visual-picks" aria-label="Más historias para descubrir">${visual.map(postCard).join("\n")}</section>
+        <section class="radar-discover" aria-label="Explora el Radar">
+          <div><p class="radar-label">Mira antes de elegir</p><h2>Tu próxima pieza empieza por un detalle.</h2><p>Explora ediciones, armaduras y fotografías oficiales completas en nuestra galería.</p><a class="radar-action" href="${FIGURE_GALLERY}">Explorar la galería →</a></div>
+          <a href="${FIGURE_GALLERY}" aria-label="Abrir la galería de figuras"><img src="${escape(lead.gallery?.[0]?.src || lead.cover.src)}" alt="${escape(lead.gallery?.[0]?.alt || lead.cover.alt)}" width="${lead.gallery?.[0]?.width || lead.cover.width}" height="${lead.gallery?.[0]?.height || lead.cover.height}" loading="lazy"></a>
+        </section>
+        ${guides.length ? `<section class="radar-folio" id="guias" aria-labelledby="titulo-guias"><p class="radar-label">Para guardar y volver</p><h2 id="titulo-guias">Disfruta más tu colección</h2><p>Guías para mirar, comparar y elegir con calma.</p><div class="radar-guide-grid">${guides.map(postCard).join("\n")}</div></section>` : ""}
         <section class="radar-folio" id="ultimas-notas" aria-labelledby="titulo-notas">
-          <h2 id="titulo-notas">Últimas notas</h2>
+          <p class="radar-label">Lo que se mueve en el universo Saint Seiya</p><h2 id="titulo-notas">Novedades y hallazgos</h2>
+          <p>La fecha de cada tarjeta es la de publicación en el Radar. Dentro de la nota encontrarás cuándo se anunció y qué está confirmado para Perú.</p>
           <form class="radar-filters" id="radar-filters" hidden>
             <label>Buscar una nota <input type="search" name="buscar" placeholder="Pegaso, manga, Blokees…"></label>
             <label>Tema <select name="tema"><option value="">Todos los temas</option>${Object.entries(SECTIONS).map(([key, label]) => `<option value="${key}">${label}</option>`).join("")}</select></label>
           </form>
+          <div class="radar-theme-buttons" hidden><button type="button" data-radar-theme="" aria-pressed="true">Todo</button>${Object.entries(SECTIONS).map(([key, label]) => `<button type="button" data-radar-theme="${key}" aria-pressed="false">${label}</button>`).join("")}</div>
           <p class="radar-feedback" id="radar-filter-status" role="status" hidden></p>
           <div class="radar-cards" id="radar-cards">
-            ${posts.map(post => `<article class="radar-card" data-section="${post.category}">
-              <img class="radar-card-photo" src="${escape(post.cover.src)}" width="${post.cover.width}" height="${post.cover.height}" alt="${escape(post.cover.alt)}" loading="lazy">
-              <p class="radar-label">${SECTIONS[post.category]} · ${escape(post.type)}</p>
-              <h3><a href="${route(post)}">${escape(post.title)}</a></h3>
-              <p>${escape(post.description)}</p>
-              <time datetime="${post.date}">${dateText(post.date)}</time>
-            </article>`).join("\n            ")}
+            ${latest.map(postCard).join("\n")}
           </div>
         </section>
         <section class="radar-folio" id="calendario" aria-labelledby="titulo-calendario">
@@ -253,7 +282,7 @@ function homepage(posts) {
 }
 
 function figureImage(photo, priority = false) {
-  return `<img src="${escape(photo.src)}" alt="${escape(photo.alt)}" width="${photo.width}" height="${photo.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  return `<img src="${escape(photo.src)}" ${responsivePhoto(photo)} alt="${escape(photo.alt)}" width="${photo.width}" height="${photo.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 function figureCard(figure, index, posts) {
@@ -411,9 +440,10 @@ function community(post) {
   </section>`;
 }
 
-function article(post) {
-  const image = editorialImage(post.cover, "radar-article-cover", true);
-  const gallery = (post.gallery || []).map(photo => editorialImage(photo, "radar-article-cover")).join("\n");
+function article(post, posts) {
+  const image = editorialImage(post.cover, "radar-article-cover", true, true);
+  const gallery = post.gallery?.length ? `<section class="radar-folio radar-article-gallery" id="fotografias" aria-labelledby="titulo-fotos"><p class="radar-label">Mira de cerca</p><h2 id="titulo-fotos">La historia en imágenes</h2><p>Abre una fotografía para verla completa y recorrer la galería.</p><div class="radar-photo-grid">${post.gallery.map(photo => editorialImage(photo, "radar-gallery-photo", false, true)).join("\n")}</div></section>` : "";
+  const related = posts.filter(candidate => candidate.slug !== post.slug).sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category)).slice(0, 3);
   const media = post.mediaLinks?.length ? `<section class="radar-sources" aria-label="Material visual oficial">
     <h2>Material visual oficial</h2>
     <ul>${post.mediaLinks.map(source => `<li>${escape(source.label)}</li>`).join("")}</ul>
@@ -423,11 +453,12 @@ function article(post) {
       ${post.peru ? `<div><dt>En Perú</dt><dd>${escape(post.peru)}</dd></div>` : ""}
     </dl>` : "";
   return siteFrame({
-    title: post.title, description: post.description, url: route(post), cover: post.cover, modules: ["radar-comunidad"],
+    title: post.title, description: post.description, url: route(post), cover: post.cover, modules: ["radar-comunidad", "radar-fotos"],
     schema: {
       "@type": "Article", headline: post.title, description: post.description,
       image: [post.cover, ...(post.gallery || [])].map(imageUrl),
       datePublished: post.date, inLanguage: "es-PE", author: publisher, publisher,
+      ...(post.updatedDate ? { dateModified: post.updatedDate } : {}),
       mainEntityOfPage: { "@type": "WebPage", "@id": SITE + route(post) }, about: "Saint Seiya",
       citation: post.sources.map(source => source.url),
     },
@@ -439,9 +470,11 @@ function article(post) {
             <p class="radar-label">${SECTIONS[post.category]} · ${escape(post.type)}</p>
             <h1>${escape(post.title)}</h1>
             <p class="radar-lead">${escape(post.description)}</p>
+            <nav class="radar-article-jumps" aria-label="Explorar la nota"><span>${readingTime(post)} min de lectura</span>${post.gallery?.length ? `<a href="#fotografias">Ver las ${photoCount(post)} imágenes ↓</a>` : ""}<a href="#comunidad">Conversar con otros fans ↓</a></nav>
             <p class="radar-byline">Redacción BoomArt · <time datetime="${post.date}">${dateText(post.date)}</time>${post.announcementDate ? ` · Fuente fechada el <time datetime="${post.announcementDate}">${dateText(post.announcementDate)}</time>` : ""}</p>
           </header>
           ${facts}
+          ${post.notice ? `<aside class="radar-update"><strong>Estado actualizado:</strong> ${escape(post.notice)}</aside>` : ""}
           ${image}
           <div class="radar-prose">${post.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join("\n          ")}</div>
           ${gallery}
@@ -452,14 +485,21 @@ function article(post) {
           </section>
           <nav class="radar-share" aria-label="Compartir la nota">
             <strong>Compartir</strong>
-
+            <a href="https://wa.me/?text=${encodeURIComponent(post.title + " " + SITE + route(post) + "?utm_source=whatsapp&utm_medium=share&utm_campaign=radar")}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE + route(post) + "?utm_source=facebook&utm_medium=share&utm_campaign=radar")}" target="_blank" rel="noopener noreferrer">Facebook</a>
             <button class="radar-text-button" type="button" data-copy-link data-url="${SITE + route(post)}" hidden>Copiar enlace</button><span data-copy-status role="status"></span>
           </nav>
         </article>
         ${community(post)}
+        <section class="radar-folio" aria-labelledby="titulo-relacionadas"><p class="radar-label">Sigue explorando</p><h2 id="titulo-relacionadas">Más Cosmos para tu vitrina</h2><div class="radar-cards">${related.map(postCard).join("\n")}</div></section>
+        ${photoDialog()}
       </div>
     </main>`,
   });
+}
+
+function photoDialog() {
+  return `<dialog class="radar-photo-dialog radar-editorial-dialog" aria-label="Galería de fotografías"><div class="radar-photo-toolbar"><span data-photo-position aria-live="polite"></span><button type="button" data-photo-close aria-label="Cerrar fotografía">Cerrar ×</button></div><img alt=""><p data-photo-caption></p><div class="radar-photo-controls"><button type="button" data-photo-prev aria-label="Fotografía anterior">← Anterior</button><button type="button" data-photo-next aria-label="Fotografía siguiente">Siguiente →</button></div></dialog>`;
 }
 
 function moderationPage() {
@@ -507,7 +547,7 @@ export async function renderRadar(root, posts) {
     [`${FIGURE_GALLERY.slice(1)}index.html`, figureGallery(figures, posts)],
     ["radar/moderacion/index.html", moderationPage()],
     ["radar/feed.xml", rss(posts)],
-    ...posts.map(post => [`radar/${post.slug}/index.html`, article(post)]),
+    ...posts.map(post => [`radar/${post.slug}/index.html`, article(post, posts)]),
   ]);
   await Promise.all([...pages].map(async ([relative, body]) => {
     const file = path.join(root, relative);

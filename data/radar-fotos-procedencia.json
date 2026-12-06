@@ -1,0 +1,558 @@
+{
+  "checked": "2026-12-06",
+  "processing": "Descarga editorial, reducción proporcional y compresión. Imágenes completas; sin IA generativa. Vistas previas con márgenes, sin recorte.",
+  "photos": [
+    {
+      "src": "/assets/radar/prensa/seiya-statue-00.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/main/846e0190-da46-44c7-8de1-063d89385121.webp",
+      "source": "https://tamashiiweb.com/item/15834/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/seiya-statue-01.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/4c13feea-18cc-4af4-8a44-0341767c1c09.webp",
+      "source": "https://tamashiiweb.com/item/15834/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/seiya-statue-02.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/7a41854b-2642-44e3-91a0-82fb5a51b4df.webp",
+      "source": "https://tamashiiweb.com/item/15834/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/seiya-statue-03.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/4a97a562-1fcb-41ec-aaae-7d2129f07793.webp",
+      "source": "https://tamashiiweb.com/item/15834/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/seiya-statue-04.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/75184d3d-10b3-4fb0-9f65-af6251c5b589.webp",
+      "source": "https://tamashiiweb.com/item/15834/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/seiya-statue-05.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/eab8e3fe-7268-466a-8959-a1b16e4192af.webp",
+      "source": "https://tamashiiweb.com/item/15834/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/chugai-00.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/59072/935/59072-935-26d36a36388e5e39ea80ee4c9ee785f2-1413x2000.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000935.000059072.html",
+      "credit": "Chugai Mining · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/chugai-02.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/59072/935/59072-935-8bf483d1eb59b46da677df075f227a6f-1000x707.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000935.000059072.html",
+      "credit": "Chugai Mining · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/chugai-05.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/59072/935/59072-935-3225333089203b1826a215545e241f74-1000x707.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000935.000059072.html",
+      "credit": "Chugai Mining · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/chugai-06.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/59072/935/59072-935-f59ad3a30b86f186465bfa5d66c370be-1000x707.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000935.000059072.html",
+      "credit": "Chugai Mining · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/chugai-08.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/59072/935/59072-935-c89dcc20897533f128966fec7a45fc86-1000x707.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000935.000059072.html",
+      "credit": "Chugai Mining · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/perfumes-00.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/45988/578/45988-578-3abc084438735e128dc1e05cf008e327-1000x464.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000578.000045988.html",
+      "credit": "FAIRYTAIL · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/perfumes-02.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/45988/578/45988-578-bdce94e489541b90bef721d8fa3aba9c-2200x2200.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000578.000045988.html",
+      "credit": "FAIRYTAIL · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/perfumes-06.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/45988/578/45988-578-61d2900de44cd8ae0bbe53a02acfeded-2200x2200.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000578.000045988.html",
+      "credit": "FAIRYTAIL · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/perfumes-10.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/45988/578/45988-578-e6c2a6ed944989b2a8fb5ce5582ac004-2200x2200.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000578.000045988.html",
+      "credit": "FAIRYTAIL · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/perfumes-18.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/45988/578/45988-578-4c1c3aafccd1cbce169cc52f9268b253-2200x2200.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000578.000045988.html",
+      "credit": "FAIRYTAIL · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/perfumes-20.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/45988/578/45988-578-2c2d22088c2e618e47c22fffa2bae783-2200x2200.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000578.000045988.html",
+      "credit": "FAIRYTAIL · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/perfumes-24.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/45988/578/45988-578-b330d3eeb9603f28af685c51337c4be5-2200x2200.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000578.000045988.html",
+      "credit": "FAIRYTAIL · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/appendix-00.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/main/f8151c3d-0505-4951-a498-d9f38142b4d0.webp",
+      "source": "https://tamashiiweb.com/item/16131/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/appendix-03.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/a1a0246f-64f5-4649-82a3-594cec01e753.webp",
+      "source": "https://tamashiiweb.com/item/16131/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/appendix-04.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/12290fb4-c194-4fb6-9050-e104b03cb2a3.webp",
+      "source": "https://tamashiiweb.com/item/16131/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/appendix-05.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/f94eb8b2-461f-4fad-a30c-7d5b5e4897b0.webp",
+      "source": "https://tamashiiweb.com/item/16131/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/syd-00.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/main/c9f2e745-0e3b-43aa-bc92-0ef1dbb6c5f6.webp",
+      "source": "https://tamashiiweb.com/item/16069/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/syd-01.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/d3be03c6-3d4e-4ff6-a8bc-7c9e42309d93.webp",
+      "source": "https://tamashiiweb.com/item/16069/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/syd-02.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/8aa93fb0-e2ce-4557-9595-4334754e771c.webp",
+      "source": "https://tamashiiweb.com/item/16069/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/syd-03.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/634abefb-93d2-4560-a37a-b571e30130ed.webp",
+      "source": "https://tamashiiweb.com/item/16069/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/syd-04.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/9212bfbd-e0ee-440f-bf2b-f9d0565e4734.webp",
+      "source": "https://tamashiiweb.com/item/16069/",
+      "credit": "Tamashii Nations · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/cross-pants-00.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/77079/36/77079-36-7745088e7ead0830f1b5c30f9535c080-1909x2700.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000036.000077079.html",
+      "credit": "BABY FAZE · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/cross-pants-01.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/77079/36/77079-36-95411e7b8d5e0271ba2292bcd16ce31c-2200x2700.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000036.000077079.html",
+      "credit": "BABY FAZE · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/cross-pants-03.webp",
+      "original": "https://prcdn.freetls.fastly.net/release_image/77079/36/77079-36-75f98e4914df6a9276dca89360eb97f3-2067x2185.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000036.000077079.html",
+      "credit": "BABY FAZE · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-53d16e9d8aa25c4a.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/thumbnail/df428284-2dae-4c18-8049-abf7454fd4ac.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/hyoga-original-color-2027.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/main/363f4714-3bd2-49cf-8e11-18cb1daffb4a.webp",
+      "source": "https://tamashiiweb.com/item/16175/",
+      "credit": "Tamashii Nations · © Masami Kurumada / Shueisha · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/hyoga-original-color-2027-detalle.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/deb90b19-bd22-408a-b5d0-f86f5f68b58d.webp",
+      "source": "https://tamashiiweb.com/item/16175/",
+      "credit": "Tamashii Nations · © Masami Kurumada / Shueisha · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/atena-original-color-bandai.jpg",
+      "original": "https://prcdn.freetls.fastly.net/release_image/6847/123/6847-123-3d403a2d36c2c5dd68e504585f8643c2-1548x1935.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000123.000006847.html",
+      "credit": "Bandai Spirits · © Masami Kurumada / Shueisha · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/amnibus-jump-festa-2027.jpg",
+      "original": "https://prcdn.freetls.fastly.net/release_image/16064/9814/16064-9814-dbda04e925ca28735bf4f52a23913e55-3900x2190.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000009814.000016064.html",
+      "credit": "AMNIBUS / arma bianca · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/amnibus-santos-dorados-jump-festa-2027.jpg",
+      "original": "https://prcdn.freetls.fastly.net/release_image/16064/9814/16064-9814-863a5018173517b5071614505d205071-3900x1358.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000009814.000016064.html",
+      "credit": "AMNIBUS / arma bianca · © Masami Kurumada · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-9ad2f46fd0ba23d2.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/thumbnail/caca2d74-42f9-4679-ab33-a633452ccfbc.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/saint-seiya-tamashii-nation-2026.jpg",
+      "original": "https://prcdn.freetls.fastly.net/release_image/6847/123/6847-123-07b2d676eaf97db29982b0b4e18ccf75-580x326.png",
+      "source": "https://prtimes.jp/main/html/rd/p/000000123.000006847.html",
+      "credit": "Bandai Spirits · © Masami Kurumada / Shueisha · Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/champion-red-dark-wing-final.jpg",
+      "original": "https://prcdn.freetls.fastly.net/release_image/40601/933/40601-933-31b62e63ca2ef445a3c80a9061868d1c-836x1200.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000933.000040601.html",
+      "credit": "Akita Shoten · Masami Kurumada, Kenji Saitō y Shinshū Ueda"
+    },
+    {
+      "src": "/assets/radar/prensa/champion-red-tenkai-hen-2026.jpg",
+      "original": "https://prcdn.freetls.fastly.net/release_image/40601/892/40601-892-e248102ad036f3a2808e512d0bc4359c-1869x2700.jpg",
+      "source": "https://prtimes.jp/main/html/rd/p/000000892.000040601.html",
+      "credit": "Akita Shoten · Ilustración de Masami Kurumada"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-ecbf1cfb282910a3.webp",
+      "original": "https://www.bbcw.com/images/product/BLK535426.jpg",
+      "source": "https://www.bbcw.com/pre-order-sheets/pre-order-sheet-10-30-2026/blokees-model-kits-saint-seiya-gv-05-the-hades-invasion-9pc-blind-box-display",
+      "credit": "Blokees · Ficha del distribuidor BBCW"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-86a997fec9efe3c6.webp",
+      "original": "https://blokees.com/cdn/shop/files/2_56032813-0f2b-4b1a-94f3-c385b32a109c.webp?width=800",
+      "source": "https://blokees.com/products/saint-seiya-galaxy-version-the-hades-invasion",
+      "credit": "Blokees"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-3ed3f853c3798127.webp",
+      "original": "https://c.bookwalker.jp/fbf054593fcfd18c324a89b75265d87/t_700x780.jpg",
+      "source": "https://bookwalker.jp/de0575958a-02b8-420f-8191-403217b8b4ec/",
+      "credit": "Akita Shoten · Masami Kurumada · Portada vía BOOK☆WALKER"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-fb7a2c857f411193.webp",
+      "original": "https://c.bookwalker.jp/e2e57b4d81a3cf91604e68717839f91/t_700x780.jpg",
+      "source": "https://bookwalker.jp/defdb013a5-5295-4629-94d1-6ef1ff18eaf1/",
+      "credit": "Akita Shoten · Masami Kurumada · Portada vía BOOK☆WALKER"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-f0d38fffc8bbcf13.webp",
+      "original": "https://www.toei-animation.com/wp-content/uploads/2019/02/saint_seiya_product.jpg",
+      "source": "https://www.toei-animation.com/catalog/saint-seiya/",
+      "credit": "Toei Animation · © Masami Kurumada / Shueisha"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-432d05fd32c6e47f.webp",
+      "original": "https://i.ytimg.com/vi/BirdaZMvKe4/hqdefault.jpg",
+      "source": "https://www.youtube.com/watch?v=BirdaZMvKe4",
+      "credit": "Bandai Namco Entertainment America"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-1d736dc3469974b8.webp",
+      "original": "https://i.ytimg.com/vi/RNA4E3AuGIk/hqdefault.jpg",
+      "source": "https://www.youtube.com/watch?v=RNA4E3AuGIk",
+      "credit": "Netflix / Toei Animation"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-a2ce7ca73b048c87.webp",
+      "original": "https://i.ytimg.com/vi/Sko0o_KoBHY/hqdefault.jpg",
+      "source": "https://www.youtube.com/watch?v=Sko0o_KoBHY",
+      "credit": "Sony Pictures Entertainment"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-070628f6381ba744.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/main/74dd91d5-db9c-4784-9f49-840f5f7253e0.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-72b01eba0c9439b7.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/ee2a440c-45d1-4949-b461-ce9c0499e5dc.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-d536f0b42fa4a3cd.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/b2093c9f-088e-40ad-8847-15cca1817c86.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-99dc10683692848b.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/d57b755f-7515-47d6-b63e-96b0202bef59.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-1366068425e8ed48.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/ff6e1f14-ec42-40f2-a97d-2e2a37ddf110.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-f6605f72cb4ea86d.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/4043c019-ea67-40cd-bb93-247616baa27f.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-5e8e7c0ad17c5524.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/5d9260aa-61e5-4d65-899a-ab850bd310e6.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-a217dbc7a47ad156.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/6b72dcab-3b95-4bae-bb5b-a0dd11ee29f3.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-4c1002e748d7dcd9.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/4bcaa29d-00d5-481c-9690-634b912e6241.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-cbd9a16e7a2c20de.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/3adff204-2a87-4d8d-a36e-25371b4a044a.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-c7a545b993b9cdb8.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/4ce0abe8-0c02-4a53-b11c-d7fa91cbf83d.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-ac5d3c34b5574dbb.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/31177c84-7dbd-423f-a44c-64d9e8c641f6.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-e8484edd1648c1a8.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/thumbnail/c8f997aa-48f8-4464-a6a5-db592757b124.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-76558f0b99dd2fae.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/main/188c3830-613b-4881-9585-3091627e2c97.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-c60563961859cc2c.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/7d068641-8474-40a6-8301-2f747e997239.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-e2ed2d27e5c3e4a7.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/4b68777b-9c15-4e34-b924-f2372de11f37.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-be3bc23cea557fdd.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/485d6cee-90c0-4582-9dbe-8dd8cb6d204f.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-750197146008e449.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/709a1ba2-566f-4fe5-8315-d85e9eda8eb2.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-06a7c88fe99c6a8f.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/d2758ebd-13ee-49b2-81aa-360a8173f57b.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-21b40c9f4e195cf4.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/27d40901-1801-46af-8255-398f9c4cbcf7.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-f0a61e775551598b.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/thumbnail/faef28b7-72d3-43c0-b273-5caf0c674d42.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-6ce998452cb9ec33.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/main/9c8246e5-616e-4963-9f0a-4c94caa3c6f5.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-d0fc6be0835f2eb2.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/fab9e596-d776-4894-81ba-7310acb49c31.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-e75c152c4de1f68b.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/f404db04-80fd-4481-b856-fc4075d76b3b.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-11a74b3dcf811063.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/fff5a7da-9539-4a45-872a-ee67c1164a26.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-c3b949762506343d.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/bea673d5-7d9c-4922-b7e8-06b62621fe17.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-ed2b7fd326ab1b17.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/3062e245-250f-4a5a-85ac-7b08ffc66dab.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-41f46de945c1e6c4.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/thumbnail/02f712eb-bf8f-4ef2-87c7-33b62be21738.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-4bfe1c530ca50aaa.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/main/9399fa7f-e39b-4597-92da-eff245ea1e7c.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-f144d40f74afec0e.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/0c55aa57-5e6f-462c-a97b-2a63b29941d5.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-d2e8f54ba5b3f882.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/d3f8020b-638a-46ed-bcd4-8a405a49f90c.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-06d025bdad62d90d.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/8c5be228-e796-4659-91ff-7b6fc8fc2b9b.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-e669a95aea2d4b01.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/b14506d5-44ec-4e59-8405-5d48a2686e03.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-4107c02081cc2dd2.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/b76f03f9-6c26-4ff4-8363-933a7888229c.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-95c6f9faf9dc5cf4.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/ce857d4e-7f3e-4f88-8118-0097f0464216.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-9d50bcf770c68e7e.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/5c6b8860-35bb-4817-9bee-00284ba7366e.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-f98c8f5b74ae5910.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/main/8884af98-cef6-484d-b91a-ae576a9bd4ac.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-a4aa5e9f0823a25c.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/5c91b03b-ab90-4abb-9085-178ba80bde7c.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-a0ef33e744e15e0f.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/e0905015-645a-46c7-bdff-a25c64c719ce.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-85d8be09fa4f25de.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/6fbd4499-1337-469a-8443-10dd309018d0.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-4e7c81f181b30751.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/63b94069-d653-4d84-ad21-ae106705d70d.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-ea5335a37b9c159c.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/1a68c391-3970-4312-b591-74c8527bec14.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-7a1f82b304157da3.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/a6268d67-2387-40d4-8e4f-fb581d858369.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-4b549ca9b34be7ca.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/thumbnail/db01e8a6-1cf5-49bb-a43d-ea7946d61d64.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-a4087b17004cc39e.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/main/830e716f-4077-454e-8c0c-e4eb9c3ec872.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-9ae67eb5fccdd605.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/525f3477-b655-41d9-9c4f-e3d5b7735f5f.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-0d3c43f1e6588676.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/5ab1d14c-7630-41c8-a58e-258b3d221262.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-1fcf50b9a2259c20.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/666d8c44-755d-4b6f-a683-964c5076f5e5.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-6cd9cef8955fd7e2.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/a55c09fb-7bc9-4651-8913-08fc847e55f9.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-e19e51558c10d405.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/65220ada-e5b6-4bcc-ae14-67053815814b.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-336a6c8bc79ff34a.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/28601971-c877-4fad-815b-081f9044dfe7.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-6bd84722152d7844.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/07a4a718-4786-44ca-a9af-e63cd1f07af0.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-8fa93a21c5effb31.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/thumbnail/90ff7d1c-ce4c-41c0-bdc5-ed1e92d12794.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-201c22ab0c032368.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/main/f8151c3d-0505-4951-a498-d9f38142b4d0.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-42e510991d658b33.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/b5752669-f994-4ca8-a597-e023e5701676.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-afe33bf767011563.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/b11da0ab-7db3-46f5-894f-5cf2b2195a56.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-fc37f44d822c9ab9.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/a1a0246f-64f5-4649-82a3-594cec01e753.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-5d890543bc8ce4e0.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/12290fb4-c194-4fb6-9050-e104b03cb2a3.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-271455a448eedb39.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/f94eb8b2-461f-4fad-a30c-7d5b5e4897b0.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-43b5a154abda1bc5.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/dde932ec-974a-4843-a23e-40f801aad7f4.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-2ee832b9d7b9a696.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/ba831f2a-8027-4ca3-a048-1c53d0cb3b5b.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-8373335db2fe2960.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/c69cb935-6914-491c-84dd-5af59ca536bd.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-f0d3a16b457567bb.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/bca86bd7-967e-4323-aa71-f800f96d5897.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-732841072dddf954.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/d68c1012-d455-4986-89f4-158d75d53b95.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-1fd32e7fcd18ba61.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/55ea1501-ad71-4511-acf0-50d2a228b3e2.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-e189ec96597e3243.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/ce9bc34d-8d7a-4cd0-a02a-869126290503.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/archivo-bc3d51599eab97b2.webp",
+      "original": "https://tamashiiweb.com/storage/images/products/sub/fcad2099-efea-46b5-b1b6-9a77c132a054.webp"
+    }
+  ]
+}
