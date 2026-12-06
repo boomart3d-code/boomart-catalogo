@@ -12080,5 +12080,249 @@
       "Figuras Coleccionables",
       "Videojuegos"
     ]
+  },
+  {
+    "id": "zelda-link-adulto",
+    "name": "Link adulto · The Legend of Zelda",
+    "category": "Zelda",
+    "tags": [
+      "Zelda",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Link"
+    ],
+    "height": "18 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 135,
+    "featured": false,
+    "image": "assets/products/zelda-link-adulto-01.webp",
+    "gallery": [
+      "assets/products/zelda-link-adulto-01.webp",
+      "assets/products/zelda-link-adulto-02.webp",
+      "assets/products/zelda-link-adulto-03.webp"
+    ],
+    "imageAlt": "Link adulto sin fondo, figura de The Legend of Zelda",
+    "description": "Link adulto en pose de combate, con espada y escudo Hylian, vestido con su túnica verde y su gorro clásico. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Link adulto en pose de combate, con espada y escudo Hylian, vestido con su túnica verde y su gorro clásico. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "zelda-link-joven",
+    "name": "Link joven · The Legend of Zelda",
+    "category": "Zelda",
+    "tags": [
+      "Zelda",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Link"
+    ],
+    "height": "14 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/zelda-link-joven-01.webp",
+    "gallery": [
+      "assets/products/zelda-link-joven-01.webp",
+      "assets/products/zelda-link-joven-02.webp",
+      "assets/products/zelda-link-joven-03.webp"
+    ],
+    "imageAlt": "Link joven sin fondo, figura de The Legend of Zelda",
+    "description": "Link joven en pose de ataque, con espada y escudo Hylian, con su túnica verde y su gorro de héroe. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Link joven en pose de ataque, con espada y escudo Hylian, con su túnica verde y su gorro de héroe. Mide 14 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "zelda-lynel-crin-blanca",
+    "name": "Lynel de Crin Blanca · The Legend of Zelda",
+    "category": "Zelda",
+    "tags": [
+      "Zelda",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Lynel",
+      "Breath of the Wild"
+    ],
+    "height": "27 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 880,
+    "featured": false,
+    "image": "assets/products/zelda-lynel-crin-blanca-01.webp",
+    "gallery": [
+      "assets/products/zelda-lynel-crin-blanca-01.webp",
+      "assets/products/zelda-lynel-crin-blanca-03.webp"
+    ],
+    "imageAlt": "Lynel de Crin Blanca sin fondo, figura de The Legend of Zelda",
+    "description": "Lynel de Crin Blanca, el temible centauro de Breath of the Wild: figura de gran formato con arco y cornamenta detallada. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Lynel de Crin Blanca, el temible centauro de Breath of the Wild: figura de gran formato con arco y cornamenta detallada. Mide 27 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "zelda-lynel-maestro",
+    "name": "Lynel Maestro · The Legend of Zelda",
+    "category": "Zelda",
+    "tags": [
+      "Zelda",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Lynel",
+      "Breath of the Wild"
+    ],
+    "height": "18 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 65,
+    "featured": false,
+    "image": "assets/products/zelda-lynel-maestro-01.webp",
+    "gallery": [
+      "assets/products/zelda-lynel-maestro-01.webp",
+      "assets/products/zelda-lynel-maestro-02.webp",
+      "assets/products/zelda-lynel-maestro-03.webp"
+    ],
+    "imageAlt": "Lynel Maestro sin fondo, figura de The Legend of Zelda",
+    "description": "Lynel Maestro de Breath of the Wild: centauro azul de melena roja, cuernos amarillos y gran espada. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Lynel Maestro de Breath of the Wild: centauro azul de melena roja, cuernos amarillos y gran espada. Mide 18 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "zelda-link-suenos",
+    "name": "Link · Link's Awakening",
+    "category": "Zelda",
+    "tags": [
+      "Zelda",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Link",
+      "Link's Awakening"
+    ],
+    "height": "aprox. 8 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/zelda-link-suenos-01.webp",
+    "gallery": [
+      "assets/products/zelda-link-suenos-01.webp",
+      "assets/products/zelda-link-suenos-02.webp",
+      "assets/products/zelda-link-suenos-03.webp"
+    ],
+    "imageAlt": "Link de Link's Awakening sin fondo, figura de The Legend of Zelda",
+    "description": "Link en su estilo de diorama de Link's Awakening, con espada, escudo y base de bloque. Mide aprox. 8 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Link en su estilo de diorama de Link's Awakening, con espada, escudo y base de bloque. Mide aprox. 8 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "zelda-zelda-chibi",
+    "name": "Zelda chibi · Echoes of Wisdom",
+    "category": "Zelda",
+    "tags": [
+      "Zelda",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Zelda",
+      "Echoes of Wisdom"
+    ],
+    "height": "aprox. 8 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/zelda-zelda-chibi-01.webp",
+    "gallery": [
+      "assets/products/zelda-zelda-chibi-01.webp",
+      "assets/products/zelda-zelda-chibi-03.webp"
+    ],
+    "imageAlt": "Zelda chibi sin fondo, figura de The Legend of Zelda",
+    "description": "Zelda en versión chibi de Echoes of Wisdom, con su báculo, capa azul y una pequeña base. Mide aprox. 8 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Zelda en versión chibi de Echoes of Wisdom, con su báculo, capa azul y una pequeña base. Mide aprox. 8 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "zelda-link-wind-waker",
+    "name": "Link · The Wind Waker",
+    "category": "Zelda",
+    "tags": [
+      "Zelda",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Link",
+      "Wind Waker"
+    ],
+    "height": "aprox. 10 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/zelda-link-wind-waker-01.webp",
+    "gallery": [
+      "assets/products/zelda-link-wind-waker-01.webp",
+      "assets/products/zelda-link-wind-waker-02.webp",
+      "assets/products/zelda-link-wind-waker-03.webp"
+    ],
+    "imageAlt": "Link de The Wind Waker sin fondo, figura de The Legend of Zelda",
+    "description": "Link en estilo caricatura de The Wind Waker, con la espada en alto y su túnica verde. Mide aprox. 10 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Link en estilo caricatura de The Wind Waker, con la espada en alto y su túnica verde. Mide aprox. 10 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "zelda-link-wind-waker-escudo",
+    "name": "Link con escudo · The Wind Waker",
+    "category": "Zelda",
+    "tags": [
+      "Zelda",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Link",
+      "Wind Waker"
+    ],
+    "height": "aprox. 10 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/zelda-link-wind-waker-escudo-01.webp",
+    "gallery": [
+      "assets/products/zelda-link-wind-waker-escudo-01.webp",
+      "assets/products/zelda-link-wind-waker-escudo-02.webp",
+      "assets/products/zelda-link-wind-waker-escudo-03.webp"
+    ],
+    "imageAlt": "Link con escudo de The Wind Waker sin fondo, figura de The Legend of Zelda",
+    "description": "Link de The Wind Waker con espada y escudo Hylian, en estilo caricatura. Mide aprox. 10 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Link de The Wind Waker con espada y escudo Hylian, en estilo caricatura. Mide aprox. 10 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
   }
 ]

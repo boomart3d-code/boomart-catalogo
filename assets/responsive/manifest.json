@@ -29007,6 +29007,120 @@
       ]
     ]
   },
+  "assets/products/zelda-link-adulto-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-adulto-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-adulto-01-acf1dc927a2f-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-adulto-01-acf1dc927a2f-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-adulto-01-acf1dc927a2f-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-adulto-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-adulto-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-adulto-02-b163469654d9-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-adulto-02-b163469654d9-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-adulto-02-b163469654d9-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-adulto-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-adulto-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-adulto-03-ac7b8ec722b1-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-adulto-03-ac7b8ec722b1-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-adulto-03-ac7b8ec722b1-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-joven-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-joven-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-joven-01-bff48884e6f3-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-joven-01-bff48884e6f3-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-joven-01-bff48884e6f3-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-joven-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-joven-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-joven-02-b0e32a2f8c94-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-joven-02-b0e32a2f8c94-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-joven-02-b0e32a2f8c94-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-joven-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-joven-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-joven-03-f0b5f482fccb-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-joven-03-f0b5f482fccb-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-joven-03-f0b5f482fccb-720w.webp"
+      ]
+    ]
+  },
   "assets/products/zelda-link-ocarina-of-time-01.webp": {
     "w": 1200,
     "h": 1500,
@@ -29061,6 +29175,310 @@
       [
         720,
         "assets/responsive/products/zelda-link-ocarina-of-time-03-b86723145c4e-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-suenos-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-suenos-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-suenos-01-55b54289c3be-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-suenos-01-55b54289c3be-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-suenos-01-55b54289c3be-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-suenos-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-suenos-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-suenos-02-4de0806732b5-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-suenos-02-4de0806732b5-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-suenos-02-4de0806732b5-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-suenos-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-suenos-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-suenos-03-f80245c46864-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-suenos-03-f80245c46864-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-suenos-03-f80245c46864-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-wind-waker-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-wind-waker-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-wind-waker-01-f0ae0f9fc9f4-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-wind-waker-01-f0ae0f9fc9f4-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-wind-waker-01-f0ae0f9fc9f4-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-wind-waker-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-wind-waker-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-wind-waker-02-6361582162c9-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-wind-waker-02-6361582162c9-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-wind-waker-02-6361582162c9-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-wind-waker-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-wind-waker-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-wind-waker-03-5b2ee2917892-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-wind-waker-03-5b2ee2917892-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-wind-waker-03-5b2ee2917892-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-wind-waker-escudo-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-wind-waker-escudo-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-wind-waker-escudo-01-a61966382b50-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-wind-waker-escudo-01-a61966382b50-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-wind-waker-escudo-01-a61966382b50-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-wind-waker-escudo-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-wind-waker-escudo-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-wind-waker-escudo-02-303c741fc469-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-wind-waker-escudo-02-303c741fc469-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-wind-waker-escudo-02-303c741fc469-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-link-wind-waker-escudo-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-link-wind-waker-escudo-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-link-wind-waker-escudo-03-9059166f8d3d-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-link-wind-waker-escudo-03-9059166f8d3d-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-link-wind-waker-escudo-03-9059166f8d3d-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-lynel-crin-blanca-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-lynel-crin-blanca-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-lynel-crin-blanca-01-da2739eb2d30-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-lynel-crin-blanca-01-da2739eb2d30-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-lynel-crin-blanca-01-da2739eb2d30-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-lynel-crin-blanca-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-lynel-crin-blanca-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-lynel-crin-blanca-03-d417820a7ce3-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-lynel-crin-blanca-03-d417820a7ce3-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-lynel-crin-blanca-03-d417820a7ce3-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-lynel-maestro-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-lynel-maestro-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-lynel-maestro-01-d324a14ca00f-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-lynel-maestro-01-d324a14ca00f-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-lynel-maestro-01-d324a14ca00f-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-lynel-maestro-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-lynel-maestro-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-lynel-maestro-02-ad1e4dcbc29c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-lynel-maestro-02-ad1e4dcbc29c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-lynel-maestro-02-ad1e4dcbc29c-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-lynel-maestro-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-lynel-maestro-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-lynel-maestro-03-eea59dcb65f4-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-lynel-maestro-03-eea59dcb65f4-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-lynel-maestro-03-eea59dcb65f4-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-zelda-chibi-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-zelda-chibi-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-zelda-chibi-01-e9357223e9bc-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-zelda-chibi-01-e9357223e9bc-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-zelda-chibi-01-e9357223e9bc-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-zelda-chibi-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-zelda-chibi-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-zelda-chibi-03-aa1fb6e28fec-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-zelda-chibi-03-aa1fb6e28fec-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-zelda-chibi-03-aa1fb6e28fec-720w.webp"
       ]
     ]
   },

@@ -6,7 +6,7 @@
   "temas": [
     {
       "tema": "gaming",
-      "productos": 146,
+      "productos": 154,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
@@ -677,7 +677,7 @@
     },
     {
       "product_category": "Gaming > Zelda",
-      "productos": 6,
+      "productos": 14,
       "item_ids": [
         "skins-zelda-nintendo-switch-2",
         "skins-zelda-nintendo-switch-2-coleccion-completa",
@@ -685,7 +685,15 @@
         "espada-zelda",
         "escudo-zelda",
         "ocarina-zelda",
-        "zelda-link-ocarina-of-time"
+        "zelda-link-ocarina-of-time",
+        "zelda-link-adulto",
+        "zelda-link-joven",
+        "zelda-lynel-crin-blanca",
+        "zelda-lynel-maestro",
+        "zelda-link-suenos",
+        "zelda-zelda-chibi",
+        "zelda-link-wind-waker",
+        "zelda-link-wind-waker-escudo"
       ]
     }
   ],
@@ -1011,10 +1019,10 @@
       "nombre": "Gaming",
       "descripcion": "Videojuegos: Super Mario, God of War y Zelda, soportes de mando y skins para Nintendo Switch 2.",
       "sugerenciaContexto": "Jugadores que organizan su setup o buscan accesorios y piezas de videojuegos como Zelda, GTA o The Last of Us.",
-      "productos": 150,
-      "filas": 151,
+      "productos": 158,
+      "filas": 159,
       "precioMinPEN": 25,
-      "precioMaxPEN": 800,
+      "precioMaxPEN": 880,
       "filtroItemId": {
         "field": "item_id",
         "operator": "in",
@@ -1169,7 +1177,15 @@
           "pokemon-manectric",
           "pokemon-finneon",
           "pokemon-mienshao",
-          "pokemon-beautifly"
+          "pokemon-beautifly",
+          "zelda-link-adulto",
+          "zelda-link-joven",
+          "zelda-lynel-crin-blanca",
+          "zelda-lynel-maestro",
+          "zelda-link-suenos",
+          "zelda-zelda-chibi",
+          "zelda-link-wind-waker",
+          "zelda-link-wind-waker-escudo"
         ]
       },
       "productIds": [
@@ -1322,7 +1338,15 @@
         "pokemon-manectric",
         "pokemon-finneon",
         "pokemon-mienshao",
-        "pokemon-beautifly"
+        "pokemon-beautifly",
+        "zelda-link-adulto",
+        "zelda-link-joven",
+        "zelda-lynel-crin-blanca",
+        "zelda-lynel-maestro",
+        "zelda-link-suenos",
+        "zelda-zelda-chibi",
+        "zelda-link-wind-waker",
+        "zelda-link-wind-waker-escudo"
       ]
     },
     {
@@ -1540,8 +1564,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 321,
-      "filas": 370,
+      "productos": 329,
+      "filas": 378,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1917,7 +1941,15 @@
           "pokemon-manectric",
           "pokemon-finneon",
           "pokemon-mienshao",
-          "pokemon-beautifly"
+          "pokemon-beautifly",
+          "zelda-link-adulto",
+          "zelda-link-joven",
+          "zelda-lynel-crin-blanca",
+          "zelda-lynel-maestro",
+          "zelda-link-suenos",
+          "zelda-zelda-chibi",
+          "zelda-link-wind-waker",
+          "zelda-link-wind-waker-escudo"
         ]
       },
       "productIds": [
@@ -2241,7 +2273,15 @@
         "pokemon-manectric",
         "pokemon-finneon",
         "pokemon-mienshao",
-        "pokemon-beautifly"
+        "pokemon-beautifly",
+        "zelda-link-adulto",
+        "zelda-link-joven",
+        "zelda-lynel-crin-blanca",
+        "zelda-lynel-maestro",
+        "zelda-link-suenos",
+        "zelda-zelda-chibi",
+        "zelda-link-wind-waker",
+        "zelda-link-wind-waker-escudo"
       ]
     },
     {
@@ -2249,8 +2289,8 @@
       "nombre": "Ideas de regalo",
       "descripcion": "Piezas hasta S/100, toda la categoria Navidad y productos marcados como regalo.",
       "sugerenciaContexto": "Personas que buscan un regalo original para fans de anime, videojuegos, cine o decoracion.",
-      "productos": 186,
-      "filas": 195,
+      "productos": 192,
+      "filas": 201,
       "precioMinPEN": 20,
       "precioMaxPEN": 220,
       "filtroItemId": {
@@ -2451,7 +2491,13 @@
           "super-mario-luigi-asustado",
           "super-mario-mario-mini",
           "pokemon-espurr",
-          "pokemon-froakie"
+          "pokemon-froakie",
+          "zelda-link-joven",
+          "zelda-lynel-maestro",
+          "zelda-link-suenos",
+          "zelda-zelda-chibi",
+          "zelda-link-wind-waker",
+          "zelda-link-wind-waker-escudo"
         ]
       },
       "productIds": [
@@ -2640,7 +2686,13 @@
         "super-mario-luigi-asustado",
         "super-mario-mario-mini",
         "pokemon-espurr",
-        "pokemon-froakie"
+        "pokemon-froakie",
+        "zelda-link-joven",
+        "zelda-lynel-maestro",
+        "zelda-link-suenos",
+        "zelda-zelda-chibi",
+        "zelda-link-wind-waker",
+        "zelda-link-wind-waker-escudo"
       ]
     },
     {
