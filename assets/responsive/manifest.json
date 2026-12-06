@@ -29007,6 +29007,63 @@
       ]
     ]
   },
+  "assets/products/zelda-ezlo-gorro-encogedor-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-ezlo-gorro-encogedor-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-ezlo-gorro-encogedor-01-e244cd05a6de-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-ezlo-gorro-encogedor-01-e244cd05a6de-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-ezlo-gorro-encogedor-01-e244cd05a6de-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-ezlo-gorro-encogedor-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-ezlo-gorro-encogedor-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-ezlo-gorro-encogedor-02-fb1fe7f43e29-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-ezlo-gorro-encogedor-02-fb1fe7f43e29-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-ezlo-gorro-encogedor-02-fb1fe7f43e29-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-ezlo-gorro-encogedor-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-ezlo-gorro-encogedor-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-ezlo-gorro-encogedor-03-01c9bd1bd516-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-ezlo-gorro-encogedor-03-01c9bd1bd516-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-ezlo-gorro-encogedor-03-01c9bd1bd516-720w.webp"
+      ]
+    ]
+  },
   "assets/products/zelda-link-adulto-01.webp": {
     "w": 1200,
     "h": 1500,
@@ -29441,6 +29498,177 @@
       [
         720,
         "assets/responsive/products/zelda-lynel-maestro-03-eea59dcb65f4-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-lynel-plateado-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-lynel-plateado-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-lynel-plateado-01-f5d009b8a5d3-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-lynel-plateado-01-f5d009b8a5d3-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-lynel-plateado-01-f5d009b8a5d3-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-lynel-plateado-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-lynel-plateado-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-lynel-plateado-02-3cfe83d76a6a-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-lynel-plateado-02-3cfe83d76a6a-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-lynel-plateado-02-3cfe83d76a6a-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-lynel-plateado-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-lynel-plateado-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-lynel-plateado-03-2fe17f6c7b72-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-lynel-plateado-03-2fe17f6c7b72-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-lynel-plateado-03-2fe17f6c7b72-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-mascara-bokoblin-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-mascara-bokoblin-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-mascara-bokoblin-01-9f3b60fb8b49-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-mascara-bokoblin-01-9f3b60fb8b49-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-mascara-bokoblin-01-9f3b60fb8b49-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-mascara-bokoblin-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-mascara-bokoblin-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-mascara-bokoblin-02-c9b7fda9541f-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-mascara-bokoblin-02-c9b7fda9541f-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-mascara-bokoblin-02-c9b7fda9541f-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-mascara-bokoblin-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-mascara-bokoblin-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-mascara-bokoblin-03-c676814bc77e-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-mascara-bokoblin-03-c676814bc77e-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-mascara-bokoblin-03-c676814bc77e-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-poni-suenos-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-poni-suenos-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-poni-suenos-01-f6dfcab15112-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-poni-suenos-01-f6dfcab15112-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-poni-suenos-01-f6dfcab15112-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-poni-suenos-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-poni-suenos-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-poni-suenos-02-c3e979259150-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-poni-suenos-02-c3e979259150-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-poni-suenos-02-c3e979259150-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/zelda-poni-suenos-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/zelda-poni-suenos-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/zelda-poni-suenos-03-694a015124a4-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/zelda-poni-suenos-03-694a015124a4-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/zelda-poni-suenos-03-694a015124a4-720w.webp"
       ]
     ]
   },

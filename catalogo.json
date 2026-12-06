@@ -11,7 +11,7 @@
     "facebook": "https://www.facebook.com/boom.art.873521/",
     "tiktok": "https://www.tiktok.com/@boomart.3d"
   },
-  "count": 400,
+  "count": 404,
   "products": [
     {
       "id": "skins-zelda-nintendo-switch-2",
@@ -13727,6 +13727,139 @@
       ],
       "url": "https://boomart.pe/producto/zelda-link-wind-waker-escudo/",
       "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Link%20con%20escudo%20%C2%B7%20The%20Wind%20Waker"
+    },
+    {
+      "id": "zelda-lynel-plateado",
+      "name": "Lynel Plateado · The Legend of Zelda",
+      "category": "Zelda",
+      "tags": [
+        "Zelda",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Lynel",
+        "Tears of the Kingdom"
+      ],
+      "description": "Lynel Plateado al estilo de Tears of the Kingdom: centauro de pelaje plateado, cuernos negros con detalles dorados, espada y escudo dorado. Mide 23 cm de alto. Impresa en 3D en PLA de colores y hecha a pedido. Imágenes referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 205,
+      "pricing": [
+        "Precio: S/205"
+      ],
+      "image": "https://boomart.pe/assets/products/zelda-lynel-plateado-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/zelda-lynel-plateado-01.webp",
+        "https://boomart.pe/assets/products/zelda-lynel-plateado-02.webp",
+        "https://boomart.pe/assets/products/zelda-lynel-plateado-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/zelda-lynel-plateado/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Lynel%20Plateado%20%C2%B7%20The%20Legend%20of%20Zelda"
+    },
+    {
+      "id": "zelda-mascara-bokoblin",
+      "name": "Máscara de Bokoblin · The Legend of Zelda",
+      "category": "Zelda",
+      "tags": [
+        "Zelda",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Bokoblin",
+        "Máscara",
+        "Disfraz"
+      ],
+      "description": "Máscara de Bokoblin para usar como casco de disfraz: cabeza naranja con costuras, cuerno y grandes orejas, hecha con piezas modulares de colores. Se arma con un arnés interior de casco (no incluido). Mide 31 cm de alto y unos 60 cm de ancho con las orejas. Impresa en 3D en PLA de colores y hecha a pedido. Imágenes referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 395,
+      "pricing": [
+        "Precio: S/395"
+      ],
+      "image": "https://boomart.pe/assets/products/zelda-mascara-bokoblin-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/zelda-mascara-bokoblin-01.webp",
+        "https://boomart.pe/assets/products/zelda-mascara-bokoblin-02.webp",
+        "https://boomart.pe/assets/products/zelda-mascara-bokoblin-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/zelda-mascara-bokoblin/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20M%C3%A1scara%20de%20Bokoblin%20%C2%B7%20The%20Legend%20of%20Zelda"
+    },
+    {
+      "id": "zelda-ezlo-gorro-encogedor",
+      "name": "Ezlo, el gorro encogedor · The Legend of Zelda",
+      "category": "Zelda",
+      "tags": [
+        "Zelda",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Ezlo",
+        "Minish Cap"
+      ],
+      "description": "Ezlo, el gorro parlante verde de The Minish Cap, con su pico amarillo y su gracioso rulo en la punta. Mide aprox. 6 cm de alto. Impresa en 3D en PLA de colores y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 50,
+      "pricing": [
+        "Precio: S/50"
+      ],
+      "image": "https://boomart.pe/assets/products/zelda-ezlo-gorro-encogedor-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/zelda-ezlo-gorro-encogedor-01.webp",
+        "https://boomart.pe/assets/products/zelda-ezlo-gorro-encogedor-02.webp",
+        "https://boomart.pe/assets/products/zelda-ezlo-gorro-encogedor-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/zelda-ezlo-gorro-encogedor/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Ezlo%2C%20el%20gorro%20encogedor%20%C2%B7%20The%20Legend%20of%20Zelda"
+    },
+    {
+      "id": "zelda-poni-suenos",
+      "name": "Poni · Link’s Awakening",
+      "category": "Zelda",
+      "tags": [
+        "Zelda",
+        "Videojuegos",
+        "Figuras",
+        "Coleccionables",
+        "Poni",
+        "Link’s Awakening"
+      ],
+      "description": "Poni al estilo de Link’s Awakening, que puedes pedir en el color que prefieras; incluye dos peinados y dos monturas para elegir. En las fotos se ven varios ejemplos de colores. Mide aprox. 7 cm de alto. Impresa en 3D en PLA de colores y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 50,
+      "pricing": [
+        "Precio: S/50"
+      ],
+      "image": "https://boomart.pe/assets/products/zelda-poni-suenos-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/zelda-poni-suenos-01.webp",
+        "https://boomart.pe/assets/products/zelda-poni-suenos-02.webp",
+        "https://boomart.pe/assets/products/zelda-poni-suenos-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/zelda-poni-suenos/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Poni%20%C2%B7%20Link%E2%80%99s%20Awakening"
     }
   ]
 }

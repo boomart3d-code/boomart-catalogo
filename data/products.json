@@ -12324,5 +12324,130 @@
       "Figuras Coleccionables",
       "Videojuegos"
     ]
+  },
+  {
+    "id": "zelda-lynel-plateado",
+    "name": "Lynel Plateado · The Legend of Zelda",
+    "category": "Zelda",
+    "tags": [
+      "Zelda",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Lynel",
+      "Tears of the Kingdom"
+    ],
+    "height": "23 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 205,
+    "featured": false,
+    "image": "assets/products/zelda-lynel-plateado-01.webp",
+    "gallery": [
+      "assets/products/zelda-lynel-plateado-01.webp",
+      "assets/products/zelda-lynel-plateado-02.webp",
+      "assets/products/zelda-lynel-plateado-03.webp"
+    ],
+    "imageAlt": "Lynel Plateado sin fondo, figura de The Legend of Zelda",
+    "description": "Lynel Plateado al estilo de Tears of the Kingdom: centauro de pelaje plateado, cuernos negros con detalles dorados, espada y escudo dorado. Mide 23 cm de alto. Impresa en 3D en PLA de colores y hecha a pedido. Imágenes referenciales. Envíos a todo el Perú.",
+    "detailText": "Lynel Plateado al estilo de Tears of the Kingdom: centauro de pelaje plateado, cuernos negros con detalles dorados, espada y escudo dorado. Mide 23 cm de alto. Impresa en 3D en PLA de colores y hecha a pedido. Imágenes referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "zelda-mascara-bokoblin",
+    "name": "Máscara de Bokoblin · The Legend of Zelda",
+    "category": "Zelda",
+    "tags": [
+      "Zelda",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Bokoblin",
+      "Máscara",
+      "Disfraz"
+    ],
+    "height": "31 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 395,
+    "featured": false,
+    "image": "assets/products/zelda-mascara-bokoblin-01.webp",
+    "gallery": [
+      "assets/products/zelda-mascara-bokoblin-01.webp",
+      "assets/products/zelda-mascara-bokoblin-02.webp",
+      "assets/products/zelda-mascara-bokoblin-03.webp"
+    ],
+    "imageAlt": "Máscara de Bokoblin sin fondo, de The Legend of Zelda",
+    "description": "Máscara de Bokoblin para usar como casco de disfraz: cabeza naranja con costuras, cuerno y grandes orejas, hecha con piezas modulares de colores. Se arma con un arnés interior de casco (no incluido). Mide 31 cm de alto y unos 60 cm de ancho con las orejas. Impresa en 3D en PLA de colores y hecha a pedido. Imágenes referenciales. Envíos a todo el Perú.",
+    "detailText": "Máscara de Bokoblin para usar como casco de disfraz: cabeza naranja con costuras, cuerno y grandes orejas, hecha con piezas modulares de colores. Se arma con un arnés interior de casco (no incluido). Mide 31 cm de alto y unos 60 cm de ancho con las orejas. Impresa en 3D en PLA de colores y hecha a pedido. Imágenes referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "zelda-ezlo-gorro-encogedor",
+    "name": "Ezlo, el gorro encogedor · The Legend of Zelda",
+    "category": "Zelda",
+    "tags": [
+      "Zelda",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Ezlo",
+      "Minish Cap"
+    ],
+    "height": "aprox. 6 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/zelda-ezlo-gorro-encogedor-01.webp",
+    "gallery": [
+      "assets/products/zelda-ezlo-gorro-encogedor-01.webp",
+      "assets/products/zelda-ezlo-gorro-encogedor-02.webp",
+      "assets/products/zelda-ezlo-gorro-encogedor-03.webp"
+    ],
+    "imageAlt": "Ezlo, el gorro encogedor, sin fondo, de The Legend of Zelda",
+    "description": "Ezlo, el gorro parlante verde de The Minish Cap, con su pico amarillo y su gracioso rulo en la punta. Mide aprox. 6 cm de alto. Impresa en 3D en PLA de colores y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Ezlo, el gorro parlante verde de The Minish Cap, con su pico amarillo y su gracioso rulo en la punta. Mide aprox. 6 cm de alto. Impresa en 3D en PLA de colores y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": "zelda-poni-suenos",
+    "name": "Poni · Link’s Awakening",
+    "category": "Zelda",
+    "tags": [
+      "Zelda",
+      "Videojuegos",
+      "Figuras",
+      "Coleccionables",
+      "Poni",
+      "Link’s Awakening"
+    ],
+    "height": "aprox. 7 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/zelda-poni-suenos-01.webp",
+    "gallery": [
+      "assets/products/zelda-poni-suenos-01.webp",
+      "assets/products/zelda-poni-suenos-02.webp",
+      "assets/products/zelda-poni-suenos-03.webp"
+    ],
+    "imageAlt": "Poni de Link’s Awakening sin fondo, figura de The Legend of Zelda",
+    "description": "Poni al estilo de Link’s Awakening, que puedes pedir en el color que prefieras; incluye dos peinados y dos monturas para elegir. En las fotos se ven varios ejemplos de colores. Mide aprox. 7 cm de alto. Impresa en 3D en PLA de colores y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Poni al estilo de Link’s Awakening, que puedes pedir en el color que prefieras; incluye dos peinados y dos monturas para elegir. En las fotos se ven varios ejemplos de colores. Mide aprox. 7 cm de alto. Impresa en 3D en PLA de colores y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables",
+      "Videojuegos"
+    ]
   }
 ]
