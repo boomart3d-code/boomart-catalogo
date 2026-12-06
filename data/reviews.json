@@ -90,5 +90,13 @@
     "date": "2026-12-01",
     "product": "Figura CR7 personalizada (pedido a medida)",
     "approved": true
+  },
+  {
+    "name": "Sebastian",
+    "city": "Lima",
+    "rating": 5,
+    "text": "10/10",
+    "date": "2026-12-06",
+    "approved": true
   }
 ]
