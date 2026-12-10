@@ -32,7 +32,17 @@ const google = await rd("feed-google.xml");
 const metaCsv = (await rd("feed-meta.csv")).trim().split(/\r?\n/);
 const sitemap = await rd("sitemap.xml");
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-const productDirs = (await readdir(path.join(ROOT, "producto"), { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
+const todasLasCarpetas = (await readdir(path.join(ROOT, "producto"), { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
+// Las paginas de redireccion de direcciones antiguas (meta refresh + canonica al producto actual) no son productos.
+const productDirs = [];
+const redirectDirs = [];
+for (const d of todasLasCarpetas) {
+  const html = await rd(`producto/${d}/index.html`).catch(() => "");
+  (/http-equiv=["']refresh["']/i.test(html) ? redirectDirs : productDirs).push({ d, html });
+}
+const redirectNames = redirectDirs.map((r) => r.d);
+const productDirNames = productDirs.map((r) => r.d);
+
 const googleItems = [...google.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
 const llms = await rd("llms.txt");
 const llmsFull = await rd("llms-full.txt");
@@ -43,15 +53,20 @@ const counts = {
   "catalogo.json (products)": catalog.products.length,
   "feed-google.xml": googleItems.length,
   "feed-meta.csv": metaCsv.length - 1,
-  "carpetas producto/": productDirs.length,
+  "carpetas producto/": productDirNames.length,
   "sitemap /producto/": sitemapUrls.filter((u) => u.startsWith(`${SITE}/producto/`)).length,
   "llms-full.txt": Number((llmsFull.match(/Total de piezas: (\d+)/) || [])[1]),
   "llms.txt": Number((llms.match(/las (\d+) piezas/) || [])[1]),
 };
 for (const [k, v] of Object.entries(counts)) if (v !== products.length) fail(`${k}: ${v} (se esperaban ${products.length})`);
 if (new Set(ids).size !== ids.length) fail("Hay ids de producto repetidos");
-for (const id of ids) if (!productDirs.includes(id)) fail(`Falta la pagina producto/${id}/`);
-for (const d of productDirs) if (!ids.includes(d)) fail(`La carpeta producto/${d}/ no corresponde a ningun producto`);
+for (const id of ids) if (!productDirNames.includes(id)) fail(`Falta la pagina producto/${id}/`);
+for (const d of productDirNames) if (!ids.includes(d)) fail(`La carpeta producto/${d}/ no corresponde a ningun producto`);
+for (const { d, html } of redirectDirs) {
+  if (ids.includes(d)) fail(`producto/${d}/ es una redireccion pero tambien es un producto`);
+  const destino = (html.match(/<link rel="canonical" href="https:\/\/boomart\.pe\/producto\/([^\/"]+)\/"/) || [])[1];
+  if (!destino || !ids.includes(destino)) fail(`La redireccion producto/${d}/ no apunta a un producto existente (${destino || "sin canonica"})`);
+}
 if (new Set(sitemapUrls).size !== sitemapUrls.length) fail("El sitemap repite URLs");
 for (const u of sitemapUrls) {
   const rel = u.slice(SITE.length + 1);
