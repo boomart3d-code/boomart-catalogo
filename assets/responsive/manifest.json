@@ -12406,6 +12406,63 @@
       ]
     ]
   },
+  "assets/products/navidad-duende-preppy-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-duende-preppy-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-duende-preppy-01-6e03509e8c13-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-duende-preppy-01-6e03509e8c13-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-duende-preppy-01-6e03509e8c13-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-duende-preppy-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-duende-preppy-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-duende-preppy-02-771ec27fc71f-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-duende-preppy-02-771ec27fc71f-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-duende-preppy-02-771ec27fc71f-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-duende-preppy-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-duende-preppy-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-duende-preppy-03-678f09340387-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-duende-preppy-03-678f09340387-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-duende-preppy-03-678f09340387-720w.webp"
+      ]
+    ]
+  },
   "assets/products/navidad-et-maromba-mama-noel-01.webp": {
     "w": 1200,
     "h": 1500,
@@ -12938,6 +12995,63 @@
       ]
     ]
   },
+  "assets/products/navidad-grinch-urbano-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-grinch-urbano-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-grinch-urbano-01-f2d2f22f22f9-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-grinch-urbano-01-f2d2f22f22f9-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-grinch-urbano-01-f2d2f22f22f9-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-grinch-urbano-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-grinch-urbano-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-grinch-urbano-02-57efb4d6a6ce-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-grinch-urbano-02-57efb4d6a6ce-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-grinch-urbano-02-57efb4d6a6ce-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-grinch-urbano-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-grinch-urbano-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-grinch-urbano-03-2f20b080c554-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-grinch-urbano-03-2f20b080c554-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-grinch-urbano-03-2f20b080c554-720w.webp"
+      ]
+    ]
+  },
   "assets/products/navidad-grito-01.webp": {
     "w": 1200,
     "h": 1500,
@@ -13242,6 +13356,63 @@
       ]
     ]
   },
+  "assets/products/navidad-oso-teddy-streetwear-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-oso-teddy-streetwear-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-oso-teddy-streetwear-01-cdaf988ef8b3-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-oso-teddy-streetwear-01-cdaf988ef8b3-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-oso-teddy-streetwear-01-cdaf988ef8b3-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-oso-teddy-streetwear-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-oso-teddy-streetwear-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-oso-teddy-streetwear-02-bf9f77e7fd94-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-oso-teddy-streetwear-02-bf9f77e7fd94-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-oso-teddy-streetwear-02-bf9f77e7fd94-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-oso-teddy-streetwear-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-oso-teddy-streetwear-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-oso-teddy-streetwear-03-eb9bb676100c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-oso-teddy-streetwear-03-eb9bb676100c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-oso-teddy-streetwear-03-eb9bb676100c-720w.webp"
+      ]
+    ]
+  },
   "assets/products/navidad-papa-noel-01.webp": {
     "w": 1200,
     "h": 1500,
@@ -13318,6 +13489,177 @@
       ]
     ]
   },
+  "assets/products/navidad-papa-noel-peaky-blinders-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-papa-noel-peaky-blinders-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-papa-noel-peaky-blinders-01-0d5e1dd3721c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-papa-noel-peaky-blinders-01-0d5e1dd3721c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-papa-noel-peaky-blinders-01-0d5e1dd3721c-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-papa-noel-peaky-blinders-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-papa-noel-peaky-blinders-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-papa-noel-peaky-blinders-02-96f53cdd5e71-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-papa-noel-peaky-blinders-02-96f53cdd5e71-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-papa-noel-peaky-blinders-02-96f53cdd5e71-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-papa-noel-peaky-blinders-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-papa-noel-peaky-blinders-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-papa-noel-peaky-blinders-03-8143a03abacc-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-papa-noel-peaky-blinders-03-8143a03abacc-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-papa-noel-peaky-blinders-03-8143a03abacc-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-papa-noel-preppy-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-papa-noel-preppy-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-papa-noel-preppy-01-312678589e16-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-papa-noel-preppy-01-312678589e16-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-papa-noel-preppy-01-312678589e16-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-papa-noel-preppy-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-papa-noel-preppy-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-papa-noel-preppy-02-ff1b503041a8-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-papa-noel-preppy-02-ff1b503041a8-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-papa-noel-preppy-02-ff1b503041a8-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-papa-noel-preppy-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-papa-noel-preppy-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-papa-noel-preppy-03-ead22a177576-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-papa-noel-preppy-03-ead22a177576-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-papa-noel-preppy-03-ead22a177576-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-reno-chica-preppy-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-reno-chica-preppy-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-reno-chica-preppy-01-d411358fca51-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-reno-chica-preppy-01-d411358fca51-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-reno-chica-preppy-01-d411358fca51-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-reno-chica-preppy-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-reno-chica-preppy-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-reno-chica-preppy-02-3b82fd923925-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-reno-chica-preppy-02-3b82fd923925-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-reno-chica-preppy-02-3b82fd923925-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-reno-chica-preppy-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-reno-chica-preppy-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-reno-chica-preppy-03-efeb951c8b72-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-reno-chica-preppy-03-efeb951c8b72-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-reno-chica-preppy-03-efeb951c8b72-720w.webp"
+      ]
+    ]
+  },
   "assets/products/navidad-rudolph-01.webp": {
     "w": 1200,
     "h": 1500,
@@ -13391,6 +13733,120 @@
       [
         720,
         "assets/responsive/products/navidad-rudolph-04-1eea7c6d2479-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-rudolph-preppy-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-rudolph-preppy-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-rudolph-preppy-01-50dd12752211-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-rudolph-preppy-01-50dd12752211-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-rudolph-preppy-01-50dd12752211-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-rudolph-preppy-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-rudolph-preppy-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-rudolph-preppy-02-7b68b58bd707-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-rudolph-preppy-02-7b68b58bd707-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-rudolph-preppy-02-7b68b58bd707-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-rudolph-preppy-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-rudolph-preppy-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-rudolph-preppy-03-00a1610f3a01-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-rudolph-preppy-03-00a1610f3a01-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-rudolph-preppy-03-00a1610f3a01-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-santa-kaws-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-santa-kaws-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-santa-kaws-01-e494dd9a55bb-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-santa-kaws-01-e494dd9a55bb-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-santa-kaws-01-e494dd9a55bb-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-santa-kaws-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-santa-kaws-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-santa-kaws-02-1a7a358dad86-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-santa-kaws-02-1a7a358dad86-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-santa-kaws-02-1a7a358dad86-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/navidad-santa-kaws-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/navidad-santa-kaws-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/navidad-santa-kaws-03-72fc5b467a43-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/navidad-santa-kaws-03-72fc5b467a43-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/navidad-santa-kaws-03-72fc5b467a43-720w.webp"
       ]
     ]
   },
