@@ -95,6 +95,10 @@
   // ---------- Bum vivo: parpadea, saluda, señala e imprime una estrella en bucle ----------
   // Los cuadros salen del componente original de la serie (assets/bum/bum-anim.json): cada tramo
   // trae un SVG base y, por cuadro, solo los atributos que cambian. Mientras carga se ve el SVG fijo.
+  // Ids propios por Bum animado (con ids repetidos, el Bum visible puede verse transparente).
+  let nBumVivo = 0;
+  const unicoSvg = (base, suf) => base.replace(/(?<![\w-])id="([^"]+)"/g, 'id="$1' + suf + '"').replace(/url\(#([^)]+)\)/g, 'url(#$1' + suf + ')');
+
   function animarBum(escena) {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const fijo = escena.querySelector(".nv-escena-bum");
@@ -104,10 +108,11 @@
       svg.setAttribute("viewBox", "-370 -900 740 950");
       svg.setAttribute("class", "nv-escena-bum nv-bum-vivo");
       svg.setAttribute("aria-hidden", "true");
+      const suf = "-n" + (++nBumVivo);
       let tramo = -1, cuadro = 0, mapa = [];
       const ponerTramo = (i) => {
         tramo = i; cuadro = 0;
-        svg.innerHTML = datos.tramos[i].base;
+        svg.innerHTML = unicoSvg(datos.tramos[i].base, suf);
         mapa = [];
         svg.querySelectorAll("[data-k]").forEach((el) => { mapa[+el.getAttribute("data-k")] = el; });
       };

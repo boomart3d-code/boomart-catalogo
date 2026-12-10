@@ -49,6 +49,11 @@
   const pedirAnim = () => pidiendo || (pidiendo = fetch("/assets/bum/bum-anim.json?v=1")
     .then((r) => (r.ok ? r.json() : null)).then((d) => (datosAnim = d && d.tramos && d.tramos.length ? d : null)).catch(() => null));
 
+  // Cada Bum animado lleva identificadores propios: con ids repetidos, si el primer Bum de la pagina
+  // esta oculto, los degradados del otro no se pintan y el cuerpo se ve transparente.
+  let nSvg = 0;
+  const unicoSvg = (base, suf) => base.replace(/(?<![\w-])id="([^"]+)"/g, 'id="$1' + suf + '"').replace(/url\(#([^)]+)\)/g, 'url(#$1' + suf + ')');
+
   function animar(contenedor, enPantalla) {
     if (reducir) return;
     pedirAnim().then(() => {
@@ -57,10 +62,11 @@
       const svg = document.createElementNS(NS, "svg");
       svg.setAttribute("viewBox", "-370 -900 740 950");
       svg.setAttribute("aria-hidden", "true");
+      const suf = "-g" + (++nSvg);
       let tramo = 0, cuadro = 0, mapa = [];
       const poner = (i) => {
         tramo = i; cuadro = 0;
-        svg.innerHTML = datosAnim.tramos[i].base;
+        svg.innerHTML = unicoSvg(datosAnim.tramos[i].base, suf);
         mapa = [];
         svg.querySelectorAll("[data-k]").forEach((el) => { mapa[+el.getAttribute("data-k")] = el; });
       };

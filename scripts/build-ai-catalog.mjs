@@ -37,7 +37,7 @@ const SITE = "https://boomart.pe";
 const NAVIDAD_ACTIVA = true;
 const temaHead = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=8">` +
   (NAVIDAD_ACTIVA ? `\n    <link rel="stylesheet" href="${rel}src/navidad.css?v=2">` : "");
-const temaBody = (rel) => (NAVIDAD_ACTIVA ? `\n    <script src="${rel}src/navidad.js?v=2" defer></script>` : "");
+const temaBody = (rel) => (NAVIDAD_ACTIVA ? `\n    <script src="${rel}src/navidad.js?v=3" defer></script>` : "");
 const writeFile = (file, content) => writeRaw(file, String(file).endsWith('.html') ? responsiveHtml(content) : content);
 
 // Miniaturas livianas para compartir (WhatsApp no muestra og:image pesadas).
@@ -725,7 +725,7 @@ ${socialFooterHtml()}
       </div>
     </footer>
     <script src="src/track.js?v=7" defer></script>
-    <script src="src/shopping-assistant.js?v=14" defer></script>
+    <script src="src/shopping-assistant.js?v=15" defer></script>
   </body>
 </html>
 `;
@@ -1657,7 +1657,7 @@ function buildProductPage(p, all, ratingLd) {
             : "Consulta disponibilidad por WhatsApp."} <a href="${rel}politicas.html#envios">Condiciones de envío</a></p>
           <p class="pp-coupon">🎡 Al comprar en la web gira la ruleta y gana hasta 25% de descuento</p>
           <div class="pp-cta">
-            <a class="button primary" id="ppShop" href="${esc(shop)}&amp;comprar=1">Comprar</a>
+            <a class="button primary" id="ppShop" rel="nofollow" href="${esc(shop)}&amp;comprar=1">Comprar</a>
             <a class="button secondary" id="ppWhatsapp" href="${esc(wa)}" target="_blank" rel="noreferrer nofollow">Consultar por WhatsApp</a>
             <button type="button" class="button ghost" id="ppShare" data-url="${esc(url)}?src=compartir" data-title="${esc(p.name)}" data-id="${esc(p.id)}" style="display:none">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1852,7 +1852,7 @@ ${p.modelOptions?.length ? `<script>
       })();
     </script>` : ''}
     <script src="${rel}src/track.js?v=7" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=14" defer></script>${temaBody(rel)}
+    <script src="${rel}src/shopping-assistant.js?v=15" defer></script>${temaBody(rel)}
   </body>
 </html>
 `;
@@ -2332,7 +2332,7 @@ ${socialFooterHtml()}
       </span>
     </a>
     <script src="${rel}src/track.js?v=7" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=14" defer></script>${temaBody(rel)}
+    <script src="${rel}src/shopping-assistant.js?v=15" defer></script>${temaBody(rel)}
   </body>
 </html>
 `;

@@ -403,7 +403,7 @@
   // Se carga desde aquí porque este archivo ya está en la portada, las categorías y las fichas.
   if (!document.querySelector('script[src*="bum-guia.js"]')) {
     const bum = document.createElement("script");
-    bum.src = "/src/bum-guia.js?v=1";
+    bum.src = "/src/bum-guia.js?v=2";
     bum.defer = true;
     document.body.appendChild(bum);
   }

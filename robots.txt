@@ -36,10 +36,14 @@ User-agent: CCBot
 Allow: /
 Disallow: /admin/
 Disallow: /panel/
+# Enlaces de compra de las fichas (abren el carrito en la tienda): no son paginas propias.
+Disallow: /*?*comprar=1
 
 User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /panel/
+# Enlaces de compra de las fichas (abren el carrito en la tienda): no son paginas propias.
+Disallow: /*?*comprar=1
 
 Sitemap: https://boomart.pe/sitemap.xml
