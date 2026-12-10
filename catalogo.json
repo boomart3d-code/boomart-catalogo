@@ -11,7 +11,7 @@
     "facebook": "https://www.facebook.com/boom.art.873521/",
     "tiktok": "https://www.tiktok.com/@boomart.3d"
   },
-  "count": 439,
+  "count": 447,
   "products": [
     {
       "id": "skins-zelda-nintendo-switch-2",
@@ -14982,6 +14982,280 @@
       ],
       "url": "https://boomart.pe/producto/figuras-et-maromba-distraido/",
       "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20ET%20Maromba%20Distra%C3%ADdo%20%C2%B7%20Edici%C3%B3n%20ba%C3%B1o"
+    },
+    {
+      "id": "navidad-santa-kaws",
+      "name": "Santa KAWS · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos",
+        "KAWS",
+        "Papá Noel"
+      ],
+      "description": "Figura estilo KAWS vestida de Papá Noel, con gorro navideño, ojos con cruces y las manos sobre el rostro. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 115,
+      "pricing": [
+        "Precio: S/115"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-santa-kaws-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-santa-kaws-01.webp",
+        "https://boomart.pe/assets/products/navidad-santa-kaws-02.webp",
+        "https://boomart.pe/assets/products/navidad-santa-kaws-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-santa-kaws/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Santa%20KAWS%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-reno-chica-preppy",
+      "name": "Reno Chica Preppy · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos",
+        "Reno",
+        "Preppy"
+      ],
+      "description": "Reno con lazo rojo, suéter blanco tejido, falda roja y zapatillas blancas, en estilo preppy. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 80,
+      "pricing": [
+        "Precio: S/80"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-reno-chica-preppy-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-reno-chica-preppy-01.webp",
+        "https://boomart.pe/assets/products/navidad-reno-chica-preppy-02.webp",
+        "https://boomart.pe/assets/products/navidad-reno-chica-preppy-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-reno-chica-preppy/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Reno%20Chica%20Preppy%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-duende-preppy",
+      "name": "Duende Preppy · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos",
+        "Duende",
+        "Preppy"
+      ],
+      "description": "Duende navideño con gorro de Papá Noel, suéter azul, pantalón beige y zapatillas blancas, con los brazos cruzados. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 80,
+      "pricing": [
+        "Precio: S/80"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-duende-preppy-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-duende-preppy-01.webp",
+        "https://boomart.pe/assets/products/navidad-duende-preppy-02.webp",
+        "https://boomart.pe/assets/products/navidad-duende-preppy-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-duende-preppy/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Duende%20Preppy%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-papa-noel-preppy",
+      "name": "Papá Noel Preppy · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos",
+        "Papá Noel",
+        "Preppy"
+      ],
+      "description": "Papá Noel con suéter verde tejido, pantalón camel y botas marrones, con las manos en los bolsillos. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 105,
+      "pricing": [
+        "Precio: S/105"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-papa-noel-preppy-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-papa-noel-preppy-01.webp",
+        "https://boomart.pe/assets/products/navidad-papa-noel-preppy-02.webp",
+        "https://boomart.pe/assets/products/navidad-papa-noel-preppy-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-papa-noel-preppy/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Pap%C3%A1%20Noel%20Preppy%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-rudolph-preppy",
+      "name": "Rudolph Preppy · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos",
+        "Reno",
+        "Rudolph",
+        "Preppy"
+      ],
+      "description": "Rudolph, el reno de nariz roja, con suéter rojo tejido, pantalón beige y zapatillas blancas. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 95,
+      "pricing": [
+        "Precio: S/95"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-rudolph-preppy-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-rudolph-preppy-01.webp",
+        "https://boomart.pe/assets/products/navidad-rudolph-preppy-02.webp",
+        "https://boomart.pe/assets/products/navidad-rudolph-preppy-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-rudolph-preppy/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Rudolph%20Preppy%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-oso-teddy-streetwear",
+      "name": "Oso Teddy Streetwear · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos",
+        "Oso",
+        "Streetwear"
+      ],
+      "description": "Oso de peluche con gorro de Papá Noel, polo rojo, chaleco acolchado negro, pantalón beige y botas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 120,
+      "pricing": [
+        "Precio: S/120"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-oso-teddy-streetwear-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-oso-teddy-streetwear-01.webp",
+        "https://boomart.pe/assets/products/navidad-oso-teddy-streetwear-02.webp",
+        "https://boomart.pe/assets/products/navidad-oso-teddy-streetwear-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-oso-teddy-streetwear/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Oso%20Teddy%20Streetwear%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-grinch-urbano",
+      "name": "Grinch Urbano · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos",
+        "Grinch",
+        "Urbano",
+        "Streetwear"
+      ],
+      "description": "El Grinch en versión urbana: casaca acolchada negra, polo blanco, pantalón cargo negro y zapatillas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 55,
+      "pricing": [
+        "Precio: S/55"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-grinch-urbano-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-grinch-urbano-01.webp",
+        "https://boomart.pe/assets/products/navidad-grinch-urbano-02.webp",
+        "https://boomart.pe/assets/products/navidad-grinch-urbano-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-grinch-urbano/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Grinch%20Urbano%20%C2%B7%20Navidad"
+    },
+    {
+      "id": "navidad-papa-noel-peaky-blinders",
+      "name": "Papá Noel Peaky Blinders · Navidad",
+      "category": "Navidad",
+      "tags": [
+        "Navidad",
+        "Figuras",
+        "Coleccionables",
+        "Decoración navideña",
+        "Regalos",
+        "Papá Noel",
+        "Peaky Blinders"
+      ],
+      "description": "Papá Noel estilo mafioso de los años 20: gorra roja, barba blanca, abrigo rojo, chaleco negro y un puro en la mano. Mide 35 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "elaborado",
+        "texto": "3 a 5 días"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 165,
+      "pricing": [
+        "Precio: S/165"
+      ],
+      "image": "https://boomart.pe/assets/products/navidad-papa-noel-peaky-blinders-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/navidad-papa-noel-peaky-blinders-01.webp",
+        "https://boomart.pe/assets/products/navidad-papa-noel-peaky-blinders-02.webp",
+        "https://boomart.pe/assets/products/navidad-papa-noel-peaky-blinders-03.webp"
+      ],
+      "url": "https://boomart.pe/producto/navidad-papa-noel-peaky-blinders/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Pap%C3%A1%20Noel%20Peaky%20Blinders%20%C2%B7%20Navidad"
     }
   ]
 }

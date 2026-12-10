@@ -13439,5 +13439,255 @@
     "imageAlt": "ET Maromba Distraído sin fondo, figura decorativa",
     "description": "Extraterrestre verde y musculoso con sombrero de ala ancha, sentado en un inodoro y distraído con su celular, sobre una base de tablero ajedrezado. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú.",
     "detailText": "Extraterrestre verde y musculoso con sombrero de ala ancha, sentado en un inodoro y distraído con su celular, sobre una base de tablero ajedrezado. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. La base negra giratoria que se ve en algunas fotos es solo de exhibición. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "navidad-santa-kaws",
+    "name": "Santa KAWS · Navidad",
+    "category": "Navidad",
+    "tags": [
+      "Navidad",
+      "Figuras",
+      "Coleccionables",
+      "Decoración navideña",
+      "Regalos",
+      "KAWS",
+      "Papá Noel"
+    ],
+    "height": "30 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 115,
+    "featured": false,
+    "image": "assets/products/navidad-santa-kaws-01.webp",
+    "gallery": [
+      "assets/products/navidad-santa-kaws-01.webp",
+      "assets/products/navidad-santa-kaws-02.webp",
+      "assets/products/navidad-santa-kaws-03.webp"
+    ],
+    "imageAlt": "Santa KAWS sin fondo, figura decorativa",
+    "description": "Figura estilo KAWS vestida de Papá Noel, con gorro navideño, ojos con cruces y las manos sobre el rostro. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Figura estilo KAWS vestida de Papá Noel, con gorro navideño, ojos con cruces y las manos sobre el rostro. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "navidad-reno-chica-preppy",
+    "name": "Reno Chica Preppy · Navidad",
+    "category": "Navidad",
+    "tags": [
+      "Navidad",
+      "Figuras",
+      "Coleccionables",
+      "Decoración navideña",
+      "Regalos",
+      "Reno",
+      "Preppy"
+    ],
+    "height": "30 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 80,
+    "featured": false,
+    "image": "assets/products/navidad-reno-chica-preppy-01.webp",
+    "gallery": [
+      "assets/products/navidad-reno-chica-preppy-01.webp",
+      "assets/products/navidad-reno-chica-preppy-02.webp",
+      "assets/products/navidad-reno-chica-preppy-03.webp"
+    ],
+    "imageAlt": "Reno Chica Preppy sin fondo, figura decorativa",
+    "description": "Reno con lazo rojo, suéter blanco tejido, falda roja y zapatillas blancas, en estilo preppy. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Reno con lazo rojo, suéter blanco tejido, falda roja y zapatillas blancas, en estilo preppy. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "navidad-duende-preppy",
+    "name": "Duende Preppy · Navidad",
+    "category": "Navidad",
+    "tags": [
+      "Navidad",
+      "Figuras",
+      "Coleccionables",
+      "Decoración navideña",
+      "Regalos",
+      "Duende",
+      "Preppy"
+    ],
+    "height": "30 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 80,
+    "featured": false,
+    "image": "assets/products/navidad-duende-preppy-01.webp",
+    "gallery": [
+      "assets/products/navidad-duende-preppy-01.webp",
+      "assets/products/navidad-duende-preppy-02.webp",
+      "assets/products/navidad-duende-preppy-03.webp"
+    ],
+    "imageAlt": "Duende Preppy sin fondo, figura decorativa",
+    "description": "Duende navideño con gorro de Papá Noel, suéter azul, pantalón beige y zapatillas blancas, con los brazos cruzados. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Duende navideño con gorro de Papá Noel, suéter azul, pantalón beige y zapatillas blancas, con los brazos cruzados. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "navidad-papa-noel-preppy",
+    "name": "Papá Noel Preppy · Navidad",
+    "category": "Navidad",
+    "tags": [
+      "Navidad",
+      "Figuras",
+      "Coleccionables",
+      "Decoración navideña",
+      "Regalos",
+      "Papá Noel",
+      "Preppy"
+    ],
+    "height": "30 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 105,
+    "featured": false,
+    "image": "assets/products/navidad-papa-noel-preppy-01.webp",
+    "gallery": [
+      "assets/products/navidad-papa-noel-preppy-01.webp",
+      "assets/products/navidad-papa-noel-preppy-02.webp",
+      "assets/products/navidad-papa-noel-preppy-03.webp"
+    ],
+    "imageAlt": "Papá Noel Preppy sin fondo, figura decorativa",
+    "description": "Papá Noel con suéter verde tejido, pantalón camel y botas marrones, con las manos en los bolsillos. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Papá Noel con suéter verde tejido, pantalón camel y botas marrones, con las manos en los bolsillos. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "navidad-rudolph-preppy",
+    "name": "Rudolph Preppy · Navidad",
+    "category": "Navidad",
+    "tags": [
+      "Navidad",
+      "Figuras",
+      "Coleccionables",
+      "Decoración navideña",
+      "Regalos",
+      "Reno",
+      "Rudolph",
+      "Preppy"
+    ],
+    "height": "30 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 95,
+    "featured": false,
+    "image": "assets/products/navidad-rudolph-preppy-01.webp",
+    "gallery": [
+      "assets/products/navidad-rudolph-preppy-01.webp",
+      "assets/products/navidad-rudolph-preppy-02.webp",
+      "assets/products/navidad-rudolph-preppy-03.webp"
+    ],
+    "imageAlt": "Rudolph Preppy sin fondo, figura decorativa",
+    "description": "Rudolph, el reno de nariz roja, con suéter rojo tejido, pantalón beige y zapatillas blancas. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Rudolph, el reno de nariz roja, con suéter rojo tejido, pantalón beige y zapatillas blancas. Mide 30 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "navidad-oso-teddy-streetwear",
+    "name": "Oso Teddy Streetwear · Navidad",
+    "category": "Navidad",
+    "tags": [
+      "Navidad",
+      "Figuras",
+      "Coleccionables",
+      "Decoración navideña",
+      "Regalos",
+      "Oso",
+      "Streetwear"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 120,
+    "featured": false,
+    "image": "assets/products/navidad-oso-teddy-streetwear-01.webp",
+    "gallery": [
+      "assets/products/navidad-oso-teddy-streetwear-01.webp",
+      "assets/products/navidad-oso-teddy-streetwear-02.webp",
+      "assets/products/navidad-oso-teddy-streetwear-03.webp"
+    ],
+    "imageAlt": "Oso Teddy Streetwear sin fondo, figura decorativa",
+    "description": "Oso de peluche con gorro de Papá Noel, polo rojo, chaleco acolchado negro, pantalón beige y botas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Oso de peluche con gorro de Papá Noel, polo rojo, chaleco acolchado negro, pantalón beige y botas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "navidad-grinch-urbano",
+    "name": "Grinch Urbano · Navidad",
+    "category": "Navidad",
+    "tags": [
+      "Navidad",
+      "Figuras",
+      "Coleccionables",
+      "Decoración navideña",
+      "Regalos",
+      "Grinch",
+      "Urbano",
+      "Streetwear"
+    ],
+    "height": "25 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 55,
+    "featured": false,
+    "image": "assets/products/navidad-grinch-urbano-01.webp",
+    "gallery": [
+      "assets/products/navidad-grinch-urbano-01.webp",
+      "assets/products/navidad-grinch-urbano-02.webp",
+      "assets/products/navidad-grinch-urbano-03.webp"
+    ],
+    "imageAlt": "Grinch Urbano sin fondo, figura decorativa",
+    "description": "El Grinch en versión urbana: casaca acolchada negra, polo blanco, pantalón cargo negro y zapatillas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "El Grinch en versión urbana: casaca acolchada negra, polo blanco, pantalón cargo negro y zapatillas. Mide 25 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "navidad-papa-noel-peaky-blinders",
+    "name": "Papá Noel Peaky Blinders · Navidad",
+    "category": "Navidad",
+    "tags": [
+      "Navidad",
+      "Figuras",
+      "Coleccionables",
+      "Decoración navideña",
+      "Regalos",
+      "Papá Noel",
+      "Peaky Blinders"
+    ],
+    "height": "35 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 165,
+    "featured": false,
+    "image": "assets/products/navidad-papa-noel-peaky-blinders-01.webp",
+    "gallery": [
+      "assets/products/navidad-papa-noel-peaky-blinders-01.webp",
+      "assets/products/navidad-papa-noel-peaky-blinders-02.webp",
+      "assets/products/navidad-papa-noel-peaky-blinders-03.webp"
+    ],
+    "imageAlt": "Papá Noel Peaky Blinders sin fondo, figura decorativa",
+    "description": "Papá Noel estilo mafioso de los años 20: gorra roja, barba blanca, abrigo rojo, chaleco negro y un puro en la mano. Mide 35 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Papá Noel estilo mafioso de los años 20: gorra roja, barba blanca, abrigo rojo, chaleco negro y un puro en la mano. Mide 35 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
   }
 ]

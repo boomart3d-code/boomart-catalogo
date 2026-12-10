@@ -39,7 +39,7 @@
     },
     {
       "tema": "decoracion",
-      "productos": 38,
+      "productos": 46,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
@@ -500,7 +500,7 @@
     },
     {
       "product_category": "Decoracion > Navidad",
-      "productos": 29,
+      "productos": 37,
       "item_ids": [
         "tazon-de-galletas-santa",
         "bandeja-dulces-arbol-navideno",
@@ -530,7 +530,15 @@
         "navidad-et-maromba-mama-noel",
         "navidad-et-maromba-santa-rebelde",
         "navidad-et-maromba-santa-claus",
-        "navidad-grinch-diorama"
+        "navidad-grinch-diorama",
+        "navidad-santa-kaws",
+        "navidad-reno-chica-preppy",
+        "navidad-duende-preppy",
+        "navidad-papa-noel-preppy",
+        "navidad-rudolph-preppy",
+        "navidad-oso-teddy-streetwear",
+        "navidad-grinch-urbano",
+        "navidad-papa-noel-peaky-blinders"
       ]
     },
     {
@@ -1417,8 +1425,8 @@
       "nombre": "Decoracion",
       "descripcion": "Macetas, decoracion navidena, lamparas y piezas de exhibicion para el hogar.",
       "sugerenciaContexto": "Personas que decoran su casa, escritorio o mesa con piezas tematicas, macetas o decoracion navidena.",
-      "productos": 79,
-      "filas": 127,
+      "productos": 87,
+      "filas": 135,
       "precioMinPEN": 44,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1551,7 +1559,15 @@
           "navidad-grinch-diorama",
           "figuras-gato-estatua-de-la-libertad",
           "figuras-hello-kitty-estatua-de-la-libertad",
-          "figuras-jesus-y-el-sepulcro"
+          "figuras-jesus-y-el-sepulcro",
+          "navidad-santa-kaws",
+          "navidad-reno-chica-preppy",
+          "navidad-duende-preppy",
+          "navidad-papa-noel-preppy",
+          "navidad-rudolph-preppy",
+          "navidad-oso-teddy-streetwear",
+          "navidad-grinch-urbano",
+          "navidad-papa-noel-peaky-blinders"
         ]
       },
       "productIds": [
@@ -1633,7 +1649,15 @@
         "navidad-grinch-diorama",
         "figuras-gato-estatua-de-la-libertad",
         "figuras-hello-kitty-estatua-de-la-libertad",
-        "figuras-jesus-y-el-sepulcro"
+        "figuras-jesus-y-el-sepulcro",
+        "navidad-santa-kaws",
+        "navidad-reno-chica-preppy",
+        "navidad-duende-preppy",
+        "navidad-papa-noel-preppy",
+        "navidad-rudolph-preppy",
+        "navidad-oso-teddy-streetwear",
+        "navidad-grinch-urbano",
+        "navidad-papa-noel-peaky-blinders"
       ]
     },
     {
@@ -1641,8 +1665,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 368,
-      "filas": 417,
+      "productos": 376,
+      "filas": 425,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -2065,7 +2089,15 @@
           "series-pato-donald-gangster",
           "series-daisy-mafia",
           "series-piolin-maromba",
-          "figuras-et-maromba-distraido"
+          "figuras-et-maromba-distraido",
+          "navidad-santa-kaws",
+          "navidad-reno-chica-preppy",
+          "navidad-duende-preppy",
+          "navidad-papa-noel-preppy",
+          "navidad-rudolph-preppy",
+          "navidad-oso-teddy-streetwear",
+          "navidad-grinch-urbano",
+          "navidad-papa-noel-peaky-blinders"
         ]
       },
       "productIds": [
@@ -2436,7 +2468,15 @@
         "series-pato-donald-gangster",
         "series-daisy-mafia",
         "series-piolin-maromba",
-        "figuras-et-maromba-distraido"
+        "figuras-et-maromba-distraido",
+        "navidad-santa-kaws",
+        "navidad-reno-chica-preppy",
+        "navidad-duende-preppy",
+        "navidad-papa-noel-preppy",
+        "navidad-rudolph-preppy",
+        "navidad-oso-teddy-streetwear",
+        "navidad-grinch-urbano",
+        "navidad-papa-noel-peaky-blinders"
       ]
     },
     {
@@ -2444,8 +2484,8 @@
       "nombre": "Ideas de regalo",
       "descripcion": "Piezas hasta S/100, toda la categoria Navidad y productos marcados como regalo.",
       "sugerenciaContexto": "Personas que buscan un regalo original para fans de anime, videojuegos, cine o decoracion.",
-      "productos": 209,
-      "filas": 218,
+      "productos": 217,
+      "filas": 226,
       "precioMinPEN": 20,
       "precioMaxPEN": 220,
       "filtroItemId": {
@@ -2669,7 +2709,15 @@
           "figuras-michael-jackson-thriller",
           "series-homer-simpson-gangster",
           "series-daisy-mafia",
-          "series-piolin-maromba"
+          "series-piolin-maromba",
+          "navidad-santa-kaws",
+          "navidad-reno-chica-preppy",
+          "navidad-duende-preppy",
+          "navidad-papa-noel-preppy",
+          "navidad-rudolph-preppy",
+          "navidad-oso-teddy-streetwear",
+          "navidad-grinch-urbano",
+          "navidad-papa-noel-peaky-blinders"
         ]
       },
       "productIds": [
@@ -2881,7 +2929,15 @@
         "figuras-michael-jackson-thriller",
         "series-homer-simpson-gangster",
         "series-daisy-mafia",
-        "series-piolin-maromba"
+        "series-piolin-maromba",
+        "navidad-santa-kaws",
+        "navidad-reno-chica-preppy",
+        "navidad-duende-preppy",
+        "navidad-papa-noel-preppy",
+        "navidad-rudolph-preppy",
+        "navidad-oso-teddy-streetwear",
+        "navidad-grinch-urbano",
+        "navidad-papa-noel-peaky-blinders"
       ]
     },
     {
@@ -3192,8 +3248,8 @@
       "nombre": "Temporada: Navidad",
       "descripcion": "Toda la categoria Navidad (nacimientos, pesebres, cascanueces, mesa navidena).",
       "sugerenciaContexto": "Personas que preparan la decoracion o la mesa de Navidad.",
-      "productos": 29,
-      "filas": 29,
+      "productos": 37,
+      "filas": 37,
       "precioMinPEN": 45,
       "precioMaxPEN": 220,
       "filtroItemId": {
@@ -3228,7 +3284,15 @@
           "navidad-et-maromba-mama-noel",
           "navidad-et-maromba-santa-rebelde",
           "navidad-et-maromba-santa-claus",
-          "navidad-grinch-diorama"
+          "navidad-grinch-diorama",
+          "navidad-santa-kaws",
+          "navidad-reno-chica-preppy",
+          "navidad-duende-preppy",
+          "navidad-papa-noel-preppy",
+          "navidad-rudolph-preppy",
+          "navidad-oso-teddy-streetwear",
+          "navidad-grinch-urbano",
+          "navidad-papa-noel-peaky-blinders"
         ]
       },
       "productIds": [
@@ -3260,7 +3324,15 @@
         "navidad-et-maromba-mama-noel",
         "navidad-et-maromba-santa-rebelde",
         "navidad-et-maromba-santa-claus",
-        "navidad-grinch-diorama"
+        "navidad-grinch-diorama",
+        "navidad-santa-kaws",
+        "navidad-reno-chica-preppy",
+        "navidad-duende-preppy",
+        "navidad-papa-noel-preppy",
+        "navidad-rudolph-preppy",
+        "navidad-oso-teddy-streetwear",
+        "navidad-grinch-urbano",
+        "navidad-papa-noel-peaky-blinders"
       ]
     },
     {
