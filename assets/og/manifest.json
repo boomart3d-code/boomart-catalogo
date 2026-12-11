@@ -3225,5 +3225,19 @@
     "width": 960,
     "height": 1200,
     "bytes": 133490
+  },
+  "star-wars-mini-vader-poses-de-accion": {
+    "source": "assets/products/star-wars-mini-vader-poses-de-accion-01.webp",
+    "hash": "c957011b56f21dd4",
+    "width": 960,
+    "height": 1200,
+    "bytes": 34974
+  },
+  "star-wars-sable-de-luz-antiestres": {
+    "source": "assets/products/star-wars-sable-de-luz-antiestres-01.webp",
+    "hash": "836606aa02afd3f3",
+    "width": 960,
+    "height": 1200,
+    "bytes": 27464
   }
 }
