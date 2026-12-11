@@ -89,7 +89,7 @@ function welcomeHtml(c: any, confirmToken: string) {
   const confirmUrl = `${SITE}/?confirmar=${encodeURIComponent(confirmToken)}`;
   const coupon = `<div style="margin:0 0 20px;padding:16px 18px;background:#f4f0e8;border-left:4px solid #e1132f;">
          <p style="margin:0 0 6px;color:#0b0b0b;font-size:17px;font-weight:700;">Gira la ruleta y gana hasta 25 % de descuento</p>
-         <p style="margin:0;color:#514c46;font-size:14px;line-height:1.55;">Al finalizar tu compra en <strong>boomart.pe</strong> gira la ruleta navideña y gana un cupón de descuento. Primero eliges cómo pagar y el cupón se aplica automáticamente con ese medio de pago; después de cada compra validada puedes volver a girar.</p>
+         <p style="margin:0;color:#514c46;font-size:14px;line-height:1.55;">Al finalizar tu compra en <strong>boomart.pe</strong> gira la ruleta navideña y gana un cupón de descuento. El cupón se aplica automáticamente en el resumen de tu compra, y después de cada compra validada puedes volver a girar.</p>
        </div>`;
   return shell(
     `¡Gracias por registrarte${name ? `, ${name}` : ""}!`,
@@ -125,7 +125,7 @@ function couponHtml(c: any, g: any) {
      </div>
      <p style="margin:0 0 8px;color:#2e2b28;font-size:15px;line-height:1.55;"><strong>¿Cómo lo uso?</strong> Compra en <strong>boomart.pe</strong> con tu mismo registro (tu número de WhatsApp): el cupón se aplica automáticamente en el resumen de tu compra.</p>
      <ul style="margin:0 0 16px;padding-left:20px;color:#514c46;font-size:14px;line-height:1.6;">
-       <li>Válido pagando con ${g.medio === "linea" ? "tarjeta o Yape en línea en boomart.pe" : "Yape, Plin o transferencia bancaria"}, el medio que elegiste al girar.</li>
+       <li>Válido pagando con ${g.medio === "linea" ? "tarjeta o Yape en línea en boomart.pe" : "Yape, Plin o transferencia bancaria"}.</li>
        <li>Es personal: solo funciona con tu registro y se usa en una sola compra.</li>
        <li>Se descuenta del total de tus productos; el envío se coordina aparte.</li>
        <li>Cuando validemos tu compra con el cupón, podrás girar la ruleta otra vez.</li>
@@ -227,7 +227,7 @@ function paidHtml(c: any, p: any) {
       <td style="padding:6px 10px;font-size:14px;color:#0b0b0b;text-align:right;white-space:nowrap;">${esc(money(it.subtotal))}</td>
     </tr>`).join("");
   const descuento = Number(p.descuento) > 0
-    ? `<tr><td style="padding:4px 10px;font-size:14px;color:#514c46;">Promoción por packs</td><td style="padding:4px 10px;font-size:14px;font-weight:700;text-align:right;">- ${esc(money(p.descuento))}</td></tr>`
+    ? `<tr><td style="padding:4px 10px;font-size:14px;color:#514c46;">${esc(p.ruleta_codigo ? `Cupón ${p.ruleta_codigo} (${p.ruleta_porcentaje} %)` : "Promoción por packs")}</td><td style="padding:4px 10px;font-size:14px;font-weight:700;text-align:right;">- ${esc(money(p.descuento))}</td></tr>`
     : "";
   return shell(
     `¡Gracias, ${esc(firstName(c.full_name))}! Tu pago está confirmado`,
