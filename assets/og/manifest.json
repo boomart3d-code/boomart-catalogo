@@ -3127,5 +3127,103 @@
     "width": 960,
     "height": 1200,
     "bytes": 47716
+  },
+  "star-wars-portalapices-darth-vader": {
+    "source": "assets/products/star-wars-portalapices-darth-vader-01.webp",
+    "hash": "7d2d419b9b9101ed",
+    "width": 960,
+    "height": 1200,
+    "bytes": 31507
+  },
+  "star-wars-grogu-levitando": {
+    "source": "assets/products/star-wars-grogu-levitando-01.webp",
+    "hash": "91bd97d9ae12508a",
+    "width": 960,
+    "height": 1200,
+    "bytes": 39893
+  },
+  "star-wars-darth-vader-melancolico": {
+    "source": "assets/products/star-wars-darth-vader-melancolico-01.webp",
+    "hash": "e96f7f03c4b966ca",
+    "width": 960,
+    "height": 1200,
+    "bytes": 70774
+  },
+  "star-wars-mandaloriano-y-grogu-al-borde": {
+    "source": "assets/products/star-wars-mandaloriano-y-grogu-al-borde-01.webp",
+    "hash": "57c920b948d29000",
+    "width": 960,
+    "height": 1200,
+    "bytes": 47405
+  },
+  "star-wars-darth-vader-vigia-del-escritorio": {
+    "source": "assets/products/star-wars-darth-vader-vigia-del-escritorio-01.webp",
+    "hash": "7a36a46b0a080c43",
+    "width": 960,
+    "height": 1200,
+    "bytes": 51853
+  },
+  "star-wars-at-at-articulado": {
+    "source": "assets/products/star-wars-at-at-articulado-01.webp",
+    "hash": "00919e8b765e1478",
+    "width": 960,
+    "height": 1200,
+    "bytes": 46729
+  },
+  "star-wars-escuadron-stormtrooper-articulado": {
+    "source": "assets/products/star-wars-escuadron-stormtrooper-articulado-01.webp",
+    "hash": "96fbd07f48a494aa",
+    "width": 960,
+    "height": 1200,
+    "bytes": 35370
+  },
+  "star-wars-destructor-estelar-con-soporte": {
+    "source": "assets/products/star-wars-destructor-estelar-con-soporte-01.webp",
+    "hash": "1b1ae474f63cfd6f",
+    "width": 960,
+    "height": 1200,
+    "bytes": 31380
+  },
+  "star-wars-craneo-de-mythosaurio": {
+    "source": "assets/products/star-wars-craneo-de-mythosaurio-01.webp",
+    "hash": "7461bd3adda18e9e",
+    "width": 960,
+    "height": 1200,
+    "bytes": 41533
+  },
+  "star-wars-halcon-milenario-con-expositor": {
+    "source": "assets/products/star-wars-halcon-milenario-con-expositor-01.webp",
+    "hash": "765698c8e1cdd354",
+    "width": 960,
+    "height": 1200,
+    "bytes": 48737
+  },
+  "star-wars-esfera-estrella-de-la-muerte": {
+    "source": "assets/products/star-wars-esfera-estrella-de-la-muerte-01.webp",
+    "hash": "87d706389d70fc12",
+    "width": 960,
+    "height": 1200,
+    "bytes": 73210
+  },
+  "star-wars-esfera-caza-tie": {
+    "source": "assets/products/star-wars-esfera-caza-tie-01.webp",
+    "hash": "26d3dd520b117817",
+    "width": 960,
+    "height": 1200,
+    "bytes": 36042
+  },
+  "star-wars-llavero-mini-vader": {
+    "source": "assets/products/star-wars-llavero-mini-vader-01.webp",
+    "hash": "712d55c18c6b7b27",
+    "width": 960,
+    "height": 1200,
+    "bytes": 27399
+  },
+  "star-wars-kit-caza-tie": {
+    "source": "assets/products/star-wars-kit-caza-tie-01.webp",
+    "hash": "ebf31f6ddc2b4ab5",
+    "width": 960,
+    "height": 1200,
+    "bytes": 133490
   }
 }
