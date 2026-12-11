@@ -230,7 +230,7 @@ function paidHtml(c: any, p: any) {
     ? `<tr><td style="padding:4px 10px;font-size:14px;color:#514c46;">Promoción por packs</td><td style="padding:4px 10px;font-size:14px;font-weight:700;text-align:right;">- ${esc(money(p.descuento))}</td></tr>`
     : "";
   return shell(
-    `¡Gracias, ${firstName(c.full_name)}! Tu pago está confirmado`,
+    `¡Gracias, ${esc(firstName(c.full_name))}! Tu pago está confirmado`,
     `<p style="margin:0 0 6px;color:#514c46;font-size:14px;">Número de pedido:</p>
      <p style="margin:0 0 16px;font-family:Consolas,monospace;font-size:28px;font-weight:700;letter-spacing:2px;color:#e1132f;">${esc(p.codigo)}</p>
      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #d8d2c9;">${items}</table>
