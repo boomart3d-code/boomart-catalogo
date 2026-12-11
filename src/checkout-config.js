@@ -64,8 +64,8 @@ window.BOOMART_CHECKOUT = {
       label: "Interbank",
       accountType: "ahorros en soles",
       holder: "Adrian Jerico Osores Nuñez",
-      accountNumber: "[PEGAR AQUÍ N.º DE CUENTA INTERBANK]",
-      cci: "[PEGAR AQUÍ CCI INTERBANK]",
+      accountNumber: "2003372795625",
+      cci: "00320001337279562531",
       available: true
     },
     bcp: {
