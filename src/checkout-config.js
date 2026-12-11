@@ -13,9 +13,9 @@ window.BOOMART_CHECKOUT = {
   // Pago en línea con Culqi (tarjeta y Yape), modo de prueba. publicKey es la llave
   // PÚBLICA (pk_test_... / pk_live_...): es segura en el navegador. La llave SECRETA
   // nunca va aquí: vive solo como secreto del servidor (CULQI_SECRET_KEY en Supabase).
-  // Mientras publicKey esté vacía, el botón de pago en línea aparece como "no disponible".
+  // Mientras publicKey esté vacía, la opción de pago en línea se oculta.
   culqi: {
-    publicKey: "",
+    publicKey: "pk_test_s1GWBAPU7un9ETBZ",
     functionsUrl: "https://sasqusmvysbvqiggdmuj.supabase.co/functions/v1",
     paidPage: "/pedido-pagado/",
     title: "BoomArt"
