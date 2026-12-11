@@ -78,7 +78,7 @@ begin
   -- Otro cargo distinto para el mismo pedido: alerta, sin tocar el pago.
   assert public.culqi_marcar_pagado(cod, 'chr_test_OTRO99', 16000, 'PEN', 'webhook') ->> 'error' = 'otro_cargo', 'doble cargo';
   select * into w from public.pedidos_web where codigo = cod;
-  assert w.pago_ref = 'chr_test_ABC123' and array_length(w.alertas, 1) = 1, 'alerta de doble cargo';
+  assert w.pago_ref = 'chr_test_ABC123' and w.alertas[array_length(w.alertas, 1)] like 'Culqi informó otro cargo pagado (chr_test_OTRO99)%', 'alerta de doble cargo: ' || coalesce(w.alertas::text, 'null');
   assert public.culqi_iniciar_cobro(t1, cod) ->> 'error' = 'pagado', 'no se vuelve a cobrar';
 
   -- 6) Estado para la página "pedido pagado".

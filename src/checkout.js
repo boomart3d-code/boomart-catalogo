@@ -777,6 +777,11 @@
 
   }
 
+  // Sin llave pública de Culqi el pago en línea no funciona: se oculta la opción.
+  if (!(CHECKOUT.culqi || {}).publicKey) {
+    document.querySelectorAll('[data-payment-method="culqi"]').forEach((btn) => { btn.hidden = true; });
+  }
+
   document.querySelectorAll("[data-payment-method]").forEach((button) => {
     button.addEventListener("click", () => {
       selectedPaymentMethod = button.dataset.paymentMethod;
@@ -828,6 +833,7 @@
         paymentDisclaimerEl.textContent = "Al pagar recibirás tu número de pedido y un correo de confirmación. El envío se coordina por WhatsApp y se paga aparte al courier.";
         confirmWhatsappBtn.textContent = "Pagar con tarjeta o Yape";
       } else if (method.type === "account" && method.available && method.accountNumber && !pendiente(method.accountNumber)) {
+        paymentDisclaimerEl.textContent = "La transferencia no confirma tu pago automáticamente. BoomArt valida cada pago de forma manual antes de iniciar la fabricación.";
         paymentDetailEl.innerHTML = `
           <div class="payment-qr payment-account">
             ${holderHtml}
