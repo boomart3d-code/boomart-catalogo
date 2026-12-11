@@ -47,6 +47,7 @@
     figures: ['#e4b76b','#cf7168','#83b0cc','#b8c88f'],
     pirate: ['#f2c14e','#efe6cf','#e5604f','#7fc6d8'],
     pokemon: ['#ee1515','#ffcb05','#3b4cca','#ffffff'],
+    starwars: ['#e8a317','#2f6fd6','#d63a2f','#3fae4a','#a3410b'],
     mario: ['#e52521','#fbd000','#049cd8','#43b047'],
     turtles: ['#5aa0ff','#ff6a5c','#a984ff','#ffab40','#9be15d'],
     dragon: ['#f08a24','#e8552b','#f5c842','#3d7fd6'],
@@ -130,7 +131,7 @@
     const ratio=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
     document.body.append(canvas); const ctx=canvas.getContext('2d'); if(!ctx){clearEffect();return;}ctx.scale(ratio,ratio);
     const colors=palettes[tone]||palettes.figures;
-    const kinds=({magic:['wand','star','bolt','confetti','feather','star'],cosmos:['meteor','star','meteor','confetti'],hyrule:['triangle','rupee','leaf','star'],plants:['leaf','leaf','star'],football:['ball','star','confetti'],gaming:['controller','bolt','orb','star'],heroes:['shield','bolt','star','confetti'],christmas:['snow','star','confetti'],cosplay:['helmet','star','bolt'],figures:['coin','star','confetti'],pirate:['strawhat','star','skull','compass','anchor','star'],turtles:['pizza','shuriken','shell','star','shuriken'],mario:['coin','star','confetti','star'],pokemon:['star','bolt','orb','confetti'],dragon:['dragonball','bolt','star','dragonball','confetti'],super:['bolt','shield','star','burst','star']})[tone]||['star','confetti'];
+    const kinds=({magic:['wand','star','bolt','confetti','feather','star'],cosmos:['meteor','star','meteor','confetti'],hyrule:['triangle','rupee','leaf','star'],plants:['leaf','leaf','star'],football:['ball','star','confetti'],gaming:['controller','bolt','orb','star'],heroes:['shield','bolt','star','confetti'],christmas:['snow','star','confetti'],cosplay:['helmet','star','bolt'],figures:['coin','star','confetti'],pirate:['strawhat','star','skull','compass','anchor','star'],turtles:['pizza','shuriken','shell','star','shuriken'],mario:['coin','star','confetti','star'],pokemon:['star','bolt','orb','confetti'],starwars:['star','meteor','bolt','star','confetti'],dragon:['dragonball','bolt','star','dragonball','confetti'],super:['bolt','shield','star','burst','star']})[tone]||['star','confetti'];
     const particles=Array.from({length:width<600?54:88},(_,i)=>{
       const side=i%3;return {color:colors[i%colors.length],kind:kinds[i%kinds.length],size:(i%5===0?15:6)+Math.random()*8,spin:(Math.random()-.5)*8,delay:Math.random()*.12,
         x1:origin.x+(Math.random()-.5)*width*1.7,y1:origin.y-height*(.25+Math.random()*.55),

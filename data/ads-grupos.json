@@ -34,6 +34,7 @@
     { "tema": "cine-y-series", "ruta": ["Cine y series", "Marvel y DC"], "categorias": ["Marvel & DC"] },
     { "tema": "cine-y-series", "ruta": ["Cine y series", "Superheroes"], "categorias": ["Superhéroes"] },
     { "tema": "cine-y-series", "ruta": ["Cine y series", "Tortugas Ninja"], "categorias": ["Tortugas Ninja"] },
+    { "tema": "cine-y-series", "ruta": ["Cine y series", "Star Wars"], "categorias": ["Star Wars"] },
 
     { "tema": "deportes", "ruta": ["Deportes", "Mundial de Futbol"], "categorias": ["Mundial de Fútbol"] },
     { "tema": "coleccionables", "ruta": ["Coleccionables", "Figuras de arte"], "categorias": ["Figuras Coleccionables"] }

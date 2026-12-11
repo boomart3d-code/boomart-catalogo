@@ -1202,6 +1202,7 @@ const CAT_CONTEXT = {
   "Tortugas Ninja": "figura de colección de las Tortugas Ninja (TMNT) para fans y coleccionistas",
   "Super Mario": "figura de colección de Super Mario Bros para fans de los videojuegos y coleccionistas",
   "Pokémon": "figura de colección de Pokémon para fans del anime, los videojuegos y coleccionistas",
+  "Star Wars": "pieza de colección de Star Wars para fans de la saga y coleccionistas",
   "Superhéroes": "figura de colección de superhéroes de DC, Marvel y más",
   "Marvel & DC": "figura de colección del universo Marvel y DC",
   "Series y Peliculas": "figura de colección de cine y series",
@@ -1627,7 +1628,7 @@ function buildProductPage(p, all, ratingLd) {
       </nav>
     </header>
 
-    <main class="pp"${["One Piece", "Tortugas Ninja", "Super Mario", "Pokémon", "Superhéroes", "Dragon Ball"].includes(p.category) ? " data-white" : ""}>
+    <main class="pp"${["One Piece", "Tortugas Ninja", "Super Mario", "Pokémon", "Star Wars", "Superhéroes", "Dragon Ball"].includes(p.category) ? " data-white" : ""}>
       <nav class="pp-crumbs" aria-label="Ruta de navegación">
         <a href="${rel}index.html">Inicio</a> <span aria-hidden="true">&rsaquo;</span>
         <a href="${rel}categoria/${slug(p.category)}/">${esc(catClean)}</a> <span aria-hidden="true">&rsaquo;</span>
@@ -1957,6 +1958,15 @@ const CATEGORY_META = {
     intro: [
       "Figuras de colección de Pokémon para tu repisa: Charmander, Squirtle, Bulbasaur, Pikachu, Charizard, Rayquaza, las evoluciones de Eevee, Greninja, Zoroark y muchos más, incluidas versiones Mega y chibi.",
       "Cada figura se imprime en 3D en PLA de colores con piezas separadas, se arma y se hace a pedido. Miden entre 8 y 25 cm de alto, y cada ficha indica la medida de la pieza.",
+      "Hechas en Lima y Callao, con envíos a todo el Perú. Escríbenos por WhatsApp para consultar disponibilidad y tiempos de entrega.",
+    ],
+  },
+  "Star Wars": {
+    h1: "Figuras y piezas de Star Wars impresas en 3D",
+    title: "Figuras de Star Wars impresas en 3D: Darth Vader, Grogu, Mandaloriano y más · Perú | BoomArt",
+    intro: [
+      "Piezas de Star Wars para tu repisa, tu escritorio y tu árbol de Navidad: Darth Vader, Grogu (Baby Yoda), El Mandaloriano, stormtroopers, el Halcón Milenario, el AT-AT, el Destructor Estelar y esferas navideñas de la Estrella de la Muerte y el caza TIE.",
+      "Cada pieza se imprime en 3D en PLA, en un solo color, y se hace a pedido. Cada ficha indica el color y, cuando se conoce, la medida de la pieza.",
       "Hechas en Lima y Callao, con envíos a todo el Perú. Escríbenos por WhatsApp para consultar disponibilidad y tiempos de entrega.",
     ],
   },

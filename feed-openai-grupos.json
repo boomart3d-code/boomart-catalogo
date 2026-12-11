@@ -28,7 +28,7 @@
     },
     {
       "tema": "cine-y-series",
-      "productos": 63,
+      "productos": 74,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
@@ -39,12 +39,23 @@
     },
     {
       "tema": "decoracion",
-      "productos": 46,
+      "productos": 48,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
         "values": [
           "decoracion"
+        ]
+      }
+    },
+    {
+      "tema": "cosplay",
+      "productos": 23,
+      "filtroEtiqueta": {
+        "field": "ads_metadata.custom_label_0",
+        "operator": "in",
+        "values": [
+          "cosplay"
         ]
       }
     },
@@ -56,17 +67,6 @@
         "operator": "in",
         "values": [
           "coleccionables"
-        ]
-      }
-    },
-    {
-      "tema": "cosplay",
-      "productos": 22,
-      "filtroEtiqueta": {
-        "field": "ads_metadata.custom_label_0",
-        "operator": "in",
-        "values": [
-          "cosplay"
         ]
       }
     },
@@ -354,6 +354,23 @@
       ]
     },
     {
+      "product_category": "Cine y series > Star Wars",
+      "productos": 11,
+      "item_ids": [
+        "star-wars-portalapices-darth-vader",
+        "star-wars-grogu-levitando",
+        "star-wars-darth-vader-melancolico",
+        "star-wars-mandaloriano-y-grogu-al-borde",
+        "star-wars-darth-vader-vigia-del-escritorio",
+        "star-wars-at-at-articulado",
+        "star-wars-escuadron-stormtrooper-articulado",
+        "star-wars-destructor-estelar-con-soporte",
+        "star-wars-halcon-milenario-con-expositor",
+        "star-wars-llavero-mini-vader",
+        "star-wars-kit-caza-tie"
+      ]
+    },
+    {
       "product_category": "Cine y series > Superheroes",
       "productos": 33,
       "item_ids": [
@@ -438,10 +455,11 @@
     },
     {
       "product_category": "Cosplay y disfraces",
-      "productos": 1,
+      "productos": 2,
       "item_ids": [
         "visor-de-cyclops",
-        "visor-de-cyclops-tactico-negro"
+        "visor-de-cyclops-tactico-negro",
+        "star-wars-craneo-de-mythosaurio"
       ]
     },
     {
@@ -500,7 +518,7 @@
     },
     {
       "product_category": "Decoracion > Navidad",
-      "productos": 37,
+      "productos": 39,
       "item_ids": [
         "tazon-de-galletas-santa",
         "bandeja-dulces-arbol-navideno",
@@ -538,7 +556,9 @@
         "navidad-rufo-nariz-roja",
         "navidad-bruno-oso-urbano",
         "navidad-grunon-urbano",
-        "navidad-capo-noel"
+        "navidad-capo-noel",
+        "star-wars-esfera-estrella-de-la-muerte",
+        "star-wars-esfera-caza-tie"
       ]
     },
     {
@@ -1425,9 +1445,9 @@
       "nombre": "Decoracion",
       "descripcion": "Macetas, decoracion navidena, lamparas y piezas de exhibicion para el hogar.",
       "sugerenciaContexto": "Personas que decoran su casa, escritorio o mesa con piezas tematicas, macetas o decoracion navidena.",
-      "productos": 87,
-      "filas": 135,
-      "precioMinPEN": 44,
+      "productos": 90,
+      "filas": 138,
+      "precioMinPEN": 25,
       "precioMaxPEN": 1500,
       "filtroItemId": {
         "field": "item_id",
@@ -1567,7 +1587,10 @@
           "navidad-rufo-nariz-roja",
           "navidad-bruno-oso-urbano",
           "navidad-grunon-urbano",
-          "navidad-capo-noel"
+          "navidad-capo-noel",
+          "star-wars-craneo-de-mythosaurio",
+          "star-wars-esfera-estrella-de-la-muerte",
+          "star-wars-esfera-caza-tie"
         ]
       },
       "productIds": [
@@ -1657,7 +1680,10 @@
         "navidad-rufo-nariz-roja",
         "navidad-bruno-oso-urbano",
         "navidad-grunon-urbano",
-        "navidad-capo-noel"
+        "navidad-capo-noel",
+        "star-wars-craneo-de-mythosaurio",
+        "star-wars-esfera-estrella-de-la-muerte",
+        "star-wars-esfera-caza-tie"
       ]
     },
     {
@@ -1665,8 +1691,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 376,
-      "filas": 425,
+      "productos": 384,
+      "filas": 433,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -2097,7 +2123,15 @@
           "navidad-rufo-nariz-roja",
           "navidad-bruno-oso-urbano",
           "navidad-grunon-urbano",
-          "navidad-capo-noel"
+          "navidad-capo-noel",
+          "star-wars-grogu-levitando",
+          "star-wars-darth-vader-melancolico",
+          "star-wars-mandaloriano-y-grogu-al-borde",
+          "star-wars-darth-vader-vigia-del-escritorio",
+          "star-wars-at-at-articulado",
+          "star-wars-escuadron-stormtrooper-articulado",
+          "star-wars-destructor-estelar-con-soporte",
+          "star-wars-halcon-milenario-con-expositor"
         ]
       },
       "productIds": [
@@ -2476,7 +2510,15 @@
         "navidad-rufo-nariz-roja",
         "navidad-bruno-oso-urbano",
         "navidad-grunon-urbano",
-        "navidad-capo-noel"
+        "navidad-capo-noel",
+        "star-wars-grogu-levitando",
+        "star-wars-darth-vader-melancolico",
+        "star-wars-mandaloriano-y-grogu-al-borde",
+        "star-wars-darth-vader-vigia-del-escritorio",
+        "star-wars-at-at-articulado",
+        "star-wars-escuadron-stormtrooper-articulado",
+        "star-wars-destructor-estelar-con-soporte",
+        "star-wars-halcon-milenario-con-expositor"
       ]
     },
     {
@@ -2484,9 +2526,9 @@
       "nombre": "Ideas de regalo",
       "descripcion": "Piezas hasta S/100, toda la categoria Navidad y productos marcados como regalo.",
       "sugerenciaContexto": "Personas que buscan un regalo original para fans de anime, videojuegos, cine o decoracion.",
-      "productos": 217,
-      "filas": 226,
-      "precioMinPEN": 20,
+      "productos": 231,
+      "filas": 240,
+      "precioMinPEN": 10,
       "precioMaxPEN": 220,
       "filtroItemId": {
         "field": "item_id",
@@ -2717,7 +2759,21 @@
           "navidad-rufo-nariz-roja",
           "navidad-bruno-oso-urbano",
           "navidad-grunon-urbano",
-          "navidad-capo-noel"
+          "navidad-capo-noel",
+          "star-wars-portalapices-darth-vader",
+          "star-wars-grogu-levitando",
+          "star-wars-darth-vader-melancolico",
+          "star-wars-mandaloriano-y-grogu-al-borde",
+          "star-wars-darth-vader-vigia-del-escritorio",
+          "star-wars-at-at-articulado",
+          "star-wars-escuadron-stormtrooper-articulado",
+          "star-wars-destructor-estelar-con-soporte",
+          "star-wars-craneo-de-mythosaurio",
+          "star-wars-halcon-milenario-con-expositor",
+          "star-wars-esfera-estrella-de-la-muerte",
+          "star-wars-esfera-caza-tie",
+          "star-wars-llavero-mini-vader",
+          "star-wars-kit-caza-tie"
         ]
       },
       "productIds": [
@@ -2937,7 +2993,21 @@
         "navidad-rufo-nariz-roja",
         "navidad-bruno-oso-urbano",
         "navidad-grunon-urbano",
-        "navidad-capo-noel"
+        "navidad-capo-noel",
+        "star-wars-portalapices-darth-vader",
+        "star-wars-grogu-levitando",
+        "star-wars-darth-vader-melancolico",
+        "star-wars-mandaloriano-y-grogu-al-borde",
+        "star-wars-darth-vader-vigia-del-escritorio",
+        "star-wars-at-at-articulado",
+        "star-wars-escuadron-stormtrooper-articulado",
+        "star-wars-destructor-estelar-con-soporte",
+        "star-wars-craneo-de-mythosaurio",
+        "star-wars-halcon-milenario-con-expositor",
+        "star-wars-esfera-estrella-de-la-muerte",
+        "star-wars-esfera-caza-tie",
+        "star-wars-llavero-mini-vader",
+        "star-wars-kit-caza-tie"
       ]
     },
     {
@@ -2945,8 +3015,8 @@
       "nombre": "Cosplay y disfraces",
       "descripcion": "Mascaras, cascos, coronas y accesorios de personajes para disfraz y cosplay.",
       "sugerenciaContexto": "Personas que preparan un disfraz, una convencion o una sesion de fotos de cosplay.",
-      "productos": 29,
-      "filas": 31,
+      "productos": 30,
+      "filas": 32,
       "precioMinPEN": 25,
       "precioMaxPEN": 398,
       "filtroItemId": {
@@ -2983,7 +3053,8 @@
           "mascara-majora",
           "espada-zelda",
           "escudo-zelda",
-          "ocarina-zelda"
+          "ocarina-zelda",
+          "star-wars-craneo-de-mythosaurio"
         ]
       },
       "productIds": [
@@ -3015,7 +3086,8 @@
         "mascara-majora",
         "espada-zelda",
         "escudo-zelda",
-        "ocarina-zelda"
+        "ocarina-zelda",
+        "star-wars-craneo-de-mythosaurio"
       ]
     },
     {
@@ -3023,9 +3095,9 @@
       "nombre": "Cine y series",
       "descripcion": "Harry Potter, Marvel, DC, superheroes, Tortugas Ninja, Star Wars y otras piezas de cine y series.",
       "sugerenciaContexto": "Fans de Harry Potter, Marvel, DC o Star Wars que buscan piezas de coleccion o decoracion.",
-      "productos": 89,
-      "filas": 90,
-      "precioMinPEN": 44,
+      "productos": 103,
+      "filas": 104,
+      "precioMinPEN": 10,
       "precioMaxPEN": 550,
       "filtroItemId": {
         "field": "item_id",
@@ -3120,7 +3192,21 @@
           "series-bob-esponja-jefe-de-la-mafia",
           "series-pato-donald-gangster",
           "series-daisy-mafia",
-          "series-piolin-maromba"
+          "series-piolin-maromba",
+          "star-wars-portalapices-darth-vader",
+          "star-wars-grogu-levitando",
+          "star-wars-darth-vader-melancolico",
+          "star-wars-mandaloriano-y-grogu-al-borde",
+          "star-wars-darth-vader-vigia-del-escritorio",
+          "star-wars-at-at-articulado",
+          "star-wars-escuadron-stormtrooper-articulado",
+          "star-wars-destructor-estelar-con-soporte",
+          "star-wars-craneo-de-mythosaurio",
+          "star-wars-halcon-milenario-con-expositor",
+          "star-wars-esfera-estrella-de-la-muerte",
+          "star-wars-esfera-caza-tie",
+          "star-wars-llavero-mini-vader",
+          "star-wars-kit-caza-tie"
         ]
       },
       "productIds": [
@@ -3212,7 +3298,21 @@
         "series-bob-esponja-jefe-de-la-mafia",
         "series-pato-donald-gangster",
         "series-daisy-mafia",
-        "series-piolin-maromba"
+        "series-piolin-maromba",
+        "star-wars-portalapices-darth-vader",
+        "star-wars-grogu-levitando",
+        "star-wars-darth-vader-melancolico",
+        "star-wars-mandaloriano-y-grogu-al-borde",
+        "star-wars-darth-vader-vigia-del-escritorio",
+        "star-wars-at-at-articulado",
+        "star-wars-escuadron-stormtrooper-articulado",
+        "star-wars-destructor-estelar-con-soporte",
+        "star-wars-craneo-de-mythosaurio",
+        "star-wars-halcon-milenario-con-expositor",
+        "star-wars-esfera-estrella-de-la-muerte",
+        "star-wars-esfera-caza-tie",
+        "star-wars-llavero-mini-vader",
+        "star-wars-kit-caza-tie"
       ]
     },
     {
@@ -3248,9 +3348,9 @@
       "nombre": "Temporada: Navidad",
       "descripcion": "Toda la categoria Navidad (nacimientos, pesebres, cascanueces, mesa navidena).",
       "sugerenciaContexto": "Personas que preparan la decoracion o la mesa de Navidad.",
-      "productos": 37,
-      "filas": 37,
-      "precioMinPEN": 45,
+      "productos": 39,
+      "filas": 39,
+      "precioMinPEN": 25,
       "precioMaxPEN": 220,
       "filtroItemId": {
         "field": "item_id",
@@ -3292,7 +3392,9 @@
           "navidad-rufo-nariz-roja",
           "navidad-bruno-oso-urbano",
           "navidad-grunon-urbano",
-          "navidad-capo-noel"
+          "navidad-capo-noel",
+          "star-wars-esfera-estrella-de-la-muerte",
+          "star-wars-esfera-caza-tie"
         ]
       },
       "productIds": [
@@ -3332,7 +3434,9 @@
         "navidad-rufo-nariz-roja",
         "navidad-bruno-oso-urbano",
         "navidad-grunon-urbano",
-        "navidad-capo-noel"
+        "navidad-capo-noel",
+        "star-wars-esfera-estrella-de-la-muerte",
+        "star-wars-esfera-caza-tie"
       ]
     },
     {

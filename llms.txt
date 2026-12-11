@@ -4,7 +4,7 @@
 
 ## Catalogo
 
-- [Catalogo completo (HTML, texto plano)](https://boomart.pe/catalogo.html): las 447 piezas con descripcion, material y precios.
+- [Catalogo completo (HTML, texto plano)](https://boomart.pe/catalogo.html): las 461 piezas con descripcion, material y precios.
 - [Catalogo en Markdown](https://boomart.pe/llms-full.txt): mismo contenido en un solo archivo de texto.
 - [Feed JSON](https://boomart.pe/catalogo.json): datos estructurados (precios, imagenes, categorias).
 - [Feed Google/Pinterest (XML)](https://boomart.pe/feed-google.xml): formato Google Merchant Center.
@@ -54,17 +54,18 @@ Herramientas gratuitas de BoomArt, sin registro. En Amigo Secreto, el modo Whats
 - Saint Seiya: 40 piezas
 - 🎃 Halloween: 27 piezas
 - Harry Potter: 18 piezas
-- Figuras Coleccionables: 342 piezas
+- Figuras Coleccionables: 350 piezas
 - Marvel & DC: 9 piezas
 - Macetas: 8 piezas
 - Mundial de Fútbol: 5 piezas
-- Navidad: 37 piezas
+- Navidad: 39 piezas
 - Dragon Ball: 64 piezas
 - One Piece: 19 piezas
 - Tortugas Ninja: 9 piezas
 - Superhéroes: 33 piezas
 - Super Mario: 28 piezas
 - Pokémon: 104 piezas
+- Star Wars: 14 piezas
 
 ## Opiniones de clientes
 

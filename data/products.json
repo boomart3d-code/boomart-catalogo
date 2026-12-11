@@ -13688,5 +13688,378 @@
     "extraCategories": [
       "Figuras Coleccionables"
     ]
+  },
+  {
+    "id": "star-wars-portalapices-darth-vader",
+    "name": "Portalápices Darth Vader en guardia · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "Darth Vader",
+      "Escritorio",
+      "Regalos"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 20,
+    "featured": false,
+    "image": "assets/products/star-wars-portalapices-darth-vader-01.webp",
+    "gallery": [
+      "assets/products/star-wars-portalapices-darth-vader-01.webp",
+      "assets/products/star-wars-portalapices-darth-vader-02.webp",
+      "assets/products/star-wars-portalapices-darth-vader-03.webp"
+    ],
+    "imageAlt": "Portalápices de Darth Vader en guardia, sin fondo",
+    "description": "Darth Vader rodilla al suelo, sosteniendo tu lapicero como si fuera su sable de luz. Un portalápices de Star Wars para el escritorio, la oficina o el cuarto gamer, impreso en un solo color negro. El lapicero no está incluido. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Darth Vader rodilla al suelo, sosteniendo tu lapicero como si fuera su sable de luz. Un portalápices de Star Wars para el escritorio, la oficina o el cuarto gamer, impreso en un solo color negro. El lapicero no está incluido. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "star-wars-grogu-levitando",
+    "name": "Grogu levitando con la Fuerza · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "Grogu",
+      "Baby Yoda",
+      "The Mandalorian",
+      "Figuras",
+      "Coleccionables"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/star-wars-grogu-levitando-01.webp",
+    "gallery": [
+      "assets/products/star-wars-grogu-levitando-01.webp",
+      "assets/products/star-wars-grogu-levitando-02.webp",
+      "assets/products/star-wars-grogu-levitando-03.webp"
+    ],
+    "imageAlt": "Grogu (Baby Yoda) flotando sobre su base, sin fondo",
+    "description": "Grogu, el Baby Yoda de The Mandalorian, flota en el aire sobre su base gracias a un efecto óptico: el bastón lo sostiene sin que se note. Figura de colección de Star Wars impresa en un solo color, ideal para escritorio o repisa. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Grogu, el Baby Yoda de The Mandalorian, flota en el aire sobre su base gracias a un efecto óptico: el bastón lo sostiene sin que se note. Figura de colección de Star Wars impresa en un solo color, ideal para escritorio o repisa. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "star-wars-darth-vader-melancolico",
+    "name": "Darth Vader melancólico de repisa · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "Darth Vader",
+      "Figuras",
+      "Coleccionables",
+      "Repisa"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/star-wars-darth-vader-melancolico-01.webp",
+    "gallery": [
+      "assets/products/star-wars-darth-vader-melancolico-01.webp"
+    ],
+    "imageAlt": "Darth Vader sentado y cabizbajo al borde de una repisa, sin fondo",
+    "description": "Hasta el Lord Sith tiene sus días: Darth Vader sentado y cabizbajo, hecho para colgar las piernas al borde de una repisa, un estante o el escritorio. Figura de Star Wars impresa en un solo color negro, perfecta para regalar a un fan. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Hasta el Lord Sith tiene sus días: Darth Vader sentado y cabizbajo, hecho para colgar las piernas al borde de una repisa, un estante o el escritorio. Figura de Star Wars impresa en un solo color negro, perfecta para regalar a un fan. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "star-wars-mandaloriano-y-grogu-al-borde",
+    "name": "El Mandaloriano y Grogu al borde · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "The Mandalorian",
+      "Mando",
+      "Grogu",
+      "Baby Yoda",
+      "Figuras",
+      "Coleccionables",
+      "Repisa"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/star-wars-mandaloriano-y-grogu-al-borde-01.webp",
+    "gallery": [
+      "assets/products/star-wars-mandaloriano-y-grogu-al-borde-01.webp",
+      "assets/products/star-wars-mandaloriano-y-grogu-al-borde-02.webp"
+    ],
+    "imageAlt": "El Mandaloriano sentado con Grogu en brazos, sin fondo",
+    "description": "Din Djarin, El Mandaloriano, sentado al borde con Grogu en brazos. Una figura de Star Wars hecha para repisa, estante, monitor o escritorio, con el detalle de la armadura beskar y la capa. Impresa en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Din Djarin, El Mandaloriano, sentado al borde con Grogu en brazos. Una figura de Star Wars hecha para repisa, estante, monitor o escritorio, con el detalle de la armadura beskar y la capa. Impresa en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "star-wars-darth-vader-vigia-del-escritorio",
+    "name": "Darth Vader, vigía del escritorio · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "Darth Vader",
+      "Figuras",
+      "Coleccionables",
+      "Escritorio"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/star-wars-darth-vader-vigia-del-escritorio-01.webp",
+    "gallery": [
+      "assets/products/star-wars-darth-vader-vigia-del-escritorio-01.webp"
+    ],
+    "imageAlt": "Darth Vader sentado con su capa al borde del escritorio, sin fondo",
+    "description": "Darth Vader sentado con aire imponente y la capa cayendo, listo para vigilar tu escritorio, tu monitor o una repisa. Figura de Star Wars impresa en un solo color negro, con el detalle del casco y del panel del pecho. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Darth Vader sentado con aire imponente y la capa cayendo, listo para vigilar tu escritorio, tu monitor o una repisa. Figura de Star Wars impresa en un solo color negro, con el detalle del casco y del panel del pecho. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "star-wars-at-at-articulado",
+    "name": "AT-AT articulado de Hoth · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "AT-AT",
+      "Imperio",
+      "Naves",
+      "Coleccionables"
+    ],
+    "height": "14 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 40,
+    "featured": false,
+    "image": "assets/products/star-wars-at-at-articulado-01.webp",
+    "gallery": [
+      "assets/products/star-wars-at-at-articulado-01.webp",
+      "assets/products/star-wars-at-at-articulado-02.webp"
+    ],
+    "imageAlt": "Caminante AT-AT articulado, sin fondo",
+    "description": "El caminante imperial AT-AT de la batalla de Hoth, con patas y cabeza articuladas para ponerlo en pose. Mide unos 14 cm de alto. Pieza de Star Wars para colección, impresa en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "El caminante imperial AT-AT de la batalla de Hoth, con patas y cabeza articuladas para ponerlo en pose. Mide unos 14 cm de alto. Pieza de Star Wars para colección, impresa en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "star-wars-escuadron-stormtrooper-articulado",
+    "name": "Escuadrón Stormtrooper articulado × 3 · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "Stormtrooper",
+      "Imperio",
+      "Figuras",
+      "Coleccionables",
+      "Juguetes"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 50,
+    "featured": false,
+    "image": "assets/products/star-wars-escuadron-stormtrooper-articulado-01.webp",
+    "gallery": [
+      "assets/products/star-wars-escuadron-stormtrooper-articulado-01.webp",
+      "assets/products/star-wars-escuadron-stormtrooper-articulado-02.webp"
+    ],
+    "imageAlt": "Stormtrooper articulado de pie, sin fondo",
+    "description": "Pack de 3 soldados de asalto del Imperio con brazos, piernas y cabeza articulados: se sientan, se paran y se ponen en pose. Salen de la impresora ya armados, en un solo color blanco y sin detalles pintados. Ideales para regalar o armar tu propio escuadrón de Star Wars. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Pack de 3 soldados de asalto del Imperio con brazos, piernas y cabeza articulados: se sientan, se paran y se ponen en pose. Salen de la impresora ya armados, en un solo color blanco y sin detalles pintados. Ideales para regalar o armar tu propio escuadrón de Star Wars. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "star-wars-destructor-estelar-con-soporte",
+    "name": "Destructor Estelar Imperial con soporte · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "Destructor Estelar",
+      "Imperio",
+      "Naves",
+      "Coleccionables"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 35,
+    "featured": false,
+    "image": "assets/products/star-wars-destructor-estelar-con-soporte-01.webp",
+    "gallery": [
+      "assets/products/star-wars-destructor-estelar-con-soporte-01.webp"
+    ],
+    "imageAlt": "Destructor Estelar Imperial sobre su soporte, sin fondo",
+    "description": "La nave insignia del Imperio: un Destructor Estelar clase Imperial II sobre su soporte de exhibición, en versión grande para repisa o escritorio. Pieza de Star Wars para colección impresa en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "La nave insignia del Imperio: un Destructor Estelar clase Imperial II sobre su soporte de exhibición, en versión grande para repisa o escritorio. Pieza de Star Wars para colección impresa en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "star-wars-craneo-de-mythosaurio",
+    "name": "Cráneo de Mythosaurio mandaloriano · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "The Mandalorian",
+      "Mythosaurio",
+      "Decoración",
+      "Cosplay"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 60,
+    "featured": false,
+    "image": "assets/products/star-wars-craneo-de-mythosaurio-01.webp",
+    "gallery": [
+      "assets/products/star-wars-craneo-de-mythosaurio-01.webp",
+      "assets/products/star-wars-craneo-de-mythosaurio-02.webp"
+    ],
+    "imageAlt": "Cráneo de Mythosaurio, símbolo mandaloriano, sin fondo",
+    "description": "El cráneo de Mythosaurio, símbolo de los mandalorianos en The Mandalorian, con todo el detalle de sus colmillos. Pieza decorativa de Star Wars para repisa, pared o como accesorio de cosplay. Impresa en un solo color marfil. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "El cráneo de Mythosaurio, símbolo de los mandalorianos en The Mandalorian, con todo el detalle de sus colmillos. Pieza decorativa de Star Wars para repisa, pared o como accesorio de cosplay. Impresa en un solo color marfil. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "star-wars-halcon-milenario-con-expositor",
+    "name": "Halcón Milenario con torretas giratorias · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "Halcón Milenario",
+      "Han Solo",
+      "Naves",
+      "Coleccionables"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 65,
+    "featured": false,
+    "image": "assets/products/star-wars-halcon-milenario-con-expositor-01.webp",
+    "gallery": [
+      "assets/products/star-wars-halcon-milenario-con-expositor-01.webp",
+      "assets/products/star-wars-halcon-milenario-con-expositor-02.webp",
+      "assets/products/star-wars-halcon-milenario-con-expositor-03.webp"
+    ],
+    "imageAlt": "Halcón Milenario sobre su expositor, sin fondo",
+    "description": "La nave de Han Solo y Chewbacca, el cubo de basura más rápido de la galaxia, con mucho detalle en el casco, torretas superior e inferior que giran y radar móvil. Viene con su expositor. Pieza de Star Wars para colección impresa en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "La nave de Han Solo y Chewbacca, el cubo de basura más rápido de la galaxia, con mucho detalle en el casco, torretas superior e inferior que giran y radar móvil. Viene con su expositor. Pieza de Star Wars para colección impresa en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Figuras Coleccionables"
+    ]
+  },
+  {
+    "id": "star-wars-esfera-estrella-de-la-muerte",
+    "name": "Esfera navideña Estrella de la Muerte · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "Estrella de la Muerte",
+      "Navidad",
+      "Adornos navideños"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 25,
+    "featured": false,
+    "image": "assets/products/star-wars-esfera-estrella-de-la-muerte-01.webp",
+    "gallery": [
+      "assets/products/star-wars-esfera-estrella-de-la-muerte-01.webp",
+      "assets/products/star-wars-esfera-estrella-de-la-muerte-02.webp"
+    ],
+    "imageAlt": "Esfera navideña con forma de Estrella de la Muerte, sin fondo",
+    "description": "La Estrella de la Muerte convertida en esfera para el árbol de Navidad, con su lado aún en construcción y el gancho listo para colgar. Un adorno navideño de Star Wars para fans, impreso en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "La Estrella de la Muerte convertida en esfera para el árbol de Navidad, con su lado aún en construcción y el gancho listo para colgar. Un adorno navideño de Star Wars para fans, impreso en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Navidad"
+    ]
+  },
+  {
+    "id": "star-wars-esfera-caza-tie",
+    "name": "Esfera navideña Caza TIE · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "Caza TIE",
+      "Imperio",
+      "Navidad",
+      "Adornos navideños"
+    ],
+    "height": "9 cm de alto",
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 30,
+    "featured": false,
+    "image": "assets/products/star-wars-esfera-caza-tie-01.webp",
+    "gallery": [
+      "assets/products/star-wars-esfera-caza-tie-01.webp",
+      "assets/products/star-wars-esfera-caza-tie-02.webp",
+      "assets/products/star-wars-esfera-caza-tie-03.webp"
+    ],
+    "imageAlt": "Esfera navideña con forma de caza TIE, sin fondo",
+    "description": "Una esfera para el árbol de Navidad convertida en caza TIE del Imperio, con sus dos alas y el gancho para colgar. Mide unos 10 × 8 × 9 cm. Adorno navideño de Star Wars impreso en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Una esfera para el árbol de Navidad convertida en caza TIE del Imperio, con sus dos alas y el gancho para colgar. Mide unos 10 × 8 × 9 cm. Adorno navideño de Star Wars impreso en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "extraCategories": [
+      "Navidad"
+    ]
+  },
+  {
+    "id": "star-wars-llavero-mini-vader",
+    "name": "Llavero Mini Vader · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "Darth Vader",
+      "Llaveros",
+      "Regalos"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 15,
+    "featured": false,
+    "image": "assets/products/star-wars-llavero-mini-vader-01.webp",
+    "gallery": [
+      "assets/products/star-wars-llavero-mini-vader-01.webp",
+      "assets/products/star-wars-llavero-mini-vader-02.webp",
+      "assets/products/star-wars-llavero-mini-vader-03.webp"
+    ],
+    "imageAlt": "Llaveros de Mini Vader en versión bebé, sin fondo",
+    "description": "Darth Vader en versión bebé, convertido en llavero con argolla metálica para tus llaves o tu mochila. Detalle de Star Wars para regalar, impreso en un solo color negro. Precio por unidad. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Darth Vader en versión bebé, convertido en llavero con argolla metálica para tus llaves o tu mochila. Detalle de Star Wars para regalar, impreso en un solo color negro. Precio por unidad. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
+  },
+  {
+    "id": "star-wars-kit-caza-tie",
+    "name": "Kit para armar Caza TIE · Star Wars",
+    "category": "Star Wars",
+    "tags": [
+      "Star Wars",
+      "Caza TIE",
+      "Imperio",
+      "Naves",
+      "Para armar"
+    ],
+    "material": "PLA",
+    "availability": "A pedido",
+    "regularPrice": 10,
+    "featured": false,
+    "image": "assets/products/star-wars-kit-caza-tie-01.webp",
+    "gallery": [
+      "assets/products/star-wars-kit-caza-tie-01.webp",
+      "assets/products/star-wars-kit-caza-tie-02.webp",
+      "assets/products/star-wars-kit-caza-tie-03.webp"
+    ],
+    "imageAlt": "Tarjeta para armar un caza TIE y la nave armada, sin fondo",
+    "description": "Una tarjeta estilo maqueta con todas las piezas del caza TIE: se desprenden y se encajan sin pegamento para armar tu propia nave del Imperio. Un detalle de Star Wars para armar y exhibir, impreso en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+    "detailText": "Una tarjeta estilo maqueta con todas las piezas del caza TIE: se desprenden y se encajan sin pegamento para armar tu propia nave del Imperio. Un detalle de Star Wars para armar y exhibir, impreso en un solo color gris. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú."
   }
 ]

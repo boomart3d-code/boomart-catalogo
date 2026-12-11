@@ -6328,10 +6328,12 @@ body .pp-rating a {
 .card-media[href*="producto/tortugas-ninja-"],
 .card-media[href*="producto/superheroes-"],
 .card-media[href*="producto/dragon-ball-"],
+.card-media[href*="producto/star-wars-"],
 .design-v2 .card-media[href*="producto/one-piece-"],
 .design-v2 .card-media[href*="producto/tortugas-ninja-"],
 .design-v2 .card-media[href*="producto/superheroes-"],
-.design-v2 .card-media[href*="producto/dragon-ball-"] { background: #fff; }
+.design-v2 .card-media[href*="producto/dragon-ball-"],
+.design-v2 .card-media[href*="producto/star-wars-"] { background: #fff; }
 
 /* Categorias con secciones internas (Superheroes: DC, Marvel, cruces) */
 .catalog-sections { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }

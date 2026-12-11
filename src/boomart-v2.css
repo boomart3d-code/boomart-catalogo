@@ -483,6 +483,14 @@ a.v2-hero-product {display:flex;align-items:center;justify-content:center;}
 #v2Category[data-tone="pokemon"]::before { background-image: url('../assets/hero/pokemon-atmosphere-v2.svg'); }
 #v2Category[data-tone="pokemon"] h1 em, #v2Category[data-tone="pokemon"] .v2-kicker { color: #ffcb05; }
 
+/* Star Wars: portada con las dunas y los dos soles de Tatooine, sables de luz y naves.
+   Va con «html body» para ganarle a la capa permanente tema-calido.css sin traer fondos negros. */
+html body #v2Category[data-tone="starwars"] { background: radial-gradient(ellipse at 72% 40%, #fbefd6, #f1dcb2 45%, #e3c28c); color: #1f1a16; }
+html body #v2Category[data-tone="starwars"]::before { background-image: url('../assets/hero/star-wars-atmosphere-v2.svg'); opacity: 1; }
+html body #v2Category[data-tone="starwars"] h1 em { color: #a3410b; }
+html body #v2Category[data-tone="starwars"] .v2-kicker { color: #7a2f06; }
+@media (max-width: 720px) { html body #v2Category[data-tone="starwars"]::before { background-position: 100% 50%; } }
+
 /* Super Mario: portada con cielo y bloques */
 #v2Category[data-tone="mario"] { background: radial-gradient(ellipse at 74% 52%, #4a8fe0, #2a5fb0 42%, #123470); color: #fff8e6; }
 #v2Category[data-tone="mario"]::before { background-image: url('../assets/hero/super-mario-atmosphere-v2.svg'); }
