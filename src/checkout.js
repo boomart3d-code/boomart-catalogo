@@ -823,6 +823,7 @@
       const methodKey = selectedPaymentMethod;
       const method = (CHECKOUT.paymentMethods || {})[methodKey] || {};
       const label = method.label || methodKey;
+      const pendiente = (value) => typeof value === "string" && value.includes("[PEGAR");
       const holderHtml = method.holder ? `<p class="payment-holder">Titular: <strong>${method.holder}</strong></p>` : "";
 
       const copyRow = (rowLabel, value, copyLabel) => `
@@ -852,15 +853,22 @@
         `;
         paymentDisclaimerEl.textContent = `Tu pedido queda pendiente hasta que se confirme el pago realizado en el enlace de ${gateway}.`;
         confirmWhatsappBtn.textContent = "Solicitar enlace de pago por WhatsApp";
-      } else if (method.type === "account" && method.available && method.accountNumber) {
+      } else if (method.type === "account" && method.available && method.accountNumber && !pendiente(method.accountNumber)) {
         paymentDetailEl.innerHTML = `
           <div class="payment-qr payment-account">
             ${holderHtml}
-            ${copyRow(`Número de cuenta ${label}:`, method.accountNumber, "Copiar cuenta")}
-            ${method.cci ? copyRow("CCI (transferencia interbancaria):", method.cci, "Copiar CCI") : ""}
+            ${copyRow(`Número de cuenta ${method.accountType ? `de ${method.accountType} ` : ""}${label}:`, method.accountNumber, "Copiar cuenta")}
+            ${method.cci && !pendiente(method.cci) ? copyRow("CCI (transferencia interbancaria):", method.cci, "Copiar CCI") : ""}
           </div>
         `;
-      } else if (method.type !== "account" && method.available && method.qrImage) {
+      } else if (method.type === "qr" && method.available && method.qrPendiente && method.phone) {
+        paymentDetailEl.innerHTML = `
+          <div class="payment-qr">
+            ${holderHtml}
+            ${copyRow(`Búscanos en ${label} con este número:`, method.phone, "Copiar número")}
+          </div>
+        `;
+      } else if (method.type !== "account" && method.available && method.qrImage && !method.qrPendiente) {
         paymentDetailEl.innerHTML = `
           <div class="payment-qr">
             <a href="${method.qrImage}" target="_blank" rel="noreferrer" aria-label="Ver código QR de ${label} en tamaño completo">

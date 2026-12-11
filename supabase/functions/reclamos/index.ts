@@ -27,8 +27,8 @@ const MAX_POR_IP_HORA = 5;
 const MAX_POR_CORREO_DIA = 5;
 
 const PROVEEDOR = {
-  razon: "MOLINA ESCALONA MONICA CARINA (nombre comercial: BoomArt)",
-  ruc: "15610001596",
+  razon: "OSORES NUÑEZ ADRIAN JERICO (nombre comercial: BoomArt)",
+  ruc: "[PEGAR AQUÍ RUC 10]",
   direccion: "Jr. Eduardo García Calderón 127, Bellavista, Callao",
 };
 

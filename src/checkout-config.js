@@ -26,37 +26,43 @@ window.BOOMART_CHECKOUT = {
   // El titular ("holder") sale siempre igual en las 4 opciones: cambialo aqui una
   // sola vez si hiciera falta. Mientras available sea false (o falte el numero),
   // la web muestra ese metodo como "No disponible" y no inventa datos.
+  // Un valor que contiene "[PEGAR" es un marcador pendiente (11/12/2026, datos a nombre de
+  // Adrian): la web no lo muestra y scripts/test-datos-vendedor.mjs falla mientras quede alguno.
   paymentMethods: {
     yape: {
       type: "qr",
       label: "Yape",
-      holder: "Mónica Carina Molina Escalona",
-      qrImage: "/assets/payments/yape-qr.jpeg",
-      phone: "928026092",
+      holder: "Adrian Jerico Osores Nuñez",
+      qrImage: "/assets/payments/yape-qr-adrian.jpg",
+      // Mientras el QR nuevo no este en assets/payments/, true: se paga por numero y no se muestra imagen.
+      qrPendiente: true,
+      phone: "928034502",
       available: true
     },
     plin: {
       type: "qr",
       label: "Plin",
-      holder: "Mónica Carina Molina Escalona",
-      qrImage: "/assets/payments/plin-qr.jpeg",
-      phone: "928026092",
+      holder: "Adrian Jerico Osores Nuñez",
+      qrImage: "/assets/payments/plin-qr-adrian.jpg",
+      qrPendiente: true,
+      phone: "928034502",
       available: true
     },
     interbank: {
       type: "account",
       label: "Interbank",
-      holder: "Mónica Carina Molina Escalona",
-      accountNumber: "2893430503921",
-      cci: "00328901343050392163",
+      accountType: "ahorros en soles",
+      holder: "Adrian Jerico Osores Nuñez",
+      accountNumber: "[PEGAR AQUÍ N.º DE CUENTA INTERBANK]",
+      cci: "[PEGAR AQUÍ CCI INTERBANK]",
       available: true
     },
     bcp: {
       type: "account",
       label: "BCP",
-      holder: "Mónica Carina Molina Escalona",
-      accountNumber: "19194306650040",
-      cci: "00219119430665004056",
+      holder: "Adrian Jerico Osores Nuñez",
+      accountNumber: "[PEGAR AQUÍ N.º DE CUENTA BCP]",
+      cci: "[PEGAR AQUÍ CCI BCP]",
       available: true
     },
     // type: "link" -> pago con tarjeta mediante ENLACE DE PAGO: no se muestra
