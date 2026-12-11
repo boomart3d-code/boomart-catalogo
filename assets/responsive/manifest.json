@@ -25038,6 +25038,44 @@
       ]
     ]
   },
+  "assets/products/star-wars-mini-vader-poses-de-accion-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/star-wars-mini-vader-poses-de-accion-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/star-wars-mini-vader-poses-de-accion-01-50e84128262d-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/star-wars-mini-vader-poses-de-accion-01-50e84128262d-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/star-wars-mini-vader-poses-de-accion-01-50e84128262d-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/star-wars-mini-vader-poses-de-accion-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/star-wars-mini-vader-poses-de-accion-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/star-wars-mini-vader-poses-de-accion-02-ee25847e8cd5-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/star-wars-mini-vader-poses-de-accion-02-ee25847e8cd5-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/star-wars-mini-vader-poses-de-accion-02-ee25847e8cd5-720w.webp"
+      ]
+    ]
+  },
   "assets/products/star-wars-portalapices-darth-vader-01.webp": {
     "w": 1200,
     "h": 1500,
@@ -25092,6 +25130,44 @@
       [
         720,
         "assets/responsive/products/star-wars-portalapices-darth-vader-03-be845d4bec92-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/star-wars-sable-de-luz-antiestres-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/star-wars-sable-de-luz-antiestres-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/star-wars-sable-de-luz-antiestres-01-280b23bf2fff-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/star-wars-sable-de-luz-antiestres-01-280b23bf2fff-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/star-wars-sable-de-luz-antiestres-01-280b23bf2fff-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/star-wars-sable-de-luz-antiestres-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/star-wars-sable-de-luz-antiestres-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/star-wars-sable-de-luz-antiestres-02-bf1dbabfc923-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/star-wars-sable-de-luz-antiestres-02-bf1dbabfc923-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/star-wars-sable-de-luz-antiestres-02-bf1dbabfc923-720w.webp"
       ]
     ]
   },

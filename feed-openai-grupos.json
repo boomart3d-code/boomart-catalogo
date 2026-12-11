@@ -28,7 +28,7 @@
     },
     {
       "tema": "cine-y-series",
-      "productos": 74,
+      "productos": 76,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
@@ -355,7 +355,7 @@
     },
     {
       "product_category": "Cine y series > Star Wars",
-      "productos": 11,
+      "productos": 13,
       "item_ids": [
         "star-wars-portalapices-darth-vader",
         "star-wars-grogu-levitando",
@@ -367,7 +367,9 @@
         "star-wars-destructor-estelar-con-soporte",
         "star-wars-halcon-milenario-con-expositor",
         "star-wars-llavero-mini-vader",
-        "star-wars-kit-caza-tie"
+        "star-wars-kit-caza-tie",
+        "star-wars-mini-vader-poses-de-accion",
+        "star-wars-sable-de-luz-antiestres"
       ]
     },
     {
@@ -1691,8 +1693,8 @@
       "nombre": "Coleccionables",
       "descripcion": "Figuras, altares para Myth Cloth, templos, esculturas y piezas de coleccion.",
       "sugerenciaContexto": "Coleccionistas que buscan figuras, exhibidores y piezas de edicion limitada hechas a pedido.",
-      "productos": 384,
-      "filas": 433,
+      "productos": 385,
+      "filas": 434,
       "precioMinPEN": 20,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -2131,7 +2133,8 @@
           "star-wars-at-at-articulado",
           "star-wars-escuadron-stormtrooper-articulado",
           "star-wars-destructor-estelar-con-soporte",
-          "star-wars-halcon-milenario-con-expositor"
+          "star-wars-halcon-milenario-con-expositor",
+          "star-wars-mini-vader-poses-de-accion"
         ]
       },
       "productIds": [
@@ -2518,7 +2521,8 @@
         "star-wars-at-at-articulado",
         "star-wars-escuadron-stormtrooper-articulado",
         "star-wars-destructor-estelar-con-soporte",
-        "star-wars-halcon-milenario-con-expositor"
+        "star-wars-halcon-milenario-con-expositor",
+        "star-wars-mini-vader-poses-de-accion"
       ]
     },
     {
@@ -2526,8 +2530,8 @@
       "nombre": "Ideas de regalo",
       "descripcion": "Piezas hasta S/100, toda la categoria Navidad y productos marcados como regalo.",
       "sugerenciaContexto": "Personas que buscan un regalo original para fans de anime, videojuegos, cine o decoracion.",
-      "productos": 231,
-      "filas": 240,
+      "productos": 233,
+      "filas": 242,
       "precioMinPEN": 10,
       "precioMaxPEN": 220,
       "filtroItemId": {
@@ -2773,7 +2777,9 @@
           "star-wars-esfera-estrella-de-la-muerte",
           "star-wars-esfera-caza-tie",
           "star-wars-llavero-mini-vader",
-          "star-wars-kit-caza-tie"
+          "star-wars-kit-caza-tie",
+          "star-wars-mini-vader-poses-de-accion",
+          "star-wars-sable-de-luz-antiestres"
         ]
       },
       "productIds": [
@@ -3007,7 +3013,9 @@
         "star-wars-esfera-estrella-de-la-muerte",
         "star-wars-esfera-caza-tie",
         "star-wars-llavero-mini-vader",
-        "star-wars-kit-caza-tie"
+        "star-wars-kit-caza-tie",
+        "star-wars-mini-vader-poses-de-accion",
+        "star-wars-sable-de-luz-antiestres"
       ]
     },
     {
@@ -3095,8 +3103,8 @@
       "nombre": "Cine y series",
       "descripcion": "Harry Potter, Marvel, DC, superheroes, Tortugas Ninja, Star Wars y otras piezas de cine y series.",
       "sugerenciaContexto": "Fans de Harry Potter, Marvel, DC o Star Wars que buscan piezas de coleccion o decoracion.",
-      "productos": 103,
-      "filas": 104,
+      "productos": 105,
+      "filas": 106,
       "precioMinPEN": 10,
       "precioMaxPEN": 550,
       "filtroItemId": {
@@ -3206,7 +3214,9 @@
           "star-wars-esfera-estrella-de-la-muerte",
           "star-wars-esfera-caza-tie",
           "star-wars-llavero-mini-vader",
-          "star-wars-kit-caza-tie"
+          "star-wars-kit-caza-tie",
+          "star-wars-mini-vader-poses-de-accion",
+          "star-wars-sable-de-luz-antiestres"
         ]
       },
       "productIds": [
@@ -3312,7 +3322,9 @@
         "star-wars-esfera-estrella-de-la-muerte",
         "star-wars-esfera-caza-tie",
         "star-wars-llavero-mini-vader",
-        "star-wars-kit-caza-tie"
+        "star-wars-kit-caza-tie",
+        "star-wars-mini-vader-poses-de-accion",
+        "star-wars-sable-de-luz-antiestres"
       ]
     },
     {

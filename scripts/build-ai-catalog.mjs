@@ -1966,7 +1966,7 @@ const CATEGORY_META = {
     title: "Figuras de Star Wars impresas en 3D: Darth Vader, Grogu, Mandaloriano y más · Perú | BoomArt",
     intro: [
       "Piezas de Star Wars para tu repisa, tu escritorio y tu árbol de Navidad: Darth Vader, Grogu (Baby Yoda), El Mandaloriano, stormtroopers, el Halcón Milenario, el AT-AT, el Destructor Estelar y esferas navideñas de la Estrella de la Muerte y el caza TIE.",
-      "Cada pieza se imprime en 3D en PLA, en un solo color, y se hace a pedido. Cada ficha indica el color y, cuando se conoce, la medida de la pieza.",
+      "Cada pieza se imprime en 3D en PLA y se hace a pedido. Cada ficha indica sus colores y, cuando se conoce, la medida de la pieza.",
       "Hechas en Lima y Callao, con envíos a todo el Perú. Escríbenos por WhatsApp para consultar disponibilidad y tiempos de entrega.",
     ],
   },

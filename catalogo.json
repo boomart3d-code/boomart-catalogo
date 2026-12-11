@@ -11,7 +11,7 @@
     "facebook": "https://www.facebook.com/boom.art.873521/",
     "tiktok": "https://www.tiktok.com/@boomart.3d"
   },
-  "count": 461,
+  "count": 463,
   "products": [
     {
       "id": "skins-zelda-nintendo-switch-2",
@@ -15694,6 +15694,68 @@
       ],
       "url": "https://boomart.pe/producto/star-wars-kit-caza-tie/",
       "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Kit%20para%20armar%20Caza%20TIE%20%C2%B7%20Star%20Wars"
+    },
+    {
+      "id": "star-wars-mini-vader-poses-de-accion",
+      "name": "Mini Darth Vader × 3 · Star Wars",
+      "category": "Star Wars",
+      "tags": [
+        "Star Wars",
+        "Darth Vader",
+        "Figuras",
+        "Coleccionables",
+        "Regalos"
+      ],
+      "description": "Pack de 3 mini Darth Vader en versión chibi, con casco, capa y panel del pecho. Ideales para el escritorio, para regalar a fans de Star Wars o como detalle en una fiesta temática. Impresos en un solo color negro. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 50,
+      "pricing": [
+        "Precio: S/50"
+      ],
+      "image": "https://boomart.pe/assets/products/star-wars-mini-vader-poses-de-accion-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/star-wars-mini-vader-poses-de-accion-01.webp",
+        "https://boomart.pe/assets/products/star-wars-mini-vader-poses-de-accion-02.webp"
+      ],
+      "url": "https://boomart.pe/producto/star-wars-mini-vader-poses-de-accion/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Mini%20Darth%20Vader%20%C3%97%203%20%C2%B7%20Star%20Wars"
+    },
+    {
+      "id": "star-wars-sable-de-luz-antiestres",
+      "name": "Sable de luz antiestrés en espiral · Star Wars",
+      "category": "Star Wars",
+      "tags": [
+        "Star Wars",
+        "Sable de luz",
+        "Antiestrés",
+        "Fidget",
+        "Regalos"
+      ],
+      "description": "Un sable de luz antiestrés: la hoja sube y baja girando en espiral dentro del mango, ideal para tener en las manos mientras trabajas o estudias. Son dos piezas que se imprimen por separado, mango gris y hoja verde como en la foto; si quieres otro color para la hoja, consúltanos por WhatsApp. Impresa en 3D en PLA y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
+      "material": "PLA",
+      "availability": "A pedido",
+      "fabricacion": {
+        "nivel": "sencillo",
+        "texto": "24 a 48 horas"
+      },
+      "priceCurrency": "PEN",
+      "priceFrom": 20,
+      "pricing": [
+        "Precio: S/20"
+      ],
+      "image": "https://boomart.pe/assets/products/star-wars-sable-de-luz-antiestres-01.webp",
+      "gallery": [
+        "https://boomart.pe/assets/products/star-wars-sable-de-luz-antiestres-01.webp",
+        "https://boomart.pe/assets/products/star-wars-sable-de-luz-antiestres-02.webp"
+      ],
+      "url": "https://boomart.pe/producto/star-wars-sable-de-luz-antiestres/",
+      "whatsapp": "https://wa.me/51925666542?text=Hola%20BoomArt%2C%20quiero%20consultar%20por%3A%20Sable%20de%20luz%20antiestr%C3%A9s%20en%20espiral%20%C2%B7%20Star%20Wars"
     }
   ]
 }
