@@ -72,8 +72,8 @@ window.BOOMART_CHECKOUT = {
       type: "account",
       label: "BCP",
       holder: "Adrian Jerico Osores Nuñez",
-      accountNumber: "[PEGAR AQUÍ N.º DE CUENTA BCP]",
-      cci: "[PEGAR AQUÍ CCI BCP]",
+      accountNumber: "19221250392041",
+      cci: "00219212125039204135",
       available: true
     },
     // type: "culqi" -> pago en línea con Culqi Checkout (tarjeta o Yape). El monto lo
