@@ -2,13 +2,13 @@
 //
 //  * "bienvenida" -> al CLIENTE apenas se registra en boomart.pe: agradece, le
 //    confirma que su registro quedó hecho, le cuenta de la ruleta de descuento
-//    (desde 2026-12-01 reemplaza al cupón del 10 %; solo Yape, Plin o
-//    transferencia, finalizando la compra en la web) e incluye el
+//    (desde 2026-12-01 reemplaza al cupón del 10 %; desde 2026-12-12 vale para el
+//    medio de pago elegido al girar, finalizando la compra en la web) e incluye el
 //    botón "Confirmar mi registro" (no bloquea nada; marca el correo confirmado).
 //  * "aviso_registro" / "aviso_actualizacion" -> a BoomArt, con los datos y el
 //    CÓDIGO para importarlo en BoomArt Studio (Clientes web > Importar por código).
 //  * "cupon_ruleta" (2026-12-01) -> al CLIENTE cuando gana un cupón NAV-XXXXXX en la ruleta
-//    navideña (ref = código): porcentaje, vencimiento y condiciones.
+//    navideña (ref = código): porcentaje, vencimiento, medio de pago y condiciones.
 //  * "aviso_pedido" (2026-10-16) -> a BoomArt cuando el cliente envía un pedido
 //    desde la web (ref = código W-XXXXX): productos, total, pago y entrega. El
 //    pedido queda "por validar" en la bandeja de Studio; NO es una venta todavía.
@@ -89,7 +89,7 @@ function welcomeHtml(c: any, confirmToken: string) {
   const confirmUrl = `${SITE}/?confirmar=${encodeURIComponent(confirmToken)}`;
   const coupon = `<div style="margin:0 0 20px;padding:16px 18px;background:#f4f0e8;border-left:4px solid #e1132f;">
          <p style="margin:0 0 6px;color:#0b0b0b;font-size:17px;font-weight:700;">Gira la ruleta y gana hasta 25 % de descuento</p>
-         <p style="margin:0;color:#514c46;font-size:14px;line-height:1.55;">Al finalizar tu compra en <strong>boomart.pe</strong> gira la ruleta navideña y gana un cupón de descuento. Se aplica automáticamente pagando con <strong>Yape, Plin o transferencia bancaria</strong>, y después de cada compra validada puedes volver a girar.</p>
+         <p style="margin:0;color:#514c46;font-size:14px;line-height:1.55;">Al finalizar tu compra en <strong>boomart.pe</strong> gira la ruleta navideña y gana un cupón de descuento. Primero eliges cómo pagar y el cupón se aplica automáticamente con ese medio de pago; después de cada compra validada puedes volver a girar.</p>
        </div>`;
   return shell(
     `¡Gracias por registrarte${name ? `, ${name}` : ""}!`,
@@ -125,7 +125,7 @@ function couponHtml(c: any, g: any) {
      </div>
      <p style="margin:0 0 8px;color:#2e2b28;font-size:15px;line-height:1.55;"><strong>¿Cómo lo uso?</strong> Compra en <strong>boomart.pe</strong> con tu mismo registro (tu número de WhatsApp): el cupón se aplica automáticamente en el resumen de tu compra.</p>
      <ul style="margin:0 0 16px;padding-left:20px;color:#514c46;font-size:14px;line-height:1.6;">
-       <li>Válido pagando con Yape, Plin o transferencia bancaria (no con tarjeta).</li>
+       <li>Válido pagando con ${g.medio === "linea" ? "tarjeta o Yape en línea en boomart.pe" : "Yape, Plin o transferencia bancaria"}, el medio que elegiste al girar.</li>
        <li>Es personal: solo funciona con tu registro y se usa en una sola compra.</li>
        <li>Se descuenta del total de tus productos; el envío se coordina aparte.</li>
        <li>Cuando validemos tu compra con el cupón, podrás girar la ruleta otra vez.</li>
@@ -270,7 +270,7 @@ async function processRow(row: any) {
     if (row.tipo === "bienvenida") {
       await sendEmail(c.email, "Tu registro en BoomArt está listo · gira la ruleta y gana hasta 25 %", welcomeHtml(c, row.ref));
     } else if (row.tipo === "cupon_ruleta") {
-      const { data: g } = await sb.from("ruleta_giros").select("codigo, porcentaje, vence_en, cliente_id")
+      const { data: g } = await sb.from("ruleta_giros").select("codigo, porcentaje, vence_en, cliente_id, medio")
         .eq("codigo", row.ref).maybeSingle();
       if (!g || g.cliente_id !== c.id) throw new Error(`cupon ${row.ref} no encontrado`);
       await sendEmail(c.email, `🎄 Tu cupón ${g.codigo}: ${g.porcentaje} % de descuento en BoomArt`, couponHtml(c, g));

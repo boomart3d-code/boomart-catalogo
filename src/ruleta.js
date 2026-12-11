@@ -7,8 +7,11 @@
  *    vence el 31/12 o a los 7 días desde enero), su reserva al enviar el pedido, su canje cuando
  *    Studio valida el pedido y cuándo se puede volver a girar viven en Supabase
  *    (migraciones 202612010001 y 202612010002). Aquí solo se anima la rueda y se muestra el cupón.
- *  - El descuento se refleja en el carrito (cart.js lee window.BoomartRuleta.porcentaje())
- *    y aplica solo con Yape, Plin o transferencia, igual que el cupón anterior.
+ *  - El descuento se refleja en el carrito (cart.js lee window.BoomartRuleta.porcentaje()).
+ *  - Desde el 12/12/2026 (migración 202612120001) el cliente elige primero cómo pagar y después
+ *    gira: el checkout avisa el medio con setMedio("manual" | "linea" | null). El servidor sortea
+ *    con la tabla de ese medio y el cupón queda atado a él: solo descuenta si el medio elegido es
+ *    el del cupón (o si todavía no eligió ninguno, para mostrarlo en el carrito).
  *  - Si el servidor no responde, la compra sigue normal, sin descuento.
  */
 (function () {
@@ -46,7 +49,8 @@
   const SOUND_KEY = "boomart_ruleta_sonido";
   const reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 
-  let state = null; // { estado, premio, porcentaje, expira_en, ultimo }
+  let state = null; // { estado, premio, porcentaje, expira_en, ultimo, medio }
+  let medioElegido = null; // medio de pago elegido en el checkout: "manual", "linea" o null
   let spinning = false;
   let loading = false;
   let rotation = 0;
@@ -98,7 +102,8 @@
     return {
       estado: data.estado, premio: data.premio || "", porcentaje: Number(data.porcentaje) || 0,
       codigo: data.codigo || "", vence_en: data.vence_en || null,
-      pedido_codigo: data.pedido_codigo || "", ultimo: data.ultimo || ""
+      pedido_codigo: data.pedido_codigo || "", ultimo: data.ultimo || "",
+      medio: data.medio === "linea" ? "linea" : "manual"
     };
   }
 
@@ -111,9 +116,22 @@
     }
   }
 
+  // El cupón descuenta solo con el medio de pago con que se ganó.
+  const aplica = () => vigente() && (medioElegido === null || medioElegido === state.medio);
+  const MEDIO_TEXTO = { manual: "Yape, Plin o transferencia", linea: "tarjeta o Yape en línea" };
+
   window.BoomartRuleta = {
-    porcentaje: () => (vigente() ? state.porcentaje : 0),
-    codigo: () => (vigente() ? state.codigo : ""),
+    porcentaje: () => (aplica() ? state.porcentaje : 0),
+    codigo: () => (aplica() ? state.codigo : ""),
+    // Cupón vigente aunque sea del otro medio (para avisarle al cliente).
+    cupon: () => (vigente() ? { codigo: state.codigo, porcentaje: state.porcentaje, medio: state.medio } : null),
+    setMedio: (medio) => {
+      const nuevo = medio === "linea" || medio === "manual" ? medio : null;
+      if (nuevo === medioElegido) return;
+      medioElegido = nuevo;
+      if (ui) notify();
+    },
+    recargar: () => load(),
     girando: () => spinning,
     estado: () => (state ? state.estado : null)
   };
@@ -485,7 +503,7 @@
       <button type="button" class="ruleta-sonido" aria-pressed="${muted}" aria-label="${muted ? "Activar sonido de la ruleta" : "Silenciar sonido de la ruleta"}">${soundIcon()}</button>
       <p class="eyebrow">🎄 Ruleta navideña BoomArt</p>
       <h3 id="ruletaTitle">Gira y gana un cupón de descuento</h3>
-      <p class="ruleta-hint">Toca el botón o el centro de la rueda para girar. Tu cupón se aplica automáticamente pagando con Yape, Plin o transferencia.</p>
+      <p class="ruleta-hint">Elige arriba cómo pagar y luego toca el botón o el centro de la rueda para girar. Tu cupón se aplica automáticamente con el medio de pago que elegiste.</p>
       <div class="ruleta-stage">
         ${frameSvg()}
         ${wheelSvg()}
@@ -499,7 +517,8 @@
         <strong class="ruleta-cupon-codigo"></strong>
         <span class="ruleta-cupon-detalle"></span>
       </div>`;
-    const anchor = paymentStep.querySelector(".checkout-payment-title");
+    // Debajo de los medios de pago: primero se elige cómo pagar y después se gira.
+    const anchor = paymentStep.querySelector("#paymentDetail") || paymentStep.querySelector(".checkout-payment-title");
     if (anchor) anchor.parentNode.insertBefore(section, anchor);
     else paymentStep.appendChild(section);
     ui = {
@@ -635,20 +654,24 @@
   function render() {
     const u = buildUi();
     const s = state || {};
-    const canSpin = !loading && !spinning && (s.estado === "disponible" || s.estado === "regiro");
-    u.button.hidden = !(loading || spinning || canSpin);
+    const puedeGirar = !loading && !spinning && (s.estado === "disponible" || s.estado === "regiro");
+    const faltaMedio = puedeGirar && !medioElegido;
+    const canSpin = puedeGirar && Boolean(medioElegido);
+    u.button.hidden = !(loading || spinning || puedeGirar);
     u.hub.disabled = !canSpin;
     u.hub.classList.toggle("is-ready", canSpin);
     u.hub.setAttribute("aria-label", s.estado === "regiro" ? "Girar otra vez la ruleta" : "Girar la ruleta");
     u.button.disabled = !canSpin;
-    u.button.textContent = loading ? "Cargando…" : spinning ? "Girando…" : s.estado === "regiro" ? "Girar otra vez" : "Girar la ruleta";
-    u.result.classList.toggle("is-win", vigente());
-    u.section.classList.toggle("is-win", vigente());
+    u.button.textContent = loading ? "Cargando…" : spinning ? "Girando…" : faltaMedio ? "Elige cómo pagar para girar" : s.estado === "regiro" ? "Girar otra vez" : "Girar la ruleta";
+    u.result.classList.toggle("is-win", aplica());
+    u.section.classList.toggle("is-win", aplica());
     const vence = s.vence_en ? venceTexto(s.vence_en) : "";
     let msg = "";
     if (spinning || loading) msg = "";
+    else if (faltaMedio) msg = "Primero elige arriba cómo vas a pagar y luego gira la ruleta.";
     else if (s.estado === "regiro") msg = "↻ ¡Gira otra vez! Tienes un giro extra: toca «Girar otra vez» o el centro de la rueda.";
-    else if (vigente()) msg = `🎉 ¡Ganaste ${s.porcentaje}% de descuento! Tu cupón ya está aplicado en tu total pagando con Yape, Plin o transferencia. También te lo enviamos a tu correo.`;
+    else if (aplica()) msg = `🎉 ¡Ganaste ${s.porcentaje}% de descuento! Tu cupón ya está aplicado en tu total pagando con ${MEDIO_TEXTO[s.medio]}. También te lo enviamos a tu correo.`;
+    else if (vigente()) msg = `Tu cupón de ${s.porcentaje}% es para pagos con ${MEDIO_TEXTO[s.medio]}.`;
     else if (s.estado === "activo") msg = "Tu cupón ya no está vigente. Puedes continuar con tu compra normalmente.";
     else if (s.estado === "reservado") msg = `Tu cupón está reservado para tu pedido ${s.pedido_codigo || ""}, que estamos revisando. Cuando validemos esa compra podrás girar la ruleta otra vez.`;
     else if (s.estado === "vencido") msg = "Tu cupón venció sin usarse. Podrás girar la ruleta otra vez después de tu próxima compra validada.";
@@ -667,18 +690,19 @@
         ? `-${s.porcentaje}% · vencido`
         : s.estado === "reservado"
           ? `-${s.porcentaje}% · reservado para ${s.pedido_codigo}`
-          : `-${s.porcentaje}% · válido hasta el ${vence}`;
+          : `-${s.porcentaje}% · pagando con ${MEDIO_TEXTO[s.medio]} · válido hasta el ${vence}`;
     }
   }
 
   async function spin() {
-    if (spinning || loading) return;
+    if (spinning || loading || !medioElegido) return;
     const lines = window.BoomartCart ? window.BoomartCart.getState().lines : [];
     if (!lines.length) return;
     audio(); // el audio se habilita en el mismo toque del botón (requisito de iPhone/Safari)
     spinning = true;
     render();
     const data = await rpc("ruleta_girar", {
+      p_medio: medioElegido,
       p_carrito: lines.slice(0, 60).map((l) => ({
         id: String(l.productId).slice(0, 120), variante: String(l.variantKey || "").slice(0, 120),
         cantidad: l.quantity, precio: l.unitPrice

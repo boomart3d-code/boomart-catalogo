@@ -744,21 +744,47 @@
   const selectedMethodConfig = () => (CHECKOUT.paymentMethods || {})[selectedPaymentMethod] || {};
   const isCardPayment = () => selectedMethodConfig().type === "culqi";
 
-  // Monto según el método elegido; siempre el 100 % de los productos. El descuento
-  // de la ruleta solo rige para Yape/Plin/transferencia (pago manual): el pago en
-  // línea con Culqi cobra el subtotal sin ruleta (decisión de Adrián, 11/12/2026).
+  // Monto según el método elegido; siempre el 100 % de los productos. Desde el 12/12/2026
+  // (pedido de Adrián) la ruleta rige para los dos medios, pero el cupón queda atado al medio
+  // con que se ganó: «manual» (Yape, Plin o transferencia) o «linea» (tarjeta o Yape en línea).
+  // La ruleta (BoomartRuleta.setMedio) solo descuenta en el carrito si el cupón es del medio
+  // elegido, así que aquí el total del carrito ya es el que corresponde.
   // El monto real de Culqi lo calcula el servidor; este es solo el que se muestra.
   function paymentPlan(state) {
     const t = state.totals;
     const card = isCardPayment();
-    const baseCents = Math.round((card && !polos ? t.subtotal : t.total) * 100);
+    const baseCents = Math.round(t.total * 100);
+    const cupon = ruletaCupon();
     return {
       card,
-      couponApplied: Boolean(t.couponApplied) && !card,
-      couponSkipped: Boolean(t.couponApplied) && card,
+      couponApplied: Boolean(t.couponApplied),
+      // Tiene un cupón vigente, pero es del otro medio de pago: no descuenta y se avisa.
+      couponSkipped: !polos && Boolean(selectedPaymentMethod) && !t.couponApplied && Boolean(cupon) && cupon.medio !== medioDelPago(),
+      cupon,
       base: baseCents / 100,
       pay: baseCents / 100
     };
+  }
+  const medioDelPago = () => (selectedPaymentMethod ? (isCardPayment() ? "linea" : "manual") : null);
+  function ruletaCupon() {
+    try {
+      const r = window.BoomartRuleta;
+      return (r && typeof r.cupon === "function" && r.cupon()) || null;
+    } catch (err) {
+      return null;
+    }
+  }
+  const MEDIO_TEXTO = { manual: "Yape, Plin o transferencia", linea: "tarjeta o Yape en línea" };
+  function couponSkippedNote(plan) {
+    if (!plan.couponSkipped) return "";
+    const c = plan.cupon;
+    return `<p class="payment-coupon-note">🎁 Tu cupón ${esc(c.codigo)} (-${c.porcentaje}%) es para pagos con ${MEDIO_TEXTO[c.medio] || MEDIO_TEXTO.manual}. Con este medio se paga el precio sin descuento y tu cupón sigue disponible.</p>`;
+  }
+  function setRuletaMedio(medio) {
+    try {
+      const r = window.BoomartRuleta;
+      if (r && typeof r.setMedio === "function") r.setMedio(medio);
+    } catch (err) {}
   }
 
   function refreshPaymentAmounts() {
@@ -769,6 +795,7 @@
 
   function renderPaymentStep() {
     selectedPaymentMethod = null;
+    setRuletaMedio(null);
     culqiBusy = false;
     refreshPaymentAmounts();
     paymentDisclaimerEl.textContent = DISCLAIMER_DEFAULT;
@@ -795,6 +822,8 @@
         btn.classList.toggle("is-selected", selected);
         btn.setAttribute("aria-pressed", String(selected));
       });
+      // La ruleta gira y descuenta con la tabla y el cupón de este medio de pago.
+      setRuletaMedio(medioDelPago());
       renderPaymentDetail();
     });
   });
@@ -823,13 +852,13 @@
 
       const culqiCfg = CHECKOUT.culqi || {};
       if (method.type === "culqi" && method.available && culqiCfg.publicKey) {
-        const couponNote = plan.couponSkipped
-          ? `<p class="payment-coupon-note">🎁 Tu ${esc(ruletaLabel(window.BoomartCart.getState().totals)).replace(/^Cupón/, "cupón").replace(/^Descuento/, "descuento")} se aplica únicamente a pagos por Yape, Plin o transferencia bancaria. En el pago en línea se paga el precio sin descuento y tu cupón sigue disponible.</p>`
+        const couponNote = plan.couponApplied
+          ? `<p class="payment-coupon-note">🎁 Incluye tu ${esc(ruletaLabel(window.BoomartCart.getState().totals)).replace(/^Cupón/, "cupón").replace(/^Descuento/, "descuento")}.</p>`
           : "";
         paymentDetailEl.innerHTML = `
           <div class="payment-qr payment-card-link">
             <p><strong>Pago seguro en línea con tarjeta de crédito o débito, o con Yape</strong>, a través de <strong>Culqi</strong>.</p>
-            <p>Pagarás <strong>${money(plan.pay)}</strong>, el total de tus productos. Ingresas los datos de tu tarjeta solo en la ventana de Culqi: BoomArt nunca ve ni guarda los datos de tu tarjeta.</p>
+            <p>Pagarás <strong>${money(plan.pay)}</strong>, el total de tus productos${plan.couponApplied ? " con tu descuento" : ""}. Ingresas los datos de tu tarjeta solo en la ventana de Culqi: BoomArt nunca ve ni guarda los datos de tu tarjeta.</p>
             ${couponNote}
             <p class="payment-culqi-error" id="culqiError" role="alert" hidden style="margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--red, #e1132f);border-radius:6px;background:rgba(225,19,47,0.1);font-weight:700;"></p>
           </div>
@@ -873,6 +902,8 @@
           </div>
         `;
       }
+      const skippedNote = couponSkippedNote(plan);
+      if (skippedNote) paymentDetailEl.insertAdjacentHTML("afterbegin", skippedNote);
       confirmWhatsappBtn.disabled = false;
   }
 
@@ -1124,6 +1155,16 @@
         }
         culqiBusy = false;
         culqiMessage(result.mensaje);
+        if (result.error === "cupon") {
+          // El cupón se usó en otro pedido: se recarga la ruleta y el total vuelve a calcularse.
+          // Al recargar se vuelve a dibujar el detalle del pago: el aviso se muestra después.
+          const avisar = () => { culqiMessage(result.mensaje); culqiButton("Volver a abrir el pago", false); };
+          let recarga = null;
+          try { if (window.BoomartRuleta && window.BoomartRuleta.recargar) recarga = window.BoomartRuleta.recargar(); } catch (err) {}
+          avisar();
+          Promise.resolve(recarga).then(avisar, avisar);
+          return;
+        }
         if (result.error === "incierto") {
           // Puede haberse cobrado: no se ofrece pagar otra vez; la página del pedido confirma.
           culqiButton("Revisando tu pago…", true);

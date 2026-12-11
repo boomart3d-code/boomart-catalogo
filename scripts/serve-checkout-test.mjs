@@ -66,7 +66,8 @@ const bootstrap = `(() => {
       const res = premios[Math.min(tiradas, premios.length - 1)]; tiradas++;
       const pct = {pct5:5,pct10:10,pct15:15,pct20:20,pct25:25}[res] || 0;
       ruleta = {estado: res === 'otra_vez' ? 'regiro' : pct ? 'activo' : 'sin_premio', premio: res === 'otra_vez' ? '' : res, porcentaje: pct,
-        codigo: pct ? 'NAV-' + String(100000 + Math.floor(Math.random() * 899999)) : '', vence_en: pct ? VENCE : null, ultimo: res, tiradas};
+        codigo: pct ? 'NAV-' + String(100000 + Math.floor(Math.random() * 899999)) : '', vence_en: pct ? VENCE : null, ultimo: res, tiradas,
+        medio: args.p_medio === 'linea' ? 'linea' : 'manual'};
       return {data:{ok:true,resultado:res,...ruleta},error:null};
     }
     return {data:{ok:true},error:null};

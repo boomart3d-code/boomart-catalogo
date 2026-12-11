@@ -69,16 +69,22 @@ const refreshSource = checkout.slice(checkout.indexOf("function refreshPaymentAm
 const ruletaLabelSource = checkout.slice(checkout.indexOf("const ruletaCode ="), checkout.indexOf("// ---------- Carrito: badge"));
 // pct: porcentaje del cupón de la ruleta (0 = sin cupón). Reemplaza al cupón del 10 % (2026-12-01).
 // code: código NAV- del cupón (opcional).
-function paymentContext(pct, code = "") {
+// medioCupon: medio con que se ganó el cupón ("manual" o "linea"); la ruleta solo descuenta con ese medio.
+function paymentContext(pct, code = "", medioCupon = "manual") {
   const storage = new Map();
   const window = { BOOMART_PRODUCTS: products, localStorage: { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: k => storage.delete(k) } };
   vm.runInNewContext(cartSource, { window, document: { body: { classList: { contains: () => false } } } });
-  window.BoomartRuleta = { porcentaje: () => pct, codigo: () => code };
+  const ctxRef = {};
+  const aplica = () => pct > 0 && (!ctxRef.ctx || ctxRef.ctx.selectedPaymentMethod === null || (ctxRef.ctx.card ? "linea" : "manual") === medioCupon);
+  window.BoomartRuleta = {
+    porcentaje: () => (aplica() ? pct : 0), codigo: () => (aplica() ? code : ""),
+    cupon: () => (pct > 0 ? { codigo: code || "NAV-000001", porcentaje: pct, medio: medioCupon } : null)
+  };
   // El cupón antiguo ya no da descuento aunque el navegador lo tenga guardado.
   storage.set("boomart_customer_v1", JSON.stringify({ couponEligible: true }));
   window.BoomartCart.add("castillo-de-hogwarts", null, 1);
   window.BoomartCart.add("templo-aries", "combo", 1);
-  const ctx = { window, polos: false, card: false, customer: { name: "Cliente de Prueba", phone: "900000001", email: "cliente@example.test", destination: "lima", deliveryMethod: "indriver" },
+  const ctx = { window, polos: false, card: false, selectedPaymentMethod: "yape", customer: { name: "Cliente de Prueba", phone: "900000001", email: "cliente@example.test", destination: "lima", deliveryMethod: "indriver" },
     CHECKOUT: { deliveryTerms: { lima: { summary: "Entrega local", balanceCondition: "Saldo pendiente de validación" } } },
     destinationLabel: () => 'Destino <img src=x onerror="alert(1)">',
     money: n => `S/${Number(n || 0).toFixed(2)}`,
@@ -87,26 +93,32 @@ function paymentContext(pct, code = "") {
   };
   for (const key of ["summaryLinesEl", "summaryCouponRow", "summaryDiscountRow", "summarySubtotalEl", "summaryDiscountEl", "summaryTotalEl", "summaryCustomerEl", "summaryShippingLabel", "summaryShippingValue", "deliveryTermsEl", "paymentAdvanceAmountEl"]) ctx[key] = { textContent: "", innerHTML: "", hidden: false, label: { textContent: "🎁 Descuento ruleta" }, querySelector() { return this.label; } };
   ctx.isCardPayment = () => ctx.card;
+  ctxRef.ctx = ctx;
   vm.createContext(ctx);
   vm.runInContext(`${ruletaLabelSource}\n${planSource}\n${summarySource}\n${refreshSource}`, ctx);
   return ctx;
 }
 
-test("resumen y monto a pagar (100 %) coinciden con cada premio de la ruleta, sin premio y con pago en línea", () => {
-  // Subtotal 210: Castillo (80) + Templo combo (130). Pago en línea con Culqi: sin ruleta.
+test("resumen y monto a pagar (100 %) coinciden con cada premio de la ruleta, sin premio y con cada medio de pago", () => {
+  // Subtotal 210: Castillo (80) + Templo combo (130). Desde el 12/12/2026 el cupón descuenta
+  // solo con el medio con que se ganó: manual (Yape/Plin/transferencia) o en línea (Culqi).
   const expected = { 0: 210, 5: 199.5, 10: 189, 15: 178.5, 20: 168, 25: 157.5 };
-  for (const pct of [0, 5, 10, 15, 20, 25]) {
-    const coupon = pct > 0;
-    const ctx = paymentContext(pct);
-    for (const card of [false, true, false]) {
-      ctx.card = card;
-      ctx.refreshPaymentAmounts();
-      const total = coupon && !card ? expected[pct] : 210;
-      assert.equal(ctx.summaryTotalEl.textContent, ctx.money(total));
-      assert.equal(ctx.paymentAdvanceAmountEl.textContent, ctx.money(total), "se paga el total");
-      assert.equal(ctx.summaryDiscountRow.hidden, !(coupon && !card));
-      assert.equal(ctx.summaryCouponRow.hidden, !(coupon && !card));
-      if (coupon && !card) assert.equal(ctx.summaryDiscountRow.label.textContent, `🎁 Descuento ruleta (-${pct}%)`);
+  for (const medioCupon of ["manual", "linea"]) {
+    for (const pct of [0, 5, 10, 15, 20, 25]) {
+      const ctx = paymentContext(pct, "", medioCupon);
+      for (const card of [false, true, false]) {
+        ctx.card = card;
+        ctx.refreshPaymentAmounts();
+        const descuenta = pct > 0 && (card ? "linea" : "manual") === medioCupon;
+        const total = descuenta ? expected[pct] : 210;
+        assert.equal(ctx.summaryTotalEl.textContent, ctx.money(total), `${medioCupon} ${pct} ${card}`);
+        assert.equal(ctx.paymentAdvanceAmountEl.textContent, ctx.money(total), "se paga el total");
+        assert.equal(ctx.summaryDiscountRow.hidden, !descuenta);
+        assert.equal(ctx.summaryCouponRow.hidden, !descuenta);
+        if (descuenta) assert.equal(ctx.summaryDiscountRow.label.textContent, `🎁 Descuento ruleta (-${pct}%)`);
+        const plan = ctx.paymentPlan(ctx.window.BoomartCart.getState());
+        assert.equal(plan.couponSkipped, pct > 0 && !descuenta, "aviso cuando el cupón es del otro medio");
+      }
     }
   }
 });

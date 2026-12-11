@@ -16,7 +16,8 @@ const TOKEN = "t".repeat(64);
 const simple = products.find((p) => !p.templePricing && !p.modelOptions && !p.sizeOptions && !p.signPicker && !p.tallas && p.regularPrice > 0);
 
 // Base simulada con las mismas reglas que las funciones SQL de 202612110001.
-function baseSimulada() {
+function baseSimulada({ cuponLinea = 0 } = {}) {
+  const cupon = { pct: cuponLinea, libre: cuponLinea > 0 }; // cupón de la ruleta para pago en línea (202612120001)
   const pedidos = new Map();
   const pagados = new Map(); // pedidos_web
   const correos = [];
@@ -29,14 +30,19 @@ function baseSimulada() {
       const c = a.p_calculo;
       if (c.total_centimos !== c.subtotal_centimos - c.descuento_centimos) return ok({ ok: false, error: "monto" });
       const codigo = `W-${"ABCDEFGHJK"[n++ % 10]}2345`;
-      pedidos.set(codigo, { codigo, ...c, tienda: a.p_tienda, estado: "pendiente", correo: "cliente@example.test", alertas: [], intentos: 0 });
-      return ok({ ok: true, codigo, total_centimos: c.total_centimos, moneda: "PEN", correo: "cliente@example.test" });
+      const pct = cupon.libre && a.p_tienda === "principal" ? cupon.pct : 0;
+      const descuento = c.descuento_centimos + Math.round((c.subtotal_centimos - c.descuento_centimos) * pct / 100);
+      const total = c.subtotal_centimos - descuento;
+      pedidos.set(codigo, { codigo, ...c, descuento_centimos: descuento, total_centimos: total, ruleta: pct, tienda: a.p_tienda, estado: "pendiente", correo: "cliente@example.test", alertas: [], intentos: 0 });
+      return ok({ ok: true, codigo, total_centimos: total, subtotal_centimos: c.subtotal_centimos, descuento_centimos: descuento,
+                  ruleta_porcentaje: pct, ruleta_codigo: pct ? "NAV-123456" : "", moneda: "PEN", correo: "cliente@example.test" });
     }
     if (fn === "culqi_iniciar_cobro") {
       const p = pedidos.get(a.p_codigo);
       if (!p) return ok({ ok: false, error: "pedido" });
       if (p.estado === "pagado") return ok({ ok: false, error: "pagado" });
       if (p.estado === "cobrando") return ok({ ok: false, error: "en_proceso" });
+      if (p.ruleta && !cupon.libre) { p.estado = "vencido"; return ok({ ok: false, error: "cupon" }); }
       p.estado = "cobrando"; p.intentos++;
       return ok({ ok: true, codigo: p.codigo, total_centimos: p.total_centimos, moneda: "PEN", correo: p.correo, tienda: p.tienda });
     }
@@ -51,6 +57,7 @@ function baseSimulada() {
       if (p.estado === "pagado") return ok(p.cargo === a.p_cargo ? { ok: true, codigo: p.codigo, repetido: true } : { ok: false, error: "otro_cargo" });
       if (a.p_monto !== p.total_centimos || a.p_moneda !== "PEN") { p.alertas.push("monto"); return ok({ ok: false, error: "monto" }); }
       p.estado = "pagado"; p.cargo = a.p_cargo; p.origen = a.p_origen;
+      if (p.ruleta) cupon.libre = false;
       pagados.set(p.codigo, { total: p.total_centimos / 100, pago_ref: a.p_cargo, pago_pasarela: "culqi" });
       correos.push(["aviso_pedido", p.codigo], ["pago_confirmado", p.codigo]);
       return ok({ ok: true, codigo: p.codigo });
@@ -61,7 +68,7 @@ function baseSimulada() {
     }
     throw new Error(`rpc ${fn}`);
   };
-  return { rpc, pedidos, pagados, correos, eventos };
+  return { rpc, pedidos, pagados, correos, eventos, cupon };
 }
 
 // Culqi simulado: tarjetas de prueba oficiales de Culqi y Yape de prueba (900 000 001).
@@ -197,6 +204,31 @@ test("alterar el monto o el descuento desde el navegador no sirve", async () => 
   const n = culqi.llamadas.length;
   const live = await cobrar({ token: TOKEN, codigo: p2.codigo, source_id: "tkn_live_ABCDEF12" }, { rpc: db.rpc, fetch: culqi.fetch, secretKey: SK });
   assert.equal(live.status, 400); assert.equal(culqi.llamadas.length, n);
+});
+
+test("cupón de la ruleta para pago en línea: la base lo aplica y Culqi cobra el monto con descuento", async () => {
+  const db = baseSimulada({ cuponLinea: 10 });
+  const culqi = culqiSimulado();
+  const precio = Math.round(simple.regularPrice * 100);
+  const p = await pedido(db, [{ id: simple.id, cantidad: 2 }]);
+  assert.equal(p.subtotal, precio * 2);
+  assert.equal(p.ruleta_porcentaje, 10);
+  assert.equal(p.ruleta_codigo, "NAV-123456");
+  assert.equal(p.monto, precio * 2 - Math.round(precio * 2 * 0.1));
+  // Otro pedido abierto con el mismo cupón (otra pestaña).
+  const p2 = await pedido(db, [{ id: simple.id, cantidad: 3 }]);
+  const r = await cobrar({ token: TOKEN, codigo: p.codigo, source_id: "tkn_test_VISA4111" }, { rpc: db.rpc, fetch: culqi.fetch, secretKey: SK });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(culqi.llamadas[0] && JSON.parse(culqi.llamadas[0].init.body).amount, p.monto, "Culqi cobra el monto con descuento");
+  // El cupón ya se usó: el segundo pedido no se cobra con descuento.
+  const r2 = await cobrar({ token: TOKEN, codigo: p2.codigo, source_id: "tkn_test_VISA4111" }, { rpc: db.rpc, fetch: culqi.fetch, secretKey: SK });
+  assert.equal(r2.body.error, "cupon");
+  assert.match(r2.body.mensaje, /cupón/);
+  assert.equal(culqi.llamadas.length, 1, "no se llamó a Culqi para el segundo");
+  // Polos no usa la ruleta.
+  const db2 = baseSimulada({ cuponLinea: 10 });
+  const pp = await crearPedido({ token: TOKEN, tienda: "polos", items: [], destino: "x" }, { rpc: db2.rpc, catalogo: catalogoLocal });
+  assert.notEqual(pp.body.ruleta_porcentaje, 10);
 });
 
 test("pedido de polos: promoción por packs calculada en el servidor", async () => {

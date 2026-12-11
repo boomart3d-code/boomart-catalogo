@@ -32,6 +32,7 @@ const MENSAJES = {
   monto: "El monto del pedido no es válido. Revisa tu carrito.",
   demasiados: "Hiciste muchos intentos seguidos. Espera unos minutos o escríbenos por WhatsApp.",
   pagado: "Este pedido ya está pagado.",
+  cupon: "Tu cupón de la ruleta ya se usó en otro pedido. Vuelve a abrir el pago para ver el total actualizado.",
   vencido: "Este pedido venció. Vuelve a abrir el carrito para generar uno nuevo.",
   en_proceso: "Estamos procesando tu pago. Espera un momento antes de volver a intentar.",
   intentos: "Hiciste muchos intentos con este pedido. Escríbenos por WhatsApp para ayudarte.",
@@ -83,7 +84,10 @@ export async function crearPedido(cuerpo, { rpc, catalogo }) {
     status: 200,
     body: {
       ok: true, codigo: data.codigo, monto: data.total_centimos, moneda: "PEN", correo: data.correo,
-      items: calculo.items, subtotal: calculo.subtotal_centimos, descuento: calculo.descuento_centimos,
+      items: calculo.items, subtotal: data.subtotal_centimos ?? calculo.subtotal_centimos,
+      descuento: data.descuento_centimos ?? calculo.descuento_centimos,
+      // Cupón de la ruleta ganado para pago en línea: lo aplica la base (culqi_crear_pedido).
+      ruleta_porcentaje: data.ruleta_porcentaje || 0, ruleta_codigo: data.ruleta_codigo || "",
     },
   };
 }
