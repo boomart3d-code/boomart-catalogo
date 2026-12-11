@@ -28,7 +28,7 @@ const MAX_POR_CORREO_DIA = 5;
 
 const PROVEEDOR = {
   razon: "OSORES NUÑEZ ADRIAN JERICO (nombre comercial: BoomArt)",
-  ruc: "[PEGAR AQUÍ RUC 10]",
+  ruc: "10445421788",
   direccion: "Jr. Eduardo García Calderón 127, Bellavista, Callao",
 };
 
