@@ -55,7 +55,7 @@ window.BOOMART_CHECKOUT = {
       label: "Plin",
       holder: "Adrian Jerico Osores Nuñez",
       qrImage: "/assets/payments/plin-qr-adrian.jpg",
-      qrPendiente: true,
+      qrPendiente: false,
       phone: "928034502",
       available: true
     },
