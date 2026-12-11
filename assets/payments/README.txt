@@ -1,4 +1,4 @@
-Coloca aqui las imagenes reales de los codigos QR para activar el pago del adelanto:
+Coloca aqui las imagenes reales de los codigos QR para activar el pago por Yape y Plin:
 
   yape-qr.jpg   -> QR de tu cuenta Yape
   plin-qr.jpg   -> QR de tu cuenta Plin

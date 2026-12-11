@@ -390,14 +390,6 @@
               <span>Total de productos</span>
               <strong id="summaryTotal"></strong>
             </div>
-            <div class="summary-row advance">
-              <span>Pagas ahora</span>
-              <strong id="summaryAdvance"></strong>
-            </div>
-            <div class="summary-row">
-              <span>Saldo pendiente</span>
-              <strong id="summaryBalance"></strong>
-            </div>
             <div class="summary-row shipping">
               <span id="summaryShippingLabel">Envío</span>
               <strong id="summaryShippingValue">Costo por coordinar, no incluido</strong>
@@ -405,19 +397,14 @@
           </div>
           <div class="delivery-terms" id="deliveryTerms"></div>
           <h3 class="checkout-payment-title">Elige cómo pagar</h3>
-          <p class="field-hint">¿Cuánto quieres pagar ahora?</p>
-          <div class="payment-methods payment-amount-options" role="group" aria-label="Monto a pagar ahora">
-            <button type="button" class="payment-method is-selected" data-pay-mode="advance" aria-pressed="true">Reserva 50%<br><strong data-pay-mode-amount="advance"></strong></button>
-            <button type="button" class="payment-method" data-pay-mode="full" aria-pressed="false">Pago total 100%<br><strong data-pay-mode-amount="full"></strong></button>
-          </div>
-          <p class="field-hint" id="paymentAmountHint">Pagarás ahora exactamente <strong id="paymentAdvanceAmount"></strong>. Elige tu método de pago:</p>
+          <p class="field-hint" id="paymentAmountHint">Pagas el total de tus productos: <strong id="paymentAdvanceAmount"></strong>. El envío se coordina por WhatsApp y se paga aparte al courier. Elige tu método de pago:</p>
 
           <div class="payment-methods" role="group" aria-label="Método de pago">
+            <button type="button" class="payment-method payment-method-online" data-payment-method="culqi" aria-pressed="false">Tarjeta o Yape en línea</button>
             <button type="button" class="payment-method" data-payment-method="yape" aria-pressed="false">Yape</button>
             <button type="button" class="payment-method" data-payment-method="plin" aria-pressed="false">Plin</button>
             <button type="button" class="payment-method" data-payment-method="interbank" aria-pressed="false">Cuenta Interbank</button>
             <button type="button" class="payment-method" data-payment-method="bcp" aria-pressed="false">Cuenta BCP</button>
-            <button type="button" class="payment-method" data-payment-method="tarjeta" aria-pressed="false">Tarjeta crédito/débito</button>
           </div>
 
           <div class="payment-detail" id="paymentDetail"></div>
@@ -442,9 +429,9 @@
       </div>
     </dialog>
 
-  <script src="../src/checkout-config.js?v=11"></script>
+  <script src="../src/checkout-config.js?v=12"></script>
   <script src="../src/cart.js?v=16"></script>
-  <script src="../src/checkout.js?v=41"></script>
+  <script src="../src/checkout.js?v=42"></script>
   <script src="../src/supabase-config.js?v=1"></script>
   <script src="registro-loader.js?v=2"></script>
   <script src="catalogo-core.js?v=3"></script>

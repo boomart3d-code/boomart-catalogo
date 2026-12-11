@@ -2,7 +2,7 @@
    compra dentro de la página, en lugares FIJOS, con mensajes que dan confianza. Pedido de Adrián, 3-dic-2026:
    - Nunca flotante ni encima de fotos o precios (en el celular hay poco espacio): va en el flujo de la página.
    - Ficha: debajo de los botones de compra. Categoría: al final de la lista de piezas. Carrito: debajo de los productos.
-   - Mensajes por producto o categoría, sin tono de duda: fabricación a pedido en Lima, adelanto del 50 %,
+   - Mensajes por producto o categoría, sin tono de duda: fabricación a pedido en Lima, pago del 100 % en la web,
      envíos a todo el Perú, reposición por daño de transporte, coordinación por WhatsApp (datos de politicas.html).
    - Animado con los cuadros reales de la serie (assets/bum/bum-anim.json) solo mientras se ve en pantalla;
      con «reducir movimiento», imagen fija y sin rotar mensajes.
@@ -17,7 +17,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // Mensajes de confianza (datos reales de las políticas de BoomArt)
-  const PAGO = "Empiezas con un <b>adelanto del 50 %</b> y el resto lo pagas <b>al recibir</b> en Lima y Callao (en provincias, al despacharlo).";
+  const PAGO = "Pagas el <b>total de tus productos</b> en la web, con <b>tarjeta o Yape en línea</b>, o por Yape, Plin o transferencia. El envío se paga aparte al courier.";
   const ENVIO = "Enviamos a <b>todo el Perú</b> con Shalom u Olva, y si algo llega dañado en el camino, <b>te lo reponemos</b>.";
   const WHATSAPP = "Después de tu pedido <b>te escribimos por WhatsApp</b> para coordinar la fabricación y la entrega.";
 

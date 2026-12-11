@@ -18,9 +18,13 @@ test("portada y campañas tienen dos pantallas de compra y una confirmación", a
     assert.match(html, /Paso 2 de 2/);
     assert.doesNotMatch(html, /Paso [123] de 3|data-back-to="summary"|data-go-to="payment"|id="documentFields"/);
     const payment = html.slice(html.indexOf('data-step="payment"'), html.indexOf('data-step="done"'));
-    for (const id of ["summaryLines", "summaryTotal", "summaryAdvance", "summaryBalance", "paymentAdvanceAmount", "summaryCustomer", "confirmWhatsapp"]) {
+    for (const id of ["summaryLines", "summaryTotal", "paymentAdvanceAmount", "summaryCustomer", "confirmWhatsapp"]) {
       assert.ok(payment.includes(`id="${id}"`), `${file}/${id}`);
     }
+    // Venta web al 100 % (11/12/2026): sin reserva del 50 % ni saldo, y con pago en línea con Culqi.
+    assert.doesNotMatch(payment, /summaryAdvance|summaryBalance|data-pay-mode|Reserva 50%|Saldo pendiente/, file);
+    assert.match(payment, /data-payment-method="culqi"[^>]*>Tarjeta o Yape en línea</, file);
+    assert.doesNotMatch(payment, /data-payment-method="tarjeta"/, file);
     assert.match(payment, /data-back-to="customer"/);
     assert.match(html, /valida cada pago de forma manual/);
   }
@@ -74,42 +78,53 @@ function paymentContext(pct, code = "") {
   storage.set("boomart_customer_v1", JSON.stringify({ couponEligible: true }));
   window.BoomartCart.add("castillo-de-hogwarts", null, 1);
   window.BoomartCart.add("templo-aries", "combo", 1);
-  const ctx = { window, polos: false, card: false, payMode: "advance", customer: { name: "Cliente de Prueba", phone: "900000001", email: "cliente@example.test", destination: "lima", deliveryMethod: "indriver" },
+  const ctx = { window, polos: false, card: false, customer: { name: "Cliente de Prueba", phone: "900000001", email: "cliente@example.test", destination: "lima", deliveryMethod: "indriver" },
     CHECKOUT: { deliveryTerms: { lima: { summary: "Entrega local", balanceCondition: "Saldo pendiente de validación" } } },
     destinationLabel: () => 'Destino <img src=x onerror="alert(1)">',
     money: n => `S/${Number(n || 0).toFixed(2)}`,
     esc: s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]),
     document: { querySelectorAll: () => [] },
   };
-  for (const key of ["summaryLinesEl", "summaryCouponRow", "summaryDiscountRow", "summarySubtotalEl", "summaryDiscountEl", "summaryTotalEl", "summaryAdvanceEl", "summaryBalanceEl", "summaryCustomerEl", "summaryShippingLabel", "summaryShippingValue", "deliveryTermsEl", "paymentAdvanceAmountEl"]) ctx[key] = { textContent: "", innerHTML: "", hidden: false, label: { textContent: "🎁 Descuento ruleta" }, querySelector() { return this.label; } };
+  for (const key of ["summaryLinesEl", "summaryCouponRow", "summaryDiscountRow", "summarySubtotalEl", "summaryDiscountEl", "summaryTotalEl", "summaryCustomerEl", "summaryShippingLabel", "summaryShippingValue", "deliveryTermsEl", "paymentAdvanceAmountEl"]) ctx[key] = { textContent: "", innerHTML: "", hidden: false, label: { textContent: "🎁 Descuento ruleta" }, querySelector() { return this.label; } };
   ctx.isCardPayment = () => ctx.card;
   vm.createContext(ctx);
   vm.runInContext(`${ruletaLabelSource}\n${planSource}\n${summarySource}\n${refreshSource}`, ctx);
   return ctx;
 }
 
-test("resumen, monto a pagar y saldo coinciden con cada premio de la ruleta, sin premio, tarjeta, reserva y pago total", () => {
-  // Subtotal 210: Castillo (80) + Templo combo (130).
+test("resumen y monto a pagar (100 %) coinciden con cada premio de la ruleta, sin premio y con pago en línea", () => {
+  // Subtotal 210: Castillo (80) + Templo combo (130). Pago en línea con Culqi: sin ruleta.
   const expected = { 0: 210, 5: 199.5, 10: 189, 15: 178.5, 20: 168, 25: 157.5 };
   for (const pct of [0, 5, 10, 15, 20, 25]) {
     const coupon = pct > 0;
     const ctx = paymentContext(pct);
     for (const card of [false, true, false]) {
-      for (const payMode of ["advance", "full"]) {
-        Object.assign(ctx, { card, payMode });
-        ctx.refreshPaymentAmounts();
-        const total = coupon && !card ? expected[pct] : 210;
-        const pay = payMode === "full" ? total : total / 2;
-        assert.equal(ctx.summaryTotalEl.textContent, ctx.money(total));
-        assert.equal(ctx.summaryAdvanceEl.textContent, ctx.money(pay));
-        assert.equal(ctx.paymentAdvanceAmountEl.textContent, ctx.money(pay));
-        assert.equal(ctx.summaryBalanceEl.textContent, ctx.money(total - pay));
-        assert.equal(ctx.summaryDiscountRow.hidden, !(coupon && !card));
-        assert.equal(ctx.summaryCouponRow.hidden, !(coupon && !card));
-        if (coupon && !card) assert.equal(ctx.summaryDiscountRow.label.textContent, `🎁 Descuento ruleta (-${pct}%)`);
-      }
+      ctx.card = card;
+      ctx.refreshPaymentAmounts();
+      const total = coupon && !card ? expected[pct] : 210;
+      assert.equal(ctx.summaryTotalEl.textContent, ctx.money(total));
+      assert.equal(ctx.paymentAdvanceAmountEl.textContent, ctx.money(total), "se paga el total");
+      assert.equal(ctx.summaryDiscountRow.hidden, !(coupon && !card));
+      assert.equal(ctx.summaryCouponRow.hidden, !(coupon && !card));
+      if (coupon && !card) assert.equal(ctx.summaryDiscountRow.label.textContent, `🎁 Descuento ruleta (-${pct}%)`);
     }
   }
+});
+
+test("pago en línea: la web manda solo producto, variante y cantidad; la llave secreta no está en el navegador", async () => {
+  const config = await read("src/checkout-config.js");
+  assert.match(config, /advanceRate: 1,/);
+  assert.match(config, /culqi: \{\s*publicKey: "(pk_test_[A-Za-z0-9]+)?"/);
+  assert.doesNotMatch(config + checkout, /sk_(test|live)_/);
+  assert.doesNotMatch(config, /SumUp"|cardPaymentMessage/);
+  const pay = checkout.slice(checkout.indexOf("async function payWithCulqi("), checkout.indexOf("// La ruleta gano o cambio de estado"));
+  assert.match(pay, /items: state\.lines\.map\(\(line\) => \(\{ id: line\.productId, variante: line\.variantKey \|\| null, cantidad: line\.quantity \}\)\)/);
+  assert.doesNotMatch(pay.slice(pay.indexOf('culqiPost("culqi-crear-pedido"'), pay.indexOf("loadCulqiScript()")), /unitPrice|subtotal|total|precio/);
+  assert.match(pay, /culqiPost\("culqi-cobrar", \{ token, codigo: order\.codigo, source_id: sourceId \}\)/);
+  assert.match(pay, /amount: order\.monto/, "el monto de Culqi viene del servidor");
+  assert.match(pay, /currency: "PEN"/);
+  assert.match(pay, /tarjeta: true, yape: true/);
+  assert.match(checkout, /https:\/\/js\.culqi\.com\/checkout-js/);
 });
 
 test("el resumen muestra el código del cupón NAV de la ruleta", () => {

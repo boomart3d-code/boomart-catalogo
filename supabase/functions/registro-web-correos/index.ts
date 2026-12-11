@@ -12,6 +12,8 @@
 //  * "aviso_pedido" (2026-10-16) -> a BoomArt cuando el cliente envía un pedido
 //    desde la web (ref = código W-XXXXX): productos, total, pago y entrega. El
 //    pedido queda "por validar" en la bandeja de Studio; NO es una venta todavía.
+//    Si lo pagó con Culqi, el correo lo marca PAGADO (pago ya consultado en Culqi).
+//  * "pago_confirmado" (2026-12-11) -> al CLIENTE cuando Culqi confirma su pago en línea.
 //
 // La dispara la función SQL registro_web_guardar (pg_net) con {cliente_id}; el
 // cron de remarketing la vuelve a llamar sin cuerpo para reintentar lo que haya
@@ -176,9 +178,14 @@ function orderHtml(c: any, p: any) {
       ? `Cupón ${p.ruleta_codigo} (${p.ruleta_porcentaje} %)`
       : p.ruleta_porcentaje ? `Descuento ruleta ${p.ruleta_porcentaje} %` : "Descuento";
     totals.push([label, `- ${money(p.descuento)}`]);
+  } else if (Number(p.descuento) > 0) {
+    totals.push(["Promoción por packs", `- ${money(p.descuento)}`]);
   }
   totals.push(["Total", money(p.total)]);
-  const pago = p.pago_con_tarjeta
+  const pagadoCulqi = p.pago_pasarela === "culqi" && p.pago_verificado;
+  const pago = pagadoCulqi
+    ? `<span style="color:#0a7a2f;">PAGADO en línea con Culqi</span> · ${esc(money(p.total))} · cargo ${esc(p.pago_ref)}`
+    : p.pago_con_tarjeta
     ? `Tarjeta (${esc(p.metodo_pago_label || "pasarela")}) — por confirmar`
     : `${esc(p.metodo_pago_label || p.metodo_pago || "—")} · ${p.modalidad === "adelanto" ? "adelanto" : "pago total"} de ${esc(money(p.monto_a_pagar))}`;
   const rows: [string, string][] = [
@@ -194,8 +201,11 @@ function orderHtml(c: any, p: any) {
     </tr>`).join("");
   const alerts = (Array.isArray(p.alertas) ? p.alertas : []).map((a: string) =>
     `<p style="margin:0 0 6px;padding:8px 10px;background:#fff4e5;border-left:4px solid #e08a00;color:#5a3a00;font-size:13px;">⚠ ${esc(a)}</p>`).join("");
+  const pie = pagadoCulqi
+    ? "Culqi ya confirmó el pago (consultado en su API). Falta preparar el pedido y registrarlo en BoomArt Studio → Pedidos web por validar. Aviso interno: el cliente recibe su propio correo de confirmación."
+    : "Aún NO es una venta: revisa el pago y valídalo en BoomArt Studio → Pedidos web por validar. Aviso interno: el cliente no recibe este correo.";
   return shell(
-    "Nuevo pedido web por validar",
+    pagadoCulqi ? "Nuevo pedido web PAGADO" : "Nuevo pedido web por validar",
     `<p style="margin:0 0 6px;color:#514c46;font-size:14px;">Código del pedido:</p>
      <p style="margin:0 0 16px;font-family:Consolas,monospace;font-size:28px;font-weight:700;letter-spacing:2px;color:#e1132f;">${esc(p.codigo)}</p>
      ${alerts}
@@ -205,7 +215,32 @@ function orderHtml(c: any, p: any) {
      </table>
      <p style="margin:0 0 12px;font-size:14px;color:#0b0b0b;"><strong>Pago:</strong> ${pago}</p>
      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #d8d2c9;">${rowsHtml}</table>
-     <p style="margin:18px 0 0;color:#6f6961;font-size:12px;line-height:1.5;">Aún NO es una venta: revisa el pago y valídalo en BoomArt Studio → Pedidos web por validar. Aviso interno: el cliente no recibe este correo.</p>`,
+     <p style="margin:18px 0 0;color:#6f6961;font-size:12px;line-height:1.5;">${esc(pie)}</p>`,
+  );
+}
+
+// Correo al cliente cuando Culqi confirma su pago (11/12/2026).
+function paidHtml(c: any, p: any) {
+  const items = (Array.isArray(p.items) ? p.items : []).map((it: any) => `
+    <tr>
+      <td style="padding:6px 10px;font-size:14px;color:#0b0b0b;">${esc(it.cantidad)} × ${esc(it.nombre)}${it.variante ? ` <span style="color:#6f6961;">(${esc(it.variante)})</span>` : ""}</td>
+      <td style="padding:6px 10px;font-size:14px;color:#0b0b0b;text-align:right;white-space:nowrap;">${esc(money(it.subtotal))}</td>
+    </tr>`).join("");
+  const descuento = Number(p.descuento) > 0
+    ? `<tr><td style="padding:4px 10px;font-size:14px;color:#514c46;">Promoción por packs</td><td style="padding:4px 10px;font-size:14px;font-weight:700;text-align:right;">- ${esc(money(p.descuento))}</td></tr>`
+    : "";
+  return shell(
+    `¡Gracias, ${firstName(c.full_name)}! Tu pago está confirmado`,
+    `<p style="margin:0 0 6px;color:#514c46;font-size:14px;">Número de pedido:</p>
+     <p style="margin:0 0 16px;font-family:Consolas,monospace;font-size:28px;font-weight:700;letter-spacing:2px;color:#e1132f;">${esc(p.codigo)}</p>
+     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #d8d2c9;">${items}</table>
+     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #d8d2c9;margin-bottom:12px;">
+       ${descuento}
+       <tr><td style="padding:4px 10px;font-size:14px;color:#514c46;">Total pagado</td><td style="padding:4px 10px;font-size:14px;font-weight:700;text-align:right;">${esc(money(p.total))}</td></tr>
+     </table>
+     <p style="margin:0 0 10px;font-size:14px;color:#0b0b0b;line-height:1.55;"><strong>Entrega:</strong> ${esc(p.destino || deliveryText(c))}</p>
+     <p style="margin:0 0 10px;font-size:14px;color:#0b0b0b;line-height:1.55;">Ya empezamos a preparar tu pedido. Te escribiremos por WhatsApp para coordinar la entrega; el envío se paga aparte al courier.</p>
+     <p style="margin:0 0 0;font-size:14px;color:#0b0b0b;line-height:1.55;">¿Dudas? Escríbenos al WhatsApp 925 666 542 con tu número de pedido o visita <a href="https://boomart.pe" style="color:#e1132f;">boomart.pe</a>.</p>`,
   );
 }
 
@@ -247,6 +282,10 @@ async function processRow(row: any) {
         `Nuevo pedido web ${p.codigo}: ${c.full_name} · ${money(p.total)} · ${p.metodo_pago_label || p.metodo_pago}`,
         orderHtml(c, p),
       );
+    } else if (row.tipo === "pago_confirmado") {
+      const { data: p } = await sb.from("pedidos_web").select("*").eq("codigo", row.ref).maybeSingle();
+      if (!p || p.cliente_id !== c.id || !p.pago_verificado) throw new Error(`pedido pagado ${row.ref} no encontrado`);
+      await sendEmail(c.email, `Pago confirmado · pedido ${p.codigo} · BoomArt`, paidHtml(c, p));
     } else {
       const isUpdate = row.tipo === "aviso_actualizacion";
       await sendEmail(
@@ -278,7 +317,7 @@ Deno.serve(async (req) => {
     .from("clientes_web_correos")
     .select("id, cliente_id, tipo, ref")
     .eq("enviado_en", EPOCH)
-    .in("tipo", ["bienvenida", "aviso_registro", "aviso_actualizacion", "aviso_pedido", "cupon_ruleta"])
+    .in("tipo", ["bienvenida", "aviso_registro", "aviso_actualizacion", "aviso_pedido", "cupon_ruleta", "pago_confirmado"])
     .limit(50);
   if (clienteId) {
     if (!/^[0-9a-f-]{36}$/i.test(clienteId)) return json({ error: "cliente_id no valido" }, 400);

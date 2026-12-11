@@ -698,7 +698,7 @@ ${reviewsSectionHtml(reviews)}      <section id="contacto-final">
         <p>
           El catálogo reúne piezas de impresión 3D. Las fichas indican los materiales confirmados. Fabricamos a pedido,
           con acabado y detallado a mano. Fabricacion bajo pedido: ${PLAZO_GENERAL}
-          (cada pieza indica el suyo), desde la validacion del adelanto (50%). El envio se coordina aparte por
+          (cada pieza indica el suyo), desde la confirmacion del pago (se paga el 100 % de los productos). El envio se coordina aparte por
           WhatsApp: a domicilio en Lima y Callao, y por Shalom u Olva a provincias.
         </p>
         <p><a href="${WHATSAPP}" target="_blank" rel="noreferrer">Escribir a BoomArt por WhatsApp</a> &middot;
@@ -875,7 +875,7 @@ ${p.description || ""}`;
 
 Figuras coleccionables y decoracion impresa en 3D, hechas a pedido en Lima y Callao (Peru).
 Envios a todo el pais. Precios en soles peruanos (S/). Fabricacion bajo pedido: ${PLAZO_GENERAL}
-(cada pieza indica el suyo), desde la validacion del adelanto (50%). Pedidos por WhatsApp: ${WHATSAPP}
+(cada pieza indica el suyo), desde la confirmacion del pago (se paga el 100 % de los productos). Pedidos por WhatsApp: ${WHATSAPP}
 
 Total de piezas: ${products.length}
 Actualizado: ${NOW}

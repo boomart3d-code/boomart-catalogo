@@ -102,8 +102,6 @@
   const summaryDiscountRow = document.querySelector("#summaryDiscountRow");
   const summaryDiscountEl = document.querySelector("#summaryDiscount");
   const summaryTotalEl = document.querySelector("#summaryTotal");
-  const summaryAdvanceEl = document.querySelector("#summaryAdvance");
-  const summaryBalanceEl = document.querySelector("#summaryBalance");
   const summaryCustomerEl = document.querySelector("#summaryCustomer");
   const summaryShippingLabel = document.querySelector("#summaryShippingLabel");
   const summaryShippingValue = document.querySelector("#summaryShippingValue");
@@ -125,7 +123,7 @@
     addressDetail: ""
   };
   let selectedPaymentMethod = null;
-  let payMode = "advance"; // "advance" (reserva 50%) | "full" (pago total 100%)
+  // Desde el 11/12/2026 toda venta web se paga al 100 % (sin adelanto del 50 %).
 
   // Ruleta de descuento (2026-12-01, reemplaza al cupon del 10%): texto de la
   // fila de descuento con el porcentaje ganado. En polos la fila no se toca.
@@ -704,8 +702,6 @@
       summaryDiscountEl.textContent = `-${money(state.totals.discount)}`;
     }
     summaryTotalEl.textContent = money(plan.base);
-    summaryAdvanceEl.textContent = money(plan.pay);
-    summaryBalanceEl.textContent = money(plan.balance);
     if (summaryCustomerEl) {
       summaryCustomerEl.textContent = [customer.name, `WhatsApp: ${customer.phone}`, `Correo: ${customer.email}`].join(" · ");
     }
@@ -741,45 +737,34 @@
   const DONE_TEXT_DEFAULT = doneTextEl ? doneTextEl.innerHTML : "";
 
   const selectedMethodConfig = () => (CHECKOUT.paymentMethods || {})[selectedPaymentMethod] || {};
-  const isCardPayment = () => selectedMethodConfig().type === "link";
+  const isCardPayment = () => selectedMethodConfig().type === "culqi";
 
-  // Monto segun el metodo y la modalidad elegidos. El descuento de la ruleta solo
-  // rige para Yape/Plin/transferencia: con tarjeta (enlace de pago, que tiene
-  // comision) se cobra el subtotal sin descuento.
+  // Monto según el método elegido; siempre el 100 % de los productos. El descuento
+  // de la ruleta solo rige para Yape/Plin/transferencia (pago manual): el pago en
+  // línea con Culqi cobra el subtotal sin ruleta (decisión de Adrián, 11/12/2026).
+  // El monto real de Culqi lo calcula el servidor; este es solo el que se muestra.
   function paymentPlan(state) {
     const t = state.totals;
     const card = isCardPayment();
     const baseCents = Math.round((card && !polos ? t.subtotal : t.total) * 100);
-    const advanceCents = Math.round(baseCents * t.advanceRate);
     return {
       card,
       couponApplied: Boolean(t.couponApplied) && !card,
       couponSkipped: Boolean(t.couponApplied) && card,
       base: baseCents / 100,
-      advance: advanceCents / 100,
-      full: baseCents / 100,
-      pay: (payMode === "full" ? baseCents : advanceCents) / 100,
-      balance: (payMode === "full" ? 0 : baseCents - advanceCents) / 100
+      pay: baseCents / 100
     };
   }
 
   function refreshPaymentAmounts() {
     const plan = paymentPlan(window.BoomartCart.getState());
     paymentAdvanceAmountEl.textContent = money(plan.pay);
-    document.querySelectorAll("[data-pay-mode-amount]").forEach((el) => {
-      el.textContent = money(el.dataset.payModeAmount === "full" ? plan.full : plan.advance);
-    });
     renderSummaryStep();
   }
 
   function renderPaymentStep() {
     selectedPaymentMethod = null;
-    payMode = "advance";
-    document.querySelectorAll("[data-pay-mode]").forEach((btn) => {
-      const on = btn.dataset.payMode === "advance";
-      btn.classList.toggle("is-selected", on);
-      btn.setAttribute("aria-pressed", String(on));
-    });
+    culqiBusy = false;
     refreshPaymentAmounts();
     paymentDisclaimerEl.textContent = DISCLAIMER_DEFAULT;
     confirmWhatsappBtn.textContent = CONFIRM_LABEL_DEFAULT;
@@ -801,19 +786,6 @@
         btn.setAttribute("aria-pressed", String(selected));
       });
       renderPaymentDetail();
-    });
-  });
-
-  document.querySelectorAll("[data-pay-mode]").forEach((button) => {
-    button.addEventListener("click", () => {
-      payMode = button.dataset.payMode === "full" ? "full" : "advance";
-      document.querySelectorAll("[data-pay-mode]").forEach((btn) => {
-        const selected = btn === button;
-        btn.classList.toggle("is-selected", selected);
-        btn.setAttribute("aria-pressed", String(selected));
-      });
-      if (selectedPaymentMethod) renderPaymentDetail();
-      else refreshPaymentAmounts();
     });
   });
 
@@ -839,20 +811,22 @@
       paymentDisclaimerEl.textContent = DISCLAIMER_DEFAULT;
       confirmWhatsappBtn.textContent = CONFIRM_LABEL_DEFAULT;
 
-      if (method.type === "link" && method.available) {
-        const gateway = method.gateway || "nuestra pasarela de pago";
+      const culqiCfg = CHECKOUT.culqi || {};
+      if (method.type === "culqi" && method.available && culqiCfg.publicKey) {
         const couponNote = plan.couponSkipped
-          ? `<p class="payment-coupon-note">🎁 Tu ${esc(ruletaLabel(window.BoomartCart.getState().totals)).replace(/^Cupón/, "cupón").replace(/^Descuento/, "descuento")} se aplica únicamente a pagos por Yape, Plin o transferencia bancaria. Con tarjeta se paga el precio sin descuento y tu cupón sigue disponible.</p>`
+          ? `<p class="payment-coupon-note">🎁 Tu ${esc(ruletaLabel(window.BoomartCart.getState().totals)).replace(/^Cupón/, "cupón").replace(/^Descuento/, "descuento")} se aplica únicamente a pagos por Yape, Plin o transferencia bancaria. En el pago en línea se paga el precio sin descuento y tu cupón sigue disponible.</p>`
           : "";
         paymentDetailEl.innerHTML = `
           <div class="payment-qr payment-card-link">
-            <p><strong>Pago seguro con tarjeta de crédito o débito</strong> a través de <strong>${gateway}</strong>.</p>
-            <p>Pagarás <strong>${money(plan.pay)}</strong> (${payMode === "full" ? "pago total" : "reserva del 50%"}). Te enviaremos por WhatsApp un enlace de pago de ${gateway} por ese monto exacto. Ingresas los datos de tu tarjeta solo en la página de ${gateway}: BoomArt nunca ve ni guarda los datos de tu tarjeta.</p>
+            <p><strong>Pago seguro en línea con tarjeta de crédito o débito, o con Yape</strong>, a través de <strong>Culqi</strong>.</p>
+            <p>Pagarás <strong>${money(plan.pay)}</strong>, el total de tus productos. Ingresas los datos de tu tarjeta solo en la ventana de Culqi: BoomArt nunca ve ni guarda los datos de tu tarjeta.</p>
             ${couponNote}
+            <p class="payment-culqi-error" id="culqiError" role="alert" hidden style="margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--red, #e1132f);border-radius:6px;background:rgba(225,19,47,0.1);font-weight:700;"></p>
           </div>
+          <div class="payment-culqi-container" id="culqiContainer" style="margin-top:12px;min-height:0;"></div>
         `;
-        paymentDisclaimerEl.textContent = `Tu pedido queda pendiente hasta que se confirme el pago realizado en el enlace de ${gateway}.`;
-        confirmWhatsappBtn.textContent = "Solicitar enlace de pago por WhatsApp";
+        paymentDisclaimerEl.textContent = "Al pagar recibirás tu número de pedido y un correo de confirmación. El envío se coordina por WhatsApp y se paga aparte al courier.";
+        confirmWhatsappBtn.textContent = "Pagar con tarjeta o Yape";
       } else if (method.type === "account" && method.available && method.accountNumber && !pendiente(method.accountNumber)) {
         paymentDetailEl.innerHTML = `
           <div class="payment-qr payment-account">
@@ -881,10 +855,10 @@
           </div>
         `;
       } else {
-        const missingWhat = method.type === "account" ? `El número de cuenta ${label}` : method.type === "link" ? "El pago con tarjeta" : `El QR de ${label}`;
+        const missingWhat = method.type === "account" ? `El número de cuenta ${label}` : method.type === "culqi" ? "El pago en línea" : `El QR de ${label}`;
         paymentDetailEl.innerHTML = `
           <div class="payment-qr payment-qr-missing">
-            <p>${missingWhat} todavía no está disponible en la web. Continúa y coordina el pago de tu adelanto directamente por WhatsApp.</p>
+            <p>${missingWhat} todavía no está disponible en la web. Continúa y coordina tu pago directamente por WhatsApp.</p>
           </div>
         `;
       }
@@ -970,7 +944,7 @@
       codigo: code,
       metodo: selectedPaymentMethod || "",
       metodo_label: (method && (method.label || method.gateway)) || selectedPaymentMethod || "",
-      modalidad: payMode === "full" ? "total" : "adelanto",
+      modalidad: "total",
       tarjeta: Boolean(plan.card),
       destino: destinationLabel(),
       total: plan.base,
@@ -979,32 +953,8 @@
     };
   }
 
-  function buildCardMessage(state, plan) {
-    const items = state.lines
-      .map((line) => {
-        const variantPart = line.variantLabel ? ` (${line.variantLabel})` : "";
-        return `- ${line.quantity}x ${line.name}${variantPart} — ${money(line.unitPrice)} c/u — Subtotal ${money(line.subtotal)}`;
-      })
-      .join("\n");
-    const values = {
-      nombre: customer.name,
-      apellido: customer.lastName,
-      pedido: `${items}${state.totals.packDiscount ? `\nDescuento por packs: -${money(state.totals.packDiscount)}` : ""}\nTotal de productos: ${money(plan.base)}`,
-      modalidad: payMode === "full" ? "pago total (100%)" : "reserva del 50%",
-      monto: money(plan.pay),
-      pasarela: selectedMethodConfig().gateway || "la pasarela de pago",
-      destino: destinationLabel(),
-      correo: customer.email
-    };
-    const template = Array.isArray(CHECKOUT.cardPaymentMessage) ? CHECKOUT.cardPaymentMessage : [];
-    return template.join("\n").replace(/\{(\w+)\}/g, (m, key) => (key in values ? values[key] : m));
-  }
-
   function buildOrderMessage(state, code) {
     const plan = paymentPlan(state);
-    if (plan.card) return `${buildCardMessage(state, plan)}
-
-Código de pedido: ${code}`;
     const methodLabel = ((CHECKOUT.paymentMethods || {})[selectedPaymentMethod] || {}).label || selectedPaymentMethod || "el metodo elegido";
 
     const itemLines = state.lines
@@ -1032,12 +982,8 @@ Código de pedido: ${code}`;
       "",
       ...couponLines,
       `Total de productos: ${money(state.totals.total)}`,
-      payMode === "full"
-        ? `Pago total (100%): ${money(plan.pay)}`
-        : `Adelanto del 50%: ${money(plan.pay)}`,
-      payMode === "full"
-        ? `He realizado el pago total mediante ${methodLabel}.`
-        : `He realizado el adelanto mediante ${methodLabel}.`,
+      `Pago total: ${money(plan.pay)}`,
+      `He realizado el pago mediante ${methodLabel}.`,
       `Destino: ${destinationLabel()}`,
       `WhatsApp: ${customer.phone}`,
       `Correo: ${customer.email}`,
@@ -1045,6 +991,156 @@ Código de pedido: ${code}`;
       "",
       `Ahora les comparto el voucher de mi pago por ${methodLabel}.`
     ].join("\n");
+  }
+
+  // ---------- Pago en línea con Culqi (tarjeta o Yape), 11/12/2026 ----------
+  // 1) culqi-crear-pedido calcula el monto en el SERVIDOR con el catálogo publicado
+  //    y devuelve el número de pedido W-XXXXX; 2) se abre Culqi Checkout con ese monto;
+  // 3) culqi-cobrar cobra con el token y el monto guardado. Si el navegador cambia
+  //    precios o montos, el servidor los ignora. La llave secreta nunca pasa por aquí.
+  let culqiBusy = false;
+  let culqiScript = null;
+  const CULQI_SCRIPT_URL = "https://js.culqi.com/checkout-js";
+
+  function loadCulqiScript() {
+    if (window.CulqiCheckout) return Promise.resolve();
+    if (culqiScript) return culqiScript;
+    culqiScript = new Promise((resolve, reject) => {
+      const tag = document.createElement("script");
+      tag.src = CULQI_SCRIPT_URL;
+      tag.async = true;
+      tag.onload = () => (window.CulqiCheckout ? resolve() : reject(new Error("culqi")));
+      tag.onerror = () => { culqiScript = null; reject(new Error("culqi")); };
+      document.head.appendChild(tag);
+    });
+    return culqiScript;
+  }
+
+  async function culqiPost(fn, body) {
+    const cfg = CHECKOUT.culqi || {};
+    const res = await fetch(`${cfg.functionsUrl}/${fn}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    let data = null;
+    try { data = await res.json(); } catch (err) { data = null; }
+    return data || { ok: false, mensaje: "No pudimos conectar con el servidor. Revisa tu conexión e inténtalo otra vez." };
+  }
+
+  function culqiMessage(text) {
+    const el = document.querySelector("#culqiError");
+    if (!el) return;
+    el.textContent = text || "";
+    el.hidden = !text;
+  }
+
+  function culqiButton(label, disabled) {
+    confirmWhatsappBtn.textContent = label;
+    confirmWhatsappBtn.disabled = disabled;
+  }
+
+  function culqiPaid(code, state) {
+    trackEvt("pedido_culqi_pagado", {
+      c: state.totals.itemCount,
+      v: paymentPlan(state).pay,
+      d: { pedido: code, items: state.lines.slice(0, 20).map(l => ({ id: String(l.productId).slice(0, 80), cantidad: l.quantity })) }
+    });
+    try { window.BoomartCart.clear(); } catch (err) {}
+    const page = (CHECKOUT.culqi && CHECKOUT.culqi.paidPage) || "/pedido-pagado/";
+    window.location.href = `${page}?pedido=${encodeURIComponent(code)}`;
+  }
+
+  async function payWithCulqi(state) {
+    if (culqiBusy) return;
+    const cfg = CHECKOUT.culqi || {};
+    const reg = window.BoomartRegistro;
+    if (!cfg.publicKey || !reg) return;
+    culqiBusy = true;
+    culqiMessage("");
+    culqiButton("Preparando el pago…", true);
+    const token = reg.token();
+    let order;
+    try {
+      [order] = await Promise.all([
+        culqiPost("culqi-crear-pedido", {
+          token,
+          tienda: polos ? "polos" : "principal",
+          destino: destinationLabel(),
+          items: state.lines.map((line) => ({ id: line.productId, variante: line.variantKey || null, cantidad: line.quantity }))
+        }),
+        loadCulqiScript()
+      ]);
+    } catch (err) {
+      order = { ok: false, mensaje: "No pudimos abrir la ventana de pago. Revisa tu conexión e inténtalo otra vez." };
+    }
+    if (!order || !order.ok) {
+      culqiBusy = false;
+      culqiMessage(order && order.mensaje);
+      culqiButton("Pagar con tarjeta o Yape", false);
+      return;
+    }
+    const shown = Math.round(paymentPlan(state).pay * 100);
+    if (order.monto !== shown) {
+      // El catálogo cambió entre la carga de la página y el pago: se avisa y se cobra el precio vigente.
+      culqiMessage(`El precio de tu pedido se actualizó: el total a pagar es ${money(order.monto / 100)}.`);
+    }
+
+    const embedded = cfg.embedded !== false;
+    const culqi = new window.CulqiCheckout(cfg.publicKey, {
+      settings: { title: cfg.title || "BoomArt", currency: "PEN", amount: order.monto },
+      client: { email: order.correo || customer.email },
+      options: {
+        lang: "auto",
+        installments: false,
+        modal: !embedded,
+        ...(embedded ? { container: "#culqiContainer" } : {}),
+        paymentMethods: { tarjeta: true, yape: true, billetera: false, bancaMovil: false, agente: false, cuotealo: false },
+        paymentMethodsSort: ["tarjeta", "yape"]
+      },
+      appearance: { theme: "default", menuType: "sidebar", buttonCardPayText: "Pagar", defaultStyle: { buttonBackground: "#e1132f", menuColor: "#e1132f", linksColor: "#e1132f", priceColor: "#0b0b0b" } }
+    });
+    culqi.culqi = async () => {
+      if (culqi.token && culqi.token.id) {
+        const sourceId = culqi.token.id;
+        try { culqi.close(); } catch (err) {}
+        if (!embedded && !checkoutDialog.open) checkoutDialog.showModal();
+        culqiButton("Confirmando tu pago…", true);
+        const result = await culqiPost("culqi-cobrar", { token, codigo: order.codigo, source_id: sourceId });
+        if (result.ok || result.error === "pagado") {
+          culqiPaid(order.codigo, state);
+          return;
+        }
+        culqiBusy = false;
+        culqiMessage(result.mensaje);
+        if (result.error === "incierto") {
+          // Puede haberse cobrado: no se ofrece pagar otra vez; la página del pedido confirma.
+          culqiButton("Revisando tu pago…", true);
+          setTimeout(() => culqiPaid(order.codigo, state), 6000);
+          return;
+        }
+        culqiButton("Intentar de nuevo", false);
+      } else if (culqi.error) {
+        culqiBusy = false;
+        try { culqi.close(); } catch (err) {}
+        if (!embedded && !checkoutDialog.open) checkoutDialog.showModal();
+        culqiMessage((culqi.error && culqi.error.user_message) || "No pudimos procesar el pago. No se hizo ningún cobro; puedes intentarlo otra vez.");
+        culqiButton("Intentar de nuevo", false);
+      }
+    };
+    // Con la ventana flotante, el diálogo del checkout (capa superior) la taparía.
+    if (!embedded && checkoutDialog.open) checkoutDialog.close();
+    culqi.open();
+    culqiBusy = false;
+    if (embedded) {
+      culqiButton("Completa el pago en el formulario de Culqi", true);
+      const box = document.querySelector("#culqiContainer");
+      if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Si el formulario no cargó o lo abandona, puede volver a abrirlo (el servidor reutiliza el mismo pedido).
+      setTimeout(() => { if (!culqiBusy && confirmWhatsappBtn.disabled) culqiButton("Volver a abrir el pago", false); }, 5000);
+    } else {
+      culqiButton("Completa el pago en la ventana de Culqi", true);
+    }
   }
 
   // La ruleta gano o cambio de estado: recalcula resumen, monto y aviso de tarjeta.
@@ -1060,6 +1156,10 @@ Código de pedido: ${code}`;
     if (window.BoomartRuleta && window.BoomartRuleta.girando()) return;
     const state = window.BoomartCart.getState();
     if (!state.lines.length) return;
+    if (isCardPayment()) {
+      payWithCulqi(state);
+      return;
+    }
 
     const code = newOrderCode();
     const message = buildOrderMessage(state, code);
@@ -1069,9 +1169,7 @@ Código de pedido: ${code}`;
     const plan = paymentPlan(state);
     if (doneTextEl) {
       const codeHtml = `<span class="order-code">Tu código de pedido: <strong>${code}</strong></span>`;
-      doneTextEl.innerHTML = codeHtml + (plan.card
-        ? `Se abrió WhatsApp con tu solicitud ya redactada. Revisa el mensaje y pulsa <strong>Enviar</strong>. Te responderemos con tu enlace de pago de ${selectedMethodConfig().gateway || "la pasarela"} por ${money(plan.pay)}. Tu pedido queda pendiente hasta que se confirme el pago.`
-        : DONE_TEXT_DEFAULT);
+      doneTextEl.innerHTML = codeHtml + DONE_TEXT_DEFAULT;
     }
     reopenWhatsappLink.href = url;
     window.open(url, "_blank", "noopener");
