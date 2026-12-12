@@ -2221,7 +2221,10 @@
       "assets/products/casco-de-stormtrooper-3.jpg"
     ],
     "description": "🎃 Edición Halloween. Casco de Stormtrooper de Star Wars a tamaño real 1:1, especial para cosplay. Acabado blanco con detalles en negro, fiel al clásico soldado imperial. Fabricado en PLA+ para mayor resistencia y durabilidad. Hecho a pedido, con envíos a todo el Perú.",
-    "sizeOptions": true
+    "sizeOptions": true,
+    "extraCategories": [
+      "Star Wars"
+    ]
   },
   {
     "id": "casco-del-mandaloriano",
@@ -2249,7 +2252,10 @@
       "assets/products/casco-del-mandaloriano-4.jpg"
     ],
     "description": "🎃 Edición Halloween. Casco del Mandaloriano de Star Wars a tamaño real 1:1, especial para cosplay. Acabado cromado y fabricado en PLA+ para mayor resistencia y durabilidad: listo para lucirlo en tu disfraz o exhibirlo en tu colección. Hecho a pedido, con envíos a todo el Perú.",
-    "sizeOptions": true
+    "sizeOptions": true,
+    "extraCategories": [
+      "Star Wars"
+    ]
   },
   {
     "id": "casco-gladiador-maximo",
@@ -2628,7 +2634,10 @@
       "assets/products/maceta-darth-vader-botanica-v1-1.jpg",
       "assets/products/maceta-darth-vader-botanica-v1-2.jpg"
     ],
-    "description": "Maceta de Darth Vader (Star Wars) en elegante color negro, capturando el casco del Lord Sith. El lado oscuro de la jardinería para tu escritorio."
+    "description": "Maceta de Darth Vader (Star Wars) en elegante color negro, capturando el casco del Lord Sith. El lado oscuro de la jardinería para tu escritorio.",
+    "extraCategories": [
+      "Star Wars"
+    ]
   },
   {
     "id": "maceta-david",
@@ -3676,7 +3685,8 @@
     "description": "Grogu con gorro de Papá Noel, túnica color arena y una bola de nieve entre las manos. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
     "detailText": "Grogu con gorro de Papá Noel, túnica color arena y una bola de nieve entre las manos. Mide 19 cm de alto. Figura decorativa impresa en 3D en PLA de colores, armada y hecha a pedido. Fotos referenciales. Envíos a todo el Perú.",
     "extraCategories": [
-      "Figuras Coleccionables"
+      "Figuras Coleccionables",
+      "Star Wars"
     ]
   },
   {
