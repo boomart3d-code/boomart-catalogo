@@ -25,6 +25,39 @@
     enviado_olva: "Enviado por Olva",
   };
 
+  // Bum cuenta la etapa del pedido en un globo (pedido de Adrian, 12-dic-2026):
+  // pose ya exportada en assets/bum/, titulo corto y mensaje con su voz. El
+  // mensaje usa singular o plural segun cuantas piezas trae el pedido. Sin
+  // precios ni montos de envio.
+  const BUM = {
+    tomado: { pose: "saluda", titulo: "Pedido recibido",
+      msg: () => "¡Tu pedido ya está en mi taller! Está en la fila y pronto empiezo a imprimirlo." },
+    fabricacion: { pose: "imprime", titulo: "En fabricación",
+      msg: (v) => v("Estoy imprimiendo tu pieza capa por capa. Toma su tiempo, pero vale la pena.",
+        "Estoy imprimiendo tus piezas capa por capa. Toma su tiempo, pero vale la pena.") },
+    postproduccion: { pose: "curioso", titulo: "En postproducción",
+      msg: (v) => v("Tu pieza ya salió de mi cama de impresión. Ahora le quitamos los soportes y la lijamos para que quede lisita.",
+        "Tus piezas ya salieron de mi cama de impresión. Ahora les quitamos los soportes y las lijamos para que queden lisitas.") },
+    pintado: { pose: "emocionado", titulo: "En pintado",
+      msg: (v) => v("¡Hora del color! Tu pieza se está pintando a mano, con paciencia.",
+        "¡Hora del color! Tus piezas se están pintando a mano, con paciencia.") },
+    empaquetado: { pose: "orgulloso", titulo: "En empaquetado",
+      msg: (v) => v("La estoy empacando bien protegida para que te llegue perfecta.",
+        "Las estoy empacando bien protegidas para que te lleguen perfectas.") },
+    listo_envio: { pose: "orgulloso", titulo: "¡Listo para envío!",
+      msg: () => "¡Tu pedido está listo! Te escribimos por WhatsApp para coordinar el envío." },
+    listo_recojo: { pose: "orgulloso", titulo: "¡Listo para recojo!",
+      msg: () => "¡Tu pedido está listo para que pases por él! Coordinamos tu recojo por WhatsApp." },
+    enviado_shalom: { pose: "emocionado", titulo: "Enviado por Shalom",
+      msg: (v) => v("¡Ya va en camino! Me despedí de tu pieza con orgullo: que la disfrutes.",
+        "¡Ya van en camino! Me despedí de tus piezas con orgullo: que las disfrutes.") },
+    enviado_olva: { pose: "emocionado", titulo: "Enviado por Olva",
+      msg: (v) => v("¡Ya va en camino! Me despedí de tu pieza con orgullo: que la disfrutes.",
+        "¡Ya van en camino! Me despedí de tus piezas con orgullo: que las disfrutes.") },
+  };
+  const BUM_OTRO = { pose: "saluda", titulo: "Tu pedido está en proceso",
+    msg: () => "Tu pedido está en mi taller. Cualquier novedad te la contamos por WhatsApp." };
+
   // Iconos por etapa (trazo simple, heredan color via currentColor) y check
   // de "listo" para los pasos ya cumplidos. Cadenas fijas definidas aca
   // mismo (no vienen de datos externos), por eso es seguro usarlas con
@@ -57,6 +90,8 @@
   const contentEl = document.querySelector("#trackerContent");
   const saludoEl = document.querySelector("#trackerSaludo");
   const headlineEl = document.querySelector("#trackerHeadline");
+  const bumEl = document.querySelector("#trackerBum");
+  const bumMsgEl = document.querySelector("#trackerBumMsg");
   const updatedEl = document.querySelector("#trackerUpdated");
   const stepsEl = document.querySelector("#trackerSteps");
   const shalomNoteEl = document.querySelector("#trackerShalomNote");
@@ -194,7 +229,12 @@
     saludoEl.textContent = primerNombre ? `Hola ${primerNombre},` : "";
     saludoEl.hidden = !primerNombre;
 
-    headlineEl.textContent = ETAPAS[data.etapa] || "Tu pedido está en proceso";
+    const bum = BUM[data.etapa] || BUM_OTRO;
+    const variasPiezas = Array.isArray(data.productos) && data.productos.length > 1;
+    const v = (una, varias) => (variasPiezas ? varias : una);
+    headlineEl.textContent = bum.titulo;
+    if (bumMsgEl) bumMsgEl.textContent = bum.msg(v);
+    if (bumEl) bumEl.src = `../assets/bum/bum-${bum.pose}.svg`;
     updatedEl.textContent = data.actualizado_en
       ? `Última actualización: ${formatUpdated(data.actualizado_en)}`
       : "";

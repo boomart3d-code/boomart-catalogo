@@ -23,114 +23,203 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../src/styles.css?v=74">
+    <link rel="stylesheet" href="../src/tema-calido.css?v=8">
 
     <style>
       /* Solo para esta pagina -- mismo criterio que nosotros.html (CSS
-         puntual inline en vez de agrandar el styles.css compartido). */
+         puntual inline en vez de agrandar el styles.css compartido).
+         Tema calido de la portada y Bum contando la etapa del pedido
+         (pedido de Adrian, 12-dic-2026): marfil, crema, carbon y rojo
+         BoomArt; Barlow Condensed en titulos e Inter en el texto. */
       /* .site-header es "sticky" en styles.css pensando en el "quick-nav"
          que llevan las paginas del catalogo (esta pagina no lo tiene) -- en
          escritorio quedaba flotando encima del contenido al hacer scroll,
          tapando la parte de arriba de la tarjeta (reportado por Adrian,
-         2026-09-24; en celular no pasaba porque ese mismo archivo ya vuelve
-         "static" el header en pantallas chicas). Estatico siempre aca. */
+         2026-09-24). Estatico siempre aca. */
       .site-header {
         position: static;
       }
       .tracker-wrap {
-        max-width: 640px;
+        max-width: 680px;
         margin: 0 auto;
-        padding: clamp(24px, 6vw, 56px) clamp(18px, 4vw, 32px) 80px;
+        padding: clamp(22px, 5vw, 48px) clamp(14px, 4vw, 32px) 72px;
       }
-      .tracker-state {
-        text-align: center;
-        padding: 48px 16px;
-        color: var(--muted);
+
+      /* ---------- Bum y su globo ---------- */
+      .tracker-hero {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin: 0 0 18px;
       }
-      .tracker-brand-mark {
-        display: block;
-        width: 54px;
-        height: 54px;
-        margin: 0 auto 14px;
-        object-fit: contain;
+      .tracker-bum {
+        flex: 0 0 auto;
+        width: 150px;
+        height: auto;
+        filter: drop-shadow(0 10px 8px rgba(74, 58, 35, 0.16));
+        animation: tracker-bum-flota 3.2s ease-in-out infinite;
       }
-      .tracker-card .tracker-brand-mark {
-        width: 46px;
-        height: 46px;
-        margin: 0 0 12px;
+      @keyframes tracker-bum-flota {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
       }
-      .tracker-state h1 {
-        color: white;
-        font-size: clamp(22px, 4vw, 28px);
-        margin: 0 0 12px;
+      .tracker-globo {
+        position: relative;
+        flex: 1 1 auto;
+        min-width: 0;
+        background: #fff;
+        border: 3px solid var(--tc-carbon);
+        border-radius: 24px 24px 24px 6px;
+        padding: 16px 20px 18px;
+        box-shadow: 0 6px 0 rgba(31, 26, 22, 0.12);
+        text-align: left;
+        animation: tracker-globo-entra 0.35s ease-out both;
       }
-      .tracker-state .button {
-        margin-top: 18px;
+      @keyframes tracker-globo-entra {
+        from { opacity: 0; transform: translateY(6px) scale(0.98); }
+        to { opacity: 1; transform: none; }
       }
-      .tracker-card {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: clamp(20px, 5vw, 32px);
+      .tracker-kicker {
+        margin: 0 0 4px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--tc-rojo-hondo);
       }
-      .tracker-card h1 {
-        font-size: clamp(24px, 5vw, 32px);
-        margin: 6px 0 4px;
-        line-height: 1.2;
+      .tracker-globo h1 {
+        margin: 0 0 8px;
+        font-family: "Barlow Condensed", "Arial Narrow", Inter, sans-serif;
+        font-size: clamp(28px, 6vw, 38px);
+        line-height: 0.95;
+        font-weight: 900;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        color: var(--tc-carbon);
       }
       .tracker-saludo {
-        color: var(--paper);
-        font-size: 15px;
         margin: 0 0 2px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--tc-carbon);
+      }
+      .tracker-bum-msg {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--tc-carbon);
+      }
+      .tracker-firma {
+        margin: 8px 0 0;
+        font-size: 13px;
+        font-style: italic;
+        color: var(--tc-piedra);
+      }
+      @media (max-width: 560px) {
+        .tracker-hero {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .tracker-bum {
+          width: 116px;
+          margin-left: 10px;
+        }
+        .tracker-globo {
+          width: 100%;
+          border-radius: 6px 24px 24px 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tracker-bum, .tracker-globo { animation: none; }
+      }
+
+      /* ---------- Cargando y enlace vencido ---------- */
+      .tracker-state {
+        text-align: center;
+        padding: 40px 8px;
+        color: var(--tc-piedra);
+      }
+      .tracker-state .tracker-bum {
+        width: 120px;
+        margin: 0 auto 12px;
+        display: block;
+      }
+      .tracker-state .tracker-hero {
+        text-align: left;
+      }
+      .tracker-state .tracker-hero .tracker-bum {
+        margin: 0;
+      }
+      .tracker-state p {
+        color: var(--tc-piedra);
+      }
+      .tracker-state .button {
+        margin-top: 14px;
+      }
+      #trackerNotFound {
+        padding-top: 8px;
+      }
+
+      /* ---------- Tarjeta ---------- */
+      .tracker-card {
+        background: var(--tc-crema);
+        border: 1px solid var(--tc-linea);
+        border-radius: 22px;
+        padding: clamp(18px, 4.5vw, 30px);
+        box-shadow: 0 10px 30px rgba(74, 58, 35, 0.08);
+      }
+      .tracker-subt {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 22px 0 12px;
+        font-family: "Barlow Condensed", "Arial Narrow", Inter, sans-serif;
+        font-size: 20px;
+        line-height: 1.1;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--tc-carbon);
+      }
+      .tracker-subt::before {
+        content: "";
+        flex: 0 0 24px;
+        width: 24px;
+        height: 4px;
+        background: var(--tc-rojo);
       }
       .tracker-updated {
-        color: var(--muted);
-        font-size: 14px;
-        margin: 0 0 24px;
+        margin: 0 0 4px;
+        font-size: 13px;
+        color: var(--tc-piedra);
       }
-      .tracker-intro {
-        color: var(--paper);
-        font-size: 15px;
-        margin: 0 0 14px;
-      }
-      .tracker-scroll-hint {
-        text-align: center;
-        color: var(--muted);
-        font-size: 20px;
-        line-height: 1;
-        margin: 2px 0 22px;
-      }
-      .tracker-direccion {
-        margin-top: 24px;
-        padding-top: 20px;
-        border-top: 1px solid var(--line);
-      }
-      .tracker-direccion h2 {
-        font-size: 16px;
-        margin: 0 0 8px;
-      }
-      .tracker-direccion p {
-        color: var(--paper);
-        font-size: 14px;
+
+      /* ---------- Piezas ---------- */
+      .tracker-products ul {
+        list-style: none;
         margin: 0;
-        white-space: pre-line;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
       }
       .tracker-products__item {
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 10px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .tracker-products__item:last-child {
-        border-bottom: none;
+        padding: 10px 12px;
+        background: #fff;
+        border: 1px solid var(--tc-linea);
+        border-radius: 14px;
       }
       .tracker-products__img {
         width: 56px;
         height: 56px;
-        border-radius: 8px;
+        border-radius: 10px;
         object-fit: cover;
         flex: 0 0 auto;
-        background: rgba(255, 255, 255, 0.06);
+        background: var(--tc-lino);
       }
       .tracker-products__info {
         display: flex;
@@ -139,42 +228,52 @@
         min-width: 0;
       }
       .tracker-products__nombre {
-        font-size: 14px;
-        color: white;
-        font-weight: 600;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--tc-carbon);
+        overflow-wrap: anywhere;
       }
+      .tracker-products__etapa {
+        font-size: 13px;
+        color: var(--tc-piedra);
+      }
+
+      /* ---------- Etapas ---------- */
       .tracker-steps {
         list-style: none;
-        margin: 0 0 8px;
+        margin: 0 0 6px;
         padding: 0;
       }
       .tracker-step {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         gap: 14px;
-        padding: 0 0 22px;
+        padding: 0 0 18px;
         position: relative;
       }
       .tracker-step::before {
         content: "";
         position: absolute;
-        left: 14px;
-        top: 30px;
+        left: 15px;
+        top: 32px;
         bottom: -2px;
         width: 2px;
-        background: var(--line);
+        background: var(--tc-linea);
+      }
+      .tracker-step:last-child {
+        padding-bottom: 0;
       }
       .tracker-step:last-child::before {
         display: none;
       }
       .tracker-step__dot {
         flex: 0 0 auto;
-        width: 30px;
-        height: 30px;
+        width: 32px;
+        height: 32px;
         border-radius: 50%;
-        border: 2px solid var(--line);
-        background: var(--black);
-        color: var(--muted);
+        border: 2px solid var(--tc-linea);
+        background: #fff;
+        color: var(--tc-piedra);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -185,78 +284,86 @@
         height: 16px;
       }
       .tracker-step.is-done .tracker-step__dot {
-        background: #1f8a3b;
-        border-color: #1f8a3b;
-        color: white;
+        background: #1A7F37;
+        border-color: #1A7F37;
+        color: #fff;
       }
       .tracker-step.is-done::before {
-        background: var(--red);
+        background: var(--tc-rojo);
       }
       .tracker-step.is-current .tracker-step__dot {
-        background: var(--black);
-        border-color: var(--red);
-        color: var(--red);
-        box-shadow: 0 0 0 4px rgba(225, 19, 47, 0.25);
+        background: var(--tc-rojo);
+        border-color: var(--tc-rojo);
+        color: #fff;
+        box-shadow: 0 0 0 5px rgba(225, 19, 47, 0.16);
       }
       .tracker-step__label {
         font-size: 15px;
-        color: var(--muted);
-      }
-      .tracker-step.is-current .tracker-step__label {
-        color: white;
-        font-weight: 600;
+        color: var(--tc-piedra);
       }
       .tracker-step.is-done .tracker-step__label {
-        color: var(--paper);
+        color: var(--tc-carbon);
       }
+      .tracker-step.is-current .tracker-step__label {
+        color: var(--tc-carbon);
+        font-weight: 800;
+      }
+
+      /* ---------- Pago, avisos y envio ---------- */
       .tracker-pago {
-        margin-top: 8px;
+        margin-top: 22px;
         padding: 14px 16px;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--tc-lino);
+        border: 1px solid var(--tc-linea);
       }
-      .tracker-pago h2 {
-        font-size: 16px;
-        margin: 0 0 10px;
+      .tracker-pago h2,
+      .tracker-direccion h2 {
+        margin: 0 0 8px;
+        font-family: "Barlow Condensed", "Arial Narrow", Inter, sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--tc-carbon);
       }
       .tracker-pago__row {
         display: flex;
         justify-content: space-between;
         gap: 12px;
+        padding: 5px 0;
         font-size: 14px;
-        color: var(--paper);
-        padding: 4px 0;
+        color: var(--tc-carbon);
+        border-top: 1px solid var(--tc-linea);
+      }
+      .tracker-pago__row:first-of-type {
+        border-top: 0;
       }
       .tracker-pago__row--pendiente {
-        border-top: 1px solid var(--line);
-        margin-top: 4px;
-        padding-top: 8px;
-        font-weight: 700;
-        color: var(--red);
+        font-weight: 800;
+        color: var(--tc-rojo-hondo);
       }
       .tracker-note {
-        margin-top: 8px;
+        margin-top: 14px;
         padding: 14px 16px;
-        border-radius: 10px;
-        background: rgba(225, 19, 47, 0.1);
+        border-radius: 14px;
+        background: #fff4f2;
         border: 1px solid rgba(225, 19, 47, 0.3);
         font-size: 14px;
+        line-height: 1.5;
+        color: var(--tc-carbon);
       }
-      .tracker-products {
-        margin: 0 0 4px;
+      .tracker-direccion {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px dashed var(--tc-linea);
       }
-      .tracker-products ul {
-        list-style: none;
+      .tracker-direccion p {
         margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-      .tracker-products__etapa {
-        color: var(--muted);
-        font-size: 13px;
+        font-size: 14px;
+        color: var(--tc-carbon);
+        white-space: pre-line;
+        overflow-wrap: anywhere;
       }
     </style>
   </head>
@@ -274,52 +381,65 @@
     <main>
       <section class="tracker-wrap" aria-live="polite">
         <div id="trackerLoading" class="tracker-state">
-          <img class="tracker-brand-mark" src="../assets/brand/boomart-icon-asistente.png?v=1" alt="">
-          <p>Cargando el estado de tu pedido…</p>
+          <img class="tracker-bum" src="../assets/bum/bum-imprime.svg" alt="">
+          <p>Bum está buscando tu pedido en el taller…</p>
         </div>
 
         <div id="trackerNotFound" class="tracker-state" hidden>
-          <h1>Este seguimiento ya no está disponible</h1>
-          <p>Es posible que el pedido ya se haya completado o que el enlace haya vencido.</p>
+          <div class="tracker-hero">
+            <img class="tracker-bum" src="../assets/bum/bum-curioso.svg" alt="Bum, la impresora del taller de BoomArt">
+            <div class="tracker-globo">
+              <p class="tracker-kicker">Uy…</p>
+              <h1>Este seguimiento ya no está disponible</h1>
+              <p class="tracker-bum-msg">No lo encuentro en mi taller. Es posible que el pedido ya se haya completado o que el enlace haya vencido.</p>
+            </div>
+          </div>
           <p>Si tienes dudas sobre tu pedido, escríbenos por WhatsApp y te ayudamos enseguida.</p>
           <a class="button primary" href="https://wa.me/51925666542?text=Hola%20BoomArt%2C%20tengo%20una%20consulta%20sobre%20mi%20pedido." target="_blank" rel="noreferrer">Escribir por WhatsApp</a>
         </div>
 
-        <div id="trackerContent" class="tracker-card" hidden>
-          <img class="tracker-brand-mark" src="../assets/brand/boomart-icon-asistente.png?v=1" alt="BoomArt">
-          <p class="eyebrow">Seguimiento de tu pedido</p>
-          <p id="trackerSaludo" class="tracker-saludo" hidden></p>
-          <p class="tracker-intro">Aquí te mostramos en qué estado se encuentra tu pedido:</p>
-
-          <div id="trackerProducts" class="tracker-products" hidden>
-            <ul id="trackerProductsList"></ul>
+        <div id="trackerContent" hidden>
+          <div class="tracker-hero">
+            <img id="trackerBum" class="tracker-bum" src="../assets/bum/bum-saluda.svg" alt="Bum, la impresora del taller de BoomArt">
+            <div class="tracker-globo">
+              <p class="tracker-kicker">Seguimiento de tu pedido</p>
+              <h1 id="trackerHeadline">—</h1>
+              <p id="trackerSaludo" class="tracker-saludo" hidden></p>
+              <p id="trackerBumMsg" class="tracker-bum-msg"></p>
+              <p class="tracker-firma">— Bum, la impresora del taller</p>
+            </div>
           </div>
 
-          <div class="tracker-scroll-hint" aria-hidden="true">↓</div>
+          <div class="tracker-card">
+            <p id="trackerUpdated" class="tracker-updated"></p>
 
-          <h1 id="trackerHeadline">—</h1>
-          <p id="trackerUpdated" class="tracker-updated"></p>
+            <div id="trackerProducts" class="tracker-products" hidden>
+              <h2 class="tracker-subt">Tus piezas</h2>
+              <ul id="trackerProductsList"></ul>
+            </div>
 
-          <ol id="trackerSteps" class="tracker-steps" aria-label="Etapas de tu pedido"></ol>
+            <h2 class="tracker-subt">Así va tu pedido</h2>
+            <ol id="trackerSteps" class="tracker-steps" aria-label="Etapas de tu pedido"></ol>
 
-          <div id="trackerPago" class="tracker-pago" hidden>
-            <h2>Pago</h2>
-            <div class="tracker-pago__row"><span>Precio del pedido</span><span id="trackerPagoTotal"></span></div>
-            <div class="tracker-pago__row"><span>Abonado</span><span id="trackerPagoAbonado"></span></div>
-            <div class="tracker-pago__row tracker-pago__row--pendiente"><span>Pendiente por abonar</span><span id="trackerPagoPendiente"></span></div>
-          </div>
+            <div id="trackerPago" class="tracker-pago" hidden>
+              <h2>Pago</h2>
+              <div class="tracker-pago__row"><span>Precio del pedido</span><span id="trackerPagoTotal"></span></div>
+              <div class="tracker-pago__row"><span>Abonado</span><span id="trackerPagoAbonado"></span></div>
+              <div class="tracker-pago__row tracker-pago__row--pendiente"><span>Pendiente por abonar</span><span id="trackerPagoPendiente"></span></div>
+            </div>
 
-          <div id="trackerShalomNote" class="tracker-note" hidden>
-            Tu pedido ya salió por Shalom rumbo a tu agencia. El seguimiento del transporte y la clave de recojo te los compartimos directo por WhatsApp.
-          </div>
+            <div id="trackerShalomNote" class="tracker-note" hidden>
+              Tu pedido ya salió por Shalom rumbo a tu agencia. El seguimiento del transporte y la clave de recojo te los compartimos directo por WhatsApp.
+            </div>
 
-          <div id="trackerOlvaNote" class="tracker-note" hidden>
-            Tu pedido ya salió por Olva rumbo a tu tienda o agente. El número de guía y la clave de recojo te los compartimos directo por WhatsApp.
-          </div>
+            <div id="trackerOlvaNote" class="tracker-note" hidden>
+              Tu pedido ya salió por Olva rumbo a tu tienda o agente. El número de guía y la clave de recojo te los compartimos directo por WhatsApp.
+            </div>
 
-          <div id="trackerDireccion" class="tracker-direccion" hidden>
-            <h2>Envío</h2>
-            <p id="trackerDireccionTexto"></p>
+            <div id="trackerDireccion" class="tracker-direccion" hidden>
+              <h2>Envío</h2>
+              <p id="trackerDireccionTexto"></p>
+            </div>
           </div>
         </div>
       </section>
@@ -327,7 +447,7 @@
 
     <footer class="footer">
       <div>
-        <div class="footer-brand"><img class="ba-mark" src="../assets/brand/boomart-icon-asistente.png?v=1" alt=""><strong>BOOM ART</strong></div>
+        <div class="footer-brand"><img class="ba-mark" src="../assets/brand/boomart-icon-asistente.png?v=1" alt=""><span class="ba-wordmark" aria-hidden="true" hidden>BOOM<b>ART</b></span><strong>BOOM ART</strong></div>
         <p>¿Dudas sobre tu pedido? Escríbenos por WhatsApp y te respondemos enseguida.</p>
         <ul class="footer-links">
           <li><a href="../index.html">Volver a la tienda</a></li>
@@ -338,6 +458,6 @@
       <a class="button secondary" href="https://wa.me/51925666542?text=Hola%20BoomArt%2C%20tengo%20una%20consulta%20sobre%20mi%20pedido." target="_blank" rel="noreferrer">Escribir por WhatsApp</a>
     </footer>
 
-    <script src="../src/seguimiento.js?v=2"></script>
+    <script src="../src/seguimiento.js?v=3"></script>
   </body>
 </html>
