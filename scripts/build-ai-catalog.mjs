@@ -1406,6 +1406,8 @@ const PRODUCT_PAGE_CSS = `
     .pp-coupon{margin:10px 0 12px;font-size:.82rem;font-weight:700;color:#e1132f;line-height:1.3}
     .pp-ready{font-size:.9rem;line-height:1.45;margin:0 0 14px;color:var(--muted)}
     .pp-ready strong{color:#1a7f37}
+    .pp-ready{margin-bottom:6px}
+    .pp-ship{font-size:.84rem;line-height:1.45;margin:0 0 14px;color:var(--muted)}
     .pp-cta #ppShop{min-width:220px}
     .pp-trust{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 12px;font-size:.84rem;line-height:1.4}
     .pp-trust p{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -1728,7 +1730,8 @@ function buildProductPage(p, all, ratingLd) {
           ${priceBlockHtml(p)}
           <p class="pp-ready">${p.availability === "A pedido" || !p.availability
             ? `<strong>Listo en ${esc(plazo(p).texto)}</strong> &middot; se fabrica a pedido`
-            : "Hecho a pedido"} &middot; <a href="${rel}politicas.html#envios">Envíos a todo el Perú</a></p>
+            : "Hecho a pedido"}</p>
+          <p class="pp-ship">🚚 Envíos a todo el Perú: al comprar dejas tu dirección o eliges recojo, y coordinamos el envío por WhatsApp. Se paga aparte, directo al courier. <a href="${rel}politicas.html#envios">Condiciones</a></p>
           <div class="pp-cta">
             <a class="button primary" id="ppShop" rel="nofollow" href="${esc(shop)}&amp;comprar=1">Comprar</a>
             <button type="button" class="button ghost" id="ppShare" data-url="${esc(url)}?src=compartir" data-title="${esc(p.name)}" data-id="${esc(p.id)}" style="display:none">
@@ -1765,7 +1768,7 @@ function buildProductPage(p, all, ratingLd) {
         <h2>Envío y entrega</h2>
         <p>Coordinamos entregas en Lima y Callao y envíos a provincias por Shalom u Olva. El costo del transporte se coordina por WhatsApp y se paga aparte. <a href="${rel}politicas.html#envios">Ver condiciones de envío y recojo</a>.</p>
         <h2>Cómo comprar</h2>
-        <p>Pulsa <a href="${esc(shop)}&amp;comprar=1" rel="nofollow">Comprar</a>, revisa tu carrito y paga en la web con ${esc(PAGO_TEXTO)}. Te confirmamos el pedido y coordinamos la entrega. ¿Dudas? <a href="${esc(wa)}" target="_blank" rel="noreferrer nofollow">Escríbenos por WhatsApp</a>.</p>
+        <p>Pulsa <a href="${esc(shop)}&amp;comprar=1" rel="nofollow">Comprar</a>, revisa tu carrito y paga en la web con ${esc(PAGO_TEXTO)}. Al comprar dejas tu dirección o eliges recojo; después coordinamos el envío por WhatsApp y se paga aparte, directo al courier. ¿Dudas? <a href="${esc(wa)}" target="_blank" rel="noreferrer nofollow">Escríbenos por WhatsApp</a>.</p>
       </div>
 
       ${
