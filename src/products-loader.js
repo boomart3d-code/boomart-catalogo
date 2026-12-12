@@ -12,7 +12,10 @@
     document.dispatchEvent(new CustomEvent("boomart:products-ready"));
   }
 
-  fetch("data/products.json", { cache: "no-cache" })
+  // Relativo a este archivo (/src/), así funciona igual en la portada y en /producto/<id>/.
+  const script = document.currentScript;
+  const url = script && script.src ? new URL("../data/products.json", script.src).href : "data/products.json";
+  fetch(url, { cache: "no-cache" })
     .then((response) => {
       if (!response.ok) throw new Error("No se pudo cargar data/products.json");
       return response.json();

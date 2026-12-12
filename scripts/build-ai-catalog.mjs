@@ -17,7 +17,7 @@
  */
 
 import { readFile, writeFile as writeRaw, mkdir, readdir, rm } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { responsiveHtml } from "./responsive-html.mjs";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
@@ -712,7 +712,7 @@ ${reviewsSectionHtml(reviews)}      <section id="contacto-final">
     <footer class="footer">
       <div>
         <div class="footer-brand"><img class="ba-mark" src="assets/brand/boomart-icon-asistente.png?v=1" alt=""><strong>BOOM ART</strong></div>
-        <p>Piezas hechas a pedido. Consulta disponibilidad, colores, acabados y tiempos de entrega por WhatsApp.</p>
+        <p>Piezas hechas a pedido en Lima y Callao, con envíos a todo el Perú. ¿Dudas? Escríbenos por WhatsApp.</p>
         <p><a href="mailto:contacto@boomart.pe">contacto@boomart.pe</a></p>
 ${socialFooterHtml()}
         <ul class="footer-links">
@@ -1403,7 +1403,23 @@ const PRODUCT_PAGE_CSS = `
     .pp-price li{margin:3px 0}
     .pp-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px;align-items:center}
     .pp-facts{font-size:.88rem;font-weight:600;line-height:1.45;color:var(--muted);margin:0 0 14px}
-    .pp-coupon{margin:-6px 0 12px;font-size:.82rem;font-weight:700;color:#e1132f;line-height:1.3}
+    .pp-coupon{margin:10px 0 12px;font-size:.82rem;font-weight:700;color:#e1132f;line-height:1.3}
+    .pp-ready{font-size:.9rem;line-height:1.45;margin:0 0 14px;color:var(--muted)}
+    .pp-ready strong{color:#1a7f37}
+    .pp-cta #ppShop{min-width:220px}
+    .pp-trust{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 12px;font-size:.84rem;line-height:1.4}
+    .pp-trust p{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .pp-trust p+p{margin-top:8px}
+    .pp-trust-lbl{font-weight:700;margin-right:2px}
+    .pp-pay{display:inline-block;padding:2px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:.78rem}
+    .pp-trust-more a{color:inherit;font-weight:600}
+    .pp-stars{color:#e0a400;letter-spacing:1px}
+    .pp-help{font-size:.88rem;margin:0 0 16px;color:var(--muted)}
+    .pp-help a{font-weight:700}
+    .pp-bar{display:none}
+    .site-header .pp-cart{position:relative;flex:0 0 auto;margin-left:auto}
+    .cart-drawer img,.summary-lines img{max-width:100%}
+    body:has(#cartDrawer:not([hidden])) .shopping-assistant-toggle,body:has(#cartDrawer:not([hidden])) .ba-wa,body:has(#cartDrawer:not([hidden])) .pp-bar,body:has(dialog[open]) .pp-bar{display:none !important}
     .pp-notice{margin:0 0 14px;padding:10px 12px;border:1px solid rgba(214,173,98,.55);border-left:4px solid #d6ad62;border-radius:8px;background:rgba(214,173,98,.10);font-weight:750;line-height:1.4}
     .pp-body{margin-top:34px;max-width:70ch;line-height:1.65}
     .pp-body h2{font-size:1.15rem;margin:22px 0 8px}
@@ -1450,8 +1466,71 @@ const PRODUCT_PAGE_CSS = `
       .pp-cta{gap:8px}
       .pp-cta .button{width:100%;justify-content:center;text-align:center}
       .pp-body{margin-top:24px;line-height:1.55}
+      .pp-cta #ppShop{min-width:0}
+      .site-header{position:relative}
+      .site-header .pp-cart{position:absolute;top:10px;right:14px;margin:0}
+      .site-header .brand{padding-right:56px}
+      .pp-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--tc-crema,#fbf8f2);border-top:1px solid var(--line);box-shadow:0 -8px 22px rgba(31,26,22,.16);transform:translateY(110%);transition:transform .2s ease}
+      .pp-bar.is-on{transform:none}
+      .pp-bar-info{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.2}
+      .pp-bar-name{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .pp-bar-price{font-size:1.1rem;font-weight:800}
+      .pp-bar .button{flex:0 0 auto;width:auto;min-width:132px;min-height:46px;justify-content:center}
+      body.pp-bar-on .ba-wa,body.pp-bar-on .shopping-assistant-toggle{bottom:calc(84px + env(safe-area-inset-bottom)) !important;transition:bottom .2s ease}
+      body.pp-bar-on .pp{padding-bottom:110px}
     }
 `;
+
+// Compra dentro de la ficha (12-dic-2026): se reutiliza el carrito y el pago de la portada.
+// El marcado (carrito, pago y cuenta) se copia de index.html al generar, para que no se
+// desfase; los scripts se cargan recién al pulsar Comprar o el carrito, así la ficha no pesa más.
+const PORTADA_HTML = readFileSync(path.join(ROOT, "index.html"), "utf8").replace(/\r\n/g, "\n");
+const CARRITO_HTML = (() => {
+  const ini = PORTADA_HTML.indexOf('<div class="cart-toast" id="cartToast"');
+  const cuenta = PORTADA_HTML.indexOf('id="accountDialog"');
+  const fin = cuenta < 0 ? -1 : PORTADA_HTML.indexOf("</dialog>", cuenta);
+  if (ini < 0 || fin < 0) throw new Error("index.html: no se encontró el carrito o la ventana de cuenta");
+  return PORTADA_HTML.slice(ini, fin + "</dialog>".length).replace(/(src|href)="assets\//g, '$1="/assets/');
+})();
+const CARRITO_SCRIPTS = (() => {
+  const v = (name) => {
+    const m = PORTADA_HTML.match(new RegExp(`src="src/${name}\\.js\\?v=([^"]+)"`));
+    if (!m) throw new Error(`index.html: falta src/${name}.js`);
+    return `/src/${name}.js?v=${m[1]}`;
+  };
+  const supa = PORTADA_HTML.match(/src="(https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@[^"]+)"/);
+  if (!supa) throw new Error("index.html: falta supabase-js");
+  return [v("checkout-config"), v("cart"), v("checkout"), v("products-loader"), supa[1], v("supabase-config"), v("registro-web"), v("ruleta")];
+})();
+// Se compra directo en la ficha si no hay que elegir talla, templo, signo ni pack de skins.
+const compraDirecta = (p) => !p.templePricing && !p.signPicker && !p.sizeOptions &&
+  p.id !== "skins-zelda-nintendo-switch-2" && priceInfo(p).from != null;
+const CART_ICON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L20 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>`;
+
+// Conversión en celular (12-dic-2026): nombre corto para la barra fija, precio que repite la
+// barra y franja de confianza junto al botón. Los medios de pago salen de src/checkout-config.js:
+// la tarjeta y «pago seguro con Culqi» solo aparecen cuando hay llave pública de Culqi.
+const CULQI_ACTIVO = (() => {
+  try { return /publicKey:\s*"[^"]+"/.test(readFileSync(path.join(ROOT, "src/checkout-config.js"), "utf8")); } catch { return false; }
+})();
+const PAGOS = CULQI_ACTIVO ? ["Tarjeta", "Yape", "Plin", "Transferencia"] : ["Yape", "Plin", "Transferencia"];
+const PAGO_TEXTO = CULQI_ACTIVO ? "tarjeta, Yape, Plin o transferencia" : "Yape, Plin o transferencia bancaria";
+const shortName = (p) => String(p.name || "").split(" · ")[0].trim();
+function barPriceLabel(p) {
+  if (p.modelOptions?.length) return `S/${p.modelOptions[0].regularPrice}`;
+  if (p.signPicker) return `desde S/${p.signPicker.unitPrice}`;
+  if (p.templePricing) return `desde S/${templeBasePrice(p.templePricing)}`;
+  const from = priceInfo(p).from;
+  return from == null ? "Precio a consultar" : `S/${from}`;
+}
+function trustHtml(rel, ratingLd) {
+  const r = ratingLd && ratingLd.aggregateRating;
+  const pagos = PAGOS.map((m) => `<span class="pp-pay">${m}</span>`).join("");
+  return `<div class="pp-trust">
+            <p class="pp-trust-pay"><span class="pp-trust-lbl">${CULQI_ACTIVO ? "🔒 Pago seguro con Culqi" : "🔒 Pagas en la web con"}</span>${pagos}</p>
+            <p class="pp-trust-more">${r ? `<a href="${rel}opinion/"><span class="pp-stars" aria-hidden="true">★★★★★</span> ${r.ratingValue}/5 &middot; ${r.reviewCount} opiniones</a> &middot; ` : ""}<a href="${rel}libro-de-reclamaciones.html">Libro de Reclamaciones</a></p>
+          </div>`;
+}
 
 function priceBlockHtml(p) {
   const price = priceInfo(p);
@@ -1626,6 +1705,7 @@ function buildProductPage(p, all, ratingLd) {
         <a href="${rel}nosotros.html">Nosotros</a>
         <a href="${esc(wa)}" target="_blank" rel="noreferrer">WhatsApp</a>
       </nav>
+      <button type="button" class="icon-button cart-toggle pp-cart" id="cartToggle" aria-haspopup="true" aria-controls="cartDrawer" aria-expanded="false" aria-label="Ver carrito">${CART_ICON}<span class="cart-count" id="cartCount" hidden>0</span></button>
     </header>
 
     <main class="pp"${["One Piece", "Tortugas Ninja", "Super Mario", "Pokémon", "Star Wars", "Superhéroes", "Dragon Ball"].includes(p.category) ? " data-white" : ""}>
@@ -1644,29 +1724,34 @@ function buildProductPage(p, all, ratingLd) {
         <div class="pp-info">
           <p class="eyebrow">${esc(catClean)}</p>
           <h1>${esc(p.name)}</h1>
-          <p class="pp-sub">${esc(String(p.description || `${p.name}: ${ctx}.`).replace(/\s+/g, " ").trim())}</p>
-          <p class="pp-facts">${[
-            p.height ? `Tamaño: ${esc(p.height)}` : (detallesProducto(p).alturaCm ? `Tamaño: ${String(detallesProducto(p).alturaCm).replace(".", ",")} cm de alto` : ""),
-            p.material ? `Material: ${esc(p.material)}` : "",
-          ].filter(Boolean).join(" &middot; ")}</p>
-          ${(() => { const d = detallesProducto(p); const f = [d.tipo ? `Tipo: ${esc(d.tipo)}` : "", d.tema ? `Tema: ${esc(d.tema)}` : "", d.personaje ? `Personaje: ${esc(d.personaje)}` : "", d.edad ? `Edad recomendada: ${d.edad}+ (no es un juguete)` : ""].filter(Boolean); return f.length ? `<p class="pp-facts">${f.join(" &middot; ")}</p>` : ""; })()}
           ${productNotice(p) ? `<p class="pp-notice">⚠️ ${esc(productNotice(p))}</p>` : ""}
-          ${ratingStr}
           ${priceBlockHtml(p)}
-          <p class="pp-facts">${p.availability === "A pedido"
-            ? `Disponible para pedir. Fabricación estimada: ${esc(plazo(p).texto)}.`
-            : "Consulta disponibilidad por WhatsApp."} <a href="${rel}politicas.html#envios">Condiciones de envío</a></p>
-          <p class="pp-coupon">🎡 Al comprar en la web gira la ruleta y gana hasta 25% de descuento</p>
+          <p class="pp-ready">${p.availability === "A pedido" || !p.availability
+            ? `<strong>Listo en ${esc(plazo(p).texto)}</strong> &middot; se fabrica a pedido`
+            : "Hecho a pedido"} &middot; <a href="${rel}politicas.html#envios">Envíos a todo el Perú</a></p>
           <div class="pp-cta">
             <a class="button primary" id="ppShop" rel="nofollow" href="${esc(shop)}&amp;comprar=1">Comprar</a>
-            <a class="button secondary" id="ppWhatsapp" href="${esc(wa)}" target="_blank" rel="noreferrer nofollow">Consultar por WhatsApp</a>
             <button type="button" class="button ghost" id="ppShare" data-url="${esc(url)}?src=compartir" data-title="${esc(p.name)}" data-id="${esc(p.id)}" style="display:none">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span class="pp-share-label">Compartir</span>
             </button>
             <span class="share-feedback" id="ppShareFeedback" role="status" aria-live="polite" hidden></span>
           </div>
+          <p class="pp-coupon">🎡 Al comprar en la web gira la ruleta y gana hasta 25% de descuento</p>
+          ${trustHtml(rel, ratingLd)}
+          <p class="pp-help">¿Dudas? <a id="ppWhatsapp" href="${esc(wa)}" target="_blank" rel="noreferrer nofollow">Escríbenos por WhatsApp</a></p>
+          <p class="pp-sub">${esc(String(p.description || `${p.name}: ${ctx}.`).replace(/\s+/g, " ").trim())}</p>
+          <p class="pp-facts">${[
+            p.height ? `Tamaño: ${esc(p.height)}` : (detallesProducto(p).alturaCm ? `Tamaño: ${String(detallesProducto(p).alturaCm).replace(".", ",")} cm de alto` : ""),
+            p.material ? `Material: ${esc(p.material)}` : "",
+          ].filter(Boolean).join(" &middot; ")}</p>
+          ${(() => { const d = detallesProducto(p); const f = [d.tipo ? `Tipo: ${esc(d.tipo)}` : "", d.tema ? `Tema: ${esc(d.tema)}` : "", d.personaje ? `Personaje: ${esc(d.personaje)}` : "", d.edad ? `Edad recomendada: ${d.edad}+ (no es un juguete)` : ""].filter(Boolean); return f.length ? `<p class="pp-facts">${f.join(" &middot; ")}</p>` : ""; })()}
         </div>
+      </div>
+
+      <div class="pp-bar" id="ppBar" role="region" aria-label="Comprar ${esc(shortName(p))}">
+        <div class="pp-bar-info"><span class="pp-bar-name">${esc(shortName(p))}</span><span class="pp-bar-price" id="ppBarPrice">${esc(barPriceLabel(p))}</span></div>
+        <a class="button primary" id="ppBarShop" rel="nofollow" href="${esc(shop)}&amp;comprar=1">Comprar</a>
       </div>
 
       ${moreHtml}
@@ -1680,7 +1765,7 @@ function buildProductPage(p, all, ratingLd) {
         <h2>Envío y entrega</h2>
         <p>Coordinamos entregas en Lima y Callao y envíos a provincias por Shalom u Olva. El costo del transporte se coordina por WhatsApp y se paga aparte. <a href="${rel}politicas.html#envios">Ver condiciones de envío y recojo</a>.</p>
         <h2>Cómo comprar</h2>
-        <p><a href="${esc(shop)}">${p.grammaticalGender === "masculino" ? "Agrégalo" : "Agrégala"} al carrito en la tienda BoomArt</a> o <a href="${esc(wa)}" target="_blank" rel="noreferrer nofollow">escríbenos por WhatsApp</a> para consultar disponibilidad y coordinar tu pedido.</p>
+        <p>Pulsa <a href="${esc(shop)}&amp;comprar=1" rel="nofollow">Comprar</a>, revisa tu carrito y paga en la web con ${esc(PAGO_TEXTO)}. Te confirmamos el pedido y coordinamos la entrega. ¿Dudas? <a href="${esc(wa)}" target="_blank" rel="noreferrer nofollow">Escríbenos por WhatsApp</a>.</p>
       </div>
 
       ${
@@ -1698,7 +1783,7 @@ function buildProductPage(p, all, ratingLd) {
     <footer class="footer">
       <div>
         <div class="footer-brand"><img class="ba-mark" src="${rel}assets/brand/boomart-icon-asistente.png?v=1" alt=""><span class="ba-wordmark" aria-hidden="true" hidden>BOOM<b>ART</b></span><strong>BOOM ART</strong></div>
-        <p>Piezas hechas a pedido. Consulta disponibilidad, colores, acabados y tiempos de entrega por WhatsApp.</p>
+        <p>Piezas hechas a pedido en Lima y Callao, con envíos a todo el Perú. ¿Dudas? Escríbenos por WhatsApp.</p>
         <p><a href="mailto:contacto@boomart.pe">contacto@boomart.pe</a></p>
 ${socialFooterHtml()}
         <ul class="footer-links">
@@ -1839,6 +1924,7 @@ ${p.modelOptions?.length ? `<script>
           });
           buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.ppModel === id)); button.style.borderColor = button.dataset.ppModel === id ? '#e1132f' : ''; });
           document.getElementById('ppShop').href = '${shop}&comprar=1&modelo=' + encodeURIComponent(id);
+          var barPrice = document.getElementById('ppBarPrice'); if (barPrice) barPrice.textContent = 'S/' + model.regularPrice;
           document.getElementById('ppWhatsapp').href = '${WHATSAPP}?text=' + encodeURIComponent('Hola BoomArt, quiero consultar por: ' + model.name + ' · S/' + model.regularPrice);
           var share = document.getElementById('ppShare');
           share.setAttribute('data-url', '${url}?src=compartir&modelo=' + encodeURIComponent(id));
@@ -1852,6 +1938,81 @@ ${p.modelOptions?.length ? `<script>
         skinPicker?.sync();
       })();
     </script>` : ''}
+    <script>
+      (function () {
+        var bar = document.getElementById("ppBar"), shop = document.getElementById("ppShop"), barShop = document.getElementById("ppBarShop");
+        if (!bar || !shop || !barShop) return;
+        // El botón de la barra lleva siempre a lo mismo que el principal (que cambia al elegir modelo).
+        barShop.addEventListener("click", function (e) { e.preventDefault(); shop.click(); });
+        if (!("IntersectionObserver" in window)) { bar.classList.add("is-on"); document.body.classList.add("pp-bar-on"); return; }
+        new IntersectionObserver(function (entries) {
+          // Visible mientras el botón principal no esté en pantalla (arriba o abajo).
+          var visible = entries[0].isIntersecting;
+          bar.classList.toggle("is-on", !visible);
+          document.body.classList.toggle("pp-bar-on", !visible);
+        }).observe(shop);
+      })();
+    </script>
+    ${CARRITO_HTML}
+
+    <script>
+      (function () {
+        var ID = ${JSON.stringify(p.id)}, DIRECTA = ${compraDirecta(p) ? "true" : "false"};
+        var SCRIPTS = ${JSON.stringify(CARRITO_SCRIPTS)};
+        var shop = document.getElementById("ppShop"), toggle = document.getElementById("cartToggle");
+        var listo = false, cargando = null;
+        function cargar() {
+          if (cargando) return cargando;
+          cargando = SCRIPTS.reduce(function (paso, src) {
+            return paso.then(function () {
+              return new Promise(function (ok, falla) {
+                var s = document.createElement("script");
+                s.src = src; s.onload = ok; s.onerror = falla;
+                document.body.appendChild(s);
+              });
+            });
+          }, Promise.resolve()).then(function () {
+            if (Array.isArray(window.BOOMART_PRODUCTS)) return;
+            return new Promise(function (ok) { document.addEventListener("boomart:products-ready", ok, { once: true }); });
+          }).then(function () { listo = true; });
+          cargando.catch(function () { cargando = null; });
+          return cargando;
+        }
+        if (toggle) toggle.addEventListener("click", function () {
+          if (listo) return; // ya lo maneja src/checkout.js
+          cargar().then(function () { toggle.click(); });
+        });
+        if (shop && DIRECTA) shop.addEventListener("click", function (e) {
+          e.preventDefault();
+          var elegido = document.querySelector('[data-pp-model][aria-pressed="true"]');
+          var variante = elegido ? elegido.getAttribute("data-pp-model") : null;
+          var texto = shop.textContent;
+          shop.textContent = "Agregando…"; shop.setAttribute("aria-busy", "true");
+          cargar().then(function () {
+            if (!window.BOOMART_PRODUCTS.some(function (x) { return x.id === ID; })) throw new Error("sin producto");
+            var estado = window.BoomartCart.add(ID, variante, 1);
+            var linea = estado.lines.filter(function (l) { return l.productId === ID && (l.variantKey || "") === (variante || ""); })[0];
+            try { if (window.BoomartTrack) window.BoomartTrack.event("agregar_carrito", { p: ID, c: 1, v: linea ? Number(linea.unitPrice) : 0, o: "pagina", d: variante ? { variante: variante } : undefined }); } catch (err) {}
+            if (window.gtag && linea) gtag("event", "add_to_cart", { currency: "PEN", value: Number(linea.unitPrice), items: [{ item_id: ID, quantity: 1 }] });
+            document.dispatchEvent(new CustomEvent("boomart:show-added", { detail: linea }));
+          }).catch(function () {
+            window.location.href = shop.href; // si algo falla, se compra como antes desde la portada
+          }).then(function () {
+            shop.textContent = texto; shop.removeAttribute("aria-busy");
+          });
+        });
+        // Si ya hay algo en el carrito, se carga sin apuro para mostrar el contador;
+        // con ?carrito=1 (enlace de los recordatorios) se abre el carrito directo.
+        try {
+          var guardado = JSON.parse(localStorage.getItem("boomart_cart_v1") || "[]");
+          if (Array.isArray(guardado) && guardado.length && /[?&]carrito=1(&|$)/.test(location.search)) {
+            cargar().then(function () { toggle && toggle.click(); });
+          } else if (Array.isArray(guardado) && guardado.length) {
+            (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { cargar(); });
+          }
+        } catch (err) {}
+      })();
+    </script>
     <script src="${rel}src/track.js?v=7" defer></script>
     <script src="${rel}src/shopping-assistant.js?v=15" defer></script>${temaBody(rel)}
   </body>
@@ -2317,7 +2478,7 @@ ${cards}
     <footer class="footer">
       <div>
         <div class="footer-brand"><img class="ba-mark" src="${rel}assets/brand/boomart-icon-asistente.png?v=1" alt=""><span class="ba-wordmark" aria-hidden="true" hidden>BOOM<b>ART</b></span><strong>BOOM ART</strong></div>
-        <p>Piezas hechas a pedido. Consulta disponibilidad, colores, acabados y tiempos de entrega por WhatsApp.</p>
+        <p>Piezas hechas a pedido en Lima y Callao, con envíos a todo el Perú. ¿Dudas? Escríbenos por WhatsApp.</p>
         <p><a href="mailto:contacto@boomart.pe">contacto@boomart.pe</a></p>
 ${socialFooterHtml()}
         <ul class="footer-links">

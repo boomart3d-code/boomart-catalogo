@@ -29,8 +29,9 @@
 
   // Mismo criterio que app.js: en pantalla se pide el .webp (mas liviano); el
   // .jpg original queda intacto para og:image. Ver scripts/optimize-images.mjs.
+  // Con «/» delante para que la foto también cargue en las fichas /producto/<id>/ (12-dic-2026).
   const webpSrc = (src) =>
-    src && src.startsWith("assets/products/") ? src.replace(/\.(jpe?g|png)$/i, ".webp") : src;
+    src && src.startsWith("assets/products/") ? "/" + src.replace(/\.(jpe?g|png)$/i, ".webp") : src;
 
   // Recuerda nombre y destino del cliente en este mismo navegador/dispositivo
   // (localStorage), para autocompletar el formulario en su proxima visita. No
@@ -177,8 +178,10 @@
 
     cartCountEl.textContent = String(cartState.totals.itemCount);
     cartCountEl.hidden = cartState.totals.itemCount === 0;
-    cartCountFloatEl.textContent = String(cartState.totals.itemCount);
-    cartCountFloatEl.hidden = cartState.totals.itemCount === 0;
+    if (cartCountFloatEl) {
+      cartCountFloatEl.textContent = String(cartState.totals.itemCount);
+      cartCountFloatEl.hidden = cartState.totals.itemCount === 0;
+    }
 
     if (!cartState.lines.length) {
       cartLinesEl.innerHTML = `<p class="cart-empty">Tu carrito está vacío. Agrega productos desde el catálogo.</p>`;
@@ -214,7 +217,7 @@
     cartDrawer.hidden = false;
     cartBackdrop.hidden = false;
     cartToggle.setAttribute("aria-expanded", "true");
-    cartFloatToggle.setAttribute("aria-expanded", "true");
+    cartFloatToggle?.setAttribute("aria-expanded", "true");
     closeCartBtn.focus();
   };
 
@@ -222,7 +225,7 @@
     cartDrawer.hidden = true;
     cartBackdrop.hidden = true;
     cartToggle.setAttribute("aria-expanded", "false");
-    cartFloatToggle.setAttribute("aria-expanded", "false");
+    cartFloatToggle?.setAttribute("aria-expanded", "false");
     cartToggle.focus();
   };
 
@@ -315,7 +318,7 @@
       openCart();
     } else closeCart();
   });
-  cartFloatToggle.addEventListener("click", () => {
+  cartFloatToggle?.addEventListener("click", () => {
     if (cartDrawer.hidden) {
       trackCart("abrir_carrito", { o: "flotante" });
       openCart();
@@ -552,6 +555,8 @@
   // el catalogo (data/products.json) termine de cargar; se vuelve a pintar cuando
   // ya esta listo para no mostrar el carrito vacio por error.
   document.addEventListener("boomart:products-ready", () => renderCart());
+  // Fichas /producto/<id>/ (12-dic-2026): agregan con BoomartCart y piden abrir el carrito aquí.
+  document.addEventListener("boomart:show-added", (event) => showAddedInCart(event.detail));
 
   // ---------- Checkout: pasos ----------
 
