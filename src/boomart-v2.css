@@ -316,6 +316,12 @@ body.design-v2 {--v2-ink:#171512;--v2-paper:#f4f0e8;--v2-line:#d9d1c4;background
 @media(max-width:720px) {
  .design-v2 .product-modal .add-to-cart-row {color:#fff;}
  .design-v2 .product-modal .qty-btn {color:#fff;background:#333;}
+ /* La cápsula de cantidad es blanca (tema cálido): el número va oscuro y lleva el rótulo
+    «Cantidad» encima, para que se entienda qué hacen − y + (pedido de Adrián, 12-dic-2026). */
+ .design-v2 .product-modal .add-to-cart-row {padding-top:26px;}
+ .design-v2 .product-modal .qty-stepper {position:relative;}
+ .design-v2 .product-modal .qty-value {color:#171512;font-size:1.2rem;min-width:2ch;}
+ .design-v2 .product-modal .qty-stepper::before {content:"Cantidad";position:absolute;left:0;right:0;top:-19px;text-align:center;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#e9e3d8;pointer-events:none;}
  .design-v2 .product-modal .modal-info {padding-bottom:calc(var(--product-cart-height, calc(96px + env(safe-area-inset-bottom))) + 24px);}
  .design-v2 .modal-share .button {min-height:44px;}
 }
