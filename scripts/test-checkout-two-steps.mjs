@@ -126,7 +126,7 @@ test("resumen y monto a pagar (100 %) coinciden con cada premio de la ruleta, si
 test("pago en línea: la web manda solo producto, variante y cantidad; la llave secreta no está en el navegador", async () => {
   const config = await read("src/checkout-config.js");
   assert.match(config, /advanceRate: 1,/);
-  assert.match(config, /culqi: \{\s*publicKey: "(pk_test_[A-Za-z0-9]+)?"/);
+  assert.match(config, /culqi: \{\s*publicKey: "(pk_(?:test|live)_[A-Za-z0-9]+)?"/);
   assert.doesNotMatch(config + checkout, /sk_(test|live)_/);
   assert.doesNotMatch(config, /SumUp"|cardPaymentMessage/);
   const pay = checkout.slice(checkout.indexOf("async function payWithCulqi("), checkout.indexOf("// La ruleta gano o cambio de estado"));
