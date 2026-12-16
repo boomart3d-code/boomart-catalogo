@@ -857,15 +857,15 @@
           : "";
         paymentDetailEl.innerHTML = `
           <div class="payment-qr payment-card-link">
-            <p><strong>Pago seguro en línea con tarjeta de crédito o débito, o con Yape</strong>, a través de <strong>Culqi</strong>.</p>
-            <p>Pagarás <strong>${money(plan.pay)}</strong>, el total de tus productos${plan.couponApplied ? " con tu descuento" : ""}. Ingresas los datos de tu tarjeta solo en la ventana de Culqi: BoomArt nunca ve ni guarda los datos de tu tarjeta.</p>
+            <p><strong>Pago con tarjeta de débito o crédito mediante Culqi</strong>, o con <strong>Yape en línea</strong>.</p>
+            <p>Pagarás <strong>${money(plan.pay)}</strong>, el total de tus productos${plan.couponApplied ? " con tu descuento" : ""}. Al pulsar «Pagar» se abre una pantalla completa solo para pagar. BoomArt nunca ve ni guarda los datos de tu tarjeta.</p>
             ${couponNote}
             <p class="payment-culqi-error" id="culqiError" role="alert" hidden style="margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--red, #e1132f);border-radius:6px;background:rgba(225,19,47,0.1);font-weight:700;"></p>
           </div>
           <div class="payment-culqi-container" id="culqiContainer" style="margin-top:12px;min-height:0;"></div>
         `;
         paymentDisclaimerEl.textContent = "Al pagar recibirás tu número de pedido y un correo de confirmación. El envío se coordina por WhatsApp y se paga aparte al courier.";
-        confirmWhatsappBtn.textContent = "Pagar con tarjeta o Yape";
+        confirmWhatsappBtn.textContent = "Pagar con tarjeta o Yape en línea";
       } else if (method.type === "account" && method.available && method.accountNumber && !pendiente(method.accountNumber)) {
         paymentDisclaimerEl.textContent = "La transferencia no confirma tu pago automáticamente. BoomArt valida cada pago de forma manual antes de iniciar la fabricación.";
         paymentDetailEl.innerHTML = `
@@ -1093,6 +1093,13 @@
     window.location.href = `${page}?pedido=${encodeURIComponent(code)}`;
   }
 
+  // Si el cliente vuelve desde la pantalla de pago (botón atrás), el botón se libera.
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted || !culqiBusy) return;
+    culqiBusy = false;
+    culqiButton("Pagar con tarjeta o Yape en línea", false);
+  });
+
   async function payWithCulqi(state) {
     if (culqiBusy) return;
     const cfg = CHECKOUT.culqi || {};
@@ -1119,7 +1126,14 @@
     if (!order || !order.ok) {
       culqiBusy = false;
       culqiMessage(order && order.mensaje);
-      culqiButton("Pagar con tarjeta o Yape", false);
+      culqiButton("Pagar con tarjeta o Yape en línea", false);
+      return;
+    }
+    if (cfg.payPage) {
+      // El pago se hace en una página completa propia (/pagar/): el pedido ya está creado en el servidor.
+      try { window.sessionStorage.setItem("boomart_pago_carrito", polos ? "boomart_polos_cart_v1" : "boomart_cart_v1"); } catch (err) { /* nada */ }
+      culqiButton("Abriendo la pantalla de pago…", true);
+      window.location.href = `${cfg.payPage}?pedido=${encodeURIComponent(order.codigo)}`;
       return;
     }
     const shown = Math.round(paymentPlan(state).pay * 100);

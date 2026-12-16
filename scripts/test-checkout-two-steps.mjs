@@ -23,7 +23,7 @@ test("portada y campañas tienen dos pantallas de compra y una confirmación", a
     }
     // Venta web al 100 % (11/12/2026): sin reserva del 50 % ni saldo, y con pago en línea con Culqi.
     assert.doesNotMatch(payment, /summaryAdvance|summaryBalance|data-pay-mode|Reserva 50%|Saldo pendiente/, file);
-    assert.match(payment, /data-payment-method="culqi"[^>]*>Tarjeta o Yape en línea</, file);
+    assert.match(payment, /data-payment-method="culqi"[^>]*>Tarjeta de débito o crédito \(Culqi\) o Yape en línea</, file);
     assert.doesNotMatch(payment, /data-payment-method="tarjeta"/, file);
     assert.match(payment, /data-back-to="customer"/);
     assert.match(html, /valida cada pago de forma manual/);
@@ -243,3 +243,19 @@ test("no se crea una compra confirmada desde el checkout; los pedidos siguen por
   assert.match(registration, /registro_web_pedido_enviar/);
   assert.match(registration, /registro_web_guardar/);
 });
+
+test("pago en línea: pantalla completa /pagar/ sin ventana emergente, con el nombre claro de la opción", async () => {
+  const config = await read("src/checkout-config.js");
+  const checkout = await read("src/checkout.js");
+  const page = await read("pagar/index.html");
+  const code = await read("src/pagar.js");
+  assert.match(config, /payPage: "\/pagar\/"/);
+  assert.match(checkout, /window\.location\.href = `\$\{cfg\.payPage\}\?pedido=/, "el carrito abre la pantalla de pago");
+  assert.match(page, /name="robots" content="noindex/);
+  assert.match(page, /Tarjeta de débito o crédito \(Culqi\) o Yape en línea/);
+  assert.match(code, /modal: false,\s*container: "#culqiContainer"/, "Culqi incrustado en la página, no emergente");
+  assert.match(code, /culqi-cobrar/);
+  assert.match(code, /culqi_estado_pedido/);
+  assert.doesNotMatch(config + code + page, /sk_(test|live)_/);
+});
+

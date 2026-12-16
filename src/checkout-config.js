@@ -16,9 +16,8 @@ window.BOOMART_CHECKOUT = {
   // Mientras publicKey esté vacía, la opción de pago en línea se oculta.
   culqi: {
     publicKey: "pk_live_RPKMqxUkPdSQV4mp",
-    // false = ventana flotante de Culqi en pantalla completa (se cierra el carrito mientras se paga).
-    // true = formulario pequeño dentro del carrito.
-    embedded: false,
+    // Pantalla completa dedicada al pago (página /pagar/), sin ventana emergente.
+    payPage: "/pagar/",
     functionsUrl: "https://sasqusmvysbvqiggdmuj.supabase.co/functions/v1",
     paidPage: "/pedido-pagado/",
     title: "BoomArt"
@@ -84,7 +83,7 @@ window.BOOMART_CHECKOUT = {
     // enlace de pago de SumUp por WhatsApp (11/12/2026).
     culqi: {
       type: "culqi",
-      label: "Tarjeta o Yape en línea",
+      label: "Tarjeta de débito o crédito (Culqi) o Yape en línea",
       gateway: "Culqi",
       available: true
     }
