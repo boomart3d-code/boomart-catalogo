@@ -124,6 +124,9 @@
     addressDetail: ""
   };
   let selectedPaymentMethod = null;
+  // Al tocar un medio de pago se pasa directo a pagar (pedido de Adrián, 16-dic-2026).
+  let pagoPendiente = null; // medio que espera a que termine la ruleta
+  let esperaRuleta = null;
   // Desde el 11/12/2026 toda venta web se paga al 100 % (sin adelanto del 50 %).
 
   // Ruleta de descuento (2026-12-01, reemplaza al cupon del 10%): texto de la
@@ -796,6 +799,8 @@
   function renderPaymentStep() {
     selectedPaymentMethod = null;
     setRuletaMedio(null);
+    pagoPendiente = null;
+    clearTimeout(esperaRuleta);
     culqiBusy = false;
     refreshPaymentAmounts();
     paymentDisclaimerEl.textContent = DISCLAIMER_DEFAULT;
@@ -825,7 +830,55 @@
       // La ruleta gira y descuenta con la tabla y el cupón de este medio de pago.
       setRuletaMedio(medioDelPago());
       renderPaymentDetail();
+      avanzarAlPago(selectedPaymentMethod);
     });
+  });
+
+  function ruletaPorGirar() {
+    if (polos) return false;
+    const r = window.BoomartRuleta;
+    if (!r || typeof r.estado !== "function") return false;
+    const e = r.estado();
+    return r.girando() || e === "disponible" || e === "regiro";
+  }
+
+  // Tarjeta o Yape en línea: abre la pantalla de pago. Yape, Plin o cuentas: muestra sus datos.
+  function irAlPago(methodKey) {
+    if (methodKey !== selectedPaymentMethod) return;
+    if (isCardPayment()) {
+      const state = window.BoomartCart.getState();
+      if (state.lines.length) payWithCulqi(state);
+      return;
+    }
+    if (paymentDetailEl.scrollIntoView) paymentDetailEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // Si la ruleta todavía se puede girar, se lleva al cliente a la rueda y, al terminar el giro,
+  // sigue solo al pago. Si ya no se puede girar (ya tiene cupón, sin premio, error), va directo.
+  function avanzarAlPago(methodKey, intentos = 0) {
+    clearTimeout(esperaRuleta);
+    pagoPendiente = null;
+    if (methodKey !== selectedPaymentMethod) return;
+    const r = polos ? null : window.BoomartRuleta;
+    if (r && typeof r.estado === "function" && r.estado() === null && intentos < 12) {
+      esperaRuleta = setTimeout(() => avanzarAlPago(methodKey, intentos + 1), 250); // la ruleta aún carga
+      return;
+    }
+    if (ruletaPorGirar()) {
+      pagoPendiente = methodKey;
+      const rueda = checkoutDialog.querySelector(".ruleta");
+      if (rueda && rueda.scrollIntoView) rueda.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    irAlPago(methodKey);
+  }
+
+  document.addEventListener("boomart:ruleta-cambio", () => {
+    if (!pagoPendiente || ruletaPorGirar()) return;
+    const methodKey = pagoPendiente;
+    pagoPendiente = null;
+    clearTimeout(esperaRuleta);
+    esperaRuleta = setTimeout(() => irAlPago(methodKey), 2500); // deja ver el premio antes de seguir
   });
 
   function renderPaymentDetail() {

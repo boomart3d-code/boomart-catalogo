@@ -259,3 +259,13 @@ test("pago en línea: pantalla completa /pagar/ sin ventana emergente, con el no
   assert.doesNotMatch(config + code + page, /sk_(test|live)_/);
 });
 
+test("al tocar el medio de pago se pasa directo a pagar (tras la ruleta si aún se puede girar)", async () => {
+  const checkout = await read("src/checkout.js");
+  const click = checkout.slice(checkout.indexOf('document.querySelectorAll("[data-payment-method]").forEach((button) => {'), checkout.indexOf("function ruletaPorGirar"));
+  assert.match(click, /renderPaymentDetail\(\);\s*avanzarAlPago\(selectedPaymentMethod\);/);
+  assert.match(checkout, /function irAlPago\(methodKey\) \{[\s\S]*?if \(isCardPayment\(\)\) \{[\s\S]*?payWithCulqi\(state\)/);
+  assert.match(checkout, /if \(ruletaPorGirar\(\)\) \{\s*pagoPendiente = methodKey;/);
+  assert.match(checkout, /e === "disponible" \|\| e === "regiro"/);
+  assert.match(checkout, /if \(!pagoPendiente \|\| ruletaPorGirar\(\)\) return;/);
+});
+
