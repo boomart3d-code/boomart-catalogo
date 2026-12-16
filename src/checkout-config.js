@@ -15,7 +15,7 @@ window.BOOMART_CHECKOUT = {
   // nunca va aquí: vive solo como secreto del servidor (CULQI_SECRET_KEY en Supabase).
   // Mientras publicKey esté vacía, la opción de pago en línea se oculta.
   culqi: {
-    publicKey: "pk_test_s1GWBAPU7un9ETBZ",
+    publicKey: "pk_live_RPKMqxUkPdSQV4mp",
     functionsUrl: "https://sasqusmvysbvqiggdmuj.supabase.co/functions/v1",
     paidPage: "/pedido-pagado/",
     title: "BoomArt"
