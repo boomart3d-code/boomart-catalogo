@@ -16,6 +16,9 @@ window.BOOMART_CHECKOUT = {
   // Mientras publicKey esté vacía, la opción de pago en línea se oculta.
   culqi: {
     publicKey: "pk_live_RPKMqxUkPdSQV4mp",
+    // false = ventana flotante de Culqi en pantalla completa (se cierra el carrito mientras se paga).
+    // true = formulario pequeño dentro del carrito.
+    embedded: false,
     functionsUrl: "https://sasqusmvysbvqiggdmuj.supabase.co/functions/v1",
     paidPage: "/pedido-pagado/",
     title: "BoomArt"

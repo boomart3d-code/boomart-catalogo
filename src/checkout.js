@@ -1142,7 +1142,9 @@
       },
       appearance: { theme: "default", menuType: "sidebar", buttonCardPayText: "Pagar", defaultStyle: { buttonBackground: "#e1132f", menuColor: "#e1132f", linksColor: "#e1132f", priceColor: "#0b0b0b" } }
     });
+    let culqiAtendido = false; // el token o el error ya llegó: la ventana se cerró por eso, no porque el cliente la cerró
     culqi.culqi = async () => {
+      culqiAtendido = true;
       if (culqi.token && culqi.token.id) {
         const sourceId = culqi.token.id;
         try { culqi.close(); } catch (err) {}
@@ -1184,6 +1186,23 @@
     if (!embedded && checkoutDialog.open) checkoutDialog.close();
     culqi.open();
     culqiBusy = false;
+    if (!embedded) {
+      // Si el cliente cierra la ventana de Culqi sin pagar (X o fuera de la ventana), se devuelve el carrito.
+      const abierta = () => (typeof culqi.isOpen === "boolean" ? culqi.isOpen : Boolean(document.getElementsByName("checkout_frame")[0]));
+      let cerradas = 0;
+      const vigilar = setInterval(() => {
+        if (culqiAtendido) { clearInterval(vigilar); return; }
+        cerradas = abierta() ? 0 : cerradas + 1;
+        if (cerradas < 3) return;
+        clearInterval(vigilar);
+        setTimeout(() => {
+          if (culqiAtendido) return;
+          if (!checkoutDialog.open) checkoutDialog.showModal();
+          culqiMessage("");
+          culqiButton("Volver a abrir el pago", false);
+        }, 1200);
+      }, 500);
+    }
     if (embedded) {
       culqiButton("Completa el pago en el formulario de Culqi", true);
       const box = document.querySelector("#culqiContainer");
