@@ -18,6 +18,18 @@ import { calcularPedido, catalogoPolos } from "./precios.js";
 export const CULQI_API = "https://api.culqi.com";
 const TOKEN_RE = /^(tkn|ype)_(test|live)_[A-Za-z0-9]{6,64}$/;
 const CODIGO_RE = /^W-[A-HJ-NP-Z2-9]{5}$/;
+const DISPOSITIVO_RE = /^[A-Za-z0-9-]{8,80}$/;
+const VALOR_3DS_RE = /^[A-Za-z0-9+\/=._:-]{1,128}$/;
+
+/** Datos de la verificación 3D Secure que entrega Culqi3DS en el navegador (16/12/2026). */
+function limpiar3ds(a) {
+  if (!a || typeof a !== "object") return null;
+  const out = {};
+  for (const k of ["eci", "xid", "cavv", "protocolVersion", "directoryServerTransactionId"]) {
+    if (typeof a[k] === "string" && VALOR_3DS_RE.test(a[k])) out[k] = a[k];
+  }
+  return out.cavv || out.xid || out.eci ? out : null;
+}
 
 const MENSAJES = {
   token: "Tu sesión de compra venció. Vuelve a llenar tus datos para continuar.",
@@ -38,7 +50,8 @@ const MENSAJES = {
   intentos: "Hiciste muchos intentos con este pedido. Escríbenos por WhatsApp para ayudarte.",
   culqi: "No pudimos procesar el pago. No se hizo ningún cobro; puedes intentarlo otra vez.",
   incierto: "No pudimos confirmar tu pago todavía. No vuelvas a pagar: revisa tu correo en unos minutos o escríbenos por WhatsApp con tu número de pedido.",
-  verificacion: "Tu banco pide una verificación adicional que todavía no aceptamos en línea. Prueba con otra tarjeta o con Yape, o escríbenos por WhatsApp.",
+  verificacion: "Tu banco pide confirmar que eres tú. Sigue los pasos en la ventana de tu banco para terminar el pago.",
+  verificacion_fallida: "Tu banco no pudo confirmar la verificación, así que no se hizo ningún cobro. Inténtalo otra vez, con otra tarjeta o paga con Yape.",
   interno: "Tuvimos un problema al registrar tu pedido. Inténtalo otra vez en un momento.",
 };
 export const mensaje = (codigo) => MENSAJES[codigo] || MENSAJES.interno;
@@ -115,6 +128,8 @@ export async function cobrar(cuerpo, { rpc, fetch, secretKey, api = CULQI_API, l
   const token = typeof cuerpo?.token === "string" ? cuerpo.token : "";
   const codigo = String(cuerpo?.codigo || "").toUpperCase();
   const sourceId = typeof cuerpo?.source_id === "string" ? cuerpo.source_id : "";
+  const dispositivo = typeof cuerpo?.device_id === "string" && DISPOSITIVO_RE.test(cuerpo.device_id) ? cuerpo.device_id : "";
+  const auth3ds = limpiar3ds(cuerpo?.auth3ds);
   if (!CODIGO_RE.test(codigo)) return { status: 400, body: { ok: false, error: "pedido", mensaje: mensaje("pedido") } };
   if (!TOKEN_RE.test(sourceId)) return { status: 400, body: { ok: false, error: "culqi", mensaje: mensaje("culqi") } };
   if (!secretKey) return { status: 500, body: { ok: false, error: "interno", mensaje: mensaje("interno") } };
@@ -142,6 +157,8 @@ export async function cobrar(cuerpo, { rpc, fetch, secretKey, api = CULQI_API, l
         source_id: sourceId,
         description: `BoomArt pedido ${pedido.codigo}`.slice(0, 80),
         metadata: { pedido: pedido.codigo, tienda: pedido.tienda },
+        ...(dispositivo ? { antifraud_details: { device_finger_print_id: dispositivo } } : {}),
+        ...(auth3ds ? { authentication_3DS: auth3ds } : {}),
       }),
     });
   } catch (e) {
@@ -163,9 +180,11 @@ export async function cobrar(cuerpo, { rpc, fetch, secretKey, api = CULQI_API, l
     return { status: 200, body: { ok: true, codigo } };
   }
   if (r.status >= 200 && r.status < 300 && c?.action_code === "REVIEW") {
-    // Verificación 3D Secure pedida por el banco: todavía no se maneja en línea.
-    await rpc("culqi_cobro_fallido", { p_codigo: codigo, p_mensaje: "Pide verificación 3DS" });
-    return { status: 402, body: { ok: false, error: "verificacion", mensaje: mensaje("verificacion"), codigo } };
+    // Verificación 3D Secure pedida por el banco (16/12/2026): el navegador la hace con Culqi3DS y
+    // vuelve a llamar con los datos (auth3ds). Se libera el candado para ese segundo intento.
+    await rpc("culqi_cobro_fallido", { p_codigo: codigo, p_mensaje: auth3ds ? "3DS no aceptado" : "Pide verificación 3DS" });
+    if (auth3ds) return { status: 402, body: { ok: false, error: "verificacion_fallida", mensaje: mensaje("verificacion_fallida"), codigo } };
+    return { status: 402, body: { ok: false, error: "verificacion", requiere3ds: true, mensaje: mensaje("verificacion"), codigo } };
   }
   if (r.status >= 500 || !c) {
     log("culqi error de servidor", codigo, r.status);

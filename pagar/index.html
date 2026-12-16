@@ -47,8 +47,14 @@
       .pay-box { margin: 0; padding: 14px 0 0; background: #fff; border-top: 1px solid var(--tc-linea); border-bottom: 1px solid var(--tc-linea); }
       .pay-box-title { margin: 0 14px 10px; font-size: 14px; font-weight: 700; color: var(--tc-carbon); }
       /* El formulario de Culqi usa todo el ancho de la pantalla y un alto generoso. */
-      #culqiContainer { width: 100%; min-height: max(640px, 82dvh); }
-      #culqiContainer iframe { width: 100% !important; min-height: max(640px, 82dvh); border: 0; }
+      #culqiContainer { width: 100%; }
+      #culqiContainer.is-form { min-height: max(640px, 82dvh); }
+      #culqiContainer.is-form iframe { width: 100% !important; min-height: max(640px, 82dvh); border: 0; }
+      .pay-error.is-info { border-left-color: var(--tc-oro); background: #fbf3e2; color: var(--tc-carbon); }
+      .pay-help { margin: 18px 14px 0; padding: 14px 16px; border: 1px dashed var(--tc-linea); border-radius: 14px; background: var(--tc-crema); }
+      .pay-help p { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--tc-carbon); }
+      .pay-help .pay-actions { margin: 0; }
+      .pay-help .pay-btn { min-height: 48px; font-size: 15px; }
       .pay-error {
         margin: 0 14px 12px; padding: 12px 14px; border-left: 4px solid var(--tc-rojo); border-radius: 8px;
         background: #fdecef; color: #7a0c1c; font-size: 14px; line-height: 1.45;
@@ -78,7 +84,7 @@
       </a>
     </header>
     <main class="pay-wrap">
-      <button type="button" class="pay-back" id="payBack">← Volver al carrito</button>
+      <button type="button" class="pay-back" data-pay-back>← Volver al carrito</button>
 
       <div class="pay-state" id="payLoading" aria-live="polite">
         <h2>Preparando tu pago…</h2>
@@ -89,8 +95,8 @@
         <h2 id="payFailTitle">No pudimos abrir el pago</h2>
         <p id="payFailText"></p>
         <div class="pay-actions">
-          <button type="button" class="pay-btn is-main" id="payFailBack">Volver al carrito</button>
-          <a class="pay-btn" target="_blank" rel="noreferrer" href="https://wa.me/51925666542">Escribir por WhatsApp</a>
+          <button type="button" class="pay-btn is-main" data-pay-back>Volver al carrito</button>
+          <a class="pay-btn" target="_blank" rel="noreferrer" data-pay-whatsapp href="https://wa.me/51925666542">Escribir por WhatsApp</a>
         </div>
       </div>
 
@@ -114,11 +120,19 @@
           <button type="button" class="pay-btn is-main" id="payRetryBtn">Intentar de nuevo</button>
         </div>
 
+        <div class="pay-help">
+          <p>¿Problemas con tu tarjeta? No pierdas tu pedido:</p>
+          <div class="pay-actions">
+            <button type="button" class="pay-btn" data-pay-back>Pagar con Yape, Plin o transferencia</button>
+            <a class="pay-btn" target="_blank" rel="noreferrer" data-pay-whatsapp href="https://wa.me/51925666542">Ayuda por WhatsApp</a>
+          </div>
+        </div>
+
         <p class="pay-note">Pago seguro a través de Culqi: BoomArt nunca ve ni guarda los datos de tu tarjeta. El envío se coordina por WhatsApp y se paga aparte al courier.</p>
       </div>
     </main>
     <script src="/src/checkout-config.js?v=19"></script>
     <script src="/src/supabase-config.js?v=1"></script>
-    <script src="/src/pagar.js?v=1"></script>
+    <script src="/src/pagar.js?v=2"></script>
   </body>
 </html>

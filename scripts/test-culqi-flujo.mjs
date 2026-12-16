@@ -88,7 +88,7 @@ function culqiSimulado({ caido = false } = {}) {
         const [code, user] = rechazos[b.source_id];
         return responder(402, { object: "error", type: "card_error", code: "card_declined", decline_code: code, user_message: user, merchant_message: `Rechazo ${code}` });
       }
-      if (b.source_id === "tkn_test_3DS00000") return responder(200, { action_code: "REVIEW", user_message: "3DS" });
+      if (b.source_id === "tkn_test_3DS00000" && !(b.authentication_3DS && b.authentication_3DS.cavv === "CAVVOK")) return responder(200, { action_code: "REVIEW", user_message: "3DS" });
       const id = `chr_test_${String(++k).padStart(6, "0")}`;
       const cargo = { object: "charge", id, amount: b.amount, currency_code: b.currency_code, email: b.email, metadata: b.metadata, outcome: { type: "venta_exitosa", code: "AUT0000" } };
       cargos.set(id, cargo);
@@ -259,7 +259,33 @@ test("verificación 3DS del banco: mensaje claro, sin cobro", async () => {
   const p = await pedido(db, [{ id: simple.id, cantidad: 1 }]);
   const r = await cobrar({ token: TOKEN, codigo: p.codigo, source_id: "tkn_test_3DS00000" }, { rpc: db.rpc, fetch: culqi.fetch, secretKey: SK });
   assert.equal(r.body.error, "verificacion");
+  assert.equal(r.body.requiere3ds, true);
   assert.equal(db.pedidos.get(p.codigo).estado, "fallido");
+});
+
+test("verificación 3DS completa: segundo intento con los datos del banco y la huella del dispositivo cobra", async () => {
+  const db = baseSimulada(); const culqi = culqiSimulado();
+  const p = await pedido(db, [{ id: simple.id, cantidad: 1 }]);
+  const disp = "8019959c-fab1-49eb-bbbe-b846d308d8df";
+  const r1 = await cobrar({ token: TOKEN, codigo: p.codigo, source_id: "tkn_test_3DS00000", device_id: disp }, { rpc: db.rpc, fetch: culqi.fetch, secretKey: SK });
+  assert.equal(r1.body.requiere3ds, true);
+  assert.equal(JSON.parse(culqi.llamadas.at(-1).init.body).antifraud_details.device_finger_print_id, disp);
+  const auth3ds = { eci: "05", xid: "XIDok", cavv: "CAVVOK", protocolVersion: "2.1.0", directoryServerTransactionId: "755f8c81-a4db", basura: "<x>" };
+  const r2 = await cobrar({ token: TOKEN, codigo: p.codigo, source_id: "tkn_test_3DS00000", device_id: disp, auth3ds }, { rpc: db.rpc, fetch: culqi.fetch, secretKey: SK });
+  assert.equal(r2.body.ok, true);
+  const enviado = JSON.parse(culqi.llamadas.at(-1).init.body);
+  assert.deepEqual(enviado.authentication_3DS, { eci: "05", xid: "XIDok", cavv: "CAVVOK", protocolVersion: "2.1.0", directoryServerTransactionId: "755f8c81-a4db" });
+  assert.equal(db.pedidos.get(p.codigo).estado, "pagado");
+});
+
+test("verificación 3DS rechazada por el banco: mensaje claro, sin cobro y se puede reintentar", async () => {
+  const db = baseSimulada(); const culqi = culqiSimulado();
+  const p = await pedido(db, [{ id: simple.id, cantidad: 1 }]);
+  const r = await cobrar({ token: TOKEN, codigo: p.codigo, source_id: "tkn_test_3DS00000", auth3ds: { cavv: "MALO" } }, { rpc: db.rpc, fetch: culqi.fetch, secretKey: SK });
+  assert.equal(r.body.error, "verificacion_fallida");
+  assert.equal(db.pedidos.get(p.codigo).estado, "fallido");
+  const bien = await cobrar({ token: TOKEN, codigo: p.codigo, source_id: "ype_test_YAPE900000001" }, { rpc: db.rpc, fetch: culqi.fetch, secretKey: SK });
+  assert.equal(bien.body.ok, true);
 });
 
 test("entradas inválidas y lector del catálogo con caché", async () => {
