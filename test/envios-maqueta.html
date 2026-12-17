@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Maqueta · Envíos BoomArt (datos ficticios)</title>
+<link rel="stylesheet" href="../panel/envios/envios.css?v=1">
+</head>
+<body>
+<script>
+/* Maqueta LOCAL de boomart.pe/panel/envios/: reemplaza Supabase por una nube falsa en memoria que imita
+ * las funciones envios_* de la migración 202612160001 (mismas reglas y mismos motivos de error).
+ * Datos 100 % ficticios. Abrir con un servidor local: python -m http.server, /test/envios-maqueta.html */
+(function () {
+  const H = 36e5, now = Date.now();
+  const limaDay = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" }).format(new Date(ms));
+  const foto = (t, c) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='${c}'/><text x='60' y='70' font-size='22' text-anchor='middle' fill='white' font-family='Arial'>${t}</text></svg>`);
+  const base = { cliente_pais: "51", cliente_correo: "", cliente_usuario: "", recibe_otro: false, recibe_nombre: "", recibe_doc_tipo: "",
+    recibe_documento: "", recibe_telefono: "", direccion: "", departamento: "", provincia: "", distrito: "", agencia: "",
+    agencia_direccion: "", notas_envio: "", cobrar_envio_antes: false, produccion: "Listo", guia: "", enviado_por: "", eliminada: false };
+  const S = [
+    { nv: "NV-90001", canal: "shalom", cliente_nombre: "Juan Ficticio", cliente_telefono: "911111111", cliente_correo: "juan@ejemplo.pe", cliente_usuario: "@juanficticio",
+      productos: [{ nombre: "Visor Cyclops", cantidad: 1, foto: foto("Cyclops", "#c8102e") }], clave: "1111", estado_envio: "Enviado",
+      enviado_en: new Date(now - 26 * H).toISOString(), enviado_por: "Mónica", guia: "SH-500123", agencia: "Shalom Trujillo Centro", departamento: "La Libertad", fecha_prometida: limaDay(now - 24 * H) },
+    { nv: "NV-90002", canal: "indrive", cliente_nombre: "Señora Ficticia Rojas", cliente_telefono: "922222222", cliente_correo: "senora@ejemplo.pe",
+      productos: [{ nombre: "Visor Cyclops", cantidad: 1, foto: foto("Cyclops", "#1f5fbf") }], clave: "2222", estado_envio: "Por despachar",
+      direccion: "Jr. Las Flores 456, Santiago de Surco", notas_envio: "Dejar con el portero", fecha_prometida: limaDay(now) },
+    { nv: "NV-90003", canal: "shalom", cliente_nombre: "Juan Ficticio", cliente_telefono: "911111111", cliente_correo: "juan@ejemplo.pe", cliente_usuario: "@juanficticio",
+      productos: [{ nombre: "Visor Cyclops", cantidad: 1, foto: "" }], clave: "3333", estado_envio: "Pendiente",
+      agencia: "Shalom Trujillo Centro", agencia_direccion: "Av. España 123", departamento: "La Libertad", provincia: "Trujillo", distrito: "Trujillo", fecha_prometida: limaDay(now - 48 * H) },
+    { nv: "NV-90004", canal: "olva", cliente_nombre: "Pedro Ficticio", cliente_telefono: "944444444", recibe_otro: true, recibe_nombre: "Rosa Ficticia",
+      recibe_doc_tipo: "DNI", recibe_documento: "40000000", recibe_telefono: "955555555",
+      productos: [{ nombre: "Casco Seiya", cantidad: 1, foto: foto("Casco", "#b07800") }], clave: "4444", estado_envio: "Pendiente",
+      agencia: "Olva Agente Cayma", agencia_direccion: "Calle Mercaderes 1", departamento: "Arequipa", cobrar_envio_antes: true,
+      produccion: "Postproceso", fecha_prometida: limaDay(now + 48 * H) },
+    { nv: "NV-90005", canal: "yango", cliente_nombre: "Luis Ficticio", cliente_telefono: "966666666",
+      productos: [{ nombre: "Llavero Pegaso", cantidad: 3, foto: "" }], clave: "5555", estado_envio: "Pendiente",
+      direccion: "Av. Arequipa 1200, Lince", fecha_prometida: limaDay(now + 24 * H) }
+  ].map((e) => Object.assign({}, base, { enviado_en: null }, e, { metodo: e.canal }));
+  const D = [];
+  const objs = new Set();
+  const me = "monica@ejemplo.pe";
+  const fail = (message, hint) => ({ data: null, error: { message, hint } });
+
+  function fila(e) {
+    const d = [...D].reverse().find((x) => x.nv === e.nv && (x.estado === "pendiente" || x.estado === "aplicado"));
+    const out = Object.assign({}, e); delete out.clave;
+    out.enviado = ["Enviado", "Entregado"].includes(e.estado_envio) || !!d;
+    out.enviado_en = d ? d.creado_en : e.enviado_en;
+    out.enviado_por = d ? d.creado_por : (e.enviado_por || null);
+    out.despacho = d ? { id: d.id, estado: d.estado, guia: d.guia, voucher: d.voucher, creado_en: d.creado_en, creado_por: d.creado_por,
+      deshacer: d.estado === "pendiente" && Date.now() - Date.parse(d.creado_en) < 30 * 60e3 } : null;
+    return out;
+  }
+  function codigo(c) {
+    const v = String(c || "").trim().toUpperCase();
+    const m = v.match(/^BA-ENVIO\|(NV-\d{5,})\|(\d{4})$/);
+    if (m) return { nv: m[1], clave: m[2] };
+    const d = v.replace(/\D/g, "");
+    return { nv: null, clave: /^\d{4}$/.test(d) ? d : null };
+  }
+  const rpcs = {
+    envios_lista() {
+      return { quien: "Mónica", admin: false, ahora: new Date().toISOString(), sincronizado_en: new Date(now - 4 * 60e3).toISOString(),
+        envios: S.filter((e) => !e.eliminada).map(fila).filter((f) => !f.enviado || Date.parse(f.enviado_en) > Date.now() - 7 * 24 * H) };
+    },
+    envios_paquete({ p_codigo }) {
+      const c = codigo(p_codigo);
+      if (!c.clave) return { encontrado: false, motivo: "codigo" };
+      let e;
+      if (c.nv) e = S.find((s) => s.nv === c.nv && s.clave === c.clave);
+      else {
+        const vivos = S.filter((s) => s.clave === c.clave && !fila(s).enviado);
+        if (vivos.length > 1) return { encontrado: false, motivo: "ambigua" };
+        e = vivos[0] || S.find((s) => s.clave === c.clave);
+      }
+      return e ? { encontrado: true, nv: e.nv, envio: fila(e) } : { encontrado: false, motivo: "no_existe" };
+    },
+    envios_despachar({ p_nv, p_codigo, p_guia, p_voucher, p_confirmo_duplicado }) {
+      const e = S.find((s) => s.nv === p_nv);
+      if (!e) return fail("Ese pedido ya no está en la lista de envíos.", "no_existe");
+      if (fila(e).enviado) return fail("ESTE PEDIDO YA SE ENVIÓ. No lo despaches otra vez.", "ya_enviado");
+      const c = codigo(p_codigo);
+      if (!c.clave || (c.nv && c.nv !== e.nv) || c.clave !== e.clave) {
+        const o = S.find((s) => s.nv !== e.nv && (c.nv ? s.nv === c.nv : s.clave === c.clave));
+        return fail(o ? `ALTO: ese paquete NO es de este pedido. Es de ${o.recibe_nombre || o.cliente_nombre} (${o.nv}), va por ${o.canal.toUpperCase()}.${fila(o).enviado ? " ¡Y ese YA SE ENVIÓ!" : ""}`
+          : "ALTO: la clave del paquete no coincide con este pedido. Revisa el rótulo.", "paquete_otro");
+      }
+      if (["shalom", "olva"].includes(e.canal)) {
+        if ((p_guia || "").trim().length < 3) return fail("Escribe el número de guía.", "falta_guia");
+        if (!p_voucher || !objs.has(p_voucher)) return fail("Falta la foto del voucher.", "falta_voucher");
+      }
+      const tel = e.recibe_telefono || e.cliente_telefono;
+      if (!p_confirmo_duplicado) {
+        const dup = S.find((s) => s.nv !== e.nv && fila(s).enviado && [s.cliente_telefono, s.recibe_telefono].includes(tel)
+          && Date.parse(fila(s).enviado_en) > Date.now() - 15 * 24 * H
+          && s.productos.some((a) => e.productos.some((b) => a.nombre.toLowerCase() === b.nombre.toLowerCase())));
+        if (dup) return fail(`OJO: a esta misma persona ya se le envió «${dup.productos[0].nombre}» el ${new Date(fila(dup).enviado_en).toLocaleDateString("es-PE", { day: "2-digit", month: "2-digit" })} (${dup.nv}, por ${dup.canal.toUpperCase()}). ¿Seguro que es otro?`, "duplicado");
+      }
+      D.push({ id: "d" + D.length, nv: e.nv, estado: "pendiente", guia: p_guia || "", voucher: p_voucher || "", creado_en: new Date().toISOString(), creado_por: "Mónica", email: me });
+      return { id: "d" + (D.length - 1), nv: e.nv };
+    },
+    envios_deshacer({ p_nv }) {
+      const d = D.find((x) => x.nv === p_nv && x.estado === "pendiente" && Date.now() - Date.parse(x.creado_en) < 30 * 60e3);
+      if (!d) return false; d.estado = "anulado"; return true;
+    }
+  };
+  let session = sessionStorage.getItem("maqueta_sesion") ? { user: { email: me } } : null;
+  const listeners = [];
+  window.BOOMART_SUPABASE = { url: "https://maqueta.local", publishableKey: "maqueta" };
+  window.supabase = { createClient: () => ({
+    auth: {
+      signInWithOtp: async () => ({ error: null }),
+      verifyOtp: async ({ token }) => {
+        if (token !== "123456") return { error: { message: "Código incorrecto" } };
+        session = { user: { email: me } }; sessionStorage.setItem("maqueta_sesion", "1");
+        setTimeout(() => listeners.forEach((f) => f("SIGNED_IN", session)));
+        return { error: null, data: { session } };
+      },
+      getSession: async () => ({ data: { session } }),
+      onAuthStateChange: (f) => { listeners.push(f); return { data: { subscription: { unsubscribe() {} } } }; },
+      signOut: async () => { session = null; sessionStorage.removeItem("maqueta_sesion"); }
+    },
+    rpc: async (name, args) => {
+      await new Promise((r) => setTimeout(r, 250));
+      const out = rpcs[name](args || {});
+      return out && out.error !== undefined && out.data === null ? out : { data: out, error: null };
+    },
+    storage: { from: () => ({
+      upload: async (path) => { await new Promise((r) => setTimeout(r, 400)); objs.add(path); return { data: { path }, error: null }; },
+      createSignedUrl: async () => ({ data: { signedUrl: "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='300' height='120'><rect width='300' height='120' fill='#eee'/><text x='150' y='66' font-size='18' text-anchor='middle' font-family='Arial'>Voucher (maqueta)</text></svg>") }, error: null })
+    }) }
+  }) };
+  window.__maqueta = { S, D, objs };
+})();
+</script>
+<script>
+// Carga el HTML real de la página (sin sus scripts) y luego su envios.js.
+fetch("../panel/envios/index.html").then((r) => r.text()).then((html) => {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("script").forEach((s) => s.remove());
+  document.body.insertAdjacentHTML("beforeend", doc.body.innerHTML);
+  const s = document.createElement("script"); s.src = "../panel/envios/envios.js?v=" + Date.now(); document.body.appendChild(s);
+});
+</script>
+</body>
+</html>

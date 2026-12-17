@@ -1,0 +1,18 @@
+{
+  "id": "/panel/envios/",
+  "name": "Envíos BoomArt",
+  "short_name": "Envíos BA",
+  "description": "Envíos pendientes de BoomArt: InDrive, Shalom y Olva.",
+  "lang": "es-PE",
+  "start_url": "/panel/envios/?src=app",
+  "scope": "/panel/envios/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f2ea",
+  "theme_color": "#f6f2ea",
+  "icons": [
+    {"src": "/panel/envios/app/envios-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/panel/envios/app/envios-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/panel/envios/app/envios-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

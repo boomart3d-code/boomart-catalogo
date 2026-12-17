@@ -1,0 +1,133 @@
+-- Prueba de 202612160001_envios_despacho.sql. Solo en una base DESCARTABLE (nunca producción).
+-- Datos ficticios (ventas 900xxx). Corre con supabase/tests/run-envios.sh.
+begin;
+
+create function pg_temp.ok(result boolean, expectation text)
+returns void language plpgsql as $$
+begin
+  if result is distinct from true then raise exception 'Falla: %', expectation; end if;
+  raise notice 'OK: %', expectation;
+end;
+$$;
+
+-- Devuelve el HINT del error que lanza p_sql (o 'sin_error').
+create function pg_temp.motivo(p_sql text)
+returns text language plpgsql as $$
+declare h text; m text;
+begin
+  execute p_sql;
+  return 'sin_error';
+exception when others then
+  get stacked diagnostics h = pg_exception_hint, m = message_text;
+  raise notice '   mensaje: %', m;
+  return coalesce(nullif(h, ''), 'error:' || m);
+end;
+$$;
+
+-- Equipo y envíos ficticios (como los subiría Studio con la clave de servicio).
+insert into public.envios_equipo(email, nombre) values ('monica@envios.test', 'Mónica');
+insert into public.envios_studio(nv, sale_id, canal, metodo, cliente_nombre, cliente_telefono, productos, clave,
+                                 estado_envio, enviado_en, agencia, provincia)
+values
+  -- Ayer: visor Cyclops a Juan por Shalom, ya despachado en Studio.
+  ('NV-90001', 900001, 'shalom', 'Envio provincia - Shalom', 'Juan Prueba', '911111111',
+   '[{"nombre":"Visor Cyclops","cantidad":1}]', '1111', 'Enviado', now() - interval '1 day', 'Shalom Trujillo', 'La Libertad'),
+  -- Hoy: visor Cyclops para la señora, envío local InDrive.
+  ('NV-90002', 900002, 'indrive', 'Envio local - InDrive', 'Señora Prueba', '922222222',
+   '[{"nombre":"Visor Cyclops","cantidad":1}]', '2222', 'Por despachar', null, '', ''),
+  -- Hoy: otro pedido de Juan (mismo producto) por Shalom: debe pedir confirmación de duplicado.
+  ('NV-90003', 900003, 'shalom', 'Envio provincia - Shalom', 'Juan Prueba', '911111111',
+   '[{"nombre":"Visor Cyclops","cantidad":1}]', '3333', 'Por despachar', null, 'Shalom Trujillo', 'La Libertad'),
+  -- Olva con clave repetida de un pedido ya enviado (para probar la clave ambigua solo entre vivos).
+  ('NV-90004', 900004, 'olva', 'Envio provincia - Olva', 'Pedro Prueba', '944444444',
+   '[{"nombre":"Casco Seiya","cantidad":1}]', '1111', 'Pendiente', null, 'Olva Arequipa', 'Arequipa');
+insert into storage.objects(bucket_id, name) values ('envios-vouchers', '2026-12/NV-90003-abc123def.jpg');
+
+-- ---------------- Sin sesión / sin permiso ----------------
+set local role anon;
+select pg_temp.ok(not has_table_privilege(current_user, 'public.envios_studio', 'select'), 'anon no lee envíos');
+select pg_temp.ok(not has_function_privilege(current_user, 'public.envios_lista(integer)', 'execute'), 'anon no lista');
+select pg_temp.ok(not has_function_privilege(current_user, 'public.envios_despachar(text,text,text,text,boolean,text)', 'execute'), 'anon no despacha');
+reset role;
+
+set local role authenticated;
+select set_config('request.jwt.claims', '{"email":"extrano@envios.test","sub":"00000000-0000-4000-8000-000000000099"}', true);
+select pg_temp.ok(not has_table_privilege(current_user, 'public.envios_studio', 'select'), 'usuario común no lee la tabla');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_lista(7)$$) like 'error:No autorizado%', 'extraño no lista');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_paquete('2222')$$) like 'error:No autorizado%', 'extraño no consulta paquetes');
+
+-- ---------------- Mónica ----------------
+select set_config('request.jwt.claims', '{"email":"monica@envios.test","sub":"00000000-0000-4000-8000-000000000011"}', true);
+select pg_temp.ok(public.envios_quien() = 'Mónica', 'nombre de Mónica');
+select pg_temp.ok(jsonb_array_length(public.envios_lista(7) -> 'envios') = 4, 'lista: 3 pendientes + 1 despachado ayer');
+select pg_temp.ok(position('"clave"' in public.envios_lista(7)::text) = 0, 'la lista NUNCA trae la clave');
+select pg_temp.ok((public.envios_lista(7) -> 'envios' -> 0 ->> 'enviado')::boolean = false, 'pendientes primero');
+
+-- Escanear primero
+select pg_temp.ok(public.envios_paquete('2222') ->> 'nv' = 'NV-90002', 'clave 2222 = pedido de la señora');
+select pg_temp.ok(public.envios_paquete('BA-ENVIO|NV-90001|1111') ->> 'nv' = 'NV-90001', 'QR identifica el paquete ya enviado');
+select pg_temp.ok((public.envios_paquete('BA-ENVIO|NV-90001|1111') -> 'envio' ->> 'enviado')::boolean, 'QR avisa que ya salió');
+select pg_temp.ok(public.envios_paquete('1111') ->> 'nv' = 'NV-90004', 'clave sola prefiere el pedido vivo');
+select pg_temp.ok(public.envios_paquete('BA-ENVIO|NV-90002|9999') ->> 'encontrado' = 'false', 'QR con clave falsa no encuentra');
+select pg_temp.ok(position('"clave"' in public.envios_paquete('2222')::text) = 0, 'paquete no revela la clave');
+
+-- EL CASO DE HOY: está en el pedido de Juan (Shalom) pero tiene en la mano el paquete de la señora.
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '2222', 'G-1', '2026-12/NV-90003-abc123def.jpg')$$)
+                  = 'paquete_otro', 'paquete de otro pedido: ALTO');
+-- Paquete ya enviado (QR del de ayer) sobre el pedido de la señora.
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90002', 'BA-ENVIO|NV-90001|1111')$$)
+                  = 'paquete_otro', 'paquete que ya salió: ALTO');
+-- Reenviar el de ayer.
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90001', '1111')$$) = 'ya_enviado', 'no se reenvía lo ya enviado');
+-- Shalom sin guía / sin voucher / voucher que no existe.
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333')$$) = 'falta_guia', 'Shalom pide guía');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333', 'G-123')$$) = 'falta_voucher', 'Shalom pide voucher');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333', 'G-123', '2026-12/NV-90003-noexiste1.jpg')$$)
+                  = 'falta_voucher', 'voucher no subido');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333', 'G-123', '2026-12/NV-90002-abc123def.jpg')$$)
+                  = 'falta_voucher', 'voucher de otro pedido');
+-- Duplicado: Juan ya recibió el visor ayer.
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333', 'G-123', '2026-12/NV-90003-abc123def.jpg')$$)
+                  = 'duplicado', 'mismo cliente + mismo producto: pide confirmar');
+select pg_temp.ok(public.envios_despachar('NV-90003', 'BA-ENVIO|NV-90003|3333', 'G-123', '2026-12/NV-90003-abc123def.jpg', true) ->> 'nv'
+                  = 'NV-90003', 'con confirmación se despacha');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333', 'G-123', '2026-12/NV-90003-abc123def.jpg', true)$$)
+                  = 'ya_enviado', 'doble toque: no duplica');
+-- InDrive: solo la clave.
+select pg_temp.ok(public.envios_despachar('NV-90002', '2222') ->> 'nv' = 'NV-90002', 'InDrive con la clave correcta');
+select pg_temp.ok((select (f ->> 'enviado')::boolean from jsonb_array_elements(public.envios_lista(7) -> 'envios') f
+                    where f ->> 'nv' = 'NV-90002'), 'la lista lo muestra enviado al instante');
+select pg_temp.ok((select (f -> 'despacho' ->> 'deshacer')::boolean from jsonb_array_elements(public.envios_lista(7) -> 'envios') f
+                    where f ->> 'nv' = 'NV-90002'), 'se puede deshacer');
+select pg_temp.ok(public.envios_deshacer('NV-90002'), 'deshacer');
+select pg_temp.ok(public.envios_despachar('NV-90002', '2222') ->> 'nv' = 'NV-90002', 'volver a despachar tras deshacer');
+reset role;
+
+-- Otra persona del equipo no deshace lo de Mónica; Adrián sí.
+insert into public.envios_equipo(email, nombre) values ('otra@envios.test', 'Otra');
+set local role authenticated;
+select set_config('request.jwt.claims', '{"email":"otra@envios.test"}', true);
+select pg_temp.ok(not public.envios_deshacer('NV-90002'), 'otra persona no deshace');
+select set_config('request.jwt.claims', '{"email":"boomart.3d@gmail.com"}', true);
+select pg_temp.ok((public.envios_lista(7) ->> 'admin')::boolean, 'Adrián entra como administrador');
+select pg_temp.ok(public.envios_deshacer('NV-90002'), 'Adrián deshace');
+reset role;
+
+-- Un despacho ya aplicado por Studio no se deshace.
+update public.envios_despachos set estado = 'aplicado' where nv = 'NV-90003';
+set local role authenticated;
+select set_config('request.jwt.claims', '{"email":"monica@envios.test"}', true);
+select pg_temp.ok(not public.envios_deshacer('NV-90003'), 'aplicado en Studio: no se deshace');
+-- Mónica desactivada pierde el acceso.
+reset role;
+update public.envios_equipo set activo = false where email = 'monica@envios.test';
+set local role authenticated;
+select set_config('request.jwt.claims', '{"email":"monica@envios.test"}', true);
+select pg_temp.ok(pg_temp.motivo($$select public.envios_lista(7)$$) like 'error:No autorizado%', 'desactivada: sin acceso');
+reset role;
+
+-- Política de subida de vouchers: ruta válida y solo equipo.
+select pg_temp.ok('2026-12/NV-90003-abc123def.jpg' ~ '^[0-9]{4}-[0-9]{2}/NV-[0-9]{5,}-[A-Za-z0-9]{6,40}\.(jpg|png|webp)$', 'ruta de voucher válida');
+select pg_temp.ok(not ('../x/NV-90003-abc.jpg' ~ '^[0-9]{4}-[0-9]{2}/NV-[0-9]{5,}-[A-Za-z0-9]{6,40}\.(jpg|png|webp)$'), 'ruta extraña rechazada');
+
+rollback;
