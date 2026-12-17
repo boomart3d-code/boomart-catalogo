@@ -45,7 +45,7 @@
   if (savedUser) $("#usuario").value = savedUser;
   $("#loginForm").onsubmit = async (ev) => {
     ev.preventDefault();
-    const u = clean($("#usuario").value), pass = $("#clave").value;
+    const u = clean($("#usuario").value), pass = $("#contrasena").value;
     if (!u || !pass) return;
     const btn = $("#loginForm button"); btn.disabled = true;
     msg("Entrando…");
@@ -354,19 +354,20 @@
         <p><b>${esc(quien(e))}</b></p><p>${esc(prodTxt(e))}</p>
         ${lugar ? `<p class="where">${esc(lugar)}</p>` : ""}</div>
       ${e.cobrar_envio_antes ? '<div class="warnline">⚠ Agente Olva: cobra el envío al cliente ANTES de salir.</div>' : ""}
-      <p class="step">PASO 2 · ${agencia ? "GUÍA Y VOUCHER" : "CONFIRMA"}</p>
-      ${agencia ? `<label for="guia">Número de guía / orden de ${esc(c.nombre)}</label>
-        <input id="guia" autocomplete="off" autocapitalize="characters" maxlength="60" required>
+      <p class="step">PASO 2 · ${agencia ? "FOTO DEL VOUCHER" : "CONFIRMA"}</p>
+      ${agencia ? `<p class="hint">Toma una foto clara del voucher de ${esc(c.nombre)}, donde se vean los datos del envío y el código QR.</p>
         <input id="foto" type="file" accept="image/*" capture="environment" hidden>
         <button class="photo-btn" type="button" id="fotoBtn">📷 Tomar foto del voucher</button>
-        <img id="fotoPrev" class="photo-preview" alt="" hidden>` : ""}
+        <img id="fotoPrev" class="photo-preview" alt="" hidden>
+        <label for="guia">Número de guía <span class="hint">(opcional, ya va en la foto)</span></label>
+        <input id="guia" autocomplete="off" autocapitalize="characters" maxlength="60">` : ""}
       <label class="check"><input type="checkbox" id="seguro">
         <span>Revisé el paquete: es <b>${esc(prodTxt(e))}</b> para <b>${esc(quien(e))}</b> y va por <b>${esc(c.nombre)}</b>.</span></label>
       <button class="primary" id="enviar" disabled>Marcar como ENVIADO</button>
       <p id="sheetMsg" class="msg err" role="alert"></p>`);
     let foto = null;
     const btn = $("#enviar");
-    const listo = () => { btn.disabled = !($("#seguro").checked && (!agencia || ($("#guia").value.trim().length >= 3 && foto))); };
+    const listo = () => { btn.disabled = !($("#seguro").checked && (!agencia || foto)); };
     $("#seguro").onchange = listo;
     if (agencia) {
       $("#guia").oninput = listo;

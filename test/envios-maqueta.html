@@ -88,7 +88,6 @@
           : "ALTO: la clave del paquete no coincide con este pedido. Revisa el rótulo.", "paquete_otro");
       }
       if (["shalom", "olva"].includes(e.canal)) {
-        if ((p_guia || "").trim().length < 3) return fail("Escribe el número de guía.", "falta_guia");
         if (!p_voucher || !objs.has(p_voucher)) return fail("Falta la foto del voucher.", "falta_voucher");
       }
       const tel = e.recibe_telefono || e.cliente_telefono;

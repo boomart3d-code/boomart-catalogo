@@ -86,7 +86,7 @@ select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90002', 'B
 -- Reenviar el de ayer.
 select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90001', '1111')$$) = 'ya_enviado', 'no se reenvía lo ya enviado');
 -- Shalom sin guía / sin voucher / voucher que no existe.
-select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333')$$) = 'falta_guia', 'Shalom pide guía');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333')$$) = 'falta_voucher', 'Shalom sin foto: pide el voucher (la guía es opcional)');
 select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333', 'G-123')$$) = 'falta_voucher', 'Shalom pide voucher');
 select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333', 'G-123', '2026-12/NV-90003-noexiste1.jpg')$$)
                   = 'falta_voucher', 'voucher no subido');
