@@ -149,7 +149,9 @@
       return `<div class="dest"><b>${esc(e.agencia || "Agencia por confirmar")}</b>${lugar ? `<small>${esc(lugar)}</small>` : ""}${e.agencia_direccion ? `<small>${esc(e.agencia_direccion)}</small>` : ""}</div>`;
     }
     const maps = e.direccion ? `https://maps.apple.com/?q=${encodeURIComponent(e.direccion + ", Lima, Perú")}` : "";
-    return `<div class="dest"><b>${esc(e.direccion || "Dirección por confirmar")}</b>${maps ? `<small><a href="${maps}" target="_blank" rel="noopener">Abrir en el mapa</a></small>` : ""}</div>`;
+    const indrive = e.direccion && e.canal !== "yango"
+      ? `<button class="indrive" type="button" data-indrive="${esc(e.direccion)}">🛵 Pedir InDrive <small>copia la dirección y abre la app</small></button>` : "";
+    return `<div class="dest"><b>${esc(e.direccion || "Dirección por confirmar")}</b>${maps ? `<small><a href="${maps}" target="_blank" rel="noopener">Ver en el mapa</a></small>` : ""}</div>${indrive}`;
   }
 
   function contacto(e) {
@@ -217,7 +219,28 @@
     document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
     render();
   });
+  // InDrive no permite cargar el destino desde un enlace: se copia la dirección y se abre la app;
+  // Mónica toca «¿A dónde?» y pega. Si la app no abre, va a su página en la App Store.
+  async function pedirInDrive(dir) {
+    let copiado = false;
+    try { await navigator.clipboard.writeText(dir); copiado = true; } catch (_) {
+      const t = document.createElement("textarea"); t.value = dir; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); try { copiado = document.execCommand("copy"); } catch (__) {} t.remove();
+    }
+    toast(copiado ? "Dirección copiada ✓ En InDrive toca «¿A dónde?» y pega." : "Copia la dirección a mano: " + dir);
+    const antes = Date.now();
+    setTimeout(() => { if (document.visibilityState === "visible" && Date.now() - antes < 2600) location.href = "https://apps.apple.com/app/id780125801"; }, 2200);
+    setTimeout(() => { location.href = "indriver://"; }, 900);
+  }
+  function toast(t) {
+    let el = $("#toast");
+    if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; document.body.appendChild(el); }
+    el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => (el.hidden = true), 6000);
+  }
+
   $("#list").addEventListener("click", async (ev) => {
+    const ind = ev.target.closest("[data-indrive]");
+    if (ind) { pedirInDrive(ind.dataset.indrive); return; }
     const go = ev.target.closest("[data-nv]");
     if (go) { const e = (data.envios || []).find((x) => x.nv === go.dataset.nv); if (e) flowDespacho(e); return; }
     const undo = ev.target.closest("[data-undo]");
