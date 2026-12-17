@@ -36,27 +36,25 @@
   const grupo = (e) => (CANAL[e.canal] || CANAL.local).grupo;
   const telLink = (t, pais) => { const d = String(t || "").replace(/\D/g, ""); if (!d) return ""; return (d.length === 9 ? (pais || "51") : "") + d; };
 
-  // ------------------------------------------------------------------ acceso (enlace mágico por nombre)
-  // La persona escribe su nombre y el enlace llega al correo del equipo. Solo funcionan los nombres de la lista.
-  const EQUIPO = { "monica": { nombre: "Mónica", email: "boomart.3d@gmail.com" }, "adrian": { nombre: "Adrián", email: "boomart.3d@gmail.com" } };
+  // ------------------------------------------------------------------ acceso (usuario y contraseña)
+  // El usuario se escribe como «monica»; por dentro es una cuenta interna del equipo. La sesión queda guardada
+  // en el teléfono, así que solo se pide una vez (también dentro del ícono de inicio).
   const clean = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
-  const saved = localStorage.getItem("envios_nombre");
-  if (saved) $("#who_name").value = saved;
-  $("#nameForm").onsubmit = async (ev) => {
+  const emailDe = (u) => (u.includes("@") ? u : u + "@envios.boomart.pe");
+  const savedUser = localStorage.getItem("envios_usuario");
+  if (savedUser) $("#usuario").value = savedUser;
+  $("#loginForm").onsubmit = async (ev) => {
     ev.preventDefault();
-    const m = EQUIPO[clean($("#who_name").value)];
-    if (!m) { msg("No conozco ese nombre. Escribe tu nombre como te registró Adrián.", true); return; }
-    const btn = $("#nameForm button"); btn.disabled = true;
-    msg("Enviando el enlace…");
-    const r = await sb.auth.signInWithOtp({ email: m.email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + "/panel/envios/" } });
+    const u = clean($("#usuario").value), pass = $("#clave").value;
+    if (!u || !pass) return;
+    const btn = $("#loginForm button"); btn.disabled = true;
+    msg("Entrando…");
+    const r = await sb.auth.signInWithPassword({ email: emailDe(u), password: pass });
     btn.disabled = false;
-    if (r.error) { msg("No se pudo enviar. Espera un minuto e intenta de nuevo.", true); return; }
-    localStorage.setItem("envios_nombre", m.nombre);
-    $("#sentName").textContent = m.nombre;
-    $("#nameForm").hidden = true; $("#sentBox").hidden = false;
+    if (r.error) { msg(/rate|too many/i.test(r.error.message) ? "Demasiados intentos. Espera un minuto." : "Usuario o contraseña incorrectos.", true); return; }
+    localStorage.setItem("envios_usuario", u);
     msg("");
   };
-  $("#otherName").onclick = () => { $("#sentBox").hidden = true; $("#nameForm").hidden = false; msg(""); };
   function msg(t, err) { const m = $("#loginMsg"); m.textContent = t; m.classList.toggle("err", !!err); }
   const salir = async () => { await sb.auth.signOut(); location.reload(); };
   $("#logout").onclick = salir; $("#deniedOut").onclick = salir;
@@ -378,7 +376,7 @@
         extra.voucher = voucher;
       }
       const r = await withTimeout(sb.rpc("envios_despachar", {
-        p_nv: e.nv, p_codigo: code, p_guia: extra.guia || "", p_voucher: voucher, p_confirmo_duplicado: !!confirmo, p_nota: "Despachó: " + (localStorage.getItem("envios_nombre") || "sin nombre")
+        p_nv: e.nv, p_codigo: code, p_guia: extra.guia || "", p_voucher: voucher, p_confirmo_duplicado: !!confirmo, p_nota: ""
       }), 25000);
       if (r.error) return errorDespacho(e, code, extra, r.error);
       openSheet("Listo", `<div class="alert good"><div class="big-icon">✓</div><h2>ENVIADO</h2>
