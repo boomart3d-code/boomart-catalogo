@@ -69,6 +69,20 @@
       .pay-note { margin: 14px 18px 0; font-size: 13px; line-height: 1.5; color: var(--tc-piedra); text-align: center; }
       .pay-state { margin: 40px 18px; text-align: center; font-size: 16px; line-height: 1.5; color: var(--tc-carbon); }
       .pay-state h2 { margin: 0 0 8px; font: 900 28px/1 "Barlow Condensed", Inter, sans-serif; text-transform: uppercase; }
+      /* Ventana de verificación del banco (Culqi3DS): viene fija en 400 × 400 y obliga a desplazarse
+         para ver «Continuar». Celular: pantalla completa. Computadora: ventana grande centrada. */
+      .modal-challenge {
+        box-sizing: border-box !important; width: min(600px, calc(100vw - 32px)) !important; max-width: none !important;
+        height: min(820px, calc(100dvh - 32px)) !important; padding: 12px !important;
+        display: flex !important; flex-direction: column !important; overflow: hidden !important;
+      }
+      .modal-challenge #challenge_iframe { flex: 1 1 auto !important; width: 100% !important; height: 100% !important; min-height: 0 !important; max-width: none !important; }
+      @media (max-width: 640px), (max-height: 700px) {
+        .modal-challenge {
+          top: 0 !important; left: 0 !important; transform: none !important; width: 100vw !important; height: 100dvh !important;
+          border-radius: 0 !important; padding: max(8px, env(safe-area-inset-top)) 6px max(8px, env(safe-area-inset-bottom)) !important;
+        }
+      }
       @media (min-width: 821px) {
         .pay-wrap { padding-top: 28px; }
         .pay-summary, .pay-box { border-radius: 18px; margin-left: 14px; margin-right: 14px; border: 1px solid var(--tc-linea); }
