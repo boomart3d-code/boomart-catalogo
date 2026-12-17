@@ -25,24 +25,18 @@
 
   <section id="login" class="box login" hidden>
     <span class="kicker">ACCESO DEL EQUIPO</span>
-    <h1>Entra con tu correo</h1>
-    <form id="emailForm">
-      <label for="email">Tu correo</label>
-      <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="tucorreo@gmail.com">
-      <button class="primary" type="submit">Enviarme el enlace de acceso</button>
+    <h1>¿Quién eres?</h1>
+    <form id="nameForm">
+      <label for="who_name">Tu nombre</label>
+      <input id="who_name" type="text" autocomplete="given-name" autocapitalize="words" required placeholder="Mónica">
+      <button class="primary" type="submit">Enviar enlace mágico</button>
     </form>
-    <form id="codeForm" hidden>
+    <div id="sentBox" hidden>
       <p class="step">LISTO</p>
-      <p class="ask">Revisa tu correo</p>
-      <p>Te enviamos un enlace a <b id="sentTo"></b>. Ábrelo y tócalo: entras directo, sin contraseña.</p>
-      <details class="alt"><summary>¿El enlace no abre? Usa el código</summary>
-      <p class="hint">Escribe el código de 6 números del <b>último</b> correo que te llegó (los anteriores dejan de servir).</p>
-      <label for="code">Código</label>
-      <input id="code" class="digits" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="••••••">
-      <button class="primary" type="submit">Entrar con el código</button>
-      </details>
-      <button id="otherEmail" class="ghost" type="button">Usar otro correo</button>
-    </form>
+      <p class="ask">Revisa tu correo, <span id="sentName"></span></p>
+      <p>Te mandamos un enlace. Ábrelo y tócalo: entras directo, sin contraseña ni código.</p>
+      <button id="otherName" class="ghost" type="button">Volver a enviar o usar otro nombre</button>
+    </div>
     <p id="loginMsg" class="msg" role="status" aria-live="polite"></p>
   </section>
 
@@ -80,6 +74,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
 <script src="../../src/supabase-config.js?v=1"></script>
-<script src="envios.js?v=2"></script>
+<script src="envios.js?v=3"></script>
 </body>
 </html>
