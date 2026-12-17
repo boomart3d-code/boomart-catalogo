@@ -53,7 +53,7 @@ input:focus { outline: none; border-color: var(--text); }
 .hero b { display: block; font-size: 1.15rem; }
 .hero small { opacity: .8; }
 
-.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #ebe4d8; padding: 5px; border-radius: 14px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; background: #ebe4d8; padding: 5px; border-radius: 14px; }
 .tabs button { min-height: 46px; border: 0; border-radius: 10px; background: transparent; font-weight: 800; }
 .tabs button[aria-selected="true"] { background: var(--card); box-shadow: 0 1px 3px #0002; }
 .pill { display: inline-block; min-width: 1.6em; padding: 0 .45em; border-radius: 99px; background: var(--text); color: #fff; font-size: .85rem; }
@@ -125,3 +125,14 @@ input:focus { outline: none; border-color: var(--text); }
 
 .alt { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 10px; }
 .alt summary { cursor: pointer; font-weight: 700; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
+
+.tabs button { font-size: .95rem; padding: 0 4px; }
+.when { margin: -14px -14px 12px; padding: 8px 14px; border-radius: var(--radius) var(--radius) 0 0;
+  font-weight: 900; font-size: .95rem; background: #eee6d8; }
+.when.late { background: var(--red); color: #fff; }
+.when.today { background: var(--amber); color: #fff; }
+.when.soon { background: var(--amber-soft); color: var(--amber); }
+.card .to { font-size: 1.3rem; }
+.card .prod { font-weight: 700; margin-top: 2px; }
+.wa { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; margin: 12px 0 4px;
+  border-radius: 12px; background: #1fa855; color: #fff; font-weight: 900; font-size: 1.05rem; text-decoration: none; }

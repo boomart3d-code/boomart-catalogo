@@ -112,6 +112,12 @@
   window.supabase = { createClient: () => ({
     auth: {
       signInWithOtp: async () => ({ error: null }),
+      signInWithPassword: async ({ password }) => {
+        if (password !== "maqueta") return { error: { message: "Invalid login credentials" } };
+        session = { user: { email: me } }; sessionStorage.setItem("maqueta_sesion", "1");
+        setTimeout(() => listeners.forEach((f) => f("SIGNED_IN", session)));
+        return { error: null, data: { session } };
+      },
       verifyOtp: async ({ token }) => {
         if (token !== "123456") return { error: { message: "Código incorrecto" } };
         session = { user: { email: me } }; sessionStorage.setItem("maqueta_sesion", "1");

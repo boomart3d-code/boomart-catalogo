@@ -34,5 +34,6 @@ grant execute on function public.panel_es_admin() to authenticated;
 SQL
 "${PSQL[@]}" < "$ROOT/migrations/202612160001_envios_despacho.sql"
 "${PSQL[@]}" < "$ROOT/migrations/202612160001_envios_despacho.sql"   # idempotente: se puede aplicar dos veces
+"${PSQL[@]}" < "$ROOT/migrations/202612160002_envios_entregado.sql"
 "${PSQL[@]}" -t < "$HERE/envios_despacho.test.sql" 2>&1 | grep -E "NOTICE|ERROR|Falla" | sed -e 's/^psql:<stdin>:[0-9]*: //'
 docker rm -f "$NAME" >/dev/null

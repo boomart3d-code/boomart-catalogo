@@ -40,7 +40,11 @@ values
    '[{"nombre":"Visor Cyclops","cantidad":1}]', '3333', 'Por despachar', null, 'Shalom Trujillo', 'La Libertad'),
   -- Olva con clave repetida de un pedido ya enviado (para probar la clave ambigua solo entre vivos).
   ('NV-90004', 900004, 'olva', 'Envio provincia - Olva', 'Pedro Prueba', '944444444',
-   '[{"nombre":"Casco Seiya","cantidad":1}]', '1111', 'Pendiente', null, 'Olva Arequipa', 'Arequipa');
+   '[{"nombre":"Casco Seiya","cantidad":1}]', '1111', 'Pendiente', null, 'Olva Arequipa', 'Arequipa'),
+  -- Venta antigua: Studio la tiene con produccion Entregado y estado de envio vacio. NO es pendiente.
+  ('NV-90006', 900006, 'indrive', 'Envio local - InDrive', 'Antigua Prueba', '966666666',
+   '[{"nombre":"Llavero","cantidad":1}]', '6666', '', null, '', '');
+update public.envios_studio set produccion = 'Entregado' where nv = 'NV-90006';
 insert into storage.objects(bucket_id, name) values ('envios-vouchers', '2026-12/NV-90003-abc123def.jpg');
 
 -- ---------------- Sin sesión / sin permiso ----------------
@@ -59,7 +63,9 @@ select pg_temp.ok(pg_temp.motivo($$select public.envios_paquete('2222')$$) like 
 -- ---------------- Mónica ----------------
 select set_config('request.jwt.claims', '{"email":"monica@envios.test","sub":"00000000-0000-4000-8000-000000000011"}', true);
 select pg_temp.ok(public.envios_quien() = 'Mónica', 'nombre de Mónica');
-select pg_temp.ok(jsonb_array_length(public.envios_lista(7) -> 'envios') = 4, 'lista: 3 pendientes + 1 despachado ayer');
+select pg_temp.ok(jsonb_array_length(public.envios_lista(7) -> 'envios') = 3, 'lista: solo los 3 pendientes (no el historico de Studio)');
+select pg_temp.ok(not exists (select 1 from jsonb_array_elements(public.envios_lista(7) -> 'envios') f where f ->> 'nv' in ('NV-90001', 'NV-90006')),
+                  'ni lo enviado en Studio ni lo entregado antiguo');
 select pg_temp.ok(position('"clave"' in public.envios_lista(7)::text) = 0, 'la lista NUNCA trae la clave');
 select pg_temp.ok((public.envios_lista(7) -> 'envios' -> 0 ->> 'enviado')::boolean = false, 'pendientes primero');
 

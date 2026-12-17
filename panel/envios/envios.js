@@ -24,7 +24,7 @@
     { id: "shalom", titulo: "SHALOM" },
     { id: "olva", titulo: "OLVA" }
   ];
-  let data = { envios: [] }, tab = "pend", busy = false, timer = null;
+  let data = { envios: [] }, tab = localStorage.getItem("envios_tab") || "local", busy = false, timer = null;
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const show = (id) => ["loading", "login", "denied", "app"].forEach((x) => ($("#" + x).hidden = x !== id));
@@ -96,23 +96,28 @@
     render();
   }
 
+  const diaTxt = (f) => new Intl.DateTimeFormat("es-PE", { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(f + "T12:00:00Z"));
   function urgency(e) {
     const f = (e.fecha_prometida || "").slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) return { orden: 3, cls: "", txt: "Sin fecha acordada" };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) return { orden: 3, cls: "", txt: "Sin fecha de entrega acordada" };
     const hoy = limaDate(new Date());
     const man = limaDate(new Date(Date.now() + 864e5));
-    if (f < hoy) return { orden: 0, cls: "late", txt: "VENCIDO · era para el " + f.slice(8) + "/" + f.slice(5, 7) };
-    if (f === hoy) return { orden: 1, cls: "today", txt: "PARA HOY" };
-    if (f === man) return { orden: 2, cls: "soon", txt: "Para mañana" };
-    return { orden: 2.5, cls: "", txt: "Para el " + f.slice(8) + "/" + f.slice(5, 7) };
+    if (f < hoy) return { orden: 0, cls: "late", txt: "ATRASADO · era para el " + diaTxt(f) };
+    if (f === hoy) return { orden: 1, cls: "today", txt: "ENTREGAR HOY" };
+    if (f === man) return { orden: 2, cls: "soon", txt: "Entregar mañana · " + diaTxt(f) };
+    return { orden: 2.5, cls: "", txt: "Entregar el " + diaTxt(f) };
   }
 
   function render() {
     const envios = data.envios || [];
     const pend = envios.filter((e) => !e.enviado);
-    const done = envios.filter((e) => e.enviado).sort((a, b) => String(b.enviado_en).localeCompare(String(a.enviado_en)));
-    $("#countPend").textContent = pend.length;
+    const locales = pend.filter((e) => grupo(e) === "local");
+    const agencias = pend.filter((e) => grupo(e) !== "local");
+    const done = envios.filter((e) => e.enviado && e.despacho).sort((a, b) => String(b.enviado_en).localeCompare(String(a.enviado_en)));
+    $("#countLocal").textContent = locales.length;
+    $("#countAgencia").textContent = agencias.length;
     $("#countDone").textContent = done.length;
+    document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.tab === tab)));
     const sync = data.sincronizado_en ? new Date(data.sincronizado_en) : null;
     const note = $("#syncNote");
     const viejo = sync && (Date.now() - sync.getTime()) > 45 * 60e3;
@@ -121,18 +126,16 @@
       : viejo ? "Studio no se actualiza desde " + fmtWhen(sync) + ". Lo nuevo aparecerá cuando lo enciendan."
       : "Actualizado " + fmtWhen(new Date());
     const list = $("#list");
-    if (tab === "pend") {
-      if (!pend.length) { list.innerHTML = '<p class="empty">No hay envíos pendientes. 🎉</p>'; return; }
-      list.innerHTML = GRUPOS.map((g) => {
-        const items = pend.filter((e) => grupo(e) === g.id)
-          .sort((a, b) => urgency(a).orden - urgency(b).orden || String(a.fecha_prometida).localeCompare(String(b.fecha_prometida)));
-        if (!items.length) return "";
-        return `<h2 class="group ${g.id}">${g.titulo} · ${items.length}</h2>` + items.map(cardPend).join("");
-      }).join("");
-    } else {
-      list.innerHTML = done.length ? done.map(cardDone).join("") : '<p class="empty">Aún no hay envíos en los últimos 7 días.</p>';
+    // Orden: fecha acordada (lo más antiguo primero; vencidos arriba), sin fecha al final.
+    const porFecha = (a, b) => (a.fecha_prometida || "9999").localeCompare(b.fecha_prometida || "9999") || String(a.nv).localeCompare(String(b.nv));
+    if (tab === "done") {
+      list.innerHTML = done.length ? done.map(cardDone).join("") : '<p class="empty">Aún no despachaste nada en los últimos 7 días.</p>';
       list.querySelectorAll("[data-voucher]").forEach(loadVoucher);
+      return;
     }
+    const items = (tab === "agencia" ? agencias : locales).slice().sort(porFecha);
+    list.innerHTML = items.length ? items.map(cardPend).join("")
+      : `<p class="empty">No hay envíos ${tab === "agencia" ? "por agencia" : "locales"} pendientes. 🎉</p>`;
   }
 
   function thumb(e) {
@@ -151,8 +154,11 @@
 
   function contacto(e) {
     const tel = telLink(telRecibe(e), e.cliente_pais);
-    if (!tel) return "";
-    return `<div class="contact"><a href="tel:+${tel}">📞 Llamar</a><a href="https://wa.me/${tel}" target="_blank" rel="noopener">💬 WhatsApp</a></div>`;
+    if (!tel) return '<div class="meta">Sin número registrado</div>';
+    const nombre = (quien(e) || "").split(" ")[0];
+    const texto = `Hola ${nombre}, te escribimos de BoomArt por tu pedido: ${prodTxt(e)}.`;
+    return `<a class="wa" href="https://wa.me/${tel}?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">
+        <span aria-hidden="true">💬</span> WhatsApp · ${esc(telRecibe(e))}</a>`;
   }
 
   function datosCliente(e) {
@@ -170,19 +176,16 @@
     const u = urgency(e), c = CANAL[e.canal] || CANAL.local;
     const taller = e.produccion && !/listo|entregado/i.test(e.produccion);
     return `<article class="card ${grupo(e)}">
+      <div class="when ${u.cls}">${esc(u.txt)}</div>
       <div class="card-top">${thumb(e)}<div>
-        <div class="prod">${esc(prodTxt(e))}</div>
         <div class="to">${esc(quien(e))}</div>
-        <div class="buyer">${esc(e.nv)}</div>
+        <div class="prod">${esc(prodTxt(e))}</div>
+        <div class="buyer">${esc(e.nv)}${grupo(e) !== "local" ? " · " + esc(c.nombre) : ""}${taller ? " · <b>aún en taller</b>" : ""}</div>
       </div></div>
-      <div class="badges"><span class="badge ch-${grupo(e)}">${esc(c.nombre.toUpperCase())}</span>
-        <span class="badge ${u.cls}">${esc(u.txt)}</span>
-        ${taller ? `<span class="badge shop">Aún en taller: ${esc(e.produccion)}</span>` : '<span class="badge ok">Listo para salir</span>'}</div>
+      ${contacto(e)}
       ${destino(e)}
       ${e.cobrar_envio_antes ? '<div class="warnline">⚠ Agente Olva: cobra el envío al cliente ANTES de salir.</div>' : ""}
       ${e.notas_envio ? `<div class="meta">Nota: ${esc(e.notas_envio)}</div>` : ""}
-      ${datosCliente(e)}
-      ${contacto(e)}
       <button class="go" data-nv="${esc(e.nv)}">Despachar este pedido</button>
     </article>`;
   }
@@ -210,7 +213,7 @@
   }
 
   document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => {
-    tab = b.dataset.tab;
+    tab = b.dataset.tab; localStorage.setItem("envios_tab", tab);
     document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
     render();
   });
