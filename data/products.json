@@ -1120,8 +1120,7 @@
       "assets/products/tiara-de-pegaso-saint-seiya-hero2.jpg"
     ],
     "description": "Tiara de cosplay de la Armadura de Pegaso, la que porta Seiya en Saint Seiya, en tamaño real 1:1. Diadema con las alas y el frontal del casco con sus cuernos dorados y visor rojo, lista para usar puesta como accesorio de cosplay o para exhibir junto a tu figura. Como se imprime a pedido, el calce se adapta a la talla de quien la va a usar (niño, adolescente o adulto) — indícanos la talla al hacer tu pedido. Impresa en 3D en Perú, con envíos a todo el país.",
-    "height": "Tamaño real 1:1 (ajustable a pedido)",
-    "sizeOptions": true
+    "height": "Tamaño real 1:1 (ajustable a pedido)"
   },
   {
     "id": "tiara-de-ikki-de-fenix-saint-seiya",
@@ -1151,8 +1150,7 @@
       "assets/products/tiara-de-ikki-de-fenix-saint-seiya-4.jpg"
     ],
     "description": "Tiara de cosplay de la Armadura del Fénix, la que porta Ikki en Saint Seiya, en tamaño real 1:1. Diadema con sus grandes cuernos dorados, el frontal plateado y la gema roja al centro, lista para usar en tu cosplay o disfraz de Halloween, o para exhibir junto a tu figura. Acabado dorado y plateado pintado a mano. Como se fabrica a pedido, el calce se adapta a la talla de quien la va a usar (niño, adolescente o adulto) — indícanos la talla al hacer tu pedido. Hecha en Perú, con envíos a todo el país.",
-    "height": "Tamaño real 1:1 (ajustable a pedido)",
-    "sizeOptions": true
+    "height": "Tamaño real 1:1 (ajustable a pedido)"
   },
   {
     "id": "set-12-altares-exhibidor",
@@ -2067,7 +2065,6 @@
       "assets/products/visor-de-cyclops-4.jpg"
     ],
     "description": "Elige tu versión: Cíclope clásico, en amarillo y rojo, o Cíclope táctico (Black Cyclops), en negro y rojo. Ambas incluyen el visor de los X-Men y la chapa de cinturón con el emblema X-Men, al mismo precio. En la versión táctica, la carcasa del visor y las partes amarillas de la chapa pasan a negro, conservando la franja roja del visor y los detalles rojos de la chapa. Fabricados en PLA+ y hechos a pedido para cosplay, disfraces y sesiones de fotos, con envíos a todo el Perú.",
-    "sizeOptions": true,
     "modelOptions": [
       {
         "id": "clasico",
