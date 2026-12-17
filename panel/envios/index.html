@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f6f2ea">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Envíos BA">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Envíos · BoomArt</title>
 <link rel="manifest" href="app/manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/envios-180.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/boomart-mark.svg?v=8">
-<link rel="stylesheet" href="envios.css?v=1">
+<link rel="stylesheet" href="envios.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -30,13 +29,18 @@
     <form id="emailForm">
       <label for="email">Tu correo</label>
       <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="tucorreo@gmail.com">
-      <button class="primary" type="submit">Enviarme un código</button>
+      <button class="primary" type="submit">Enviarme el enlace de acceso</button>
     </form>
     <form id="codeForm" hidden>
-      <p>Te enviamos un código de 6 números a <b id="sentTo"></b>. Ábrelo en tu correo y escríbelo aquí.</p>
+      <p class="step">LISTO</p>
+      <p class="ask">Revisa tu correo</p>
+      <p>Te enviamos un enlace a <b id="sentTo"></b>. Ábrelo y tócalo: entras directo, sin contraseña.</p>
+      <details class="alt"><summary>¿El enlace no abre? Usa el código</summary>
+      <p class="hint">Escribe el código de 6 números del <b>último</b> correo que te llegó (los anteriores dejan de servir).</p>
       <label for="code">Código</label>
       <input id="code" class="digits" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="••••••">
-      <button class="primary" type="submit">Entrar</button>
+      <button class="primary" type="submit">Entrar con el código</button>
+      </details>
       <button id="otherEmail" class="ghost" type="button">Usar otro correo</button>
     </form>
     <p id="loginMsg" class="msg" role="status" aria-live="polite"></p>
@@ -76,6 +80,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
 <script src="../../src/supabase-config.js?v=1"></script>
-<script src="envios.js?v=1"></script>
+<script src="envios.js?v=2"></script>
 </body>
 </html>

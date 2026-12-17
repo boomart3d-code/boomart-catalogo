@@ -43,7 +43,7 @@
     const email = $("#email").value.trim().toLowerCase();
     if (!email) return;
     msg("Enviando…");
-    const r = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+    const r = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + "/panel/envios/" } });
     if (r.error) { msg("No se pudo enviar. Revisa el correo o pide a Adrián que te agregue.", true); return; }
     pendingEmail = email;
     $("#sentTo").textContent = email;

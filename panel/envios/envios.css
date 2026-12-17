@@ -122,3 +122,6 @@ input:focus { outline: none; border-color: var(--text); }
 .btn-row { display: grid; gap: 10px; margin-top: 12px; }
 .btn-ok { background: var(--green); color: #fff; border: 0; }
 .btn-stop { background: var(--red); color: #fff; border: 0; }
+
+.alt { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 10px; }
+.alt summary { cursor: pointer; font-weight: 700; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
