@@ -384,7 +384,28 @@
         listo();
       };
     }
-    btn.onclick = () => enviar(e, code, agencia ? { guia: $("#guia").value.trim(), foto } : {}, false);
+    if (agencia) {
+      btn.onclick = () => enviar(e, code, { guia: $("#guia").value.trim(), foto }, false);
+      return;
+    }
+    // Envío local: segunda confirmación, para no marcar por error algo que no salió.
+    btn.onclick = () => {
+      const tel = telLink(telRecibe(e), e.cliente_pais);
+      openSheet("¿Ya salió?", `<div class="alert careful"><div class="big-icon">🛵</div>
+          <h2>¿El conductor ya se llevó el paquete?</h2>
+          <p><b>${esc(prodTxt(e))}</b> para <b>${esc(quien(e))}</b></p>
+          <p class="where">${esc(e.direccion || "")}</p></div>
+        <p class="hint">Confírmalo solo cuando el paquete ya esté en manos del conductor de ${esc(c.nombre)}.
+          Adrián recibirá el aviso en Studio para validarlo.</p>
+        <div class="btn-row">
+          <button class="big btn-ok" id="salioSi">Sí, ya se lo llevó el conductor</button>
+          <button class="big ghost" id="salioNo">No, todavía no salió</button>
+        </div>
+        ${tel ? `<p class="hint" style="margin-top:14px">Después puedes avisarle al cliente por <a href="https://wa.me/${tel}" target="_blank" rel="noopener">WhatsApp</a>.</p>` : ""}
+        <p id="sheetMsg" class="msg err" role="alert"></p>`);
+      $("#salioNo").onclick = closeSheet;
+      $("#salioSi").onclick = () => { $("#salioSi").disabled = true; enviar(e, code, {}, false); };
+    };
   }
 
   async function enviar(e, code, extra, confirmo) {
