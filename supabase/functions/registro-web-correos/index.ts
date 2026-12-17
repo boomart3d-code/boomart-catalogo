@@ -277,9 +277,15 @@ async function processRow(row: any) {
     } else if (row.tipo === "aviso_pedido") {
       const { data: p } = await sb.from("pedidos_web").select("*").eq("codigo", row.ref).maybeSingle();
       if (!p) throw new Error(`pedido ${row.ref} no encontrado`);
+      // Venta pagada en línea (16/12/2026): asunto que salta a la vista con qué se compró.
+      const pagado = p.pago_pasarela === "culqi" && p.pago_verificado;
+      const productos = (Array.isArray(p.items) ? p.items : [])
+        .map((it: any) => `${it.cantidad}× ${it.nombre}`).join(", ").slice(0, 90);
       await sendEmail(
         ADMIN_TO,
-        `Nuevo pedido web ${p.codigo}: ${c.full_name} · ${money(p.total)} · ${p.metodo_pago_label || p.metodo_pago}`,
+        pagado
+          ? `💰 VENTA PAGADA ${p.codigo} · ${money(p.total)} · ${c.full_name} · ${productos}`
+          : `Nuevo pedido web ${p.codigo}: ${c.full_name} · ${money(p.total)} · ${p.metodo_pago_label || p.metodo_pago}`,
         orderHtml(c, p),
       );
     } else if (row.tipo === "pago_confirmado") {
