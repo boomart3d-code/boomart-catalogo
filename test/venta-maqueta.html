@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Maqueta · Nueva venta (datos ficticios)</title>
+<link rel="stylesheet" href="../panel/envios/envios.css?v=9">
+<link rel="stylesheet" href="../panel/venta/venta.css?v=1">
+</head>
+<body>
+<script>
+/* Maqueta LOCAL de boomart.pe/panel/venta/: Supabase falso con registros ficticios. El catálogo es el real
+ * (data/products.json). Abrir con python -m http.server y /test/venta-maqueta.html */
+(function () {
+  const REG = [
+    { import_code: "BA-AB12-CD34", status: "complete", full_name: "cliente ficticio uno", phone: "911111111", document_type: "dni",
+      document_number: "40000000", email: "uno@example.test", delivery_method: "shalom", shalom_name: "Shalom Trujillo Centro",
+      shalom_address: "Av. España 123", shalom_department: "La Libertad", shalom_province: "Trujillo", shalom_district: "Trujillo",
+      ship_to_other: false, updated_at: new Date().toISOString() },
+    { import_code: "BA-EF56-GH78", status: "complete", full_name: "ana ficticia", phone: "922222222", document_type: "dni",
+      document_number: "41000000", email: "", delivery_method: "indriver", local_district: "Surco", local_address: "Jr. Las Flores 456",
+      local_reference: "frente al parque", ship_to_other: true, recipient_name: "rosa ficticia", recipient_document_number: "42000000",
+      recipient_phone: "933333333", updated_at: new Date().toISOString() }];
+  window.__creados = [];
+  window.BOOMART_SUPABASE = { url: "https://maqueta.local", publishableKey: "maqueta" };
+  window.supabase = { createClient: () => ({
+    auth: { signInWithOtp: async () => ({ error: null }), getSession: async () => ({ data: { session: { user: {} } } }),
+            onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), signOut: async () => {} },
+    rpc: async (name, args) => {
+      await new Promise((r) => setTimeout(r, 150));
+      if (name === "panel_registros") {
+        const q = (args.p_buscar || "").toLowerCase().replace(/-/g, "");
+        return { data: REG.filter((r) => !q || r.import_code.toLowerCase().replace(/-/g, "").includes(q) || r.full_name.includes(q) || r.phone.includes(q)), error: null };
+      }
+      if (name === "panel_venta_crear") {
+        const p = args.p, c = REG.find((r) => r.import_code === p.registro);
+        const items = p.items.map((i) => ({ ...i, subtotal: Math.round(i.precio * i.cantidad * 100) / 100 }));
+        const sub = items.reduce((a, i) => a + i.subtotal, 0), total = sub - (p.descuento || 0);
+        const res = { codigo: "W-MQ" + (100 + window.__creados.length), subtotal: sub, descuento: p.descuento || 0, total, pagado: p.pago_monto || 0,
+                      saldo: total - (p.pago_monto || 0), cliente: c, items };
+        window.__creados.push({ args: p, res });
+        return { data: res, error: null };
+      }
+      return { data: null, error: { message: "rpc desconocida" } };
+    },
+    storage: { from: () => ({ upload: async () => ({ error: null }), getPublicUrl: (r) => ({ data: { publicUrl: "/panel/venta/logo-nota.jpg" } }) }) }
+  }) };
+})();
+</script>
+<script>
+fetch("../panel/venta/index.html").then((r) => r.text()).then((html) => {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("script").forEach((s) => s.remove());
+  document.body.insertAdjacentHTML("beforeend", doc.body.innerHTML);
+  const load = (src) => new Promise((ok) => { const s = document.createElement("script"); s.src = src; s.onload = ok; document.body.appendChild(s); });
+  load("../panel/venta/anchos.js").then(() => load("../panel/venta/nota-pdf.js")).then(() => load("../panel/venta/venta.js?v=" + Date.now()));
+});
+</script>
+</body>
+</html>
