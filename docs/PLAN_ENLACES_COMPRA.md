@@ -18,9 +18,13 @@ Decisiones ya tomadas por Adrián: **un solo uso**, **vence en 7 días**, **la r
 - Compra con tarjeta: Edge Functions `culqi-crear-pedido`, `culqi-cobrar`, `culqi-webhook`. El monto lo calcula el
   servidor con `supabase/functions/_shared/precios.js` → `calcularPedido(catalogo, tienda, lineas)` usando el
   catálogo publicado (`data/products.json`). Un producto fuera del catálogo hoy **no se puede cobrar**.
-- ⚠ Contradicción por confirmar: `precios.js` línea 10 dice «Pago con Culqi: sin ruleta (decisión de Adrián,
-  11/12/2026)», pero `202612120001_ruleta_pago_linea.sql` (12/12) creó ruleta por medio (`manual` / `linea`).
-  Revisar en `culqi-crear-pedido` si hoy aplica descuento de ruleta en tarjeta y respetar eso.
+- ✅ Ruleta (confirmado por Adrián el 19-dic): TODO pago por Culqi (tarjeta crédito/débito, extranjera, Yape
+  dentro de Culqi) usa la ruleta especial `linea` (casi siempre 5 %, por la comisión de ~4 %). Yape/Plin/
+  transferencia directos usan la ruleta `manual` de siempre. La nota de `precios.js` línea 10 («sin ruleta»)
+  quedó desactualizada: verificar que `culqi-crear-pedido` ya aplica el cupón `linea` y, si no, aplicarlo.
+  Los enlaces de compra siguen exactamente esta regla.
+- Flujo del cliente con enlace (lo que pidió Adrián): abre el enlace → ve producto, foto y precio → elige
+  medio de pago → se registra con sus datos → gira la ruleta del medio elegido → paga igual que en la web.
 - Carrito: `src/cart.js` (líneas guardan `productId + variant + quantity`; precio se resuelve contra
   `window.BOOMART_PRODUCTS`). `src/checkout.js` envía el pedido (línea ~1092 Culqi, `registro_web_pedido_enviar`).
 - Studio: `map_web_item_to_studio` ya carga un ítem desconocido con su nombre («No está en el catálogo»).
