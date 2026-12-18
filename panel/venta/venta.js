@@ -322,4 +322,15 @@
   function abrir(t, html) { $("#sheetTitle").textContent = t; $("#sheetBody").innerHTML = html; $("#sheet").hidden = false; document.body.style.overflow = "hidden"; }
   function cerrar() { $("#sheet").hidden = true; document.body.style.overflow = ""; }
   $("#sheetClose").onclick = cerrar;
+
+  // ------------------------------------------------------------------ instalar como app (Android)
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/panel/venta/sw.js", { scope: "/panel/venta/" }).catch(() => {});
+  let aviso = null;
+  window.addEventListener("beforeinstallprompt", (ev) => {
+    ev.preventDefault(); aviso = ev;
+    if (!localStorage.getItem("venta_instalar_no")) $("#instalar").hidden = false;
+  });
+  window.addEventListener("appinstalled", () => { $("#instalar").hidden = true; });
+  $("#btnInstalar").onclick = async () => { if (!aviso) return; aviso.prompt(); await aviso.userChoice.catch(() => {}); aviso = null; $("#instalar").hidden = true; };
+  $("#instalarNo").onclick = () => { localStorage.setItem("venta_instalar_no", "1"); $("#instalar").hidden = true; };
 })();

@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f6f2ea">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="app/manifest.webmanifest">
 <title>Nueva venta · BoomArt</title>
-<link rel="icon" type="image/svg+xml" href="../../assets/boomart-mark.svg?v=8">
-<link rel="apple-touch-icon" href="../envios/app/envios-180.png">
+<link rel="icon" type="image/png" href="app/venta-96.png">
+<link rel="apple-touch-icon" href="app/venta-180.png">
 <link rel="stylesheet" href="../envios/envios.css?v=9">
 <link rel="stylesheet" href="venta.css?v=1">
 </head>
@@ -35,6 +36,9 @@
   <section id="denied" class="box login" hidden><h1>Sin acceso</h1><p>Esta página es solo para Adrián.</p></section>
 
   <section id="app" hidden>
+    <div id="instalar" class="tip" hidden>📲 Instala «Venta BA» en tu teléfono para abrirla con un toque.
+      <button type="button" class="primary" id="btnInstalar">Instalar app</button>
+      <button type="button" class="link" id="instalarNo">Ahora no</button></div>
     <!-- 1. Cliente -->
     <div class="paso" id="pasoCliente">
       <h2 class="paso-t"><span>1</span> Cliente</h2>
@@ -98,6 +102,6 @@
 <script src="../../src/supabase-config.js?v=1"></script>
 <script src="anchos.js?v=1"></script>
 <script src="nota-pdf.js?v=1"></script>
-<script src="venta.js?v=1"></script>
+<script src="venta.js?v=2"></script>
 </body>
 </html>
