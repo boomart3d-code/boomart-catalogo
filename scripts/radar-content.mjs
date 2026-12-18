@@ -223,6 +223,7 @@ function homepage(posts) {
   const referenceMonth = posts[0].date.slice(0, 7);
   const calendar = posts.filter(post => post.release && post.release >= referenceMonth).sort((a, b) => a.release.localeCompare(b.release));
   const lead = posts.find(post => post.featured) || posts[0];
+  const galleryLead = posts.find(post => post.gallery?.length) || posts.find(post => post.slug !== lead.slug) || lead;
   const visual = posts.filter(post => post.visualPick || post.slug === "caballeros-dorados-perfumes-fairytail").slice(0, 2);
   const guides = posts.filter(isGuide);
   const latest = posts.filter(post => !isGuide(post));
@@ -244,7 +245,7 @@ function homepage(posts) {
         <section class="radar-visual-picks" aria-label="Más historias para descubrir">${visual.map(postCard).join("\n")}</section>
         <section class="radar-discover" aria-label="Explora el Radar">
           <div><p class="radar-label">Mira antes de elegir</p><h2>Tu próxima pieza empieza por un detalle.</h2><p>Explora ediciones, armaduras y fotografías oficiales completas en nuestra galería.</p><a class="radar-action" href="${FIGURE_GALLERY}">Explorar la galería →</a></div>
-          <a href="${FIGURE_GALLERY}" aria-label="Abrir la galería de figuras"><img src="${escape(lead.gallery?.[0]?.src || lead.cover.src)}" alt="${escape(lead.gallery?.[0]?.alt || lead.cover.alt)}" width="${lead.gallery?.[0]?.width || lead.cover.width}" height="${lead.gallery?.[0]?.height || lead.cover.height}" loading="lazy"></a>
+          <a href="${FIGURE_GALLERY}" aria-label="Abrir la galería de figuras"><img src="${escape(galleryLead.gallery?.[0]?.src || galleryLead.cover.src)}" alt="${escape(galleryLead.gallery?.[0]?.alt || galleryLead.cover.alt)}" width="${galleryLead.gallery?.[0]?.width || galleryLead.cover.width}" height="${galleryLead.gallery?.[0]?.height || galleryLead.cover.height}" loading="lazy"></a>
         </section>
         ${guides.length ? `<section class="radar-folio" id="guias" aria-labelledby="titulo-guias"><p class="radar-label">Para guardar y volver</p><h2 id="titulo-guias">Disfruta más tu colección</h2><p>Guías para mirar, comparar y elegir con calma.</p><div class="radar-guide-grid">${guides.map(postCard).join("\n")}</div></section>` : ""}
         <section class="radar-folio" id="ultimas-notas" aria-labelledby="titulo-notas">
@@ -460,7 +461,7 @@ function article(post, posts) {
       datePublished: post.date, inLanguage: "es-PE", author: publisher, publisher,
       ...(post.updatedDate ? { dateModified: post.updatedDate } : {}),
       mainEntityOfPage: { "@type": "WebPage", "@id": SITE + route(post) }, about: "Saint Seiya",
-      citation: post.sources.map(source => source.url),
+      citation: post.sources.map(source => source.label),
     },
     content: `<main class="radar" id="contenido">
       <div class="radar-wrap radar-reading">

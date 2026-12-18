@@ -1295,5 +1295,38 @@
         "url": "https://www.sonypictures.com/movies/knightsofthezodiac"
       }
     ]
+  },
+  {
+    "slug": "caballeros-de-la-diosa-version-oficial-espanol",
+    "category": "anime",
+    "type": "Novedad musical",
+    "date": "2026-12-17",
+    "announcementDate": "2026-12-17",
+    "title": "El tema de apertura de Hades ya tiene versión oficial en español",
+    "description": "Toei Animation anunció “Caballeros de la Diosa (Pegasus Forever)”, interpretada por Kacky, vocalista de Marina del ray. Esto es lo que confirmó el aviso oficial.",
+    "featured": true,
+    "cover": {
+      "src": "/assets/radar/prensa/caballeros-diosa-radar-share.jpg",
+      "original": "https://boomart.pe/assets/radar/prensa/caballeros-diosa-radar-share.jpg",
+      "source": "https://www.saintseiya-anime.com/ja/news/detail.php?id=198",
+      "width": 1200,
+      "height": 630,
+      "alt": "Gráfico editorial original de BoomArt sobre la versión oficial en español de Pegasus Forever; no reproduce arte de la serie ni la portada musical.",
+      "caption": "Gráfico editorial original de BoomArt. La noticia trata de una versión vocal oficial; la pieza no es la portada del lanzamiento.",
+      "credit": "BoomArt · composición editorial original",
+      "share": "/assets/radar/prensa/caballeros-diosa-radar-share.jpg"
+    },
+    "paragraphs": [
+      "El portal oficial japonés de Saint Seiya de Toei Animation informó el 17 de diciembre de 2026 que “Megami no Senshi ~Pegasus Forever~”, tema de apertura de la saga de Hades, cuenta con una versión oficial en español llamada “Caballeros de la Diosa (Pegasus Forever)”. La interpreta Kacky, vocalista de Marina del ray.",
+      "El aviso de Toei indica que la canción está disponible en plataformas digitales. La publicación no precisa una fecha exacta de lanzamiento ni detalla la disponibilidad por país, así que no damos por confirmada una fecha local para Perú.",
+      "La noticia destaca porque lleva al español un tema asociado a una de las sagas más recordadas del anime y suma una nueva interpretación oficial al repertorio musical de Saint Seiya. Aquí puedes leer la novedad sin salir de BoomArt; la fuente consultada se identifica por su nombre y fecha."
+    ],
+    "question": "¿Qué otro tema de Saint Seiya te gustaría escuchar en una versión oficial en español?",
+    "sources": [
+      {
+        "label": "Portal oficial japonés de Saint Seiya de Toei Animation · aviso del 17 de diciembre de 2026",
+        "url": "https://www.saintseiya-anime.com/ja/news/detail.php?id=198"
+      }
+    ]
   }
 ]

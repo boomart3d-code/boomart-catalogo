@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-06",
+  "checked": "2026-12-17",
   "processing": "Descarga editorial, reducción proporcional y compresión. Imágenes completas; sin IA generativa. Vistas previas con márgenes, sin recorte.",
   "photos": [
     {
@@ -553,6 +553,18 @@
     {
       "src": "/assets/radar/prensa/archivo-bc3d51599eab97b2.webp",
       "original": "https://tamashiiweb.com/storage/images/products/sub/fcad2099-efea-46b5-b1b6-9a77c132a054.webp"
+    },
+    {
+      "src": "/assets/radar/prensa/caballeros-diosa-radar-share.jpg",
+      "original": "https://boomart.pe/assets/radar/prensa/caballeros-diosa-radar-share.jpg",
+      "source": "https://boomart.pe/radar/caballeros-de-la-diosa-version-oficial-espanol/",
+      "credit": "BoomArt · gráfico editorial original, sin arte oficial ni personajes representados"
+    },
+    {
+      "src": "/assets/radar/prensa/caballeros-diosa-radar-social.jpg",
+      "original": "https://boomart.pe/assets/radar/prensa/caballeros-diosa-radar-social.jpg",
+      "source": "https://boomart.pe/radar/caballeros-de-la-diosa-version-oficial-espanol/",
+      "credit": "BoomArt · gráfico editorial original, sin arte oficial ni personajes representados"
     }
   ]
 }
