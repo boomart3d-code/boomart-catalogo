@@ -4,7 +4,20 @@ Pedido de Adrián (16-dic-2026). Mónica despacha (InDrive/Yango en Lima, Shalom
 computadora. El 16-dic despachó por Shalom un visor Cyclops que era para un envío local por InDrive, al mismo
 cliente al que ya se lo había enviado el día anterior (segunda o tercera vez que pasa algo así).
 
-## Cómo evita los cruces
+## Cambio del 18-dic-2026 (decisión de Adrián)
+
+- **Marcar enviado ya NO pide clave de paquete, QR ni foto.** El rótulo sigue llevando la clave y, si se
+  escribe, se valida igual, pero no es obligatoria. Se pierde el candado del paquete físico; se mantienen el
+  aviso de posible duplicado y la validación de Adrián en Studio.
+- Mónica elige **«Pagado completo»** o **«Falta completar el pago»** (obligatorio), y opcionalmente la
+  **agencia desde donde envió** y la **foto del voucher**. Luego confirma una segunda vez.
+- Studio: «Falta pago» deja la venta en «Enviado - pendiente segundo abono»; «Pagado completo» la deja
+  enviada sin registrar dinero. La bandeja «📦 Envíos del celular» muestra pago y agencia; Adrián valida
+  (si Mónica dijo pagado completo y Studio ve saldo, avisa de registrar el pago con FINALIZAR) o revierte.
+- Pantalla: pestañas Locales / Agencias / Hechos por fecha acordada, WhatsApp directo y botón «Pedir InDrive»
+  (copia la dirección y abre la app; InDrive no permite precargar el destino). Acceso con usuario `monica`.
+
+## Cómo evitaba los cruces (diseño original del 16-dic)
 
 1. **Clave del paquete.** Cada venta con envío tiene una clave de 4 dígitos que **solo** va impresa en el
    rótulo de Studio, junto a un QR (`BA-ENVIO|NV-00123|4821`) y el canal en letras grandes. La web nunca la
