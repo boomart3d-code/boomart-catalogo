@@ -4,6 +4,17 @@ Pedido de Adrián (16-dic-2026). Mónica despacha (InDrive/Yango en Lima, Shalom
 computadora. El 16-dic despachó por Shalom un visor Cyclops que era para un envío local por InDrive, al mismo
 cliente al que ya se lo había enviado el día anterior (segunda o tercera vez que pasa algo así).
 
+## Fase Inicio y Cobros (19-dic-2026)
+
+- Barra inferior: **Inicio · Envíos · Cobros**. Inicio: por enviar hoy (con atrasados), aún en taller,
+  por cobrar (monto y cuántos ya enviados) y pedidos nuevos de los últimos 3 días.
+- Cobros: ventas abiertas con saldo (de `ventas_studio`), primero las ya enviadas; WhatsApp con mensaje de
+  cobro y saldo; «El cliente dice que pagó» (monto ≤ saldo, medio, captura opcional) → `cobros_reportes`.
+- Studio recoge los avisos cada 3 minutos («💰 Pagos del celular»): registrar abono (ventana de abonos),
+  pagó todo (FINALIZAR) o descartar. Nunca registra dinero solo. Mónica ve el estado del aviso.
+- Migración `202612190001_envios_cobros.sql`; prueba SQL 57/57; Studio `test_envios_monica.py` 72/72.
+- Pendiente de fases siguientes: Taller (armar/pintar por pieza) y «Reportar» con foto.
+
 ## Cambio del 18-dic-2026 (decisión de Adrián)
 
 - **Marcar enviado ya NO pide clave de paquete, QR ni foto.** El rótulo sigue llevando la clave y, si se
