@@ -174,6 +174,24 @@
     return partes.length ? `<div class="meta">${partes.join(" · ")}</div>` : "";
   }
 
+  // Mismo producto en varios pedidos (p. ej. tres visores Cyclops): no bloquea, solo avisa para revisar a quién va cada uno.
+  const normProd = (t) => clean(t).replace(/\s+/g, " ");
+  function repetidos(e) {
+    const mios = new Set((e.productos || []).map((p) => normProd(p.nombre)).filter(Boolean));
+    return (data.envios || []).filter((o) => o.nv !== e.nv && (!o.enviado || o.despacho)
+      && (o.productos || []).some((p) => mios.has(normProd(p.nombre))));
+  }
+  function avisoRepetido(e, largo) {
+    const otros = repetidos(e);
+    if (!otros.length) return "";
+    const lista = otros.map((o) => `<li><b>${esc(quien(o))}</b> · ${esc((CANAL[o.canal] || CANAL.local).nombre)}`
+      + (o.enviado ? ` · <b>ya enviado ${esc(fmtWhen(o.enviado_en))}</b>` : " · pendiente") + "</li>").join("");
+    const prod = esc((e.productos || [])[0] ? e.productos[0].nombre : "este producto");
+    return largo
+      ? `<div class="warnline repe">⚠ Ojo: «${prod}» está en ${otros.length + 1} pedidos. Verifica que este paquete es el de <b>${esc(quien(e))}</b> y que no se haya enviado ya.<ul>${lista}</ul></div>`
+      : `<div class="warnline repe">⚠ «${prod}» se repite en ${otros.length + 1} pedidos: revisa a quién va cada uno.</div>`;
+  }
+
   function cardPend(e) {
     const u = urgency(e), c = CANAL[e.canal] || CANAL.local;
     const taller = e.produccion && !/listo|entregado/i.test(e.produccion);
@@ -184,6 +202,7 @@
         <div class="prod">${esc(prodTxt(e))}</div>
         <div class="buyer">${esc(e.nv)}${grupo(e) !== "local" ? " · " + esc(c.nombre) : ""}${taller ? " · <b>aún en taller</b>" : ""}</div>
       </div></div>
+      ${avisoRepetido(e, false)}
       ${contacto(e)}
       ${destino(e)}
       ${e.cobrar_envio_antes ? '<div class="warnline">⚠ Agente Olva: cobra el envío al cliente ANTES de salir.</div>' : ""}
@@ -342,6 +361,7 @@
         <p><b>${esc(quien(e))}</b></p><p>${esc(prodTxt(e))}</p>
         ${lugar ? `<p class="where">${esc(lugar)}</p>` : ""}</div>
       ${e.cobrar_envio_antes ? '<div class="warnline">⚠ Agente Olva: cobra el envío al cliente ANTES de salir.</div>' : ""}
+      ${avisoRepetido(e, true)}
       <p class="step">¿EL CLIENTE YA PAGÓ TODO?</p>
       <div class="pay">
         <button type="button" class="pay-opt" data-pago="completo">✅ Pagado completo</button>
