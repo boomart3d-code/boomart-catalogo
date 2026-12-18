@@ -46,6 +46,8 @@ values
    '[{"nombre":"Llavero","cantidad":1}]', '6666', '', null, '', '');
 update public.envios_studio set produccion = 'Entregado' where nv = 'NV-90006';
 insert into storage.objects(bucket_id, name) values ('envios-vouchers', '2026-12/NV-90003-abc123def.jpg');
+insert into public.ventas_studio(nv, total, abonado, saldo, productos) values
+  ('NV-90002', 120, 60, 60, '[{"nombre":"Visor Cyclops","cantidad":1,"precio":120,"subtotal":120}]');
 
 -- ---------------- Sin sesión / sin permiso ----------------
 set local role anon;
@@ -68,6 +70,12 @@ select pg_temp.ok(not exists (select 1 from jsonb_array_elements(public.envios_l
                   'ni lo enviado en Studio ni lo entregado antiguo');
 select pg_temp.ok(position('"clave"' in public.envios_lista(7)::text) = 0, 'la lista NUNCA trae la clave');
 select pg_temp.ok((public.envios_lista(7) -> 'envios' -> 0 ->> 'enviado')::boolean = false, 'pendientes primero');
+select pg_temp.ok((select (f ->> 'total')::numeric = 120 and (f ->> 'pagado')::numeric = 60 and (f ->> 'saldo')::numeric = 60
+                     and (f -> 'venta_productos' -> 0 ->> 'precio')::numeric = 120
+                   from jsonb_array_elements(public.envios_lista(7) -> 'envios') f where f ->> 'nv' = 'NV-90002'),
+                  'montos: total, pagado, saldo y precio por producto');
+select pg_temp.ok((select f ->> 'saldo' is null from jsonb_array_elements(public.envios_lista(7) -> 'envios') f
+                   where f ->> 'nv' = 'NV-90004'), 'sin venta en la nube: montos vacios (no inventa)');
 
 -- Escanear primero
 select pg_temp.ok(public.envios_paquete('2222') ->> 'nv' = 'NV-90002', 'clave 2222 = pedido de la señora');

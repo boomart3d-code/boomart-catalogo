@@ -31,11 +31,14 @@ create or replace function public.panel_es_admin() returns boolean language sql 
   select lower(coalesce(auth.jwt() ->> 'email', '')) = 'boomart.3d@gmail.com';
 $$;
 grant execute on function public.panel_es_admin() to authenticated;
+create table if not exists public.ventas_studio (nv text primary key, total numeric(10,2) default 0,
+  abonado numeric(10,2) default 0, saldo numeric(10,2) default 0, productos jsonb default '[]', eliminada boolean default false);
 SQL
 "${PSQL[@]}" < "$ROOT/migrations/202612160001_envios_despacho.sql"
 "${PSQL[@]}" < "$ROOT/migrations/202612160001_envios_despacho.sql"   # idempotente: se puede aplicar dos veces
 "${PSQL[@]}" < "$ROOT/migrations/202612160002_envios_entregado.sql"
 "${PSQL[@]}" < "$ROOT/migrations/202612160003_envios_voucher_sin_guia.sql"
 "${PSQL[@]}" < "$ROOT/migrations/202612180001_envios_sin_clave_pago.sql"
+"${PSQL[@]}" < "$ROOT/migrations/202612180002_envios_montos.sql"
 "${PSQL[@]}" -t < "$HERE/envios_despacho.test.sql" 2>&1 | grep -E "NOTICE|ERROR|Falla" | sed -e 's/^psql:<stdin>:[0-9]*: //'
 docker rm -f "$NAME" >/dev/null

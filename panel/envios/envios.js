@@ -192,6 +192,26 @@
       : `<div class="warnline repe">⚠ «${prod}» se repite en ${otros.length + 1} pedidos: revisa a quién va cada uno.</div>`;
   }
 
+  // Montos (de la venta en Studio): total, pagado, saldo y precio por producto.
+  const soles = (n) => "S/ " + Number(n || 0).toFixed(2);
+  const tieneMontos = (e) => e.total !== null && e.total !== undefined;
+  function montos(e) {
+    if (!tieneMontos(e)) return "";
+    const saldo = Number(e.saldo || 0);
+    return saldo > 0.009
+      ? `<div class="money debe"><span>Total <b>${soles(e.total)}</b></span><span>Pagó <b>${soles(e.pagado)}</b></span><span class="falta">Falta <b>${soles(saldo)}</b></span></div>`
+      : `<div class="money ok"><span>✅ Pagado completo</span><span>Total <b>${soles(e.total)}</b></span></div>`;
+  }
+  function detalleProductos(e) {
+    const vp = e.venta_productos || [];
+    if (!vp.length) return "";
+    const filas = vp.map((p) => `<tr><td>${p.cantidad > 1 ? esc(p.cantidad) + " × " : ""}${esc(p.nombre)}</td>`
+      + `<td class="num">${p.cantidad > 1 ? soles(p.precio) + " c/u · " : ""}${soles(p.subtotal ?? p.precio)}</td></tr>`).join("");
+    return `<table class="prods">${filas}<tr class="tot"><td>Total</td><td class="num">${soles(e.total)}</td></tr>`
+      + `<tr><td>Pagó</td><td class="num">${soles(e.pagado)}</td></tr>`
+      + `<tr class="${Number(e.saldo || 0) > 0.009 ? "falta" : ""}"><td>Falta pagar</td><td class="num">${soles(e.saldo)}</td></tr></table>`;
+  }
+
   function cardPend(e) {
     const u = urgency(e), c = CANAL[e.canal] || CANAL.local;
     const taller = e.produccion && !/listo|entregado/i.test(e.produccion);
@@ -202,6 +222,7 @@
         <div class="prod">${esc(prodTxt(e))}</div>
         <div class="buyer">${esc(e.nv)}${grupo(e) !== "local" ? " · " + esc(c.nombre) : ""}${taller ? " · <b>aún en taller</b>" : ""}</div>
       </div></div>
+      ${montos(e)}
       ${avisoRepetido(e, false)}
       ${contacto(e)}
       ${destino(e)}
@@ -362,6 +383,7 @@
         ${lugar ? `<p class="where">${esc(lugar)}</p>` : ""}</div>
       ${e.cobrar_envio_antes ? '<div class="warnline">⚠ Agente Olva: cobra el envío al cliente ANTES de salir.</div>' : ""}
       ${avisoRepetido(e, true)}
+      ${detalleProductos(e)}
       <p class="step">¿EL CLIENTE YA PAGÓ TODO?</p>
       <div class="pay">
         <button type="button" class="pay-opt" data-pago="completo">✅ Pagado completo</button>
@@ -377,11 +399,14 @@
     let foto = null, pago = "";
     const btn = $("#enviar");
     const listo = () => { btn.disabled = !pago; };
-    document.querySelectorAll(".pay-opt").forEach((o) => o.onclick = () => {
-      pago = o.dataset.pago;
-      document.querySelectorAll(".pay-opt").forEach((x) => x.classList.toggle("on", x === o));
+    const elegir = (valor) => {
+      pago = valor;
+      document.querySelectorAll(".pay-opt").forEach((x) => x.classList.toggle("on", x.dataset.pago === valor));
       listo();
-    });
+    };
+    document.querySelectorAll(".pay-opt").forEach((o) => o.onclick = () => elegir(o.dataset.pago));
+    // Se sugiere según lo que dice Studio; Mónica puede cambiarlo (p. ej. si el cliente pagó al recibir).
+    if (tieneMontos(e)) elegir(Number(e.saldo || 0) > 0.009 ? "pendiente" : "completo");
     if (agencia) {
       $("#fotoBtn").onclick = () => $("#foto").click();
       $("#foto").onchange = async () => {

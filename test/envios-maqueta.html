@@ -25,7 +25,8 @@
       enviado_en: new Date(now - 26 * H).toISOString(), enviado_por: "Mónica", guia: "SH-500123", agencia: "Shalom Trujillo Centro", departamento: "La Libertad", fecha_prometida: limaDay(now - 24 * H) },
     { nv: "NV-90002", canal: "indrive", cliente_nombre: "Señora Ficticia Rojas", cliente_telefono: "922222222", cliente_correo: "senora@ejemplo.pe",
       productos: [{ nombre: "Visor Cyclops", cantidad: 1, foto: foto("Cyclops", "#1f5fbf") }], clave: "2222", estado_envio: "Por despachar",
-      direccion: "Jr. Las Flores 456, Santiago de Surco", notas_envio: "Dejar con el portero", fecha_prometida: limaDay(now) },
+      direccion: "Jr. Las Flores 456, Santiago de Surco", notas_envio: "Dejar con el portero", fecha_prometida: limaDay(now),
+      total: 120, pagado: 60, saldo: 60, venta_productos: [{ nombre: "Visor Cyclops", cantidad: 1, precio: 120, subtotal: 120 }] },
     { nv: "NV-90003", canal: "shalom", cliente_nombre: "Juan Ficticio", cliente_telefono: "911111111", cliente_correo: "juan@ejemplo.pe", cliente_usuario: "@juanficticio",
       productos: [{ nombre: "Visor Cyclops", cantidad: 1, foto: "" }], clave: "3333", estado_envio: "Pendiente",
       agencia: "Shalom Trujillo Centro", agencia_direccion: "Av. España 123", departamento: "La Libertad", provincia: "Trujillo", distrito: "Trujillo", fecha_prometida: limaDay(now - 48 * H) },
@@ -36,6 +37,7 @@
       produccion: "Postproceso", fecha_prometida: limaDay(now + 48 * H) },
     { nv: "NV-90005", canal: "yango", cliente_nombre: "Luis Ficticio", cliente_telefono: "966666666",
       productos: [{ nombre: "Llavero Pegaso", cantidad: 3, foto: "" }], clave: "5555", estado_envio: "Pendiente",
+      total: 45, pagado: 45, saldo: 0, venta_productos: [{ nombre: "Llavero Pegaso", cantidad: 3, precio: 15, subtotal: 45 }],
       direccion: "Av. Arequipa 1200, Lince", fecha_prometida: limaDay(now + 24 * H) }
   ].map((e) => Object.assign({}, base, { enviado_en: null }, e, { metodo: e.canal }));
   const D = [];

@@ -146,3 +146,12 @@ input:focus { outline: none; border-color: var(--text); }
 .pay-opt.on { border-color: var(--text); background: var(--text); color: #fff; }
 .warnline.repe { background: #fff1d6; color: #6b4100; border: 2px solid var(--amber); }
 .warnline.repe ul { margin: 6px 0 0; padding-left: 18px; font-weight: 700; }
+.money { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 2px; padding: 10px 12px; border-radius: 12px; font-size: .95rem; }
+.money.debe { background: var(--red-soft); color: #7a1020; }
+.money.debe .falta { color: var(--red); font-size: 1.05rem; }
+.money.ok { background: var(--green-soft); color: var(--green); font-weight: 800; }
+.prods { width: 100%; border-collapse: collapse; margin: 6px 0 14px; background: #fff; border-radius: 12px; overflow: hidden; font-size: .95rem; }
+.prods td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.prods .num { text-align: right; white-space: nowrap; font-weight: 700; }
+.prods tr.tot td { font-weight: 900; border-top: 2px solid var(--text); }
+.prods tr.falta td { color: var(--red); font-weight: 900; }
