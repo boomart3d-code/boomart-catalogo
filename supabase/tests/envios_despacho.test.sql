@@ -46,8 +46,13 @@ values
    '[{"nombre":"Llavero","cantidad":1}]', '6666', '', null, '', '');
 update public.envios_studio set produccion = 'Entregado' where nv = 'NV-90006';
 insert into storage.objects(bucket_id, name) values ('envios-vouchers', '2026-12/NV-90003-abc123def.jpg');
-insert into public.ventas_studio(nv, total, abonado, saldo, productos) values
-  ('NV-90002', 120, 60, 60, '[{"nombre":"Visor Cyclops","cantidad":1,"precio":120,"subtotal":120}]');
+insert into public.ventas_studio(nv, sale_id, cliente_nombre, total, abonado, saldo, productos, estado, vendido_en) values
+  ('NV-90002', 900002, 'Señora Prueba', 120, 60, 60, '[{"nombre":"Visor Cyclops","cantidad":1,"precio":120,"subtotal":120}]',
+   'Abono reserva - en fabricacion', now() - interval '1 day'),
+  ('NV-90007', 900007, 'Enviado Prueba', 200, 100, 100, '[{"nombre":"Casco","cantidad":1,"precio":200,"subtotal":200}]',
+   'Enviado - pendiente segundo abono', now() - interval '10 days'),
+  ('NV-90008', 900008, 'Pagado Prueba', 50, 50, 0, '[]', 'Abono reserva - en fabricacion', now() - interval '20 days');
+insert into storage.objects(bucket_id, name) values ('envios-vouchers', '2026-12/NV-90007-cpago1234.jpg');
 
 -- ---------------- Sin sesión / sin permiso ----------------
 set local role anon;
@@ -144,5 +149,34 @@ reset role;
 -- Política de subida de vouchers: ruta válida y solo equipo.
 select pg_temp.ok('2026-12/NV-90003-abc123def.jpg' ~ '^[0-9]{4}-[0-9]{2}/NV-[0-9]{5,}-[A-Za-z0-9]{6,40}\.(jpg|png|webp)$', 'ruta de voucher válida');
 select pg_temp.ok(not ('../x/NV-90003-abc.jpg' ~ '^[0-9]{4}-[0-9]{2}/NV-[0-9]{5,}-[A-Za-z0-9]{6,40}\.(jpg|png|webp)$'), 'ruta extraña rechazada');
+
+
+-- ---------------- Cobros y pedidos nuevos (19-dic) ----------------
+set local role anon;
+select pg_temp.ok(not has_function_privilege(current_user, 'public.envios_cobros()', 'execute'), 'anon no ve cobros');
+select pg_temp.ok(not has_table_privilege(current_user, 'public.cobros_reportes', 'select'), 'anon no lee reportes');
+reset role;
+update public.envios_equipo set activo = true where email = 'monica@envios.test';
+set local role authenticated;
+select set_config('request.jwt.claims', '{"email":"monica@envios.test"}', true);
+select pg_temp.ok(jsonb_array_length(public.envios_cobros()) = 2, 'cobros: solo ventas abiertas con saldo');
+select pg_temp.ok(public.envios_cobros() -> 0 ->> 'nv' = 'NV-90007', 'cobros: primero lo ya enviado');
+select pg_temp.ok((public.envios_cobros() -> 0 ->> 'enviado')::boolean, 'cobros: marca enviado');
+select pg_temp.ok(jsonb_array_length(public.envios_nuevos(3)) = 1 and public.envios_nuevos(3) -> 0 ->> 'nv' = 'NV-90002', 'nuevos: ultimos 3 dias');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_reportar_pago('NV-90007', 0)$$) = 'falta_monto', 'reportar: pide monto');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_reportar_pago('NV-90007', 150)$$) = 'monto_mayor', 'reportar: no mas que el saldo');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_reportar_pago('NV-90008', 10)$$) = 'sin_saldo', 'reportar: venta sin saldo');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_reportar_pago('NV-90007', 100, 'Yape', '2026-12/NV-90002-cpago1234.jpg')$$) = 'falta_foto', 'reportar: foto de otro pedido');
+select pg_temp.ok(public.envios_reportar_pago('NV-90007', 100, 'Yape', '2026-12/NV-90007-cpago1234.jpg') ->> 'nv' = 'NV-90007', 'reportar pago con foto');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_reportar_pago('NV-90007', 100, 'Yape')$$) = 'ya_reportado', 'reportar: no duplica');
+select pg_temp.ok(public.envios_cobros() -> 0 -> 'reporte' ->> 'estado' = 'pendiente', 'cobros: muestra el reporte pendiente');
+select pg_temp.ok(public.envios_pago_deshacer('NV-90007'), 'deshacer reporte');
+select pg_temp.ok(public.envios_reportar_pago('NV-90007', 50, 'Plin') ->> 'nv' = 'NV-90007', 'reportar abono parcial sin foto');
+reset role;
+update public.cobros_reportes set estado = 'recibido' where nv = 'NV-90007' and estado = 'pendiente';
+set local role authenticated;
+select set_config('request.jwt.claims', '{"email":"monica@envios.test"}', true);
+select pg_temp.ok(not public.envios_pago_deshacer('NV-90007'), 'recibido por Studio: ya no se deshace');
+reset role;
 
 rollback;

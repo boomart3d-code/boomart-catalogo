@@ -165,3 +165,34 @@ input:focus { outline: none; border-color: var(--text); }
 .chip.hoy:not(.on) { border-color: var(--amber); color: var(--amber); }
 .chip.late:not(.on) { border-color: var(--red); color: var(--red); }
 .chip.fecha input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+
+/* Inicio y Cobros (19-dic) */
+main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: grid; grid-template-columns: repeat(3, 1fr);
+  background: #fffdf9f5; border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); backdrop-filter: blur(8px); }
+.bottom-nav button { position: relative; border: 0; background: none; display: flex; flex-direction: column; align-items: center;
+  gap: 2px; font-size: 1.35rem; min-height: 54px; border-radius: 12px; color: var(--muted); }
+.bottom-nav button span { font-size: .78rem; font-weight: 800; }
+.bottom-nav button.on { background: #ebe4d8; color: var(--text); }
+.bottom-nav .dot { position: absolute; top: 4px; right: calc(50% - 26px); min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px;
+  background: var(--red); color: #fff; font-size: .72rem; display: grid; place-items: center; }
+.hola { font-size: 1.4rem; margin: 6px 2px 12px; }
+.resumen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rcard { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+  display: flex; flex-direction: column; gap: 2px; min-height: 120px; }
+.rcard .ricon { font-size: 1.5rem; }
+.rcard b { font-size: 2rem; line-height: 1.1; }
+.rcard .rtxt { font-weight: 800; }
+.rcard small { color: var(--muted); font-size: .8rem; }
+.rcard.hot { border: 2px solid var(--amber); background: var(--amber-soft); }
+.sub { margin: 22px 2px 8px; font-size: 1.05rem; }
+.sub small { color: var(--muted); font-weight: 600; }
+.nuevo { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
+.nuevo small { color: var(--muted); }
+.cobros-resumen { margin: 4px 2px 12px; padding: 12px 14px; border-radius: 14px; background: var(--red-soft); color: #7a1020; }
+.card.cobro .to { margin-top: 2px; }
+.rep { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-weight: 700; font-size: .92rem; }
+.rep.wait { background: var(--amber-soft); color: var(--amber); }
+.rep.ok { background: var(--green-soft); color: var(--green); }
+.rep.no { background: #eee6d8; color: var(--muted); }
+.pay.medios { grid-template-columns: 1fr 1fr; }

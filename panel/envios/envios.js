@@ -24,6 +24,8 @@
     { id: "shalom", titulo: "SHALOM" },
     { id: "olva", titulo: "OLVA" }
   ];
+  let cobros = [], nuevos = [];
+  let vista = localStorage.getItem("envios_vista") || "inicio";
   let data = { envios: [] }, tab = localStorage.getItem("envios_tab") || "local", busy = false, timer = null;
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -89,11 +91,17 @@
 
   // ------------------------------------------------------------------ datos
   async function load() {
-    const r = await sb.rpc("envios_lista", { p_dias: 7 });
+    const [r, rc, rn] = await Promise.all([
+      sb.rpc("envios_lista", { p_dias: 7 }), sb.rpc("envios_cobros"), sb.rpc("envios_nuevos", { p_dias: 3 })]);
     if (r.error) throw r.error;
     data = r.data || { envios: [] };
+    cobros = rc.error ? [] : (rc.data || []);
+    nuevos = rn.error ? [] : (rn.data || []);
     $("#who").textContent = data.quien ? "Hola, " + data.quien : "";
     render();
+    renderInicio();
+    renderCobros();
+    mostrarVista();
   }
 
   const diaTxt = (f) => new Intl.DateTimeFormat("es-PE", { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(f + "T12:00:00Z"));
@@ -592,5 +600,154 @@
   function stopScan() {
     scanning = false;
     if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+  }
+
+  // ================================================================== Inicio y Cobros (19-dic)
+  function mostrarVista() {
+    ["inicio", "envios", "cobros"].forEach((v) => {
+      $("#view" + v.charAt(0).toUpperCase() + v.slice(1)).hidden = v !== vista;
+    });
+    $("#bottomNav").hidden = false;
+    document.querySelectorAll("#bottomNav [data-view]").forEach((b) => b.classList.toggle("on", b.dataset.view === vista));
+  }
+  function irA(v, filtro) {
+    vista = v; localStorage.setItem("envios_vista", v);
+    if (filtro) { tab = filtro.tab || tab; filtroFecha = filtro.fecha || filtroFecha; localStorage.setItem("envios_tab", tab); }
+    render(); mostrarVista(); window.scrollTo({ top: 0 });
+  }
+  document.querySelectorAll("#bottomNav [data-view]").forEach((b) => b.onclick = () => irA(b.dataset.view));
+
+  function renderInicio() {
+    const pend = (data.envios || []).filter((e) => !e.enviado);
+    const hoy = hoyStr();
+    const paraHoy = pend.filter((e) => /^\d{4}-\d{2}-\d{2}$/.test((e.fecha_prometida || "").slice(0, 10)) && e.fecha_prometida.slice(0, 10) <= hoy);
+    const atrasados = paraHoy.filter((e) => e.fecha_prometida.slice(0, 10) < hoy).length;
+    const enTaller = pend.filter((e) => e.produccion && !/listo|entregado/i.test(e.produccion)).length;
+    const porCobrar = cobros.filter((c) => !(c.reporte && ["pendiente", "recibido"].includes(c.reporte.estado)));
+    const cobrarYa = porCobrar.filter((c) => c.enviado).length;
+    const totalCobrar = porCobrar.reduce((a, c) => a + Number(c.saldo || 0), 0);
+    $("#holaTxt").textContent = (data.quien ? "Hola, " + data.quien : "Hola") + " 👋";
+    const card = (ir, icon, n, txt, sub, cls = "") => `<button type="button" class="rcard ${cls}" data-ir="${ir}">
+        <span class="ricon">${icon}</span><b>${n}</b><span class="rtxt">${txt}</span>${sub ? `<small>${sub}</small>` : ""}</button>`;
+    $("#resumen").innerHTML =
+      card("envios:hoy", "📦", paraHoy.length, "Por enviar hoy", atrasados ? `⚠ ${atrasados} atrasado${atrasados > 1 ? "s" : ""}` : "", paraHoy.length ? "hot" : "")
+      + card("envios:todos", "🛠", enTaller, "Aún en taller", "pedidos por terminar")
+      + card("cobros", "💰", porCobrar.length, "Por cobrar", porCobrar.length ? `${soles(totalCobrar)} · ${cobrarYa} ya enviados` : "", cobrarYa ? "hot" : "")
+      + card("nuevos", "🆕", nuevos.length, "Pedidos nuevos", "últimos 3 días");
+    $("#resumen").querySelectorAll("[data-ir]").forEach((b) => b.onclick = () => {
+      const ir = b.dataset.ir;
+      if (ir === "cobros") return irA("cobros");
+      if (ir === "nuevos") return $("#nuevosList").scrollIntoView({ behavior: "smooth" });
+      const f = ir.split(":")[1];
+      const primero = pend.some((e) => grupo(e) === "local" && pasaFiltro(e, f)) ? "local" : "agencia";
+      irA("envios", { tab: primero, fecha: f });
+    });
+    const nav = (id, n) => { const d = $(id); d.hidden = !n; d.textContent = n; };
+    nav("#navEnvios", paraHoy.length);
+    nav("#navCobros", cobrarYa);
+    $("#nuevosList").innerHTML = nuevos.length ? nuevos.map((n) => `<div class="nuevo">
+        <div><b>${esc(n.cliente_nombre)}</b> <small>${esc(n.nv)} · ${esc(fmtWhen(n.vendido_en))}</small></div>
+        <div class="prod">${esc((n.productos || []).map((p) => (p.cantidad > 1 ? p.cantidad + " × " : "") + p.nombre).join(" + "))}</div>
+        <div class="meta">${esc(n.entrega || "Sin envío definido")}${n.fecha_prometida ? " · entrega " + esc(diaTxt(String(n.fecha_prometida).slice(0, 10))) : ""}
+          ${Number(n.saldo || 0) > 0.009 ? ` · falta <b>${soles(n.saldo)}</b>` : " · pagado"}</div></div>`).join("")
+      : '<p class="empty">No hay pedidos nuevos en los últimos 3 días.</p>';
+  }
+
+  // ------------------------------------------------------------------ Cobros
+  function renderCobros() {
+    const lista = cobros.slice();
+    const total = lista.reduce((a, c) => a + Number(c.saldo || 0), 0);
+    $("#cobrosResumen").innerHTML = lista.length
+      ? `<b>${lista.length}</b> pedido${lista.length > 1 ? "s" : ""} con saldo · <b>${soles(total)}</b> por cobrar`
+      : "";
+    $("#cobrosList").innerHTML = lista.length ? lista.map(cardCobro).join("") : '<p class="empty">No hay saldos pendientes. 🎉</p>';
+  }
+  function estadoReporte(r) {
+    if (!r) return "";
+    if (r.estado === "pendiente" || r.estado === "recibido")
+      return `<div class="rep wait">⏳ Reportaste ${soles(r.monto)}${r.medio ? " por " + esc(r.medio) : ""}: esperando que Adrián lo valide.
+        ${r.deshacer ? '<button class="link" type="button" data-undopago="1">Me equivoqué: deshacer</button>' : ""}</div>`;
+    if (r.estado === "aplicado") return `<div class="rep ok">✓ Adrián registró el pago de ${soles(r.monto)}.</div>`;
+    return `<div class="rep no">✗ El reporte de ${soles(r.monto)} se descartó${r.detalle ? ": " + esc(r.detalle) : ""}.</div>`;
+  }
+  function cardCobro(c) {
+    const tel = telLink(c.cliente_telefono, c.cliente_pais);
+    const nombre = (c.cliente_nombre || "").split(" ")[0];
+    const prods = (c.productos || []).map((p) => (p.cantidad > 1 ? p.cantidad + " × " : "") + p.nombre).join(" + ");
+    const texto = c.enviado
+      ? `Hola ${nombre}, te escribimos de BoomArt. Tu pedido (${prods}) ya fue enviado. El saldo pendiente es de ${soles(c.saldo)}. ¿Nos confirmas cuando realices el pago? ¡Gracias!`
+      : `Hola ${nombre}, te escribimos de BoomArt por tu pedido (${prods}). El saldo pendiente es de ${soles(c.saldo)} antes del envío. ¿Nos confirmas cuando realices el pago? ¡Gracias!`;
+    const vivo = c.reporte && ["pendiente", "recibido"].includes(c.reporte.estado);
+    return `<article class="card cobro ${c.enviado ? "ya" : ""}" data-cobro="${esc(c.nv)}">
+      <div class="when ${c.enviado ? "late" : ""}">${c.enviado ? "YA ENVIADO · COBRAR" : "Aún no enviado · cobrar antes de enviar"}</div>
+      <div class="to">${esc(c.cliente_nombre)}</div>
+      <div class="prod">${esc(prods)}</div>
+      <div class="buyer">${esc(c.nv)}${c.canal ? " · " + esc((CANAL[c.canal] || CANAL.local).nombre) : ""} · vendido ${esc(fmtWhen(c.vendido_en))}</div>
+      <div class="money debe"><span>Total <b>${soles(c.total)}</b></span><span>Pagó <b>${soles(c.pagado)}</b></span><span class="falta">Falta <b>${soles(c.saldo)}</b></span></div>
+      ${estadoReporte(c.reporte)}
+      ${tel ? `<a class="wa" href="https://wa.me/${tel}?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">💬 Cobrar por WhatsApp</a>` : '<div class="meta">Sin número registrado</div>'}
+      ${vivo ? "" : `<button class="go" type="button" data-pagar="${esc(c.nv)}">💰 El cliente dice que pagó</button>`}
+    </article>`;
+  }
+  $("#cobrosList").addEventListener("click", async (ev) => {
+    const card = ev.target.closest("[data-cobro]");
+    const c = card && cobros.find((x) => x.nv === card.dataset.cobro);
+    if (!c) return;
+    if (ev.target.closest("[data-pagar]")) return flowPago(c);
+    if (ev.target.closest("[data-undopago]")) {
+      if (!confirm("¿Deshacer el reporte de pago de " + c.nv + "?")) return;
+      const r = await sb.rpc("envios_pago_deshacer", { p_nv: c.nv });
+      if (r.error || !r.data) alert("Ya no se puede deshacer (Studio ya lo recibió o pasaron 30 minutos). Avisa a Adrián.");
+      load().catch(() => {});
+    }
+  });
+
+  function flowPago(c) {
+    openSheet("Pago de " + c.nv, `<div class="alert goes local"><div class="big-icon">💰</div>
+        <h2>${esc(c.cliente_nombre)}</h2><p>Falta pagar <b>${soles(c.saldo)}</b></p></div>
+      <label for="montoPago">¿Cuánto pagó?</label>
+      <input id="montoPago" inputmode="decimal" value="${Number(c.saldo || 0).toFixed(2)}">
+      <p class="step">¿POR DÓNDE PAGÓ?</p>
+      <div class="pay medios">${["Yape", "Plin", "Transferencia", "Efectivo"].map((m) => `<button type="button" class="pay-opt" data-medio="${m}">${m}</button>`).join("")}</div>
+      <input id="fotoPago" type="file" accept="image/*" hidden>
+      <button class="photo-btn" type="button" id="fotoPagoBtn">📷 Captura del pago (opcional)</button>
+      <img id="fotoPagoPrev" class="photo-preview" alt="" hidden>
+      <p class="hint">Esto NO registra el dinero: le llega a Adrián en Studio para que lo confirme en su Yape o banco.</p>
+      <button class="primary btn-ok" id="enviarPago">Avisar a Adrián</button>
+      <p id="sheetMsg" class="msg err" role="alert"></p>`);
+    let medio = "", foto = null;
+    document.querySelectorAll("[data-medio]").forEach((b) => b.onclick = () => {
+      medio = b.dataset.medio; document.querySelectorAll("[data-medio]").forEach((x) => x.classList.toggle("on", x === b));
+    });
+    $("#fotoPagoBtn").onclick = () => $("#fotoPago").click();
+    $("#fotoPago").onchange = async () => {
+      const f = $("#fotoPago").files[0]; if (!f) return;
+      try { foto = await shrink(f); const pv = $("#fotoPagoPrev"); pv.src = URL.createObjectURL(foto); pv.hidden = false; $("#fotoPagoBtn").textContent = "📷 Cambiar captura"; }
+      catch (_) { foto = null; $("#sheetMsg").textContent = "No se pudo leer la foto."; }
+    };
+    $("#enviarPago").onclick = async () => {
+      const monto = Number(String($("#montoPago").value).replace(",", "."));
+      const m = $("#sheetMsg");
+      if (!(monto > 0)) { m.textContent = "Escribe cuánto pagó."; return; }
+      if (!medio) { m.textContent = "Elige por dónde pagó."; return; }
+      if (monto > Number(c.saldo) + 0.009) { m.textContent = "Es más que el saldo pendiente (" + soles(c.saldo) + "). Revísalo."; return; }
+      const btn = $("#enviarPago"); btn.disabled = true; btn.textContent = "Enviando…"; m.textContent = "";
+      try {
+        let ruta = "";
+        if (foto) {
+          const rnd = Array.from(crypto.getRandomValues(new Uint8Array(9)), (b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
+          ruta = `${limaDate(new Date()).slice(0, 7)}/${c.nv}-c${rnd}.jpg`;
+          const up = await withTimeout(sb.storage.from(BUCKET).upload(ruta, foto, { contentType: "image/jpeg", upsert: false }), 45000);
+          if (up.error) throw new Error("No se pudo subir la captura. Revisa tu señal e intenta otra vez.");
+        }
+        const r = await withTimeout(sb.rpc("envios_reportar_pago", { p_nv: c.nv, p_monto: monto, p_medio: medio, p_foto: ruta, p_nota: "" }), 25000);
+        if (r.error) throw new Error(r.error.message);
+        openSheet("Listo", `<div class="alert good"><div class="big-icon">✓</div><h2>AVISO ENVIADO</h2>
+          <p>${soles(monto)} por ${esc(medio)} de <b>${esc(c.cliente_nombre)}</b></p></div>
+          <p class="hint">Adrián lo verá en Studio y lo confirmará. Tienes 30 minutos para deshacerlo si te equivocaste.</p>
+          <button class="primary" id="okPago">Volver a Cobros</button>`);
+        $("#okPago").onclick = closeSheet;
+      } catch (err) { m.textContent = err.message || "No se pudo enviar."; btn.disabled = false; btn.textContent = "Avisar a Adrián"; }
+    };
   }
 })();

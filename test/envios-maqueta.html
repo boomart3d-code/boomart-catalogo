@@ -41,6 +41,7 @@
       direccion: "Av. Arequipa 1200, Lince", fecha_prometida: limaDay(now + 24 * H) }
   ].map((e) => Object.assign({}, base, { enviado_en: null }, e, { metodo: e.canal }));
   const D = [];
+  const R = {};
   const objs = new Set();
   const me = "monica@ejemplo.pe";
   const fail = (message, hint) => ({ data: null, error: { message, hint } });
@@ -101,6 +102,24 @@
       D.push({ id: "d" + D.length, nv: e.nv, estado: "pendiente", pago: arguments[0].p_pago, agencia_envio: arguments[0].p_agencia || "", guia: p_guia || "", voucher: p_voucher || "", creado_en: new Date().toISOString(), creado_por: "Mónica", email: me });
       return { id: "d" + (D.length - 1), nv: e.nv };
     },
+    envios_cobros() {
+      const base = [
+        { nv: "NV-90002", cliente_nombre: "Señora Ficticia Rojas", cliente_telefono: "922222222", productos: [{ nombre: "Visor Cyclops", cantidad: 1 }],
+          total: 120, pagado: 60, saldo: 60, canal: "indrive", enviado: false, vendido_en: new Date(now - 30 * H).toISOString() },
+        { nv: "NV-90007", cliente_nombre: "Carlos Ficticio", cliente_telefono: "977777777", productos: [{ nombre: "Casco Seiya", cantidad: 1 }],
+          total: 200, pagado: 100, saldo: 100, canal: "shalom", enviado: true, vendido_en: new Date(now - 240 * H).toISOString() }];
+      return base.map((c) => Object.assign({}, c, { reporte: R[c.nv] || null })).sort((a, b) => (b.enviado - a.enviado));
+    },
+    envios_nuevos() {
+      return [{ nv: "NV-90009", cliente_nombre: "Ana Ficticia", productos: [{ nombre: "Busto de Atena", cantidad: 1 }], total: 150, pagado: 75, saldo: 75,
+                entrega: "Envio provincia - Olva", fecha_prometida: limaDay(now + 96 * H), vendido_en: new Date(now - 5 * H).toISOString() }];
+    },
+    envios_reportar_pago({ p_nv, p_monto, p_medio }) {
+      if (R[p_nv] && ["pendiente", "recibido"].includes(R[p_nv].estado)) return fail("Ya reportaste un pago de este pedido.", "ya_reportado");
+      R[p_nv] = { estado: "pendiente", monto: p_monto, medio: p_medio, creado_en: new Date().toISOString(), deshacer: true };
+      return { nv: p_nv };
+    },
+    envios_pago_deshacer({ p_nv }) { if (!R[p_nv] || R[p_nv].estado !== "pendiente") return false; delete R[p_nv]; return true; },
     envios_deshacer({ p_nv }) {
       const d = D.find((x) => x.nv === p_nv && x.estado === "pendiente" && Date.now() - Date.parse(x.creado_en) < 30 * 60e3);
       if (!d) return false; d.estado = "anulado"; return true;
