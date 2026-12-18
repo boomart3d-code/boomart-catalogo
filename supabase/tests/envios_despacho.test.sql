@@ -51,7 +51,7 @@ insert into storage.objects(bucket_id, name) values ('envios-vouchers', '2026-12
 set local role anon;
 select pg_temp.ok(not has_table_privilege(current_user, 'public.envios_studio', 'select'), 'anon no lee envíos');
 select pg_temp.ok(not has_function_privilege(current_user, 'public.envios_lista(integer)', 'execute'), 'anon no lista');
-select pg_temp.ok(not has_function_privilege(current_user, 'public.envios_despachar(text,text,text,text,boolean,text)', 'execute'), 'anon no despacha');
+select pg_temp.ok(not has_function_privilege(current_user, 'public.envios_despachar(text,text,text,text,boolean,text,text,text)', 'execute'), 'anon no despacha');
 reset role;
 
 set local role authenticated;
@@ -85,29 +85,30 @@ select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90002', 'B
                   = 'paquete_otro', 'paquete que ya salió: ALTO');
 -- Reenviar el de ayer.
 select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90001', '1111')$$) = 'ya_enviado', 'no se reenvía lo ya enviado');
--- Shalom sin guía / sin voucher / voucher que no existe.
-select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333')$$) = 'falta_voucher', 'Shalom sin foto: pide el voucher (la guía es opcional)');
-select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333', 'G-123')$$) = 'falta_voucher', 'Shalom pide voucher');
-select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333', 'G-123', '2026-12/NV-90003-noexiste1.jpg')$$)
-                  = 'falta_voucher', 'voucher no subido');
-select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333', 'G-123', '2026-12/NV-90002-abc123def.jpg')$$)
-                  = 'falta_voucher', 'voucher de otro pedido');
+-- Sin clave ni foto (18-dic): solo hace falta indicar el pago.
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '')$$) = 'falta_pago', 'sin clave ni foto: solo pide el estado de pago');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '', '', '', false, '', 'quizas')$$) = 'falta_pago', 'pago invalido');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '', '', '2026-12/NV-90003-noexiste1.jpg', false, '', 'pendiente')$$)
+                  = 'falta_voucher', 'foto opcional, pero si se manda debe existir');
 -- Duplicado: Juan ya recibió el visor ayer.
-select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333', 'G-123', '2026-12/NV-90003-abc123def.jpg')$$)
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '', '', '', false, '', 'pendiente')$$)
                   = 'duplicado', 'mismo cliente + mismo producto: pide confirmar');
-select pg_temp.ok(public.envios_despachar('NV-90003', 'BA-ENVIO|NV-90003|3333', 'G-123', '2026-12/NV-90003-abc123def.jpg', true) ->> 'nv'
-                  = 'NV-90003', 'con confirmación se despacha');
-select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '3333', 'G-123', '2026-12/NV-90003-abc123def.jpg', true)$$)
+select pg_temp.ok(public.envios_despachar('NV-90003', '', '', '', true, '', 'pendiente', 'Shalom Av. Abancay') ->> 'nv'
+                  = 'NV-90003', 'Shalom sin clave ni foto, con agencia opcional');
+select pg_temp.ok(pg_temp.motivo($$select public.envios_despachar('NV-90003', '', '', '', true, '', 'completo')$$)
                   = 'ya_enviado', 'doble toque: no duplica');
--- InDrive: solo la clave.
-select pg_temp.ok(public.envios_despachar('NV-90002', '2222') ->> 'nv' = 'NV-90002', 'InDrive con la clave correcta');
+-- InDrive sin clave, pagado completo.
+select pg_temp.ok(public.envios_despachar('NV-90002', '', '', '', false, '', 'completo') ->> 'nv' = 'NV-90002', 'InDrive sin clave, pago completo');
 select pg_temp.ok((select (f ->> 'enviado')::boolean from jsonb_array_elements(public.envios_lista(7) -> 'envios') f
                     where f ->> 'nv' = 'NV-90002'), 'la lista lo muestra enviado al instante');
 select pg_temp.ok((select (f -> 'despacho' ->> 'deshacer')::boolean from jsonb_array_elements(public.envios_lista(7) -> 'envios') f
                     where f ->> 'nv' = 'NV-90002'), 'se puede deshacer');
 select pg_temp.ok(public.envios_deshacer('NV-90002'), 'deshacer');
-select pg_temp.ok(public.envios_despachar('NV-90002', '2222') ->> 'nv' = 'NV-90002', 'volver a despachar tras deshacer');
+select pg_temp.ok(public.envios_despachar('NV-90002', '2222', '', '', false, '', 'pendiente') ->> 'nv' = 'NV-90002',
+                  'con la clave correcta tambien funciona');
 reset role;
+select pg_temp.ok((select d.pago = 'pendiente' and d.agencia_envio = 'Shalom Av. Abancay' from public.envios_despachos d
+                    where d.nv = 'NV-90003' and d.estado = 'pendiente'), 'guarda pago y agencia de envío');
 
 -- Otra persona del equipo no deshace lo de Mónica; Adrián sí.
 insert into public.envios_equipo(email, nombre) values ('otra@envios.test', 'Otra');

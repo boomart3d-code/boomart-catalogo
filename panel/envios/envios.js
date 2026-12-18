@@ -188,7 +188,7 @@
       ${destino(e)}
       ${e.cobrar_envio_antes ? '<div class="warnline">⚠ Agente Olva: cobra el envío al cliente ANTES de salir.</div>' : ""}
       ${e.notas_envio ? `<div class="meta">Nota: ${esc(e.notas_envio)}</div>` : ""}
-      <button class="go" data-nv="${esc(e.nv)}">Despachar este pedido</button>
+      <button class="go" data-nv="${esc(e.nv)}">✓ Marcar como enviado</button>
     </article>`;
   }
 
@@ -318,20 +318,8 @@
   };
 
   // Desde la tarjeta: el pedido está elegido, falta comprobar el paquete.
-  function flowDespacho(e) {
-    const c = CANAL[e.canal] || CANAL.local;
-    openSheet("Despachar " + e.nv, claveForm(`<p class="step">PASO 1 · COMPRUEBA EL PAQUETE</p>
-      <p class="ask">${esc(prodTxt(e))} para ${esc(quien(e))}</p>
-      <p class="hint">${esc(c.largo)}. Toma el paquete y mira su rótulo.</p>`));
-    bindClave(async (code) => {
-      const r = await sb.rpc("envios_paquete", { p_codigo: code });
-      if (r.error) { $("#sheetMsg").textContent = r.error.message; return; }
-      const res = r.data || {};
-      if (res.encontrado && res.nv !== e.nv) return alertaOtro(res.envio, e);
-      if (!res.encontrado) { $("#sheetMsg").textContent = res.motivo === "ambigua" ? "Escanea el QR del rótulo, por favor." : "Esa clave no es de ningún pedido. Revisa el rótulo."; return; }
-      confirmPaquete(res.envio || e, code);
-    });
-  }
+  // Marcar enviado (18-dic): sin clave ni foto obligatorias. Va directo a la confirmación.
+  function flowDespacho(e) { confirmPaquete(e, ""); }
 
   function alertaOtro(otro, elegido) {
     const c = CANAL[otro.canal] || CANAL.local;
@@ -344,33 +332,37 @@
     $("#okStop").onclick = closeSheet;
   }
 
-  // PASO 2: el paquete es el correcto. Se muestra en grande a dónde va y se completa el despacho.
+  // Confirmación: a dónde va, estado de pago (obligatorio), agencia y foto (opcionales) y confirmación final.
   function confirmPaquete(e, code) {
     const c = CANAL[e.canal] || CANAL.local;
     const agencia = e.canal === "shalom" || e.canal === "olva";
     const lugar = agencia ? [e.agencia, e.departamento].filter(Boolean).join(" · ") : (e.direccion || "");
-    openSheet("Despachar " + e.nv, `<div class="alert goes ${grupo(e)}"><div class="big-icon">${agencia ? "🚚" : "🛵"}</div>
+    openSheet("Marcar enviado " + e.nv, `<div class="alert goes ${grupo(e)}"><div class="big-icon">${agencia ? "🚚" : "🛵"}</div>
         <h2>VA POR ${esc(c.nombre.toUpperCase())}</h2>
         <p><b>${esc(quien(e))}</b></p><p>${esc(prodTxt(e))}</p>
         ${lugar ? `<p class="where">${esc(lugar)}</p>` : ""}</div>
       ${e.cobrar_envio_antes ? '<div class="warnline">⚠ Agente Olva: cobra el envío al cliente ANTES de salir.</div>' : ""}
-      <p class="step">PASO 2 · ${agencia ? "FOTO DEL VOUCHER" : "CONFIRMA"}</p>
-      ${agencia ? `<p class="hint">Toma una foto clara del voucher de ${esc(c.nombre)}, donde se vean los datos del envío y el código QR.</p>
+      <p class="step">¿EL CLIENTE YA PAGÓ TODO?</p>
+      <div class="pay">
+        <button type="button" class="pay-opt" data-pago="completo">✅ Pagado completo</button>
+        <button type="button" class="pay-opt" data-pago="pendiente">⏳ Falta completar el pago</button>
+      </div>
+      ${agencia ? `<label for="agenciaEnvio">Agencia desde donde enviaste <span class="hint">(opcional)</span></label>
+        <input id="agenciaEnvio" autocomplete="off" maxlength="120" placeholder="Ej.: Shalom Av. Abancay">
         <input id="foto" type="file" accept="image/*" capture="environment" hidden>
-        <button class="photo-btn" type="button" id="fotoBtn">📷 Tomar foto del voucher</button>
-        <img id="fotoPrev" class="photo-preview" alt="" hidden>
-        <label for="guia">Número de guía <span class="hint">(opcional, ya va en la foto)</span></label>
-        <input id="guia" autocomplete="off" autocapitalize="characters" maxlength="60">` : ""}
-      <label class="check"><input type="checkbox" id="seguro">
-        <span>Revisé el paquete: es <b>${esc(prodTxt(e))}</b> para <b>${esc(quien(e))}</b> y va por <b>${esc(c.nombre)}</b>.</span></label>
-      <button class="primary" id="enviar" disabled>Marcar como ENVIADO</button>
+        <button class="photo-btn" type="button" id="fotoBtn">📷 Foto del voucher (opcional)</button>
+        <img id="fotoPrev" class="photo-preview" alt="" hidden>` : ""}
+      <button class="primary btn-ok" id="enviar" disabled>Marcar como ${agencia ? "ENVIADO" : "ENTREGADO AL CONDUCTOR"}</button>
       <p id="sheetMsg" class="msg err" role="alert"></p>`);
-    let foto = null;
+    let foto = null, pago = "";
     const btn = $("#enviar");
-    const listo = () => { btn.disabled = !($("#seguro").checked && (!agencia || foto)); };
-    $("#seguro").onchange = listo;
+    const listo = () => { btn.disabled = !pago; };
+    document.querySelectorAll(".pay-opt").forEach((o) => o.onclick = () => {
+      pago = o.dataset.pago;
+      document.querySelectorAll(".pay-opt").forEach((x) => x.classList.toggle("on", x === o));
+      listo();
+    });
     if (agencia) {
-      $("#guia").oninput = listo;
       $("#fotoBtn").onclick = () => $("#foto").click();
       $("#foto").onchange = async () => {
         const f = $("#foto").files[0];
@@ -380,31 +372,25 @@
           foto = await shrink(f);
           const prev = $("#fotoPrev"); prev.src = URL.createObjectURL(foto); prev.hidden = false;
           $("#fotoBtn").textContent = "📷 Cambiar foto";
-        } catch (err) { foto = null; $("#fotoBtn").textContent = "📷 Tomar foto del voucher"; $("#sheetMsg").textContent = "No se pudo leer la foto. Tómala otra vez."; }
-        listo();
+        } catch (err) { foto = null; $("#fotoBtn").textContent = "📷 Foto del voucher (opcional)"; $("#sheetMsg").textContent = "No se pudo leer la foto. Tómala otra vez."; }
       };
     }
-    if (agencia) {
-      btn.onclick = () => enviar(e, code, { guia: $("#guia").value.trim(), foto }, false);
-      return;
-    }
-    // Envío local: segunda confirmación, para no marcar por error algo que no salió.
+    // Segunda confirmación (evita marcar por error algo que no salió).
     btn.onclick = () => {
-      const tel = telLink(telRecibe(e), e.cliente_pais);
-      openSheet("¿Ya salió?", `<div class="alert careful"><div class="big-icon">🛵</div>
-          <h2>¿El conductor ya se llevó el paquete?</h2>
+      const extra = { pago, foto, agencia: agencia ? $("#agenciaEnvio").value.trim() : "" };
+      const pagoTxt = pago === "completo" ? "PAGADO COMPLETO" : "FALTA COMPLETAR EL PAGO";
+      openSheet("¿Seguro?", `<div class="alert careful"><div class="big-icon">${agencia ? "🚚" : "🛵"}</div>
+          <h2>${agencia ? "¿Ya lo dejaste en la agencia?" : "¿El conductor ya se llevó el paquete?"}</h2>
           <p><b>${esc(prodTxt(e))}</b> para <b>${esc(quien(e))}</b></p>
-          <p class="where">${esc(e.direccion || "")}</p></div>
-        <p class="hint">Confírmalo solo cuando el paquete ya esté en manos del conductor de ${esc(c.nombre)}.
-          Adrián recibirá el aviso en Studio para validarlo.</p>
+          <p class="where">${esc(c.nombre)} · ${pagoTxt}${extra.agencia ? " · " + esc(extra.agencia) : ""}</p></div>
+        <p class="hint">Adrián recibirá el aviso en Studio para validarlo.</p>
         <div class="btn-row">
-          <button class="big btn-ok" id="salioSi">Sí, ya se lo llevó el conductor</button>
-          <button class="big ghost" id="salioNo">No, todavía no salió</button>
+          <button class="big btn-ok" id="salioSi">Sí, ya se envió</button>
+          <button class="big ghost" id="salioNo">No, todavía no</button>
         </div>
-        ${tel ? `<p class="hint" style="margin-top:14px">Después puedes avisarle al cliente por <a href="https://wa.me/${tel}" target="_blank" rel="noopener">WhatsApp</a>.</p>` : ""}
         <p id="sheetMsg" class="msg err" role="alert"></p>`);
       $("#salioNo").onclick = closeSheet;
-      $("#salioSi").onclick = () => { $("#salioSi").disabled = true; enviar(e, code, {}, false); };
+      $("#salioSi").onclick = () => { $("#salioSi").disabled = true; enviar(e, code, extra, false); };
     };
   }
 
@@ -424,7 +410,7 @@
         extra.voucher = voucher;
       }
       const r = await withTimeout(sb.rpc("envios_despachar", {
-        p_nv: e.nv, p_codigo: code, p_guia: extra.guia || "", p_voucher: voucher, p_confirmo_duplicado: !!confirmo, p_nota: ""
+        p_nv: e.nv, p_codigo: code || "", p_guia: extra.guia || "", p_voucher: voucher, p_confirmo_duplicado: !!confirmo, p_nota: "", p_pago: extra.pago || "", p_agencia: extra.agencia || ""
       }), 25000);
       if (r.error) return errorDespacho(e, code, extra, r.error);
       openSheet("Listo", `<div class="alert good"><div class="big-icon">✓</div><h2>ENVIADO</h2>

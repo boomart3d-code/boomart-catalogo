@@ -82,14 +82,13 @@
       if (!e) return fail("Ese pedido ya no está en la lista de envíos.", "no_existe");
       if (fila(e).enviado) return fail("ESTE PEDIDO YA SE ENVIÓ. No lo despaches otra vez.", "ya_enviado");
       const c = codigo(p_codigo);
-      if (!c.clave || (c.nv && c.nv !== e.nv) || c.clave !== e.clave) {
+      if ((p_codigo || "").trim() && (!c.clave || (c.nv && c.nv !== e.nv) || c.clave !== e.clave)) {
         const o = S.find((s) => s.nv !== e.nv && (c.nv ? s.nv === c.nv : s.clave === c.clave));
         return fail(o ? `ALTO: ese paquete NO es de este pedido. Es de ${o.recibe_nombre || o.cliente_nombre} (${o.nv}), va por ${o.canal.toUpperCase()}.${fila(o).enviado ? " ¡Y ese YA SE ENVIÓ!" : ""}`
           : "ALTO: la clave del paquete no coincide con este pedido. Revisa el rótulo.", "paquete_otro");
       }
-      if (["shalom", "olva"].includes(e.canal)) {
-        if (!p_voucher || !objs.has(p_voucher)) return fail("Falta la foto del voucher.", "falta_voucher");
-      }
+      if (!["completo", "pendiente"].includes(arguments[0].p_pago)) return fail("Indica si el pedido está pagado completo o si falta completar el pago.", "falta_pago");
+      if (p_voucher && !objs.has(p_voucher)) return fail("La foto del voucher no se subió bien.", "falta_voucher");
       const tel = e.recibe_telefono || e.cliente_telefono;
       if (!p_confirmo_duplicado) {
         const dup = S.find((s) => s.nv !== e.nv && fila(s).enviado && [s.cliente_telefono, s.recibe_telefono].includes(tel)
@@ -97,7 +96,7 @@
           && s.productos.some((a) => e.productos.some((b) => a.nombre.toLowerCase() === b.nombre.toLowerCase())));
         if (dup) return fail(`OJO: a esta misma persona ya se le envió «${dup.productos[0].nombre}» el ${new Date(fila(dup).enviado_en).toLocaleDateString("es-PE", { day: "2-digit", month: "2-digit" })} (${dup.nv}, por ${dup.canal.toUpperCase()}). ¿Seguro que es otro?`, "duplicado");
       }
-      D.push({ id: "d" + D.length, nv: e.nv, estado: "pendiente", guia: p_guia || "", voucher: p_voucher || "", creado_en: new Date().toISOString(), creado_por: "Mónica", email: me });
+      D.push({ id: "d" + D.length, nv: e.nv, estado: "pendiente", pago: arguments[0].p_pago, agencia_envio: arguments[0].p_agencia || "", guia: p_guia || "", voucher: p_voucher || "", creado_en: new Date().toISOString(), creado_por: "Mónica", email: me });
       return { id: "d" + (D.length - 1), nv: e.nv };
     },
     envios_deshacer({ p_nv }) {
