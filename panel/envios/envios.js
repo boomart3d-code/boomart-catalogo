@@ -133,9 +133,56 @@
       list.querySelectorAll("[data-voucher]").forEach(loadVoucher);
       return;
     }
-    const items = (tab === "agencia" ? agencias : locales).slice().sort(porFecha);
+    const base = (tab === "agencia" ? agencias : locales).slice().sort(porFecha);
+    pintarFiltros(base);
+    const items = base.filter((e) => pasaFiltro(e, filtroFecha));
+    const nombre = tab === "agencia" ? "por agencia" : "locales";
     list.innerHTML = items.length ? items.map(cardPend).join("")
-      : `<p class="empty">No hay envíos ${tab === "agencia" ? "por agencia" : "locales"} pendientes. 🎉</p>`;
+      : (base.length ? `<p class="empty">No hay envíos ${nombre} ${textoFiltro(filtroFecha)}.<br><button class="link" id="verTodos" type="button">Ver todos</button></p>`
+                     : `<p class="empty">No hay envíos ${nombre} pendientes. 🎉</p>`);
+    const vt = $("#verTodos"); if (vt) vt.onclick = () => ponerFiltro("todos");
+  }
+
+  // ------------------------------------------------------------------ filtro por fecha de entrega
+  // Orden: atrasados (lo más antiguo primero), hoy, mañana y luego por fecha; sin fecha al final.
+  let filtroFecha = localStorage.getItem("envios_filtro") || "todos";
+  if (filtroFecha.startsWith("fecha:")) filtroFecha = "todos";  // una fecha elegida no se recuerda al volver
+  const hoyStr = () => limaDate(new Date());
+  const masDias = (n) => limaDate(new Date(Date.now() + n * 864e5));
+  function pasaFiltro(e, f) {
+    const d = (e.fecha_prometida || "").slice(0, 10), hoy = hoyStr();
+    if (f === "todos") return true;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return f === "sinfecha";
+    if (f === "atrasados") return d < hoy;
+    if (f === "hoy") return d <= hoy;   // lo de hoy + lo atrasado: todo hay que enviarlo hoy
+    if (f === "urgente") return d <= hoy;
+    if (f === "manana") return d === masDias(1);
+    if (f === "semana") return d >= hoy && d <= masDias(6);
+    if (f.startsWith("fecha:")) return d === f.slice(6);
+    return true;
+  }
+  function textoFiltro(f) {
+    return { atrasados: "atrasados", hoy: "para hoy", urgente: "para hoy ni atrasados", manana: "para mañana",
+             semana: "para esta semana", sinfecha: "sin fecha" }[f]
+      || (f.startsWith("fecha:") ? "para el " + diaTxt(f.slice(6)) : "");
+  }
+  function ponerFiltro(f) {
+    filtroFecha = f; localStorage.setItem("envios_filtro", f); render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function pintarFiltros(base) {
+    const box = $("#dateChips"); if (!box) return;
+    box.hidden = tab === "done";
+    const n = (f) => base.filter((e) => pasaFiltro(e, f)).length;
+    const elegido = filtroFecha.startsWith("fecha:") ? filtroFecha.slice(6) : "";
+    const chip = (f, txt, cls = "") => `<button type="button" class="chip ${cls} ${filtroFecha === f ? "on" : ""}" data-filtro="${f}">${txt} <span>${n(f)}</span></button>`;
+    box.innerHTML = chip("hoy", "📦 Para hoy", "hoy")
+      + (n("atrasados") ? chip("atrasados", "⚠ Atrasados", "late") : "")
+      + chip("manana", "Mañana") + chip("semana", "Esta semana") + chip("todos", "Todos")
+      + `<label class="chip fecha ${elegido ? "on" : ""}">📅 ${elegido ? esc(diaTxt(elegido)) + " <span>" + n(filtroFecha) + "</span>" : "Elegir fecha"}
+           <input type="date" id="fechaElegida" value="${esc(elegido)}"></label>`;
+    box.querySelectorAll("[data-filtro]").forEach((b) => b.onclick = () => ponerFiltro(b.dataset.filtro));
+    $("#fechaElegida").onchange = (ev) => ponerFiltro(ev.target.value ? "fecha:" + ev.target.value : "todos");
   }
 
   function thumb(e) {

@@ -155,3 +155,13 @@ input:focus { outline: none; border-color: var(--text); }
 .prods .num { text-align: right; white-space: nowrap; font-weight: 700; }
 .prods tr.tot td { font-weight: 900; border-top: 2px solid var(--text); }
 .prods tr.falta td { color: var(--red); font-weight: 900; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; position: relative; min-height: 42px; padding: 0 14px; border-radius: 99px; border: 2px solid var(--line);
+  background: var(--card); font-weight: 800; font-size: .92rem; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.chip span { background: #ebe4d8; border-radius: 99px; padding: 0 7px; font-size: .8rem; }
+.chip.on { background: var(--text); color: #fff; border-color: var(--text); }
+.chip.on span { background: #fff3; }
+.chip.hoy:not(.on) { border-color: var(--amber); color: var(--amber); }
+.chip.late:not(.on) { border-color: var(--red); color: var(--red); }
+.chip.fecha input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
