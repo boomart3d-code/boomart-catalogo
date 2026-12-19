@@ -301,6 +301,99 @@
     return lines.join("\n");
   }
 
+  // ------------------------------------------------------------------ enlaces de compra (18-dic-2026)
+  // Producto personalizado que el cliente compra solo en boomart.pe/pedido/?p=CODIGO, con la ruleta y el pago
+  // normal de la web (Yape/Plin o Culqi). Un solo uso; vence a los días elegidos. Llega a Studio como pedido web.
+  const urlEnlace = (c) => `https://boomart.pe/pedido/?p=${c}`;
+  const ESTADOS = { activo: "Activo", usado: "Usado", anulado: "Anulado", vencido: "Vencido" };
+  const textoEnlace = (e) => [`¡Hola! Te comparto el enlace para tu pedido personalizado en BoomArt:`, "",
+    `🛠️ ${e.nombre}${e.cantidad > 1 ? ` (${e.cantidad} unidades)` : ""}`, `💰 ${soles(e.precio * e.cantidad)}`, "",
+    `👉 ${urlEnlace(e.codigo)}`, "",
+    "Ahí eliges tu medio de pago (Yape, Plin, transferencia o tarjeta), registras tus datos y giras la ruleta de descuento. 🎡",
+    `El enlace es válido hasta el ${new Date(e.vence_en).toLocaleDateString("es-PE", { day: "numeric", month: "long" })}.`].join("\n");
+  const waEnlace = (e) => "https://wa.me/?text=" + encodeURIComponent(textoEnlace(e));
+  async function copiar(t, btn) {
+    try { await navigator.clipboard.writeText(t); if (btn) { const o = btn.textContent; btn.textContent = "¡Copiado!"; setTimeout(() => (btn.textContent = o), 1500); } }
+    catch (_) { prompt("Copia el enlace:", t); }
+  }
+  function verEnlace(e) {
+    abrir("Enlace listo", `<p class="hint">${esc(e.nombre)} · ${e.cantidad > 1 ? `${e.cantidad} × ${soles(e.precio)} = ` : ""}<b>${soles(e.precio * e.cantidad)}</b></p>
+      <div class="enlace-url">${esc(urlEnlace(e.codigo))}</div>
+      <div class="acciones">
+        <a class="primary" href="${esc(waEnlace(e))}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <button type="button" class="ghost" id="eCopiar">Copiar enlace</button>
+        <button type="button" class="ghost" id="eCopiarMsj">Copiar mensaje completo</button>
+        <a class="ghost" href="${esc(urlEnlace(e.codigo))}" target="_blank" rel="noopener">Ver como el cliente</a>
+      </div>
+      <p class="hint">Un solo uso. Válido hasta el ${esc(new Date(e.vence_en).toLocaleDateString("es-PE", { day: "numeric", month: "long" }))}. Puedes anularlo en «Mis enlaces».</p>`);
+    $("#eCopiar").onclick = (ev) => copiar(urlEnlace(e.codigo), ev.currentTarget);
+    $("#eCopiarMsj").onclick = (ev) => copiar(textoEnlace(e), ev.currentTarget);
+  }
+
+  $("#btnEnlace").onclick = () => {
+    abrir("Crear enlace de compra", `<label for="eNombre">Nombre del producto</label><input id="eNombre" maxlength="150" placeholder="Ej.: Casco espartano personalizado">
+      <label for="ePrecio">Precio por unidad (S/)</label><input id="ePrecio" inputmode="decimal" placeholder="0.00">
+      <label for="eCant">Cantidad</label><input id="eCant" inputmode="numeric" value="1">
+      <label for="eDesc">Detalle para el cliente (opcional)</label><input id="eDesc" maxlength="500" placeholder="Ej.: acabado dorado envejecido, talla adulto">
+      <label for="eDias">Válido por</label><select id="eDias"><option value="3">3 días</option><option value="7" selected>7 días</option><option value="15">15 días</option><option value="30">30 días</option></select>
+      <input id="eFoto" type="file" accept="image/*" hidden>
+      <button class="photo-btn" type="button" id="eFotoBtn">📷 Foto del producto (opcional)</button>
+      <img id="eFotoPrev" class="photo-preview" alt="" hidden>
+      <p class="hint" id="eTotal"></p>
+      <button class="primary" id="eOk">Crear enlace</button><p id="sheetMsg" class="msg err"></p>`);
+    let blob = null;
+    const total = () => { const p = num($("#ePrecio").value), c = Math.max(1, Math.floor(num($("#eCant").value) || 1));
+      $("#eTotal").textContent = p > 0 ? `El cliente verá: ${c > 1 ? `${c} × ${soles(p)} = ` : ""}${soles(p * c)} (antes de la ruleta).` : ""; };
+    $("#ePrecio").oninput = total; $("#eCant").oninput = total;
+    $("#eFotoBtn").onclick = () => $("#eFoto").click();
+    $("#eFoto").onchange = async () => { const f = $("#eFoto").files[0]; if (!f) return;
+      try { blob = await reducir(f); const pv = $("#eFotoPrev"); pv.src = URL.createObjectURL(blob); pv.hidden = false; } catch (_) { $("#sheetMsg").textContent = "No se pudo leer la foto."; } };
+    $("#eOk").onclick = async () => {
+      const nombre = $("#eNombre").value.trim(), precio = r2(num($("#ePrecio").value)), cantidad = Math.min(20, Math.max(1, Math.floor(num($("#eCant").value) || 1)));
+      if (nombre.length < 2) { $("#sheetMsg").textContent = "Escribe el nombre."; return; }
+      if (!(precio >= 1)) { $("#sheetMsg").textContent = "Escribe el precio."; return; }
+      const btn = $("#eOk"); btn.disabled = true; btn.textContent = "Creando…"; $("#sheetMsg").textContent = "";
+      try {
+        let foto = "";
+        if (blob) {
+          const ruta = `${new Date().toISOString().slice(0, 7)}/enlace-${crypto.randomUUID().slice(0, 18)}.jpg`;
+          const up = await sb.storage.from("panel-productos").upload(ruta, blob, { contentType: "image/jpeg", upsert: false });
+          if (up.error) throw new Error("No se pudo subir la foto. Inténtalo otra vez o créalo sin foto.");
+          foto = sb.storage.from("panel-productos").getPublicUrl(ruta).data.publicUrl;
+        }
+        const r = await sb.rpc("panel_enlace_crear", { p: { nombre, precio, cantidad, foto, descripcion: $("#eDesc").value.trim(), dias: +$("#eDias").value } });
+        if (r.error) throw new Error(r.error.message || "No se pudo crear el enlace.");
+        verEnlace(r.data);
+      } catch (err) {
+        $("#sheetMsg").textContent = err.message || "No se pudo crear el enlace.";
+        btn.disabled = false; btn.textContent = "Crear enlace";
+      }
+    };
+  };
+
+  $("#btnMisEnlaces").onclick = async () => {
+    abrir("Mis enlaces", `<p class="hint">Cargando…</p>`);
+    const r = await sb.rpc("panel_enlaces");
+    if (r.error) { $("#sheetBody").innerHTML = `<p class="msg err">No se pudo cargar la lista.</p>`; return; }
+    const lista = r.data || [];
+    $("#sheetBody").innerHTML = lista.length ? `<div class="lista" style="max-height:none">${lista.map((e, i) => `<div class="enl">
+        <div class="fila"><b>${esc(e.nombre)}</b><span class="estado ${esc(e.estado)}">${esc(ESTADOS[e.estado] || e.estado)}</span></div>
+        <small>${e.cantidad > 1 ? `${e.cantidad} × ${soles(e.precio)} = ` : ""}${soles(e.precio * e.cantidad)} · ${esc(e.codigo)}
+          ${e.estado === "usado" ? ` · pedido <b>${esc(e.pedido_codigo)}</b>` : ` · vence ${esc(new Date(e.vence_en).toLocaleDateString("es-PE", { day: "numeric", month: "short" }))}`}</small>
+        ${e.estado === "activo" ? `<div class="botones"><button type="button" data-ver="${i}">Compartir</button>
+          <button type="button" data-anular="${i}" style="color:var(--red)">Anular</button></div>` : ""}
+      </div>`).join("")}</div>` : `<p class="hint">Todavía no creaste enlaces.</p>`;
+    $("#sheetBody").querySelectorAll("[data-ver]").forEach((b) => b.onclick = () => verEnlace(lista[+b.dataset.ver]));
+    $("#sheetBody").querySelectorAll("[data-anular]").forEach((b) => b.onclick = async () => {
+      const e = lista[+b.dataset.anular];
+      if (!confirm(`¿Anular el enlace de «${e.nombre}»? El cliente ya no podrá pagarlo.`)) return;
+      b.disabled = true;
+      const a = await sb.rpc("panel_enlace_anular", { p_codigo: e.codigo });
+      if (a.error) { alert("No se pudo anular."); b.disabled = false; return; }
+      $("#btnMisEnlaces").onclick();
+    });
+  };
+
   // ------------------------------------------------------------------ imágenes → JPEG
   function aJpeg(src, max) {
     return new Promise((resolve, reject) => {

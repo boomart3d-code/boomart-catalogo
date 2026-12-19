@@ -30,3 +30,19 @@ select { width: 100%; min-height: 52px; border: 2px solid var(--line); border-ra
 .acciones { display: grid; gap: 10px; margin-top: 12px; }
 .acciones a, .acciones button { min-height: 56px; border-radius: 12px; font-weight: 900; font-size: 1.05rem; display: flex; align-items: center;
   justify-content: center; text-decoration: none; }
+
+/* Enlaces de compra (18-dic-2026) */
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dos button { min-height: 52px; margin-top: 0; }
+.enlace-url { word-break: break-all; padding: 12px; border-radius: 12px; background: var(--green-soft); font-weight: 800; margin: 10px 0; }
+.enl { border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; display: grid; gap: 6px; }
+.enl .fila { display: flex; gap: 8px; align-items: center; }
+.enl .fila b { flex: 1; }
+.enl small { color: var(--muted); }
+.estado { font-size: .75rem; font-weight: 900; padding: 3px 8px; border-radius: 99px; background: #eee6d8; text-transform: uppercase; }
+.estado.activo { background: var(--green-soft); }
+.estado.usado { background: #dbe8ff; }
+.enl .botones { display: flex; gap: 6px; flex-wrap: wrap; }
+.enl .botones a, .enl .botones button { min-height: 40px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff;
+  font-weight: 800; display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
+.acciones a.ghost { color: inherit; }

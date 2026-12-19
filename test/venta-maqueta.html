@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Maqueta · Nueva venta (datos ficticios)</title>
 <link rel="stylesheet" href="../panel/envios/envios.css?v=9">
-<link rel="stylesheet" href="../panel/venta/venta.css?v=1">
+<link rel="stylesheet" href="../panel/venta/venta.css?v=2">
 </head>
 <body>
 <script>
@@ -42,6 +42,16 @@
         window.__creados.push({ args: p, res });
         return { data: res, error: null };
       }
+      // Enlaces de compra (18-dic-2026)
+      window.__enlaces = window.__enlaces || [];
+      if (name === "panel_enlace_crear") {
+        const p = args.p, e = { codigo: "MQ" + (2345 + window.__enlaces.length), nombre: p.nombre, descripcion: p.descripcion || "", precio: p.precio,
+          cantidad: p.cantidad, foto: p.foto, estado: "activo", pedido_codigo: "", vence_en: new Date(Date.now() + (p.dias || 7) * 864e5).toISOString() };
+        window.__enlaces.unshift(e); return { data: e, error: null };
+      }
+      if (name === "panel_enlaces") return { data: window.__enlaces.concat([{ codigo: "USADO2", nombre: "Escudo espartano", precio: 490, cantidad: 3,
+        estado: "usado", pedido_codigo: "W-ABC23", vence_en: new Date().toISOString() }]), error: null };
+      if (name === "panel_enlace_anular") { const e = window.__enlaces.find((x) => x.codigo === args.p_codigo); if (e) e.estado = "anulado"; return { data: !!e, error: null }; }
       return { data: null, error: { message: "rpc desconocida" } };
     },
     storage: { from: () => ({ upload: async () => ({ error: null }), getPublicUrl: (r) => ({ data: { publicUrl: "/panel/venta/logo-nota.jpg" } }) }) }
