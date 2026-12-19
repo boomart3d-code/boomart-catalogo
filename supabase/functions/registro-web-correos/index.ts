@@ -14,6 +14,8 @@
 //    pedido queda "por validar" en la bandeja de Studio; NO es una venta todavía.
 //    Si lo pagó con Culqi, el correo lo marca PAGADO (pago ya consultado en Culqi).
 //  * "pago_confirmado" (2026-12-11) -> al CLIENTE cuando Culqi confirma su pago en línea.
+//  * Enlaces de compra (19-dic-2026): si el pedido vino de un enlace de Venta BA (extras.enlaces), el
+//    "aviso_pedido" lo dice en el asunto y en una franja arriba, para que Adrián lo reconozca al vuelo.
 //
 // La dispara la función SQL registro_web_guardar (pg_net) con {cliente_id}; el
 // cron de remarketing la vuelve a llamar sin cuerpo para reintentar lo que haya
@@ -166,6 +168,51 @@ function money(n: unknown): string {
   return `S/ ${Number(n || 0).toFixed(2)}`;
 }
 
+// Número de WhatsApp del cliente para el enlace wa.me (Perú: 9 dígitos -> 51 + número).
+function waNumber(phone: unknown): string {
+  const d = String(phone || "").replace(/\D/g, "");
+  return /^9\d{8}$/.test(d) ? `51${d}` : d;
+}
+
+// Mensaje listo para que BoomArt se lo mande por WhatsApp al cliente que pagó en línea (16/12/2026).
+function mensajeCliente(c: any, p: any): string {
+  const nombre = firstName(c.full_name);
+  const productos = (Array.isArray(p.items) ? p.items : [])
+    .map((it: any) => `${it.cantidad} × ${it.nombre}${it.variante ? ` (${it.variante})` : ""}`).join(", ");
+  return [
+    `¡Hola${nombre ? `, ${nombre}` : ""}! 👋 Te saluda Adrián, de BoomArt.`,
+    "",
+    `Recibimos tu pago de ${money(p.total)} por tu pedido ${p.codigo}${productos ? `: ${productos}` : ""}. ¡Muchas gracias por confiar en nosotros! 🙌`,
+    "",
+    "En breve te envío tu comprobante de pago y ya iniciamos la fabricación de tu pedido en nuestro taller. Te iré contando cada avance por aquí.",
+    "",
+    `📦 Entrega: ${p.destino || deliveryText(c)}. Por este mismo chat coordinamos el envío contigo.`,
+    "",
+    "Cualquier consulta, estoy a un mensaje de distancia. ✨",
+  ].join("\n");
+}
+
+function bloqueWhatsapp(c: any, p: any): string {
+  const msg = mensajeCliente(c, p);
+  const num = waNumber(c.phone);
+  const nombre = firstName(c.full_name) || "cliente";
+  const boton = /^\d{8,15}$/.test(num)
+    ? `<a href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" style="background:#25d366;color:#ffffff;padding:14px 22px;text-decoration:none;display:inline-block;font-size:16px;font-weight:700;border-radius:6px;">Enviar por WhatsApp a ${esc(nombre)}</a>
+       <p style="margin:10px 0 0;font-size:12px;color:#6f6961;line-height:1.5;">El botón abre el chat de ${esc(nombre)} con el mensaje ya escrito: solo revísalo y envíalo. También puedes copiar el texto.</p>`
+    : `<p style="margin:0;font-size:12px;color:#6f6961;">Copia el texto y envíalo al WhatsApp ${esc(c.phone)}.</p>`;
+  return `<div style="margin:18px 0 0;padding:16px;border:2px solid #25d366;background:#f0fbf4;">
+     <p style="margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0a7a2f;">💬 Mensaje listo para ${esc(nombre)}</p>
+     <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#0b0b0b;">${esc(msg).replace(/\n/g, "<br>")}</p>
+     ${boton}
+   </div>`;
+}
+
+// Códigos de enlace de compra de Venta BA con los que se hizo el pedido (19-dic-2026).
+function enlacesDe(p: any): string[] {
+  const e = p?.extras?.enlaces;
+  return Array.isArray(e) ? e.map((x: unknown) => String(x)).filter((x: string) => /^[A-Z0-9]{6}$/.test(x)) : [];
+}
+
 function orderHtml(c: any, p: any) {
   const items = (Array.isArray(p.items) ? p.items : []).map((it: any) => `
     <tr>
@@ -208,6 +255,7 @@ function orderHtml(c: any, p: any) {
     pagadoCulqi ? "Nuevo pedido web PAGADO" : "Nuevo pedido web por validar",
     `<p style="margin:0 0 6px;color:#514c46;font-size:14px;">Código del pedido:</p>
      <p style="margin:0 0 16px;font-family:Consolas,monospace;font-size:28px;font-weight:700;letter-spacing:2px;color:#e1132f;">${esc(p.codigo)}</p>
+     ${enlacesDe(p).length ? `<p style="margin:0 0 10px;padding:10px 12px;background:#eef4ff;border-left:4px solid #2a5bd7;color:#13306e;font-size:14px;font-weight:700;">🔗 Comprado con tu enlace de compra ${esc(enlacesDe(p).join(", "))} (Venta BA). El enlace ya quedó como usado.</p>` : ""}
      ${alerts}
      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #d8d2c9;">${items}</table>
      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #d8d2c9;margin-bottom:10px;">
@@ -215,6 +263,7 @@ function orderHtml(c: any, p: any) {
      </table>
      <p style="margin:0 0 12px;font-size:14px;color:#0b0b0b;"><strong>Pago:</strong> ${pago}</p>
      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #d8d2c9;">${rowsHtml}</table>
+     ${pagadoCulqi ? bloqueWhatsapp(c, p) : ""}
      <p style="margin:18px 0 0;color:#6f6961;font-size:12px;line-height:1.5;">${esc(pie)}</p>`,
   );
 }
@@ -277,9 +326,16 @@ async function processRow(row: any) {
     } else if (row.tipo === "aviso_pedido") {
       const { data: p } = await sb.from("pedidos_web").select("*").eq("codigo", row.ref).maybeSingle();
       if (!p) throw new Error(`pedido ${row.ref} no encontrado`);
+      // Venta pagada en línea (16/12/2026): asunto que salta a la vista con qué se compró.
+      const pagado = p.pago_pasarela === "culqi" && p.pago_verificado;
+      const productos = (Array.isArray(p.items) ? p.items : [])
+        .map((it: any) => `${it.cantidad}× ${it.nombre}`).join(", ").slice(0, 90);
+      const enl = enlacesDe(p).length ? `🔗 ENLACE ${enlacesDe(p).join(", ")} · ` : "";
       await sendEmail(
         ADMIN_TO,
-        `Nuevo pedido web ${p.codigo}: ${c.full_name} · ${money(p.total)} · ${p.metodo_pago_label || p.metodo_pago}`,
+        enl + (pagado
+          ? `💰 VENTA PAGADA ${p.codigo} · ${money(p.total)} · ${c.full_name} · ${productos}`
+          : `Nuevo pedido web ${p.codigo}: ${c.full_name} · ${money(p.total)} · ${p.metodo_pago_label || p.metodo_pago}`),
         orderHtml(c, p),
       );
     } else if (row.tipo === "pago_confirmado") {
