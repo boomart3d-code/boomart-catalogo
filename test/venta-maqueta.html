@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Maqueta · Nueva venta (datos ficticios)</title>
 <link rel="stylesheet" href="../panel/envios/envios.css?v=9">
-<link rel="stylesheet" href="../panel/venta/venta.css?v=2">
+<link rel="stylesheet" href="../panel/venta/venta.css?v=3">
 </head>
 <body>
 <script>
@@ -49,6 +49,16 @@
           cantidad: p.cantidad, foto: p.foto, estado: "activo", pedido_codigo: "", vence_en: new Date(Date.now() + (p.dias || 7) * 864e5).toISOString() };
         window.__enlaces.unshift(e); return { data: e, error: null };
       }
+      if (name === "panel_resumen") return { data: { hoy: "2026-12-19", sincronizado_en: new Date().toISOString(),
+        ventas_hoy: { n: 3, total: 245 }, ventas_mes: { n: 42, total: 7086.25 }, cobrado_hoy: 260,
+        por_cobrar: { n: 5, total: 584, enviados: 1 }, pagos_reportados: 1, enlaces_activos: 2,
+        por_validar: [{ codigo: "W-ENL23", creado_en: new Date().toISOString(), total: 1681.5, cliente: "Cliente Ficticio Uno", telefono: "911111111",
+          pagado: true, medio: "Culqi", origen: "web", enlaces: ["MQ2345"] }],
+        enlaces_usados: [{ codigo: "MQ2345", nombre: "Casco espartano ficticio", pedido: "W-ENL23", usado_en: new Date().toISOString(),
+          total: 1681.5, cliente: "Cliente Ficticio Uno", pagado: true, estado_pedido: "por_validar" }] }, error: null };
+      if (name === "envios_lista") return { data: { envios: [
+        { nv: "NV-1", enviado: false, fecha_prometida: "2020-01-01" }, { nv: "NV-2", enviado: false, fecha_prometida: "2099-01-01" },
+        { nv: "NV-3", enviado: true, fecha_prometida: "2020-01-01" }] }, error: null };
       if (name === "panel_enlaces") return { data: window.__enlaces.concat([{ codigo: "USADO2", nombre: "Escudo espartano", precio: 490, cantidad: 3,
         estado: "usado", pedido_codigo: "W-ABC23", vence_en: new Date().toISOString() }]), error: null };
       if (name === "panel_enlace_anular") { const e = window.__enlaces.find((x) => x.codigo === args.p_codigo); if (e) e.estado = "anulado"; return { data: !!e, error: null }; }

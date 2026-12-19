@@ -25,7 +25,9 @@
     { id: "olva", titulo: "OLVA" }
   ];
   let cobros = [], nuevos = [];
-  let vista = localStorage.getItem("envios_vista") || "inicio";
+  // ?vista=envios|cobros (accesos desde Venta BA, 19-dic-2026) abre directo esa pestaña.
+  const vistaUrl = new URLSearchParams(location.search).get("vista");
+  let vista = ["inicio", "envios", "cobros"].includes(vistaUrl) ? vistaUrl : localStorage.getItem("envios_vista") || "inicio";
   let data = { envios: [] }, tab = localStorage.getItem("envios_tab") || "local", busy = false, timer = null;
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

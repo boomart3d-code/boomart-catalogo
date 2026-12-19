@@ -46,3 +46,27 @@ select { width: 100%; min-height: 52px; border: 2px solid var(--line); border-ra
 .enl .botones a, .enl .botones button { min-height: 40px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff;
   font-weight: 800; display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
 .acciones a.ghost { color: inherit; }
+
+/* Resumen del día (19-dic-2026) */
+.res-top { display: flex; align-items: center; justify-content: space-between; }
+.res-top .paso-t { margin: 0; }
+.res-top .link { background: none; border: 0; font-weight: 800; text-decoration: underline; min-height: 44px; }
+.res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.res-card { border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; text-decoration: none; color: inherit; display: block; }
+.res-card b { display: block; font-size: 1.25rem; font-weight: 900; }
+.res-card span { font-size: .82rem; color: var(--muted); }
+.res-card small { display: block; font-size: .78rem; font-weight: 800; }
+.res-card.hot { border: 2px solid var(--red); }
+.res-card.hot small { color: var(--red); }
+.res-aviso { border-radius: 12px; padding: 10px 12px; margin-top: 8px; background: #eef4ff; border-left: 5px solid #2a5bd7; font-size: .92rem; }
+.res-aviso.pagado { background: var(--green-soft); border-left-color: #1d8a4a; }
+.res-aviso b { display: block; }
+.res-lista { margin-top: 12px; }
+.res-lista h3 { font-size: .95rem; margin: 0 0 6px; }
+.res-fila { display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--line); padding: 8px 0; font-size: .9rem; }
+.res-fila div { flex: 1; }
+.res-fila small { display: block; color: var(--muted); }
+.res-fila a { min-height: 40px; padding: 0 10px; border-radius: 10px; border: 2px solid var(--line); display: inline-flex; align-items: center;
+  font-weight: 800; text-decoration: none; color: inherit; background: #fff; }
+.res-tag { font-size: .7rem; font-weight: 900; padding: 2px 7px; border-radius: 99px; background: #eee6d8; margin-left: 4px; }
+.res-tag.ok { background: var(--green-soft); }

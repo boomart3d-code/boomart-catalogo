@@ -41,6 +41,7 @@
     const r = await sb.rpc("panel_registros", { p_buscar: "" });
     if (r.error) { show(String(r.error.message).includes("No autorizado") ? "denied" : "login"); $("#logout").hidden = false; return; }
     $("#logout").hidden = false; show("app");
+    cargarResumen();
     pintarClientes(r.data || []);
     fechaPorPlazo();
     cargarCatalogo();
@@ -300,6 +301,69 @@
     lines.push("", "📎 Te adjunto el PDF con la nota de venta parcial.", "", "Cualquier consulta me la haces saber. Gracias por confiar en BoomArt.");
     return lines.join("\n");
   }
+
+  // ------------------------------------------------------------------ resumen del día (19-dic-2026)
+  // Ventas y cobros (de lo que Studio sincroniza), envíos de Mónica (misma regla que su app), pedidos web por
+  // validar y enlaces de compra usados. Avisa en grande los enlaces nuevos desde la última vez que se vio.
+  const limaHoy = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" }).format(new Date());
+  const hora = (iso) => new Date(iso).toLocaleString("es-PE", { timeZone: "America/Lima", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  const waCli = (tel) => { const d = String(tel || "").replace(/\D/g, ""); return /^9\d{8}$/.test(d) ? "51" + d : d; };
+  let cargandoRes = false;
+  const vistoAlAbrir = localStorage.getItem("venta_enlaces_visto") || ""; // los avisos se quedan hasta la próxima apertura
+  async function cargarResumen() {
+    if (cargandoRes) return; cargandoRes = true;
+    try {
+      const [r, re] = await Promise.all([sb.rpc("panel_resumen"), sb.rpc("envios_lista", { p_dias: 7 })]);
+      if (r.error) throw r.error;
+      pintarResumen(r.data || {}, re.error ? null : (re.data || {}));
+    } catch (_) {
+      $("#resGrid").innerHTML = `<p class="msg err">No se pudo cargar el resumen.</p>`;
+    } finally { cargandoRes = false; }
+  }
+  function pintarResumen(d, env) {
+    const hoy = limaHoy();
+    const pend = env ? (env.envios || []).filter((e) => !e.enviado) : [];
+    const conFecha = pend.filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(String(e.fecha_prometida || "").slice(0, 10)));
+    const paraHoy = conFecha.filter((e) => e.fecha_prometida.slice(0, 10) <= hoy);
+    const atrasados = paraHoy.filter((e) => e.fecha_prometida.slice(0, 10) < hoy).length;
+    const pv = d.por_validar || [], pc = d.por_cobrar || {};
+    const card = (icono, valor, etiqueta, extra, hot, href) => `<${href ? `a href="${href}"` : "div"} class="res-card${hot ? " hot" : ""}">
+        <span>${icono} ${etiqueta}</span><b>${valor}</b>${extra ? `<small>${extra}</small>` : ""}</${href ? "a" : "div"}>`;
+    $("#resGrid").innerHTML = [
+      card("💵", soles(d.ventas_hoy?.total || 0), "Vendido hoy", `${d.ventas_hoy?.n || 0} venta${d.ventas_hoy?.n === 1 ? "" : "s"}`),
+      card("💰", soles(d.cobrado_hoy || 0), "Cobrado hoy", ""),
+      card("📦", env ? String(paraHoy.length) : "—", "Envíos para hoy", env ? (atrasados ? `⚠ ${atrasados} atrasado${atrasados > 1 ? "s" : ""}` : `${pend.length} pendiente${pend.length === 1 ? "" : "s"} en total`) : "",
+           atrasados > 0, "/panel/envios/?vista=envios"),
+      card("🧾", String(pv.length), "Pedidos web por validar", pv.length ? "Valídalos en Studio" : "", pv.length > 0),
+      card("⏳", soles(pc.total || 0), "Por cobrar", `${pc.n || 0} venta${pc.n === 1 ? "" : "s"}${pc.enviados ? ` · ${pc.enviados} ya enviada${pc.enviados > 1 ? "s" : ""}` : ""}`, false, "/panel/envios/?vista=cobros"),
+      card("📅", soles(d.ventas_mes?.total || 0), "Vendido este mes", `${d.ventas_mes?.n || 0} ventas`),
+    ].join("");
+
+    // Avisos: enlaces usados que todavía no viste, y pagos que Mónica reportó.
+    const usados = d.enlaces_usados || [];
+    const nuevos = usados.filter((e) => String(e.usado_en) > vistoAlAbrir);
+    $("#resAvisos").innerHTML = nuevos.map((e) => `<div class="res-aviso${e.pagado ? " pagado" : ""}">
+        <b>🔗 ${e.pagado ? "¡Enlace PAGADO!" : "Enlace usado (pago por revisar)"} · ${esc(e.nombre)}</b>
+        ${esc(e.cliente || "Cliente")} · ${esc(e.pedido)} · ${soles(e.total || 0)} · ${esc(hora(e.usado_en))}</div>`).join("")
+      + (d.pagos_reportados ? `<div class="res-aviso"><b>💬 Mónica reportó ${d.pagos_reportados} pago${d.pagos_reportados > 1 ? "s" : ""}</b>Regístralo${d.pagos_reportados > 1 ? "s" : ""} en Studio → Pagos del celular.</div>` : "");
+    if (usados.length) localStorage.setItem("venta_enlaces_visto", String(usados[0].usado_en));
+
+    // Listas cortas: pedidos por validar (con WhatsApp al cliente) y enlaces usados de la semana.
+    const filaPv = (p) => `<div class="res-fila"><div><b>${esc(p.codigo)}</b>${p.pagado ? '<span class="res-tag ok">PAGADO</span>' : ""}${p.enlaces?.length ? '<span class="res-tag">🔗 enlace</span>' : ""}
+        <small>${esc(p.cliente || "—")} · ${soles(p.total || 0)} · ${esc(p.medio)} · ${esc(hora(p.creado_en))}</small></div>
+        ${waCli(p.telefono) ? `<a href="https://wa.me/${waCli(p.telefono)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}</div>`;
+    const filaEnl = (e) => `<div class="res-fila"><div><b>${esc(e.nombre)}</b>${e.pagado ? '<span class="res-tag ok">PAGADO</span>' : `<span class="res-tag">${esc(e.estado_pedido || "")}</span>`}
+        <small>${esc(e.cliente || "—")} · ${esc(e.pedido)} · ${soles(e.total || 0)} · ${esc(hora(e.usado_en))}</small></div></div>`;
+    $("#resListas").innerHTML = (pv.length ? `<div class="res-lista"><h3>🧾 Por validar en Studio</h3>${pv.slice(0, 8).map(filaPv).join("")}</div>` : "")
+      + (usados.length ? `<div class="res-lista"><h3>🔗 Enlaces usados esta semana</h3>${usados.slice(0, 8).map(filaEnl).join("")}</div>` : "");
+
+    const sync = d.sincronizado_en ? new Date(d.sincronizado_en) : null;
+    const viejo = sync && Date.now() - sync.getTime() > 45 * 60e3;
+    $("#resNota").textContent = (d.enlaces_activos ? `${d.enlaces_activos} enlace${d.enlaces_activos > 1 ? "s" : ""} activo${d.enlaces_activos > 1 ? "s" : ""}. ` : "")
+      + (!sync ? "" : viejo ? `⚠ Studio no se sincroniza desde ${hora(sync)}: ventas y cobros pueden estar atrasados.` : `Ventas y cobros de Studio al ${hora(sync)}`);
+  }
+  $("#resRefrescar").onclick = cargarResumen;
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && dentro) cargarResumen(); });
 
   // ------------------------------------------------------------------ enlaces de compra (18-dic-2026)
   // Producto personalizado que el cliente compra solo en boomart.pe/pedido/?p=CODIGO, con la ruleta y el pago

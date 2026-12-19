@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="app/venta-96.png">
 <link rel="apple-touch-icon" href="app/venta-180.png">
 <link rel="stylesheet" href="../envios/envios.css?v=9">
-<link rel="stylesheet" href="venta.css?v=2">
+<link rel="stylesheet" href="venta.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -40,6 +40,14 @@
       <button type="button" class="primary" id="btnInstalar">Instalar app</button>
       <button type="button" class="link" id="instalarNo">Ahora no</button></div>
     <!-- 1. Cliente -->
+    <div class="paso" id="resumenDia">
+      <div class="res-top"><h2 class="paso-t">📊 Hoy</h2><button type="button" class="link" id="resRefrescar">Actualizar</button></div>
+      <div id="resAvisos"></div>
+      <div class="res-grid" id="resGrid"><p class="hint">Cargando…</p></div>
+      <div id="resListas"></div>
+      <p class="hint" id="resNota"></p>
+    </div>
+
     <div class="paso enlaces-box">
       <h2 class="paso-t">🔗 Enlace de compra</h2>
       <p class="hint">Producto personalizado que el cliente paga solo en boomart.pe (ruleta, Yape o tarjeta).</p>
@@ -111,6 +119,6 @@
 <script src="../../src/supabase-config.js?v=1"></script>
 <script src="anchos.js?v=1"></script>
 <script src="nota-pdf.js?v=1"></script>
-<script src="venta.js?v=3"></script>
+<script src="venta.js?v=4"></script>
 </body>
 </html>
