@@ -16,6 +16,12 @@ const TOKEN = "t".repeat(64);
 const simple = products.find((p) => !p.templePricing && !p.modelOptions && !p.sizeOptions && !p.signPicker && !p.tallas && p.regularPrice > 0);
 
 // Base simulada con las mismas reglas que las funciones SQL de 202612110001.
+// Enlaces de compra ficticios (18-dic-2026): lo que devolvería enlace_publico.
+const ENLACES = {
+  K7Q2MA: { disponible: true, estado: "activo", codigo: "K7Q2MA", nombre: "Casco espartano personalizado", precio: 590, cantidad: 3, foto: "" },
+  USADO2: { disponible: false, estado: "usado", codigo: "USADO2", nombre: "Escudo", precio: 490, cantidad: 1, foto: "" },
+};
+
 function baseSimulada({ cuponLinea = 0 } = {}) {
   const cupon = { pct: cuponLinea, libre: cuponLinea > 0 }; // cupón de la ruleta para pago en línea (202612120001)
   const pedidos = new Map();
@@ -25,6 +31,7 @@ function baseSimulada({ cuponLinea = 0 } = {}) {
   let n = 0;
   const rpc = async (fn, a) => {
     const ok = (data) => ({ data, error: null });
+    if (fn === "enlace_publico") return ok(ENLACES[a.p_codigo] || { disponible: false, estado: "no_existe" });
     if (fn !== "culqi_marcar_pagado" && fn !== "culqi_cobro_fallido" && fn !== "culqi_registrar_evento" && a.p_token !== TOKEN) return ok({ ok: false, error: "token" });
     if (fn === "culqi_crear_pedido") {
       const c = a.p_calculo;
@@ -299,4 +306,32 @@ test("entradas inválidas y lector del catálogo con caché", async () => {
   const lector = crearLectorCatalogo({ base: "https://boomart.pe", fetch: async (url) => { pedidas++; assert.match(url, /^https:\/\/boomart\.pe\/(data\/products|polos\/data\/polos)\.json\?/); return { ok: true, json: async () => (url.includes("polos") ? polosJson : products) }; } });
   await lector("principal"); await lector("principal"); await lector("polos");
   assert.equal(pedidas, 2);
+});
+
+test("enlace de compra: el precio y la cantidad salen de la base, no del navegador", async () => {
+  const db = baseSimulada();
+  // El navegador intenta pagar 1 unidad a S/ 1: el servidor cobra lo pactado (3 × S/ 590).
+  const p = await pedido(db, [{ id: "enlace:K7Q2MA", variante: null, cantidad: 1, precio: 1 }]);
+  assert.equal(p.monto, 590 * 3 * 100);
+  assert.equal(p.items[0].id, "enlace:K7Q2MA");
+  assert.equal(p.items[0].nombre, "Casco espartano personalizado");
+  assert.equal(p.items[0].cantidad, 3);
+});
+
+test("enlace de compra con tarjeta: aplica la ruleta de pago en línea", async () => {
+  const db = baseSimulada({ cuponLinea: 5 });
+  const p = await pedido(db, [{ id: "enlace:K7Q2MA", variante: null, cantidad: 3 }]);
+  assert.equal(p.monto, Math.round(590 * 3 * 100 * 0.95));
+  assert.equal(p.ruleta_porcentaje || 5, 5);
+});
+
+test("enlace de compra usado, vencido o anulado: no se puede pagar", async () => {
+  const db = baseSimulada();
+  const r = await crearPedido({ token: TOKEN, tienda: "principal", items: [{ id: "enlace:USADO2", cantidad: 1 }], destino: "" },
+    { rpc: db.rpc, catalogo: catalogoLocal });
+  assert.equal(r.status, 400);
+  assert.equal(r.body.error, "enlace");
+  const r2 = await crearPedido({ token: TOKEN, tienda: "polos", items: [{ id: "enlace:K7Q2MA", cantidad: 3 }], destino: "" },
+    { rpc: db.rpc, catalogo: catalogoLocal });
+  assert.equal(r2.status, 400);
 });

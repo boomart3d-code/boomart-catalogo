@@ -36,6 +36,7 @@ const MENSAJES = {
   correo: "Necesitamos un correo válido para enviarte la confirmación del pago.",
   pedido: "No encontramos tu pedido. Vuelve a abrir el carrito e inténtalo otra vez.",
   producto: "Uno de los productos ya no está disponible. Revisa tu carrito.",
+  enlace: "Este enlace de compra ya no está disponible (se usó, venció o fue anulado). Escríbenos por WhatsApp.",
   variante: "Una de las opciones elegidas ya no está disponible. Revisa tu carrito.",
   cantidad: "Revisa las cantidades de tu carrito.",
   items: "Revisa tu carrito.",
@@ -85,7 +86,27 @@ export async function crearPedido(cuerpo, { rpc, catalogo }) {
   } catch (_e) {
     return { status: 502, body: { ok: false, error: "catalogo", mensaje: mensaje("interno") } };
   }
-  const calculo = calcularPedido(cat, tienda, cuerpo?.items);
+  // Enlaces de compra (productos personalizados, 18-dic-2026): el precio y la cantidad salen de la base
+  // (enlace_publico), nunca del navegador. Se agregan al catálogo como un producto más, así la ruleta y el
+  // resto del cálculo no cambian. Al guardarse el pedido, la base vuelve a verificar y cierra el enlace.
+  let lineas = cuerpo?.items;
+  if (Array.isArray(lineas) && lineas.some((l) => typeof l?.id === "string" && l.id.startsWith("enlace:"))) {
+    if (tienda !== "principal") return { status: 400, body: { ok: false, error: "tienda", mensaje: mensaje("tienda") } };
+    const extra = [];
+    lineas = [];
+    for (const l of cuerpo.items) {
+      if (typeof l?.id !== "string" || !l.id.startsWith("enlace:")) { lineas.push(l); continue; }
+      const { data, error } = await rpc("enlace_publico", { p_codigo: l.id.slice(7, 20) });
+      if (error || !data) return { status: 500, body: { ok: false, error: "interno", mensaje: mensaje("interno") } };
+      if (!data.disponible) return { status: 400, body: { ok: false, error: "enlace", mensaje: mensaje("enlace") } };
+      const id = `enlace:${data.codigo}`;
+      if (extra.some((p) => p.id === id)) continue; // el mismo enlace dos veces: se cobra una sola vez
+      extra.push({ id, name: data.nombre, regularPrice: Number(data.precio), image: data.foto || "" });
+      lineas.push({ id, variante: null, cantidad: Number(data.cantidad) || 1 });
+    }
+    cat = { ...cat, productos: [...(cat?.productos || []), ...extra] };
+  }
+  const calculo = calcularPedido(cat, tienda, lineas);
   if (!calculo.ok) return { status: 400, body: { ok: false, error: calculo.error, mensaje: mensaje(calculo.error) } };
   const { ok: _ok, ...guardar } = calculo;
   const { data, error } = await rpc("culqi_crear_pedido", {
