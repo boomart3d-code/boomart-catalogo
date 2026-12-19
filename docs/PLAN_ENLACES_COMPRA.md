@@ -1,6 +1,12 @@
 # Plan: enlaces de compra para productos personalizados
 
-Pedido de Adrián (19-dic-2026). Para retomar en la próxima ventana de trabajo **sin repetir investigación**.
+Pedido de Adrián (19-dic-2026).
+
+**Estado (18-dic-2026): IMPLEMENTADO.** Base `202612180003_enlaces_compra` aplicada (prueba SQL 24/24);
+`culqi-crear-pedido` v4 desplegada (pruebas 15/15); página `pedido/index.html`; `src/cart.js` v19 (producto del
+enlace desde `localStorage` `boomart_enlaces_v1`, cantidad fija) y `src/checkout.js` v48; Venta BA con «Crear
+enlace», «Mis enlaces» y «Anular» (fotos en `panel-productos/AAAA-MM/enlace-*.jpg`); Studio muestra la nota del
+enlace y la foto (rama `feat/envios-monica`, `test_pedido_celular.py` 15/15).
 
 ## Objetivo
 Desde la app **Venta BA** (`boomart.pe/panel/venta/`) Adrián crea un producto personalizado (nombre, precio
