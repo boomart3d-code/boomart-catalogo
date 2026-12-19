@@ -51,7 +51,8 @@ function baseSimulada({ cuponLinea = 0 } = {}) {
       if (p.estado === "cobrando") return ok({ ok: false, error: "en_proceso" });
       if (p.ruleta && !cupon.libre) { p.estado = "vencido"; return ok({ ok: false, error: "cupon" }); }
       p.estado = "cobrando"; p.intentos++;
-      return ok({ ok: true, codigo: p.codigo, total_centimos: p.total_centimos, moneda: "PEN", correo: p.correo, tienda: p.tienda });
+      return ok({ ok: true, codigo: p.codigo, total_centimos: p.total_centimos, moneda: "PEN", correo: p.correo, tienda: p.tienda,
+                  items: p.items, destino: "Lima · Miraflores", cliente: "Ana María Pérez Soto", telefono: "51987654321" });
     }
     if (fn === "culqi_cobro_fallido") {
       const p = pedidos.get(a.p_codigo);
@@ -95,6 +96,7 @@ function culqiSimulado({ caido = false } = {}) {
         const [code, user] = rechazos[b.source_id];
         return responder(402, { object: "error", type: "card_error", code: "card_declined", decline_code: code, user_message: user, merchant_message: `Rechazo ${code}` });
       }
+      if (b.source_id === "tkn_test_PARAMS0001" && b.antifraud_details?.first_name) return responder(400, { object: "error", type: "parameter_error", merchant_message: "first_name" });
       if (b.source_id === "tkn_test_3DS00000" && !(b.authentication_3DS && b.authentication_3DS.cavv === "CAVVOK")) return responder(200, { action_code: "REVIEW", user_message: "3DS" });
       const id = `chr_test_${String(++k).padStart(6, "0")}`;
       const cargo = { object: "charge", id, amount: b.amount, currency_code: b.currency_code, email: b.email, metadata: b.metadata, outcome: { type: "venta_exitosa", code: "AUT0000" } };
@@ -268,6 +270,34 @@ test("verificación 3DS del banco: mensaje claro, sin cobro", async () => {
   assert.equal(r.body.error, "verificacion");
   assert.equal(r.body.requiere3ds, true);
   assert.equal(db.pedidos.get(p.codigo).estado, "fallido");
+});
+
+test("detalle de la venta para el panel de Culqi: producto, cliente, WhatsApp y entrega", async () => {
+  const db = baseSimulada(); const culqi = culqiSimulado();
+  const p = await pedido(db, [{ id: simple.id, cantidad: 2 }]);
+  const r = await cobrar({ token: TOKEN, codigo: p.codigo, source_id: "tkn_test_VISA4111AB" }, { rpc: db.rpc, fetch: culqi.fetch, secretKey: SK });
+  assert.equal(r.body.ok, true);
+  const b = JSON.parse(culqi.llamadas.at(-1).init.body);
+  assert.ok(b.description.startsWith(`${p.codigo} 2x `), b.description);
+  assert.ok(b.description.length <= 80);
+  assert.match(b.description, /^[A-Za-z0-9 .,()#:\/+-]+$/);
+  assert.equal(b.metadata.pedido, p.codigo);
+  assert.equal(b.metadata.cliente, "Ana Maria Perez Soto");
+  assert.equal(b.metadata.whatsapp, "51987654321");
+  assert.equal(b.metadata.entrega, "Lima   Miraflores".replace(/\s+/g, " "));
+  assert.ok(b.metadata.productos.startsWith("2x "));
+  assert.deepEqual(b.antifraud_details, { first_name: "Ana Maria", last_name: "Perez Soto", phone_number: "987654321" });
+});
+
+test("si Culqi rechaza los datos de detalle, se cobra igual sin ellos", async () => {
+  const db = baseSimulada(); const culqi = culqiSimulado();
+  const p = await pedido(db, [{ id: simple.id, cantidad: 1 }]);
+  const r = await cobrar({ token: TOKEN, codigo: p.codigo, source_id: "tkn_test_PARAMS0001" }, { rpc: db.rpc, fetch: culqi.fetch, secretKey: SK });
+  assert.equal(r.body.ok, true);
+  const b = JSON.parse(culqi.llamadas.at(-1).init.body);
+  assert.equal(b.description, `BoomArt pedido ${p.codigo}`);
+  assert.equal(b.antifraud_details, undefined);
+  assert.equal(db.pedidos.get(p.codigo).estado, "pagado");
 });
 
 test("verificación 3DS completa: segundo intento con los datos del banco y la huella del dispositivo cobra", async () => {

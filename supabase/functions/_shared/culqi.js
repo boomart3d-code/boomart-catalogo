@@ -75,6 +75,34 @@ export function crearLectorCatalogo({ fetch, base, segundos = 300 }) {
 
 const texto = (v, max) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 
+// Texto seguro para Culqi (descripción y datos de la venta): sin tildes ni símbolos raros.
+const plano = (v, max) => texto(String(v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .replace(/[×]/g, "x").replace(/[^A-Za-z0-9 .,()#:\/+-]/g, " "), max);
+
+/**
+ * Detalle de la venta para el panel de Culqi (16/12/2026, pedido de Adrián): en «Ventas» se ve qué
+ * se compró (descripción) y, en el detalle, cliente, WhatsApp, entrega y productos (metadata).
+ * Nombre y teléfono van además en antifraud_details, que Culqi muestra como datos del comprador.
+ */
+export function detalleVenta(pedido) {
+  const items = Array.isArray(pedido?.items) ? pedido.items : [];
+  const resumen = items.map((it) => `${Number(it?.cantidad) || 1}x ${it?.nombre || ""}${it?.variante ? ` (${it.variante})` : ""}`).join(", ");
+  const descripcion = plano(`${pedido?.codigo || ""} ${resumen}`, 80);
+  const metadata = { pedido: String(pedido?.codigo || ""), tienda: String(pedido?.tienda || "") };
+  const extra = { cliente: plano(pedido?.cliente, 120), whatsapp: plano(pedido?.telefono, 30), entrega: plano(pedido?.destino, 200), productos: plano(resumen, 200) };
+  for (const [k, v] of Object.entries(extra)) if (v) metadata[k] = v;
+  const partes = plano(pedido?.cliente, 100).split(" ").filter(Boolean);
+  const nombreOk = (v) => /^[A-Za-z][A-Za-z .'-]{1,49}$/.test(v);
+  const nombre = partes.slice(0, Math.max(1, Math.ceil(partes.length / 2))).join(" ");
+  const apellido = partes.slice(Math.max(1, Math.ceil(partes.length / 2))).join(" ");
+  const telefono = String(pedido?.telefono || "").replace(/\D/g, "").replace(/^51(?=9\d{8}$)/, "");
+  const comprador = {};
+  if (nombreOk(nombre)) comprador.first_name = nombre;
+  if (nombreOk(apellido)) comprador.last_name = apellido;
+  if (/^\d{6,15}$/.test(telefono)) comprador.phone_number = telefono;
+  return { descripcion: descripcion.length >= 5 ? descripcion : `BoomArt pedido ${pedido?.codigo || ""}`.slice(0, 80), metadata, comprador };
+}
+
 /** 1. Crear el pedido pendiente con precios del servidor. */
 export async function crearPedido(cuerpo, { rpc, catalogo }) {
   const token = typeof cuerpo?.token === "string" ? cuerpo.token : "";
@@ -165,23 +193,34 @@ export async function cobrar(cuerpo, { rpc, fetch, secretKey, api = CULQI_API, l
     return { status: e === "token" ? 401 : e === "pagado" ? 409 : 400, body: { ok: false, error: e, mensaje: mensaje(e), codigo: e === "pagado" ? codigo : undefined } };
   }
   const pedido = ini.data;
+  const det = detalleVenta(pedido);
+  const cargo = (conDetalle) => {
+    const antifraude = { ...(conDetalle ? det.comprador : {}), ...(dispositivo ? { device_finger_print_id: dispositivo } : {}) };
+    return {
+      amount: pedido.total_centimos,
+      currency_code: pedido.moneda,
+      email: pedido.correo,
+      source_id: sourceId,
+      description: conDetalle ? det.descripcion : `BoomArt pedido ${pedido.codigo}`.slice(0, 80),
+      metadata: conDetalle ? det.metadata : { pedido: pedido.codigo, tienda: pedido.tienda },
+      ...(Object.keys(antifraude).length ? { antifraud_details: antifraude } : {}),
+      ...(auth3ds ? { authentication_3DS: auth3ds } : {}),
+    };
+  };
+  const pedirCargo = (conDetalle) => llamarCulqi(fetch, `${api}/v2/charges`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${secretKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify(cargo(conDetalle)),
+  });
 
   let r;
   try {
-    r = await llamarCulqi(fetch, `${api}/v2/charges`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${secretKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        amount: pedido.total_centimos,
-        currency_code: pedido.moneda,
-        email: pedido.correo,
-        source_id: sourceId,
-        description: `BoomArt pedido ${pedido.codigo}`.slice(0, 80),
-        metadata: { pedido: pedido.codigo, tienda: pedido.tienda },
-        ...(dispositivo ? { antifraud_details: { device_finger_print_id: dispositivo } } : {}),
-        ...(auth3ds ? { authentication_3DS: auth3ds } : {}),
-      }),
-    });
+    r = await pedirCargo(true);
+    // Resguardo: si Culqi rechaza solo por los datos de detalle (parámetros), se cobra sin ellos.
+    if (r.status === 400 && /param/i.test(String(r.cuerpo?.type || ""))) {
+      log("culqi rechazó el detalle de la venta; se reintenta sin él", codigo, r.cuerpo?.merchant_message || r.cuerpo?.code);
+      r = await pedirCargo(false);
+    }
   } catch (e) {
     // Sin respuesta: el cargo pudo haberse hecho. No se libera el candado; el webhook decide.
     log("culqi sin respuesta", codigo, String(e));
