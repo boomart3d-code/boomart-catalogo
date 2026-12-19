@@ -163,11 +163,11 @@
         ${line.needsCut ? `<label class="cart-cut-label">Corte
           <select data-cart-cut><option value="">Elige el corte</option><option value="mujer">Mujer</option><option value="hombre">Hombre</option></select></label>` : ""}
         <p class="cart-line-price">${money(line.unitPrice)} c/u</p>
-        <div class="qty-stepper small" role="group" aria-label="Cantidad de ${line.name}">
+        ${line.fixedQuantity ? `<p class="cart-line-variant">Cantidad: ${line.quantity} · pedido personalizado</p>` : `<div class="qty-stepper small" role="group" aria-label="Cantidad de ${line.name}">
           <button type="button" class="qty-btn" data-cart-qty-decrease aria-label="Quitar una unidad">−</button>
           <span class="qty-value">${line.quantity}</span>
           <button type="button" class="qty-btn" data-cart-qty-increase aria-label="Agregar una unidad">+</button>
-        </div>
+        </div>`}
       </div>
       <div class="cart-line-end">
         <strong>${money(line.subtotal)}</strong>

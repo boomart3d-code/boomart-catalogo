@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HM5C8Q1394"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HM5C8Q1394');
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tu pedido personalizado | BoomArt</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="description" content="Pedido personalizado de BoomArt: revisa tu producto y paga en línea.">
+    <meta property="og:title" content="Tu pedido personalizado | BoomArt">
+    <meta property="og:description" content="Revisa tu producto personalizado y paga en línea con tarjeta o Yape.">
+    <meta property="og:image" content="https://boomart.pe/assets/app-icon-512.png">
+    <link rel="icon" type="image/svg+xml" href="/assets/boomart-mark.svg?v=8">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/app-icon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles.css?v=74">
+    <style>
+    .pp{max-width:1080px;margin:0 auto;padding:clamp(18px,4vw,36px) clamp(16px,4vw,40px) clamp(56px,8vw,88px)}
+    .pp-crumbs{font-size:.82rem;color:var(--muted);margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .pp-crumbs a{text-decoration:none;color:inherit}
+    .pp-crumbs a:hover{text-decoration:underline}
+    .pp-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+    .pp-main-img{width:100%;height:auto;aspect-ratio:4/5;max-height:80vh;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#fff;display:block}
+    .pp[data-white] .pp-main-img,.pp[data-white] .pp-thumbs button,.pp-more-row a[href*="/one-piece-"] img,.pp-more-row a[href*="/tortugas-ninja-"] img,.pp-more-row a[href*="/superheroes-"] img,.pp-more-row a[href*="/dragon-ball-"] img{background:#fff}
+    .pp-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .pp-thumbs button{padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;width:62px;height:62px;overflow:hidden}
+    .pp-thumbs button[aria-current="true"]{border-color:var(--red);border-width:2px}
+    .pp-thumbs img{width:100%;height:100%;object-fit:contain;display:block}
+    .pp-thumbs .pp-thumb-video{position:relative}
+    .pp-thumbs .pp-thumb-video span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);color:#fff;font-size:1rem;pointer-events:none}
+    .pp-main-img[hidden]{display:none}
+    .pp-media,.pp-info,.pp-more,.pp-cats,.pp-body,.pp-related{min-width:0;max-width:100%}
+    .pp-thumbs,.pp-more-row,.pp-cat-row{max-width:100%}
+    .pp-info h1{margin:2px 0 4px;font-size:clamp(1.55rem,4vw,2.35rem);line-height:1.1}
+    .pp-sub{color:var(--muted);margin:0 0 16px}
+    .pp-rating{font-size:.9rem;margin:0 0 16px}
+    .pp-rating a{text-decoration:none;font-weight:700}
+    .pp-price{border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin:0 0 16px}
+    .pp-price .now{font-size:1.45rem;font-weight:800}
+    .pp-price .was{color:var(--muted);text-decoration:line-through;margin-left:8px;font-weight:600}
+    .pp-price ul{margin:8px 0 0;padding-left:18px}
+    .pp-price li{margin:3px 0}
+    .pp-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px;align-items:center}
+    .pp-facts{font-size:.88rem;font-weight:600;line-height:1.45;color:var(--muted);margin:0 0 14px}
+    .pp-coupon{margin:10px 0 12px;font-size:.82rem;font-weight:700;color:#e1132f;line-height:1.3}
+    .pp-ready{font-size:.9rem;line-height:1.45;margin:0 0 14px;color:var(--muted)}
+    .pp-ready strong{color:#1a7f37}
+    .pp-ready{margin-bottom:6px}
+    .pp-ship{font-size:.84rem;line-height:1.45;margin:0 0 14px;color:var(--muted)}
+    .pp-cta #ppShop{min-width:220px}
+    .pp-trust{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 12px;font-size:.84rem;line-height:1.4}
+    .pp-trust p{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .pp-trust p+p{margin-top:8px}
+    .pp-trust-lbl{font-weight:700;margin-right:2px}
+    .pp-pay{display:inline-block;padding:2px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:.78rem}
+    .pp-trust-more a{color:inherit;font-weight:600}
+    .pp-stars{color:#e0a400;letter-spacing:1px}
+    .pp-help{font-size:.88rem;margin:0 0 16px;color:var(--muted)}
+    .pp-help a{font-weight:700}
+    .pp-bar{display:none}
+    .site-header .pp-cart{position:relative;flex:0 0 auto;margin-left:auto}
+    .cart-drawer img,.summary-lines img{max-width:100%}
+    body:has(#cartDrawer:not([hidden])) .shopping-assistant-toggle,body:has(#cartDrawer:not([hidden])) .ba-wa,body:has(#cartDrawer:not([hidden])) .pp-bar,body:has(dialog[open]) .pp-bar{display:none !important}
+    .pp-notice{margin:0 0 14px;padding:10px 12px;border:1px solid rgba(214,173,98,.55);border-left:4px solid #d6ad62;border-radius:8px;background:rgba(214,173,98,.10);font-weight:750;line-height:1.4}
+    .pp-body{margin-top:34px;max-width:70ch;line-height:1.65}
+    .pp-body h2{font-size:1.15rem;margin:22px 0 8px}
+    .pp-body p{margin:0 0 12px}
+    .pp-more{margin:26px 0 4px}
+    .pp-more-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px}
+    .pp-more-head h2{font-size:1.05rem;margin:0}
+    .pp-more-head a{font-size:.85rem;font-weight:700;color:#e1132f;text-decoration:none;white-space:nowrap}
+    .pp-more-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+    .pp-more-row a{flex:0 0 128px;scroll-snap-align:start;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:block}
+    .pp-more-row img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#fff;display:block}
+    .pp-more-row .n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:6px 8px 0;font-size:.78rem;font-weight:600;line-height:1.25}
+    .pp-more-row .pr{display:block;padding:2px 8px 8px;font-size:.78rem;color:var(--muted)}
+    .site-header{top:0}
+    .pp-cats{margin:22px 0 0}
+    .pp-cats .lbl{display:block;font-size:.98rem;font-weight:800;margin:0 0 10px}
+    .pp-cat-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+    .pp-cat-tile{flex:0 0 118px;scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:#111;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .pp-cat-tile img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;padding:6px;background:#fff;transition:transform .3s ease}
+    .pp-cat-tile:hover img{transform:scale(1.04)}
+    .pp-cat-tile span{padding:8px 9px 10px;font-size:.8rem;font-weight:800;line-height:1.15}
+    .pp-cat-all{justify-content:center;gap:8px;padding:12px;background:#e1132f;color:#fff;border-color:#e1132f}
+    .pp-cat-all span{padding:0;font-size:.9rem}
+    .pp-cat-all b{font-size:1.4rem;line-height:1}
+    @media(min-width:900px){.pp-cat-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));overflow:visible}.pp-cat-tile{flex:none}.pp-cat-all{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 18px}.pp-cat-all span{font-size:1rem}}
+    .pp-related{margin-top:44px}
+    .pp-related h2{font-size:1.15rem;margin:0 0 14px}
+    .pp-rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+    .pp-rel-grid a{text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:block}
+    .pp-rel-grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#fff;display:block}
+    .pp-rel-grid span{display:block;padding:8px 10px;font-size:.85rem;font-weight:600}
+    @media(max-width:760px){
+      .pp{padding:12px 14px 44px}
+      .pp-crumbs{margin-bottom:12px}
+      .pp-top{grid-template-columns:minmax(0,1fr);gap:14px}
+      .pp-main-img{border-radius:10px}
+      .pp-thumbs{flex-wrap:nowrap;gap:6px;margin-top:8px;overflow-x:auto}
+      .pp-thumbs button{width:52px;height:52px;flex:0 0 52px}
+      .pp-info h1{font-size:1.55rem}
+      .pp-sub{line-height:1.5;margin-bottom:10px}
+      .pp-facts{font-size:.82rem;margin-bottom:10px}
+      .pp-rating{margin-bottom:10px}
+      .pp-price{padding:12px 14px;margin-bottom:12px}
+      .pp-cta{gap:8px}
+      .pp-cta .button{width:100%;justify-content:center;text-align:center}
+      .pp-body{margin-top:24px;line-height:1.55}
+      .pp-cta #ppShop{min-width:0}
+      .site-header{position:relative}
+      .site-header .pp-cart{position:absolute;top:10px;right:14px;margin:0}
+      .site-header .brand{padding-right:56px}
+      .pp-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--tc-crema,#fbf8f2);border-top:1px solid var(--line);box-shadow:0 -8px 22px rgba(31,26,22,.16);transform:translateY(110%);transition:transform .2s ease}
+      .pp-bar.is-on{transform:none}
+      .pp-bar-info{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.2}
+      .pp-bar-name{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .pp-bar-price{font-size:1.1rem;font-weight:800}
+      .pp-bar .button{flex:0 0 auto;width:auto;min-width:132px;min-height:46px;justify-content:center}
+      body.pp-bar-on .ba-wa,body.pp-bar-on .shopping-assistant-toggle{bottom:calc(84px + env(safe-area-inset-bottom)) !important;transition:bottom .2s ease}
+      body.pp-bar-on .pp{padding-bottom:110px}
+    }
+</style>
+    <style>
+      .enl-sin-foto { display:grid; place-items:center; aspect-ratio:1; border-radius:18px; background:rgba(0,0,0,.04); }
+      .enl-sin-foto img { width:40%; opacity:.5; }
+      .enl-nota { font-size:.92rem; opacity:.8; margin-top:.6rem; }
+      .enl-aviso { padding:1rem 1.1rem; border-radius:14px; background:rgba(200,60,40,.08); margin:1rem 0; }
+    </style>
+    <link rel="stylesheet" href="/src/tema-calido.css?v=8">
+    <link rel="stylesheet" href="/src/navidad.css?v=2">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="BoomArt inicio">
+        <img class="brand-logo" src="/assets/boomart-logo.svg" alt="BoomArt">
+        <span><strong>BOOM ART</strong><small>Figuras coleccionables e impresión 3D en Perú</small></span>
+      </a>
+      <nav aria-label="Secciones del sitio">
+        <a href="/#catalogo">Catálogo</a>
+        <a href="/nosotros.html">Nosotros</a>
+        <a href="https://wa.me/51925666542?text=Hola%20BoomArt%2C%20tengo%20una%20consulta%20sobre%20mi%20pedido%20personalizado" target="_blank" rel="noreferrer">WhatsApp</a>
+      </nav>
+      <button type="button" class="icon-button cart-toggle pp-cart" id="cartToggle" aria-haspopup="true" aria-controls="cartDrawer" aria-expanded="false" aria-label="Ver carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L20 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg><span class="cart-count" id="cartCount" hidden>0</span></button>
+    </header>
+
+    <main class="pp" id="enlace">
+      <div class="pp-top">
+        <div class="pp-media" id="enlMedia">
+          <div class="enl-sin-foto"><img src="/assets/boomart-mark.svg?v=8" alt=""></div>
+        </div>
+        <div class="pp-info">
+          <p class="eyebrow">Pedido personalizado</p>
+          <h1 id="enlNombre">Cargando tu pedido…</h1>
+          <p id="enlDesc" hidden></p>
+          <div class="pp-price" id="enlPrecioBox" hidden><span class="now" id="enlPrecio"></span></div>
+          <p class="pp-ready" id="enlCant" hidden></p>
+          <div class="enl-aviso" id="enlError" hidden></div>
+          <div id="enlCompra" hidden>
+            <p class="pp-ship">🎡 Al pagar giras la ruleta de descuento. 🚚 Envíos a todo el Perú: al comprar dejas tu dirección o eliges recojo, y coordinamos el envío por WhatsApp.</p>
+            <div class="pp-cta">
+              <a class="button primary" id="ppShop" href="#" rel="nofollow">Comprar</a>
+            </div>
+            <p class="enl-nota" id="enlVence"></p>
+          </div>
+          <p class="enl-nota"><a href="https://wa.me/51925666542?text=Hola%20BoomArt%2C%20tengo%20una%20consulta%20sobre%20mi%20pedido%20personalizado" target="_blank" rel="noopener">¿Dudas? Escríbenos por WhatsApp</a></p>
+        </div>
+      </div>
+    </main>
+
+    <div class="cart-toast" id="cartToast" role="status" aria-live="polite" hidden></div>
+
+    <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compra" hidden>
+      <div class="cart-drawer-header">
+        <div class="brand-context">
+          <img class="ba-mark" src="/assets/brand/boomart-icon-asistente.png?v=1" alt=""><span class="ba-wordmark" aria-hidden="true" hidden>BOOM<b>ART</b></span>
+          <div><span>COMPRA EN BOOMART</span><h2>Tu carrito</h2></div>
+        </div>
+        <button type="button" class="icon-button" id="closeCart" aria-label="Cerrar carrito">×</button>
+      </div>
+      <div class="cart-drawer-body" id="cartLines"></div>
+      <div class="cart-drawer-footer">
+        <div class="cart-total-row coupon-row" id="cartCouponRow" hidden>
+          <span>Subtotal</span>
+          <strong id="cartSubtotalDisplay">S/0.00</strong>
+        </div>
+        <div class="cart-total-row coupon-row coupon-discount" id="cartDiscountRow" hidden>
+          <span>🎁 Descuento ruleta</span>
+          <strong id="cartDiscountDisplay">-S/0.00</strong>
+        </div>
+        <div class="cart-total-row">
+          <span>Total de productos</span>
+          <strong id="cartTotalDisplay">S/0.00</strong>
+        </div>
+        <p class="cart-note">El envío se coordina aparte según tu destino, no está incluido.</p>
+        <button type="button" class="button primary full" id="startCheckout" disabled>Continuar con el pedido</button>
+        <button type="button" class="link-button" id="clearCartBtn">Vaciar carrito</button>
+      </div>
+    </aside>
+
+    <dialog class="checkout-dialog" id="checkoutDialog" aria-label="Completar pedido">
+      <div class="checkout-shell">
+        <button class="icon-button close-modal" id="closeCheckout" type="button" aria-label="Cerrar">×</button>
+        <div class="checkout-brand" aria-label="Compra en BoomArt">
+          <img class="ba-mark" src="/assets/brand/boomart-icon-asistente.png?v=1" alt=""><span class="ba-wordmark" aria-hidden="true" hidden>BOOM<b>ART</b></span>
+          <span>COMPRA EN BOOMART</span>
+        </div>
+        <ol class="checkout-progress" aria-label="Pasos de tu pedido">
+          <li data-checkout-progress="customer" class="is-active" aria-current="step">1. Datos del pedido</li>
+          <li data-checkout-progress="payment">2. Resumen y pago</li>
+        </ol>
+
+        <section class="checkout-step" data-step="customer">
+          <p class="eyebrow">Paso 1 de 2 · Datos del pedido</p>
+          <h2 id="checkoutRegTitle" tabindex="-1">Completa los datos de tu pedido</h2>
+          <p class="field-hint" id="checkoutRegHint">Los necesitamos para registrar tu pedido, preparar tu comprobante y coordinar la entrega. No necesitas crear una contraseña.</p>
+          <p class="checkout-cart-context" id="checkoutCartContext"></p>
+          <!-- Registro obligatorio para comprar (2026-10-15): el formulario lo pinta
+               src/registro-web.js (mismos datos que /registro-cliente/). -->
+          <div id="checkoutRegistro"></div>
+          <div class="checkout-actions">
+            <button type="button" class="button secondary" data-back-to-cart>Volver al carrito</button>
+          </div>
+        </section>
+
+        <section class="checkout-step" data-step="payment" hidden>
+          <p class="eyebrow">Paso 2 de 2 · Resumen y pago</p>
+          <h2 tabindex="-1">Revisa tu pedido y elige cómo pagar</h2>
+          <div class="checkout-customer-review">
+            <h3>Tus datos</h3>
+            <p id="summaryCustomer"></p>
+            <button type="button" class="link-button" data-back-to="customer">Editar datos y entrega</button>
+          </div>
+          <h3>Tu pedido</h3>
+          <div class="summary-lines" id="summaryLines"></div>
+          <div class="summary-totals">
+            <div class="summary-row coupon-row" id="summaryCouponRow" hidden>
+              <span>Subtotal</span>
+              <strong id="summarySubtotal"></strong>
+            </div>
+            <div class="summary-row coupon-row coupon-discount" id="summaryDiscountRow" hidden>
+              <span>🎁 Descuento ruleta</span>
+              <strong id="summaryDiscount"></strong>
+            </div>
+            <div class="summary-row">
+              <span>Total de productos</span>
+              <strong id="summaryTotal"></strong>
+            </div>
+            <div class="summary-row shipping">
+              <span id="summaryShippingLabel">Envío</span>
+              <strong id="summaryShippingValue">Costo por coordinar, no incluido</strong>
+            </div>
+          </div>
+          <div class="delivery-terms" id="deliveryTerms"></div>
+          <p class="field-hint">Fabricación: de 24 a 48 horas en piezas sencillas y de 3 a 5 días en las elaboradas, desde la validación de tu pago.</p>
+          <h3 class="checkout-payment-title">Elige cómo pagar</h3>
+          <p class="field-hint" id="paymentAmountHint">Pagas el total de tus productos: <strong id="paymentAdvanceAmount"></strong>. El envío se coordina por WhatsApp y se paga aparte al courier. Elige tu método de pago:</p>
+
+          <div class="payment-methods" role="group" aria-label="Método de pago">
+            <button type="button" class="payment-method payment-method-online" data-payment-method="culqi" aria-pressed="false">Tarjeta de débito o crédito (Culqi) o Yape en línea</button>
+            <button type="button" class="payment-method" data-payment-method="yape" aria-pressed="false">Yape</button>
+            <button type="button" class="payment-method" data-payment-method="plin" aria-pressed="false">Plin</button>
+            <button type="button" class="payment-method" data-payment-method="interbank" aria-pressed="false">Cuenta Interbank</button>
+            <button type="button" class="payment-method" data-payment-method="bcp" aria-pressed="false">Cuenta BCP</button>
+          </div>
+
+          <div class="payment-detail" id="paymentDetail"></div>
+
+          <p class="payment-disclaimer" id="paymentDisclaimer">Este código QR no confirma tu pago automáticamente. BoomArt valida cada pago de forma manual antes de iniciar la fabricación.</p>
+
+          <div class="checkout-actions">
+            <button type="button" class="button secondary" data-back-to="customer">Editar mis datos</button>
+            <button type="button" class="button whatsapp full" id="confirmWhatsapp" disabled>Ya pagué: continuar por WhatsApp</button>
+          </div>
+        </section>
+
+        <section class="checkout-step" data-step="done" hidden>
+          <p class="eyebrow">Pedido enviado a WhatsApp</p>
+          <h2 tabindex="-1">Revisa y envía tu mensaje</h2>
+          <p id="doneText">Se abrió WhatsApp con tu pedido ya redactado. Revisa el mensaje, pulsa <strong>Enviar</strong> dentro de WhatsApp y adjunta la foto de tu comprobante de pago. Tu pedido queda pendiente de validación por BoomArt.</p>
+          <a class="button whatsapp full" id="reopenWhatsapp" target="_blank" rel="noreferrer">Abrir WhatsApp de nuevo</a>
+          <div class="checkout-actions">
+            <button type="button" class="button secondary full" data-close-checkout>Cerrar</button>
+          </div>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog class="checkout-dialog account-dialog" id="accountDialog" aria-label="Mi cuenta">
+      <div class="checkout-shell">
+        <button class="icon-button close-modal" id="closeAccount" type="button" aria-label="Cerrar">×</button>
+        <div class="checkout-brand" aria-label="Cuenta BoomArt">
+          <img class="ba-mark" src="/assets/brand/boomart-icon-asistente.png?v=1" alt=""><span class="ba-wordmark" aria-hidden="true" hidden>BOOM<b>ART</b></span>
+          <span>CUENTA BOOMART</span>
+        </div>
+        <div id="accountBody"><!-- Contenido dinamico: lo arma src/registro-web.js (registro del cliente) --></div>
+      </div>
+    </dialog>
+
+    <script src="/src/supabase-config.js?v=1"></script>
+    <script>
+      // Enlace de compra (18-dic-2026): boomart.pe/pedido/?p=CODIGO. Muestra el producto que Adrián creó en
+      // Venta BA y lo pasa al carrito normal (ruleta, registro, Yape/Plin o Culqi). El precio lo vuelve a
+      // imponer el servidor; aquí solo se muestra.
+      (function () {
+        var SCRIPTS = ["/src/checkout-config.js?v=19","/src/cart.js?v=19","/src/checkout.js?v=48","/src/products-loader.js?v=6","https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js","/src/supabase-config.js?v=1","/src/registro-web.js?v=9","/src/ruleta.js?v=8"];
+        var $ = function (id) { return document.getElementById(id); };
+        var codigo = (new URLSearchParams(location.search).get("p") || "").trim().toUpperCase();
+        var producto = null, listo = false, cargando = null;
+        var soles = function (n) { return "S/" + Number(n).toLocaleString("es-PE", { minimumFractionDigits: Number(n) % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
+        function error(texto) {
+          $("enlNombre").textContent = "Este enlace no está disponible";
+          $("enlError").textContent = texto; $("enlError").hidden = false;
+        }
+        function cargar() {
+          if (cargando) return cargando;
+          cargando = SCRIPTS.reduce(function (paso, src) {
+            return paso.then(function () {
+              return new Promise(function (ok, falla) {
+                var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = falla; document.body.appendChild(s);
+              });
+            });
+          }, Promise.resolve()).then(function () {
+            if (Array.isArray(window.BOOMART_PRODUCTS)) return;
+            return new Promise(function (ok) { document.addEventListener("boomart:products-ready", ok, { once: true }); });
+          }).then(function () { listo = true; });
+          cargando.catch(function () { cargando = null; });
+          return cargando;
+        }
+        function guardar(p) {
+          try {
+            var lista = JSON.parse(localStorage.getItem("boomart_enlaces_v1") || "[]");
+            if (!Array.isArray(lista)) lista = [];
+            lista = lista.filter(function (x) { return x && x.id !== p.id && !(Date.parse(x.vence) < Date.now()); }).slice(-9);
+            lista.push(p);
+            localStorage.setItem("boomart_enlaces_v1", JSON.stringify(lista));
+            return true;
+          } catch (err) { return false; }
+        }
+        function mostrar(d) {
+          if (!d || !d.disponible) {
+            var motivo = { usado: "Este enlace ya se usó para un pedido. Si necesitas otro, escríbenos por WhatsApp.",
+              vencido: "Este enlace de compra venció. Escríbenos por WhatsApp y te enviamos uno nuevo.",
+              anulado: "Este enlace de compra fue anulado. Escríbenos por WhatsApp si tienes dudas." }[d && d.estado];
+            return error(motivo || "No encontramos este enlace de compra. Revisa que esté completo o escríbenos por WhatsApp.");
+          }
+          producto = { id: "enlace:" + d.codigo, name: d.nombre, regularPrice: Number(d.precio), image: d.foto || "/assets/boomart-mark.svg?v=8",
+            category: "Pedido personalizado", cantidadFija: Number(d.cantidad) || 1, vence: d.vence_en };
+          document.title = d.nombre + " | BoomArt";
+          $("enlNombre").textContent = d.nombre;
+          if (d.descripcion) { $("enlDesc").textContent = d.descripcion; $("enlDesc").hidden = false; }
+          var cant = producto.cantidadFija;
+          $("enlPrecio").textContent = cant > 1 ? soles(d.precio * cant) : soles(d.precio);
+          $("enlPrecioBox").hidden = false;
+          $("enlCant").innerHTML = cant > 1 ? "<strong>" + cant + " unidades</strong> &middot; " + soles(d.precio) + " c/u" : "<strong>Hecho a pedido</strong> para ti";
+          $("enlCant").hidden = false;
+          if (d.foto) {
+            var img = document.createElement("img");
+            img.className = "pp-main-img"; img.alt = d.nombre; img.src = d.foto; img.decoding = "async";
+            $("enlMedia").innerHTML = ""; $("enlMedia").appendChild(img);
+          }
+          var vence = new Date(d.vence_en);
+          $("enlVence").textContent = "Enlace válido hasta el " + vence.toLocaleDateString("es-PE", { day: "numeric", month: "long" }) + ". Es para un solo pedido.";
+          $("enlCompra").hidden = false;
+          if (!guardar(producto)) $("enlVence").textContent += " Tu navegador no deja guardar el carrito: ábrelo sin modo privado o escríbenos por WhatsApp.";
+        }
+        if (!/^[A-HJ-NP-Z2-9]{6}$/.test(codigo)) return error("Este enlace está incompleto. Revisa que lo hayas copiado entero o escríbenos por WhatsApp.");
+        var cfg = window.BOOMART_SUPABASE;
+        fetch(cfg.url + "/rest/v1/rpc/enlace_publico", {
+          method: "POST", headers: { apikey: cfg.publishableKey, "Content-Type": "application/json" },
+          body: JSON.stringify({ p_codigo: codigo })
+        }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(mostrar)
+          .catch(function () { error("No pudimos cargar tu pedido. Revisa tu conexión y vuelve a abrir el enlace."); });
+
+        var shop = $("ppShop"), toggle = $("cartToggle");
+        if (toggle) toggle.addEventListener("click", function () {
+          if (listo) return;
+          cargar().then(function () { toggle.click(); });
+        });
+        shop.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (!producto) return;
+          var texto = shop.textContent;
+          shop.textContent = "Agregando…"; shop.setAttribute("aria-busy", "true");
+          cargar().then(function () {
+            var estado = window.BoomartCart.add(producto.id, null, producto.cantidadFija);
+            var linea = estado.lines.filter(function (l) { return l.productId === producto.id; })[0];
+            if (!linea) throw new Error("sin linea");
+            try { if (window.BoomartTrack) window.BoomartTrack.event("agregar_carrito", { p: "enlace", c: linea.quantity, v: Number(linea.unitPrice), o: "enlace" }); } catch (err) {}
+            document.dispatchEvent(new CustomEvent("boomart:show-added", { detail: linea }));
+          }).catch(function () {
+            error("No pudimos abrir el carrito. Vuelve a intentarlo o escríbenos por WhatsApp.");
+          }).then(function () { shop.textContent = texto; shop.removeAttribute("aria-busy"); });
+        });
+      })();
+    </script>
+    <script src="/src/track.js?v=7" defer></script>
+  </body>
+</html>

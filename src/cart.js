@@ -70,9 +70,32 @@
     });
   }
 
+  // Enlaces de compra (18-dic-2026): producto personalizado que Adrián crea en Venta BA y envía como
+  // boomart.pe/pedido/?p=CODIGO. Esa página lo guarda aquí; no entra al catálogo público. Precio y
+  // cantidad son fijos y el servidor los vuelve a imponer al cobrar (enlace_publico + control en la base).
+  const ENLACES_KEY = "boomart_enlaces_v1";
+  function enlaces() {
+    if (!storage || polos) return [];
+    try {
+      const lista = JSON.parse(storage.getItem(ENLACES_KEY) || "[]");
+      const ahora = Date.now();
+      return Array.isArray(lista)
+        ? lista.filter((p) => p && /^enlace:[A-Z0-9]{6}$/.test(p.id) && Number(p.regularPrice) > 0 && !(Date.parse(p.vence) < ahora))
+        : [];
+    } catch (err) {
+      return [];
+    }
+  }
+
   function findProduct(productId) {
+    if (String(productId).startsWith("enlace:")) return enlaces().find((product) => product.id === productId) || null;
     const catalog = window.BOOMART_PRODUCTS || [];
     return catalog.find((product) => product.id === productId) || null;
+  }
+
+  function cantidadFija(product) {
+    const n = Math.floor(Number(product && product.cantidadFija));
+    return n >= 1 ? n : 0;
   }
 
   // Tamaños de máscaras y cascos (pedido de Adrián, 2026-10-18): adulto por defecto;
@@ -200,6 +223,8 @@
       // Línea guardada antes de que el producto tuviera tamaños: queda como adulto.
       if (line.variant !== variant.variantKey) line.variant = variant.variantKey;
       const unitCents = toCents(variant.unitPrice);
+      const fija = cantidadFija(product);
+      if (fija && line.quantity !== fija) line.quantity = fija;
       const quantity = Math.max(1, Math.floor(line.quantity));
       resolved.push({
         productId: product.id,
@@ -209,6 +234,7 @@
         variantKey: variant.variantKey,
         variantLabel: variant.variantLabel,
         ...(variant.needsCut && { needsCut: true }),
+        ...(cantidadFija(product) && { fixedQuantity: true }),
         unitPrice: variant.unitPrice,
         quantity,
         subtotal: fromCents(unitCents * quantity)
@@ -259,11 +285,12 @@
     if (!variant) return getState();
     if (product.id === "skins-zelda-nintendo-switch-2" && product.modelOptions.find(model => model.id === variant.variantKey)?.addon &&
         !getResolvedLines().some(line => line.productId === productId && product.modelOptions.some(model => model.id === line.variantKey && !model.addon))) return getState();
-    const qty = Math.max(1, Math.floor(Number(quantity) || 1));
+    const fija = cantidadFija(product);
+    const qty = fija || Math.max(1, Math.floor(Number(quantity) || 1));
     const key = lineKey(productId, variant.variantKey);
     const existing = items.find((line) => lineKey(line.productId, line.variant) === key);
     if (existing) {
-      existing.quantity += qty;
+      existing.quantity = fija || existing.quantity + qty;
     } else {
       items.push({ productId, variant: variant.variantKey, quantity: qty });
     }
@@ -302,7 +329,7 @@
       items = items.filter((line) => lineKey(line.productId, line.variant) !== key);
     } else {
       const existing = items.find((line) => lineKey(line.productId, line.variant) === key);
-      if (existing) existing.quantity = qty;
+      if (existing) existing.quantity = cantidadFija(findProduct(productId)) || qty;
     }
     persist();
     notify();
