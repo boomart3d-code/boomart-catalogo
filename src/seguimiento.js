@@ -105,10 +105,79 @@
   const pagoAbonadoEl = document.querySelector("#trackerPagoAbonado");
   const pagoPendienteEl = document.querySelector("#trackerPagoPendiente");
 
+  const errorEl = document.querySelector("#trackerError");
+  const retryBtn = document.querySelector("#trackerRetry");
+
   function showNotFound() {
     loadingEl.hidden = true;
     contentEl.hidden = true;
+    if (errorEl) errorEl.hidden = true;
     notFoundEl.hidden = false;
+  }
+
+  // Falla de carga (sin internet, el servidor tarda o responde mal): se
+  // avisa distinto de "no disponible" para que el cliente no crea que su
+  // pedido se perdio cuando solo fallo la conexion (pedido de Adrian,
+  // 20-dic-2026).
+  function showError() {
+    loadingEl.hidden = true;
+    contentEl.hidden = true;
+    notFoundEl.hidden = true;
+    if (!errorEl) {
+      showNotFound();
+      return;
+    }
+    errorEl.hidden = false;
+  }
+
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  // Una consulta con tope de tiempo. Devuelve:
+  //   { estado: "ok", data }          -> el seguimiento existe
+  //   { estado: "no_disponible" }     -> la funcion contesto que el token no
+  //                                      existe o fue revocado (respuesta
+  //                                      {"disponible": false})
+  //   { estado: "falla" }             -> cualquier otra cosa: sin red, tiempo
+  //                                      agotado, error 5xx/429, cuerpo que no
+  //                                      es JSON, etc.
+  async function consultar(token) {
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
+    try {
+      const resp = await fetch(`${FUNCTION_URL}?t=${encodeURIComponent(token)}`, {
+        headers: { Accept: "application/json" },
+        signal: controller ? controller.signal : undefined,
+      });
+      let body = null;
+      try {
+        body = await resp.json();
+      } catch (err) {
+        body = null;
+      }
+      if (body && body.disponible === true && resp.ok) return { estado: "ok", data: body };
+      // Solo la respuesta propia de la funcion ({"disponible": false}) cuenta
+      // como "no disponible". Un 404 del gateway, un 500 o una pagina de
+      // error no traen ese cuerpo y se tratan como falla de carga.
+      if (body && body.disponible === false) return { estado: "no_disponible" };
+      return { estado: "falla" };
+    } catch (err) {
+      return { estado: "falla" };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  // Hasta 3 intentos automaticos (0, 1.5 y 4 s de espera) antes de mostrar
+  // el aviso de falla; un tropiezo momentaneo no se le muestra al cliente.
+  async function consultarConReintentos(token) {
+    const esperas = [0, 1500, 4000];
+    let ultimo = { estado: "falla" };
+    for (const espera of esperas) {
+      if (espera) await sleep(espera);
+      ultimo = await consultar(token);
+      if (ultimo.estado !== "falla") return ultimo;
+    }
+    return ultimo;
   }
 
   function formatUpdated(iso) {
@@ -202,25 +271,22 @@
       return;
     }
 
-    let data = null;
-    try {
-      const resp = await fetch(`${FUNCTION_URL}?t=${encodeURIComponent(token)}`, {
-        headers: { Accept: "application/json" },
-      });
-      if (resp.ok) {
-        data = await resp.json();
-      }
-    } catch (err) {
-      // Sin conexion / Supabase no responde: mismo mensaje generico, no
-      // distinguimos de "no disponible" para no confundir al cliente con
-      // detalles tecnicos.
-      data = null;
-    }
+    // Mientras se (re)intenta se vuelve a mostrar "Bum esta buscando...".
+    loadingEl.hidden = false;
+    notFoundEl.hidden = true;
+    contentEl.hidden = true;
+    if (errorEl) errorEl.hidden = true;
 
-    if (!data || data.disponible !== true) {
+    const resultado = await consultarConReintentos(token);
+    if (resultado.estado === "falla") {
+      showError();
+      return;
+    }
+    if (resultado.estado !== "ok") {
       showNotFound();
       return;
     }
+    const data = resultado.data;
 
     // Solo el nombre de pila en el saludo -- el nombre completo se ve
     // formal/impersonal aqui, a pedido explicito de Adrian (2026-09-24).
@@ -261,6 +327,13 @@
     notFoundEl.hidden = true;
     contentEl.hidden = false;
   }
+
+  if (retryBtn) retryBtn.addEventListener("click", () => { init(); });
+  // Si el telefono recupera internet con el aviso de falla a la vista, se
+  // vuelve a intentar solo.
+  window.addEventListener("online", () => {
+    if (errorEl && !errorEl.hidden) init();
+  });
 
   init();
 })();

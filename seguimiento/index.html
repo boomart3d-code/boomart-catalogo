@@ -163,8 +163,18 @@
       .tracker-state .button {
         margin-top: 14px;
       }
-      #trackerNotFound {
+      #trackerNotFound,
+      #trackerError {
         padding-top: 8px;
+      }
+      #trackerError .button {
+        cursor: pointer;
+      }
+      #trackerError .tracker-error__acciones {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
       }
 
       /* ---------- Tarjeta ---------- */
@@ -404,6 +414,24 @@
           <a class="button primary" href="https://wa.me/51925666542?text=Hola%20BoomArt%2C%20tengo%20una%20consulta%20sobre%20mi%20pedido." target="_blank" rel="noreferrer">Escribir por WhatsApp</a>
         </div>
 
+        <!-- Falla de carga (sin internet, el servidor tarda o no responde).
+             A proposito distinto de "no disponible": el cliente no debe creer
+             que su pedido se perdio cuando solo fallo la conexion. -->
+        <div id="trackerError" class="tracker-state" hidden>
+          <div class="tracker-hero">
+            <img class="tracker-bum" src="../assets/bum/bum-curioso.svg" alt="Bum, la impresora del taller de BoomArt">
+            <div class="tracker-globo">
+              <p class="tracker-kicker">Ups…</p>
+              <h1>No pude cargar tu seguimiento</h1>
+              <p class="tracker-bum-msg">Fue un problema al cargar esta página, no del pedido: tu pedido sigue en nuestro taller. Revisa tu conexión y vuelve a intentarlo.</p>
+            </div>
+          </div>
+          <div class="tracker-error__acciones">
+            <button id="trackerRetry" type="button" class="button primary">Reintentar</button>
+            <a class="button secondary" href="https://wa.me/51925666542?text=Hola%20BoomArt%2C%20tengo%20una%20consulta%20sobre%20mi%20pedido." target="_blank" rel="noreferrer">Escribir por WhatsApp</a>
+          </div>
+        </div>
+
         <div id="trackerContent" hidden>
           <div class="tracker-hero">
             <img id="trackerBum" class="tracker-bum" src="../assets/bum/bum-saluda.svg" alt="Bum, la impresora del taller de BoomArt">
@@ -464,6 +492,6 @@
       <a class="button secondary" href="https://wa.me/51925666542?text=Hola%20BoomArt%2C%20tengo%20una%20consulta%20sobre%20mi%20pedido." target="_blank" rel="noreferrer">Escribir por WhatsApp</a>
     </footer>
 
-    <script src="../src/seguimiento.js?v=3"></script>
+    <script src="../src/seguimiento.js?v=4"></script>
   </body>
 </html>
