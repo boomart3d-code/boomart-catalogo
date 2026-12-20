@@ -44,7 +44,7 @@
     if (page.product) {
       const p = page.product;
       const product = {'@type':'Product','@id':meta.url+'#product',url:meta.url,name:'Polo '+p.nombre,description:p.texto,image:p.fotos.slice(0,4).map(f=>absolute(f.archivo)),brand:{'@type':'Brand',name:'BoomArt'},color:p.color,material:p.material,size:p.tallas};
-      if (Number.isFinite(p.precio) && p.precio > 0) product.offers = {'@type':'Offer',url:meta.url,price:p.precio,priceCurrency:'PEN',availability:'https://schema.org/InStock',itemCondition:'https://schema.org/NewCondition',seller:{'@id':SITE+'/#store'},hasMerchantReturnPolicy:{'@type':'MerchantReturnPolicy',applicableCountry:'PE',returnPolicyCategory:'https://schema.org/MerchantReturnFiniteReturnWindow',merchantReturnDays:1,returnMethod:'https://schema.org/ReturnByMail',returnFees:'https://schema.org/ReturnShippingFees',merchantReturnLink:SITE+'/polos/cambios-y-devoluciones/'}};
+      if (Number.isFinite(p.precio) && p.precio > 0) product.offers = {'@type':'Offer',url:meta.url,price:p.precio,priceCurrency:'PEN',availability:p.agotado?'https://schema.org/OutOfStock':'https://schema.org/InStock',itemCondition:'https://schema.org/NewCondition',seller:{'@id':SITE+'/#store'},hasMerchantReturnPolicy:{'@type':'MerchantReturnPolicy',applicableCountry:'PE',returnPolicyCategory:'https://schema.org/MerchantReturnFiniteReturnWindow',merchantReturnDays:1,returnMethod:'https://schema.org/ReturnByMail',returnFees:'https://schema.org/ReturnShippingFees',merchantReturnLink:SITE+'/polos/cambios-y-devoluciones/'}};
       graph[0].mainEntity = {'@id':product['@id']};
       graph.push(product);
     } else {

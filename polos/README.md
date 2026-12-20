@@ -15,6 +15,10 @@ No editar directamente `index.html`, `diseno/*/index.html`, `coleccion/*/index.h
 
 La propia `plantilla.html` lleva `noindex` porque es un archivo de desarrollo, no una página de catálogo. El constructor sustituye esa directiva por `index, follow, max-image-preview:large` en las páginas públicas generadas. La huella `data-catalog-revision` cambia cuando cambian los datos y evita reutilizar un JSON anterior desde la caché.
 
+## Interruptor de ventas (polos agotados)
+
+`data/polos.json` lleva `"ventas": {"abiertas": false, "aviso": "..."}`. Con `abiertas: false` todos los polos salen **agotados**: etiqueta «Agotado» en cada tarjeta, aviso en la tienda y en la ficha, botón «Agotado por ahora» sin compra, carrito oculto y vaciado, schema `OutOfStock` y feed con `out_of_stock`. Para reabrir las ventas se pone `abiertas: true`, se regenera (`node scripts/build-ai-catalog.mjs`) y se publica. Cerrado el 20-dic-2026 por falta de material, a pedido de Adrián; el acceso desde las portadas de la web principal (menú, tarjeta del menú lateral, sección «Descubre BoomArt Polos», pie y el enlace «Este universo también en polos») se retiró en el mismo cambio y se restaura con `git revert` de ese commit.
+
 ## Generar y comprobar
 
 ```powershell

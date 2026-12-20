@@ -13,6 +13,8 @@ const require=createRequire(import.meta.url);
 const SEO=require('../polos/seo-core.js');
 const data=JSON.parse(await readFile(path.join(ROOT,'polos/data/polos.json'),'utf8'));
 const pages=JSON.parse(await readFile(path.join(ROOT,'polos/data/seo-pages.json'),'utf8'));
+// Interruptor de ventas (data.ventas.abiertas): cerrado = todos los polos agotados y sin compra.
+const cerrado=data.ventas?.abiertas===false;
 const read=file=>readFile(path.join(ROOT,file),'utf8');
 const text=html=>html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/g,'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ');
 const schema=html=>JSON.parse(html.match(/<script id="polosSchema" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -44,8 +46,13 @@ test('cada ficha ofrece precio, descripción, talla y fotos en HTML visible, con
     const product=schema(html)['@graph'].find(n=>n['@type']==='Product');
     assert.equal(product.offers.price,p.precio);assert.equal(product.offers.priceCurrency,'PEN');
     assert.equal(product.description,p.texto);assert.deepEqual(product.size,p.tallas);
-    assert.ok(product.image.length>0);assert.ok(!product.aggregateRating);assert.equal(product.offers.availability,'https://schema.org/InStock');
-    assert.ok(html.includes('Consultar este polo por WhatsApp'));
+    assert.ok(product.image.length>0);assert.ok(!product.aggregateRating);assert.equal(product.offers.availability,cerrado?'https://schema.org/OutOfStock':'https://schema.org/InStock');
+    if(cerrado){
+      assert.match(html,/<body class="polos-store polos-cerrado"/);
+      assert.match(html,/<button id="agregarPolo"[^>]*\bdisabled>Agotado por ahora<\/button>/);
+      assert.match(html,/class="aviso-agotado/);
+      assert.ok(!html.includes('>Agregar al carrito<'));
+    } else assert.ok(html.includes('Consultar este polo por WhatsApp'));
   }
 });
 
@@ -75,7 +82,7 @@ test('Shopping distingue cada talla y corte y mantiene precio e imagen del catá
     assert.ok(product);assert.ok(data.medidas[url.searchParams.get('corte')]?.[url.searchParams.get('talla')]);
     assert.equal(value(item,'size'),url.searchParams.get('talla'));
     assert.equal(value(item,'price'),product.precio.toFixed(2)+' PEN');
-    assert.equal(value(item,'availability'),'in_stock');assert.ok(product.fotos.some(f=>SEO.absolute(f.archivo)===value(item,'image_link')));
+    assert.equal(value(item,'availability'),cerrado?'out_of_stock':'in_stock');assert.ok(product.fotos.some(f=>SEO.absolute(f.archivo)===value(item,'image_link')));
     assert.ok(value(item,'id').length<=50);assert.equal(value(item,'return_policy_label'),'polos');
     assert.doesNotMatch(item,/<g:(?:shipping|shipping_price|gtin|mpn)>/);
   }

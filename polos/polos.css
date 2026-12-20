@@ -1318,3 +1318,15 @@ svg.ico .lleno { fill: currentColor; stroke: none; }
 @media (max-width: 850px) {
   .hero { grid-template-columns: 1fr; }
 }
+
+/* ---------- Ventas cerradas: todos los polos agotados ----------
+   Se activa con "ventas.abiertas": false en data/polos.json (el generador agrega la clase
+   polos-cerrado al body y las piezas de aviso; polos.js hace lo mismo al cargar los datos). */
+.aviso-agotado{margin:0 auto;padding:14px 20px;width:min(1240px,100% - 56px);background:#fff4f2;border:1px solid rgba(225,19,47,.35);border-radius:14px;color:var(--tinta);font-size:15px;line-height:1.5;text-align:center}
+.aviso-agotado strong{color:#b0001e}
+main > .aviso-agotado:first-child{margin-top:16px}
+.aviso-agotado.aviso-ficha{width:auto;margin:14px 0;text-align:left}
+.producto-agotado{position:absolute;top:10px;left:10px;z-index:3;margin:0;padding:5px 12px;border-radius:var(--r);background:var(--tinta);color:var(--marfil-2);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.polos-cerrado .producto-fotos img{filter:grayscale(.55);opacity:.78}
+.polos-cerrado .pack-lanzamiento,.polos-cerrado .pack-ficha,.polos-cerrado .compra-fija,.polos-cerrado #cartToggle,.polos-cerrado #cartFloatToggle{display:none!important}
+.polos-cerrado #agregarPolo:disabled,.polos-cerrado #compraFijaBoton:disabled{cursor:not-allowed;background:var(--linea-f);color:var(--gris)}

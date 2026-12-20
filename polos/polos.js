@@ -24,6 +24,9 @@
     return b;
   };
   let data;
+  // Interruptor de ventas: true cuando data/polos.json trae "ventas": {"abiertas": false}.
+  // Con las ventas cerradas todos los polos salen agotados y nada entra al carrito.
+  let ventasCerradas = false;
   // Polos del carrusel de portada (data/portada.json).
   let portada = null;
   let selected;
@@ -125,6 +128,7 @@
     return "Ya tienes " + (e.packs === 1 ? "1 pack" : e.packs + " packs") + ". " + faltan + " para otro pack de " + oferta + ".";
   }
   function pintarPack() {
+    if (ventasCerradas) return;
     const e = estadoPack();
     if (!e) return;
     const pasos = () => {
@@ -684,6 +688,12 @@
       const prenda = document.createElement("p");
       prenda.className = "producto-detalle";
       prenda.textContent = "Polo " + p.color;
+      if (p.agotado) {
+        const agotado = document.createElement("p");
+        agotado.className = "producto-agotado";
+        agotado.textContent = "Agotado";
+        media.append(agotado);
+      }
       a.append(media, tira, precio, title, meta, prenda);
 
       // Con mouse: la tarjeta se despliega con miniaturas y cada una cambia la foto grande.
@@ -848,6 +858,15 @@
 
   function init(next) {
     data = next;
+    ventasCerradas = Boolean(data.ventas && data.ventas.abiertas === false);
+    if (ventasCerradas) {
+      for (const p of data.productos) p.agotado = true;
+      document.body.classList.add("polos-cerrado");
+      for (const id of ["agregarPolo", "compraFijaBoton"]) {
+        const boton = $(id);
+        if (boton) { boton.disabled = true; boton.textContent = "Agotado por ahora"; }
+      }
+    }
     activateDetails();
     window.BOOMART_PRODUCTS = data.productos.map(p => ({
       id: p.id, name: p.nombre, regularPrice: p.precio, category: p.tema,
@@ -860,7 +879,7 @@
       const legacyKey = "boomart.polos.seleccion";
       const saved = JSON.parse(localStorage.getItem(legacyKey) || "[]");
       if (Array.isArray(saved)) {
-        if (!localStorage.getItem("boomart_polos_cart_v1")) {
+        if (!ventasCerradas && !localStorage.getItem("boomart_polos_cart_v1")) {
           for (const entry of saved) {
             if (entry) window.BoomartCart.add(entry.id, entry.talla, 1);
           }
@@ -868,6 +887,8 @@
         localStorage.removeItem(legacyKey);
       }
     } catch {}
+    // Con las ventas cerradas se vacia cualquier carrito de polos guardado antes del cierre.
+    if (ventasCerradas) window.BoomartCart.clear();
     window.BoomartCart.refresh();
     try {
       const saved = JSON.parse(localStorage.getItem(FAVORITOS_KEY) || "[]");
@@ -948,6 +969,7 @@
       if (event.target === $("guiaTallas")) $("guiaTallas").close();
     });
     $("agregarPolo").onclick = () => {
+      if (ventasCerradas) return;
       if (!medidasElegidas()) {
         // Sin corte o talla, el boton explica que falta y lleva el foco a esa opcion.
         $("medidasFicha").textContent = corte ? "Elige tu talla para agregarlo al carrito." : "Elige tu corte y tu talla para agregarlo al carrito.";

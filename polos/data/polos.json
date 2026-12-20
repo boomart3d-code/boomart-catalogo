@@ -1,4 +1,8 @@
 {
+  "ventas": {
+    "abiertas": false,
+    "aviso": "Estamos reponiendo material y te avisaremos cuando vuelvan a estar disponibles."
+  },
   "colores": [
     {
       "id": "blanco",

@@ -16,7 +16,7 @@ const image = (p,shot=p.fotos[0],lazy=true,kind='card') => {
   const attrs=variants.length?` srcset="${[...variants,[shot.ancho,shot.archivo]].map(([w,f])=>`${esc(f)} ${w}w`).join(', ')}" sizes="${sizes}"`:'';
   return `<img src="${esc(variants.find(([w])=>w>=360)?.[1]||shot.archivo)}"${attrs} alt="${esc(p.nombre+' · '+shot.titulo)}" width="${shot.ancho}" height="${shot.alto}" loading="${lazy?'lazy':'eager'}" decoding="async"${lazy?'':' fetchpriority="high"'}>`;
 };
-const card = p => `<div class="producto-celda"><a class="producto-card" href="${SEO.productPath(p.id)}"><div class="producto-fotos">${image(p)}</div><p class="producto-precio">S/ ${p.precio}</p><h3>${esc(p.nombre)}</h3><p class="producto-detalle">${esc(p.tema)} · Polo ${esc(p.color)}</p><p class="producto-detalle">Tallas ${p.tallas.map(esc).join(' · ')}</p></a></div>`;
+const card = p => `<div class="producto-celda"><a class="producto-card" href="${SEO.productPath(p.id)}"><div class="producto-fotos">${image(p)}${p.agotado?'<p class="producto-agotado">Agotado</p>':''}</div><p class="producto-precio">S/ ${p.precio}</p><h3>${esc(p.nombre)}</h3><p class="producto-detalle">${esc(p.tema)} · Polo ${esc(p.color)}</p><p class="producto-detalle">Tallas ${p.tallas.map(esc).join(' · ')}</p></a></div>`;
 const fill = (html,id,body) => {
   const re = new RegExp(`(<([a-z0-9]+)\\b[^>]*\\bid="${id}"[^>]*>)[\\s\\S]*?<\\/\\2>`,'i');
   if (!re.test(html)) throw new Error('Falta campo de plantilla: '+id);
@@ -24,7 +24,12 @@ const fill = (html,id,body) => {
 };
 export async function buildPolos(root=ROOT) {
   const data = JSON.parse(await readFile(path.join(root,'polos/data/polos.json'),'utf8'));
-  const products = data.productos;
+  // Interruptor de ventas (polos/data/polos.json -> "ventas"): con "abiertas": false todos los polos
+  // salen como agotados (etiqueta, boton sin compra, schema OutOfStock y feeds out_of_stock).
+  const cerrado = data.ventas?.abiertas === false;
+  const avisoVentas = esc(data.ventas?.aviso || 'Polos agotados por ahora. Te avisaremos cuando vuelvan a estar disponibles.');
+  const swap = (html,from,to) => { if (!html.includes(from)) throw new Error('Falta en la plantilla: '+from.slice(0,60)); return html.replace(from,to); };
+  const products = cerrado ? data.productos.map(p=>({...p,agotado:true})) : data.productos;
   const revision = createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0,12);
   if (!products.length || new Set(products.map(p=>p.id)).size !== products.length) throw new Error('Catálogo de Polos vacío o con IDs repetidos');
   for (const p of products) {
@@ -47,11 +52,18 @@ export async function buildPolos(root=ROOT) {
     let html = template.replace('imagenes.js?v=1','imagenes.js?v='+createHash('sha256').update(JSON.stringify(imageManifest)).digest('hex').slice(0,12)).replace('<meta name="robots" content="noindex, nofollow">','<meta name="robots" content="index, follow, max-image-preview:large">').replace('<!-- POLOS:SEO_HEAD -->',`<link rel="canonical" href="${meta.url}">\n  <meta property="og:type" content="${page.product?'product':'website'}">\n  <meta property="og:site_name" content="BoomArt">\n  <meta property="og:title" content="${esc(meta.title)}">\n  <meta property="og:description" content="${esc(meta.description)}">\n  <meta property="og:url" content="${meta.url}">\n  <meta property="og:image" content="${esc(meta.image)}">\n  <meta property="og:image:alt" content="${esc(page.product?.nombre||'Colección de polos BoomArt')}">\n  <meta property="og:locale" content="es_PE">\n  <meta name="twitter:card" content="summary_large_image">\n  <script id="polosSchema" type="application/ld+json">${json(SEO.schemas(page,products))}</script>`)
       .replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(meta.title)}</title>`)
       .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${esc(meta.description)}">`)
-      .replace('<body class="polos-store">',`<body class="polos-store" data-seo-page="${page.type}" data-catalog-revision="${revision}">`);
+      .replace('<body class="polos-store">',`<body class="polos-store${cerrado?' polos-cerrado':''}" data-seo-page="${page.type}" data-catalog-revision="${revision}">`);
     html = fill(html,'navColecciones',navigation);
     html = fill(html,'menuColecciones',navigation);
     html = fill(html,'grilla',list.map(card).join('\n'));
     html = fill(html,'resultadoPolos',`${list.length} ${list.length===1?'polo':'polos'}`);
+    if (cerrado) {
+      const aviso = `<p class="aviso-agotado" role="status"><strong>Agotado por ahora.</strong> ${avisoVentas}</p>`;
+      html = swap(html,'<main id="app">',`<main id="app">\n    ${aviso}`);
+      html = swap(html,'<div class="ficha-acciones">',`${aviso.replace('class="aviso-agotado"','class="aviso-agotado aviso-ficha"')}\n        <div class="ficha-acciones">`);
+      html = swap(html,'<button id="agregarPolo" type="button" class="btn btn-osc">Agregar al carrito</button>','<button id="agregarPolo" type="button" class="btn btn-osc" disabled>Agotado por ahora</button>');
+      html = swap(html,'<button type="button" class="btn btn-osc" id="compraFijaBoton">Agregar al carrito</button>','<button type="button" class="btn btn-osc" id="compraFijaBoton" disabled>Agotado por ahora</button>');
+    }
     html = fill(html,'coleccionesPolo',navigation);
     html = fill(html,'guiasCorte',sizeTables(data));
     html = fill(html,'guiasPanel',sizeTables(data));
@@ -75,7 +87,7 @@ export async function buildPolos(root=ROOT) {
       const others=products.filter(other=>other.id!==p.id&&other.tema===p.tema).slice(0,4);
       html=fill(html,'parecidosFicha',others.map(p=>`<a class="parecido" href="${SEO.productPath(p.id)}">${image(p)}<p>S/ ${p.precio}</p><h4>${esc(p.nombre)}</h4></a>`).join(''));
       const question='https://wa.me/51925666542?text='+encodeURIComponent(`Hola BoomArt, quiero consultar por el polo ${p.nombre}.`);
-      html=html.replace('<!-- POLOS:NOSCRIPT_PRODUCT -->',`<p id="consultaEstatica" class="nota">Tallas ${p.tallas.join(', ')}. <a href="${question}" rel="noopener">Consultar este polo por WhatsApp</a></p>`);
+      html=html.replace('<!-- POLOS:NOSCRIPT_PRODUCT -->',cerrado?`<p id="consultaEstatica" class="nota">Tallas ${p.tallas.join(', ')}. Agotado por ahora.</p>`:`<p id="consultaEstatica" class="nota">Tallas ${p.tallas.join(', ')}. <a href="${question}" rel="noopener">Consultar este polo por WhatsApp</a></p>`);
       html=html.replace('<form method="dialog">\n        <button type="submit" class="ficha-volver"',`<form method="dialog">\n        <a data-static-back class="ficha-volver" href="${SEO.collectionPath(p.tema)}">← Volver a ${esc(p.tema)}</a>\n        <button type="submit" class="ficha-volver"`);
     } else if (page.type === 'home') {
       const first=portada.polos?.[0];
@@ -104,7 +116,7 @@ export async function buildPolos(root=ROOT) {
     const id='bp-'+createHash('sha256').update(p.id).digest('hex').slice(0,16)+'-'+cut+'-'+size.toLowerCase();
     const link=SEO.SITE+SEO.productPath(p.id)+`?corte=${cut}&talla=${size}`;
     const photo=p.fotos.find(f=>cut==='mujer'?/frente.*mujer/i.test(f.titulo):/frente.*hombre/i.test(f.titulo))||p.fotos[0];
-    const fields={id,item_group_id:'bp-'+createHash('sha256').update(p.id).digest('hex').slice(0,16),title:`Polo ${p.nombre} - ${cut} - ${size} - ${p.color}`,description:`${p.texto} Algodón pima peinado 20/1. Corte ${cut}, talla ${size}. Se estampa al recibir el pedido; despacho el mismo día o al siguiente de confirmar.`,link,image_link:SEO.absolute(photo.archivo),availability:'in_stock',price:`${p.precio.toFixed(2)} PEN`,condition:'new',brand:'BoomArt',identifier_exists:'no',google_product_category:'212',product_type:`Ropa > Polos > ${p.tema}`,color:p.color,gender:cut==='hombre'?'male':'female',age_group:'adult',size,size_type:'regular',min_handling_time:'0',max_handling_time:'1',return_policy_label:'polos',custom_label_0:'BoomArt Polos'};
+    const fields={id,item_group_id:'bp-'+createHash('sha256').update(p.id).digest('hex').slice(0,16),title:`Polo ${p.nombre} - ${cut} - ${size} - ${p.color}`,description:`${p.texto} Algodón pima peinado 20/1. Corte ${cut}, talla ${size}. Se estampa al recibir el pedido; despacho el mismo día o al siguiente de confirmar.`,link,image_link:SEO.absolute(photo.archivo),availability:p.agotado?'out_of_stock':'in_stock',price:`${p.precio.toFixed(2)} PEN`,condition:'new',brand:'BoomArt',identifier_exists:'no',google_product_category:'212',product_type:`Ropa > Polos > ${p.tema}`,color:p.color,gender:cut==='hombre'?'male':'female',age_group:'adult',size,size_type:'regular',min_handling_time:'0',max_handling_time:'1',return_policy_label:'polos',custom_label_0:'BoomArt Polos'};
     items.push('<item>'+Object.entries(fields).map(([k,v])=>tag(k,v)).join('')+'</item>');
   }
   await writeFile(path.join(root,'polos/feed-google.xml'),`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>BoomArt Polos</title><link>https://boomart.pe/polos/</link><description>Polos de BoomArt por corte y talla</description>${items.join('\n')}</channel></rss>\n`);
