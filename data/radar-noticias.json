@@ -1,5 +1,60 @@
 [
   {
+    "slug": "anime-clasico-episodios-85-86-shonen-jump",
+    "category": "anime",
+    "type": "Anime clásico",
+    "date": "2026-12-22",
+    "title": "Shonen Jump publica los episodios 85 y 86 del anime clásico",
+    "description": "La emisión del aniversario de Saint Seiya suma dos episodios en el canal oficial de Shonen Jump. Recorremos sus imágenes y el contexto de la publicación.",
+    "cover": {
+      "src": "/assets/radar/prensa/anime-episodio-85-diciembre-2026.webp",
+      "original": "https://lineup.toei-anim.co.jp/upload/save_image/episode/6078/story_img_1.jpg",
+      "source": "https://lineup.toei-anim.co.jp/ja/tv/seiya/episode/85/",
+      "width": 790,
+      "height": 593,
+      "alt": "Imagen oficial de Toei Animation del episodio 85 de Saint Seiya",
+      "caption": "Imagen de la ficha oficial del episodio 85.",
+      "credit": "Toei Animation · © Masami Kurumada / Shueisha",
+      "thumb": "/assets/radar/prensa/anime-episodio-85-diciembre-2026-600.webp",
+      "thumbWidth": 600,
+      "share": "/assets/radar/prensa/anime-episodio-85-diciembre-2026-share.jpg"
+    },
+    "gallery": [
+      {
+        "src": "/assets/radar/prensa/anime-episodio-86-diciembre-2026.webp",
+        "original": "https://lineup.toei-anim.co.jp/upload/save_image/episode/6079/story_img_1.jpg",
+        "source": "https://lineup.toei-anim.co.jp/ja/tv/seiya/episode/86/",
+        "width": 790,
+        "height": 593,
+        "alt": "Imagen oficial de Toei Animation del episodio 86 de Saint Seiya",
+        "caption": "Imagen de la ficha oficial del episodio 86.",
+        "credit": "Toei Animation · © Masami Kurumada / Shueisha",
+        "thumb": "/assets/radar/prensa/anime-episodio-86-diciembre-2026-600.webp",
+        "thumbWidth": 600,
+        "share": "/assets/radar/prensa/anime-episodio-86-diciembre-2026-share.jpg"
+      }
+    ],
+    "paragraphs": [
+      "El canal oficial de Shonen Jump publicó el 20 de diciembre de 2026 los episodios 85 y 86 de Saint Seiya en un mismo video. Es parte de la programación por el aniversario 40 del anime, que anuncia dos episodios cada domingo.",
+      "Los títulos japoneses son «El héroe de la tristeza: odio congelado» y «El Fénix: alas que arden de rojo intenso», en traducción descriptiva. Toei Animation conserva las fichas de ambos capítulos en su catálogo.",
+      "Las imágenes de esta nota proceden de las fichas de los episodios de Toei Animation. Son material promocional de la serie. El video está anunciado por tiempo limitado y su disponibilidad en Perú no está confirmada.",
+      "Para quienes recuerdan el anime de televisión, esta entrega invita a comparar las escenas de la serie con las que hoy recrean en sus vitrinas."
+    ],
+    "question": "¿Qué escena de estos episodios recuerdas más?",
+    "sources": [
+      {
+        "label": "Shonen Jump Channel oficial · publicación de los episodios 85 y 86, 20 de diciembre de 2026",
+        "url": "https://www.youtube.com/watch?v=tJVycEtz3vg"
+      },
+      {
+        "label": "Toei Animation · fichas de los episodios 85 y 86",
+        "url": "https://lineup.toei-anim.co.jp/ja/tv/seiya/episode/86/"
+      }
+    ],
+    "market": "Japón",
+    "peru": "Disponibilidad del video en Perú por confirmar"
+  },
+  {
     "slug": "seiya-touche-metallique-opening-diciembre-2026",
     "category": "figuras",
     "type": "Lanzamiento de diciembre",

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-17",
+  "checked": "2026-12-22",
   "processing": "Descarga editorial, reducción proporcional y compresión. Imágenes completas; sin IA generativa. Vistas previas con márgenes, sin recorte.",
   "photos": [
     {
@@ -565,6 +565,20 @@
       "original": "https://boomart.pe/assets/radar/prensa/caballeros-diosa-radar-social.jpg",
       "source": "https://boomart.pe/radar/caballeros-de-la-diosa-version-oficial-espanol/",
       "credit": "BoomArt · gráfico editorial original, sin arte oficial ni personajes representados"
+    },
+    {
+      "src": "/assets/radar/prensa/anime-episodio-85-diciembre-2026.webp",
+      "original": "https://lineup.toei-anim.co.jp/upload/save_image/episode/6078/story_img_1.jpg",
+      "source": "https://lineup.toei-anim.co.jp/ja/tv/seiya/episode/85/",
+      "credit": "Toei Animation · © Masami Kurumada / Shueisha",
+      "rights": "Derechos reservados de sus titulares. No se verificó una licencia de republicación."
+    },
+    {
+      "src": "/assets/radar/prensa/anime-episodio-86-diciembre-2026.webp",
+      "original": "https://lineup.toei-anim.co.jp/upload/save_image/episode/6079/story_img_1.jpg",
+      "source": "https://lineup.toei-anim.co.jp/ja/tv/seiya/episode/86/",
+      "credit": "Toei Animation · © Masami Kurumada / Shueisha",
+      "rights": "Derechos reservados de sus titulares. No se verificó una licencia de republicación."
     }
   ]
 }
