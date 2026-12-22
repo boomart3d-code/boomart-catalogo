@@ -45,6 +45,8 @@ const bootstrap = `(() => {
   window.open = () => { opened++; status(); return {}; };
   if (scenario !== 'unavailable') window.supabase = { createClient:() => ({ rpc:async(name,args) => {
     if (name === 'registro_web_perfil') return {data:profile,error:null};
+    if (name === 'registro_cliente_guardar') return {data:{draft_ref:'REG-PRUEBA',import_code:args.p_complete?'BA-00000':null,status:'complete'},error:null};
+    if (name === 'origen_guardar') { (window.__origenes = window.__origenes || []).push(args); return {data:true,error:null}; }
     if (name === 'registro_web_guardar') {
       if (failSave) { failSave=false; return {data:null,error:{code:'TEST'}}; }
       const nuevo=!profile, d=args.p_data, local=d.delivery_method==='indriver', agency=d.delivery_method==='shalom'||d.delivery_method==='olva';

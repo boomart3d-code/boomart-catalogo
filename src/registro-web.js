@@ -243,6 +243,11 @@
     try {
       window.sessionStorage.removeItem(DRAFT_KEY);
     } catch (err) {}
+    // De dónde llegó: el servidor guarda solo la etiqueta (Google, Instagram...). Nunca frena el registro.
+    try {
+      const vid = window.localStorage.getItem("boomart_vid");
+      if (vid && result && result.nuevo) sb.rpc("origen_guardar", { p_token: token(), p_elegido: "", p_vid: vid }).then(() => {}, () => {});
+    } catch (err) {}
     if (window.BoomartTrack && result) window.BoomartTrack.event(result.nuevo ? "registro" : "registro_editado", { o: origen || "" });
     return result;
   }
