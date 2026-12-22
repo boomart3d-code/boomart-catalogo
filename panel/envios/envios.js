@@ -215,7 +215,7 @@
     const tel = telLink(telRecibe(e), e.cliente_pais);
     if (!tel) return '<div class="meta">Sin número registrado</div>';
     const nombre = (quien(e) || "").split(" ")[0];
-    const texto = `Hola ${nombre}, te escribimos de BoomArt por tu pedido: ${prodTxt(e)}.`;
+    const texto = `Hola ${nombre}`.trim(); // mensaje corto (Adrián, 22-dic-2026)
     return `<a class="wa" href="https://wa.me/${tel}?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">
         <span aria-hidden="true">💬</span> WhatsApp · ${esc(telRecibe(e))}</a>`;
   }
