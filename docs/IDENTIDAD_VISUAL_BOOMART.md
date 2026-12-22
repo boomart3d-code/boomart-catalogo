@@ -6,6 +6,11 @@ Esta normativa define la firma visual de BoomArt para documentos, pantallas, pá
 
 La identidad combina precisión técnica, acabado artesanal y energía creativa. Debe sentirse profesional y contemporánea, nunca fría; audaz, pero no estridente; especializada, sin parecer complicada.
 
+> **Desde el 22 de diciembre de 2026 hay un solo rojo de marca: `#E1132F`** (y
+> `#B50F27` para letra pequeña), en la web, en los documentos de Studio y en
+> redes. El antiguo `#FF3030` ya no se usa. La única excepción es el logo
+> oficial, que no se recolorea. Si algo de abajo dice lo contrario, manda esta nota.
+
 ## Cómo leer esta normativa: dos capas
 
 El sistema tiene **dos capas** que comparten concepto, logo, voz y reglas de
@@ -13,7 +18,7 @@ fotografía, pero no los mismos valores de color y tipografía:
 
 | Capa | Dónde se aplica | Fondo | Rojo | Tipografía |
 |---|---|---|---|---|
-| **Base de marca** | Cotizaciones, notas de venta, PDF, BoomArt Studio, correos, redes | Blanco `#FFFFFF` | Rojo BoomArt `#FF3030` | Una sola familia (Inter o sustituto) |
+| **Base de marca** | Cotizaciones, notas de venta, PDF, BoomArt Studio, correos, redes | Blanco `#FFFFFF` | Rojo BoomArt `#E1132F` | Una sola familia (Inter o sustituto) |
 | **Galería de Autor** | Solo la web `boomart.pe` | Marfil `#F4F0E8`, crema y lino cálidos (tema cálido: sin fondos negros) | Rojo de interfaz `#E1132F` | Barlow Condensed (titulares) + Inter |
 
 Cada pieza usa **una sola capa**: nunca se mezclan los dos rojos ni los dos
@@ -72,7 +77,7 @@ como fondo o luz decorativa, nunca como texto sobre claro.
 
 El rojo integrado en el logotipo oficial no se recolorea. El rojo de interfaz
 es un token independiente, calibrado para botones y texto digital; en la web
-sustituye al Rojo BoomArt `#FF3030` (no conviven en la misma pantalla).
+sustituye al Rojo BoomArt `#E1132F` (no conviven en la misma pantalla).
 
 En la web no hay superficies negras: cabecera, pie, carrito, checkout y botones
 van en tonos claros. El botón principal es rojo con texto blanco; el secundario,
@@ -160,7 +165,7 @@ Galería de Autor descrita más arriba.
 
 | Token | Valor | Uso principal |
 |---|---:|---|
-| Rojo BoomArt | `#FF3030` | Acentos, estados, llamadas a la acción, líneas de cierre |
+| Rojo BoomArt | `#E1132F` | Acentos, estados, llamadas a la acción, líneas de cierre |
 | Negro BoomArt | `#111111` | Títulos, estructura, divisores principales |
 | Carbón | `#2E2E2E` | Texto corrido y datos |
 | Gris medio | `#5F5F63` | Información secundaria y metadatos |
