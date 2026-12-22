@@ -146,7 +146,7 @@ function siteFrame({ title, description, url, schema, content, cover, modules = 
   const scripts = [
     ...(needsCommunity ? ['<script src="/vitrina/vendor/supabase-js-2.117.2.umd.js" defer></script>', '<script src="/src/supabase-config.js" defer></script>'] : []),
     ...modules.map(name => `<script type="module" src="/src/${name}.js?v=${name === "radar-moderar" ? 2 : 4}"></script>`),
-    ...(!privatePage ? ['<script src="/src/track.js?v=7" defer></script>'] : []),
+    ...(!privatePage ? ['<script src="/src/track.js?v=8" defer></script>'] : []),
   ].join("\n    ");
   return `<!doctype html>
 <html lang="es-PE">

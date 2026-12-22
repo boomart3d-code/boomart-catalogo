@@ -762,7 +762,7 @@
       card,
       couponApplied: Boolean(t.couponApplied),
       // Tiene un cupón vigente, pero es del otro medio de pago: no descuenta y se avisa.
-      couponSkipped: !polos && Boolean(selectedPaymentMethod) && !t.couponApplied && Boolean(cupon) && cupon.medio !== medioDelPago(),
+      couponSkipped: !polos && Boolean(selectedPaymentMethod) && !t.couponApplied && Boolean(cupon) && cupon.medio !== "todos" && cupon.medio !== medioDelPago(),
       cupon,
       base: baseCents / 100,
       pay: baseCents / 100

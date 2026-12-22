@@ -12,6 +12,9 @@
  *    gira: el checkout avisa el medio con setMedio("manual" | "linea" | null). El servidor sortea
  *    con la tabla de ese medio y el cupón queda atado a él: solo descuenta si el medio elegido es
  *    el del cupón (o si todavía no eligió ninguno, para mostrarlo en el carrito).
+ *  - Cupón de campaña CUP- (Marketing BoomArt, 22/12/2026): llega por enlace y lo guarda src/cupon.js.
+ *    Aquí se reclama con el registro del cliente; sirve con cualquier medio (medio "todos"), reemplaza
+ *    al giro mientras está vigente y no se acumula.
  *  - Si el servidor no responde, la compra sigue normal, sin descuento.
  */
 (function () {
@@ -103,7 +106,7 @@
       estado: data.estado, premio: data.premio || "", porcentaje: Number(data.porcentaje) || 0,
       codigo: data.codigo || "", vence_en: data.vence_en || null,
       pedido_codigo: data.pedido_codigo || "", ultimo: data.ultimo || "",
-      medio: data.medio === "linea" ? "linea" : "manual"
+      medio: data.medio === "linea" || data.medio === "todos" ? data.medio : "manual"
     };
   }
 
@@ -117,12 +120,22 @@
   }
 
   // El cupón descuenta solo con el medio de pago con que se ganó.
-  const aplica = () => vigente() && (medioElegido === null || medioElegido === state.medio);
-  const MEDIO_TEXTO = { manual: "Yape, Plin o transferencia", linea: "tarjeta o Yape en línea" };
+  const aplica = () => vigente() && (medioElegido === null || state.medio === "todos" || medioElegido === state.medio);
+  const MEDIO_TEXTO = { manual: "Yape, Plin o transferencia", linea: "tarjeta o Yape en línea", todos: "cualquier medio" };
+
+  // Cupón de campaña guardado por src/cupon.js y todavía sin reclamar: se muestra ya en el carrito.
+  const CAMPANA_KEY = "boomart_campana_v1";
+  function campana() {
+    try {
+      const c = JSON.parse(window.localStorage.getItem(CAMPANA_KEY) || "null");
+      return c && c.codigo && c.porcentaje > 0 && Date.parse(c.vence_en) > Date.now() ? c : null;
+    } catch (err) { return null; }
+  }
+  const pendiente = () => (vigente() || (state && state.estado === "reservado") ? null : campana());
 
   window.BoomartRuleta = {
-    porcentaje: () => (aplica() ? state.porcentaje : 0),
-    codigo: () => (aplica() ? state.codigo : ""),
+    porcentaje: () => (aplica() ? state.porcentaje : (!state && pendiente() || {}).porcentaje || 0),
+    codigo: () => (aplica() ? state.codigo : (!state && pendiente() || {}).codigo || ""),
     // Cupón vigente aunque sea del otro medio (para avisarle al cliente).
     cupon: () => (vigente() ? { codigo: state.codigo, porcentaje: state.porcentaje, medio: state.medio } : null),
     setMedio: (medio) => {
@@ -186,9 +199,21 @@
     document.dispatchEvent(new CustomEvent("boomart:ruleta-cambio"));
   }
 
+  // El servidor decide: si lo acepta (o ya no sirve), se olvida aquí; si no hubo conexión, se reintenta luego.
+  async function reclamarCampana() {
+    const c = campana();
+    if (!c) return;
+    const r = await rpc("campana_cupon_reclamar", { p_codigo: c.codigo });
+    if (r && (r.ok || ["ya_reclamado", "usado", "anulado", "vencido", "codigo"].includes(r.error))) {
+      try { window.localStorage.removeItem(CAMPANA_KEY); } catch (err) {}
+      document.dispatchEvent(new CustomEvent("boomart:campana", { detail: { ok: Boolean(r.ok), error: r.error || "" } }));
+    }
+  }
+
   async function load() {
     loading = true;
     render();
+    await reclamarCampana();
     const data = await rpc("ruleta_estado", {});
     loading = false;
     state = data && data.ok ? fromServer(data) : { estado: "error" };
@@ -670,6 +695,7 @@
     if (spinning || loading) msg = "";
     else if (faltaMedio) msg = "Primero elige arriba cómo vas a pagar y luego gira la ruleta.";
     else if (s.estado === "regiro") msg = "↻ ¡Gira otra vez! Tienes un giro extra: toca «Girar otra vez» o el centro de la rueda.";
+    else if (aplica() && s.medio === "todos") msg = `🎁 Tu cupón personal de ${s.porcentaje}% ya está aplicado en tu total. Vence el ${vence}.`;
     else if (aplica()) msg = `🎉 ¡Ganaste ${s.porcentaje}% de descuento! Tu cupón ya está aplicado en tu total pagando con ${MEDIO_TEXTO[s.medio]}. También te lo enviamos a tu correo.`;
     else if (vigente()) msg = `Tu cupón de ${s.porcentaje}% es para pagos con ${MEDIO_TEXTO[s.medio]}.`;
     else if (s.estado === "activo") msg = "Tu cupón ya no está vigente. Puedes continuar con tu compra normalmente.";
@@ -738,11 +764,15 @@
   });
 
   // Carrito abierto en otra visita: refleja un cupón vigente sin esperar al checkout.
-  if (isRegistered()) {
-    rpc("ruleta_estado", {}).then((data) => {
-      if (!data || !data.ok || spinning || state) return;
+  const consultar = (siempre) => {
+    if (!isRegistered()) return;
+    reclamarCampana().then(() => rpc("ruleta_estado", {})).then((data) => {
+      if (!data || !data.ok || spinning || (state && !siempre)) return;
       state = fromServer(data);
+      if (ui) render();
       if (window.BoomartCart && typeof window.BoomartCart.refresh === "function") window.BoomartCart.refresh();
     });
-  }
+  };
+  consultar(false);
+  document.addEventListener("boomart:campana-nueva", () => consultar(true));
 })();

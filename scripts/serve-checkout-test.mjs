@@ -26,6 +26,13 @@ const bootstrap = `(() => {
     {productId:'castillo-de-hogwarts',variant:null,quantity:1},
     {productId:'templo-aries',variant:'combo',quantity:1}
   ]));
+  // Cupón de campaña: ?cupon=CUP-AAAAAAAA (10 %), CUP-VENCEDAA (vencido). No sale ninguna petición real.
+  const CUPON = new URL(location.href).searchParams.get('cupon');
+  if (CUPON) {
+    const real = window.fetch.bind(window);
+    window.fetch = async (u, o) => !String(u).includes('campana_cupon_ver') ? real(u, o) : ({ json: async () => ({ok:true,porcentaje:10,vence_en:new Date(Date.now()+72*36e5).toISOString(),estado:CUPON==='CUP-VENCEDAA'?'vencido':'activo'}) });
+    addEventListener('DOMContentLoaded',() => { const s=document.createElement('script'); s.src='/src/cupon.js'; document.head.appendChild(s); });
+  }
   function status() {
     const el = document.getElementById('checkoutTestStatus');
     if (el) el.textContent = 'PRUEBA LOCAL · Sin conexión real · Guardados: '+saves+' · Pedidos: '+orders+' · WhatsApp interceptados: '+opened;
@@ -53,6 +60,11 @@ const bootstrap = `(() => {
     const VENCE = '2027-01-01T04:59:59Z';
     if (premios[0] === 'reservado' && ruleta.estado === 'disponible') ruleta = {estado:'reservado',premio:'pct10',porcentaje:10,codigo:'NAV-104233',vence_en:VENCE,pedido_codigo:'W-PR7QA',ultimo:'pct10'};
     if (premios[0] === 'vencido' && ruleta.estado === 'disponible') ruleta = {estado:'vencido',premio:'pct15',porcentaje:15,codigo:'NAV-775120',vence_en:'2026-11-30T04:59:59Z',ultimo:'pct15'};
+    if (name === 'campana_cupon_reclamar') {
+      if (!profile) return {data:{ok:false,error:'token'},error:null};
+      ruleta = {estado:'activo',premio:'pct10',porcentaje:10,codigo:args.p_codigo,vence_en:new Date(Date.now()+72*36e5).toISOString(),ultimo:'',medio:'todos'};
+      return {data:{ok:true,porcentaje:10},error:null};
+    }
     if (name === 'ruleta_estado') {
       if (!profile) return {data:{ok:false,error:'token'},error:null};
       if (premios[0] === 'bloqueado') return {data:{ok:true,estado:'bloqueado',premio:'',porcentaje:0,codigo:''},error:null};

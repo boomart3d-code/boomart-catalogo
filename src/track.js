@@ -22,6 +22,15 @@
 (function () {
   "use strict";
 
+  // Cupón de campaña (enlace ?cupon=CUP-...): lo guarda y lo muestra src/cupon.js, solo si hace falta.
+  try {
+    if (/[?&]cupon=CUP-/.test(window.location.search) || window.localStorage.getItem("boomart_campana_v1")) {
+      const s = document.createElement("script");
+      s.src = "/src/cupon.js?v=1";
+      document.head.appendChild(s);
+    }
+  } catch (err) { /* sin cupón */ }
+
   const ENDPOINT = "https://sasqusmvysbvqiggdmuj.supabase.co/functions/v1/track";
   const META_PIXEL_ID = "2940378396299063";
   const PROD_HOSTS = { "boomart.pe": 1, "www.boomart.pe": 1 };
