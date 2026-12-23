@@ -34,7 +34,7 @@
   // Shalom y Olva comparten el bloque de agencia; cada una tiene su catálogo.
   // En el de Olva cada punto dice si es "Tienda" (propia) o "Agente" (negocio aliado).
   const AGENCIES_URLS = {
-    shalom: "/registro-cliente/shalom-agencias.json",
+    shalom: "/registro-cliente/shalom-agencias.json?v=2",
     olva: "/registro-cliente/olva-agencias.json?v=3"
   };
   const isAgencyMethod = (m) => m === "shalom" || m === "olva";

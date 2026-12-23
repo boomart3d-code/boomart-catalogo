@@ -55,15 +55,6 @@
   },
   {
     "departamento": "Áncash",
-    "provincia": "Huaraz",
-    "distrito": "Huaraz",
-    "nombre": "Huaraz Co",
-    "direccion": "Av. 27 De Noviembre Cdra. 20 S/N - Villon Bajo, Referencia: Al Costado Del Grifo Primax",
-    "telefono": "(01) 500 7878",
-    "tamano": "Grande / Co"
-  },
-  {
-    "departamento": "Áncash",
     "provincia": "Carhuaz",
     "distrito": "Carhuaz",
     "nombre": "Carhuaz",
@@ -180,13 +171,40 @@
     "tamano": "Mediana"
   },
   {
-    "departamento": "Apurímac",
-    "provincia": "Abancay",
-    "distrito": "Abancay",
-    "nombre": "Abancay",
-    "direccion": "Av. Panamericana S/N - Abancay - Apurímac, Ref. A 100 Metros De La Comisaría De Bellavista, Al Costado De Maderera Vega",
+    "departamento": "Áncash",
+    "provincia": "Huaraz",
+    "distrito": "Huaraz",
+    "nombre": "Av 27 De Noviembre Co",
+    "direccion": "Av. 27 De Noviembre Cdra. 20 S/N - Villon Bajo, Referencia: Al Costado Del Grifo Primax",
     "telefono": "(01) 500 7878",
     "tamano": "Grande / Co"
+  },
+  {
+    "departamento": "Áncash",
+    "provincia": "Huaraz",
+    "distrito": "Independencia",
+    "nombre": "Huaraz Independencia",
+    "direccion": "Jr. Candelaria Villar N. 631, Ref. Esquina Con Con Jr. Huaylas Casa De 4 Pisos Amarillo",
+    "telefono": "01 500 7878",
+    "tamano": "Micro"
+  },
+  {
+    "departamento": "Áncash",
+    "provincia": "Huaraz",
+    "distrito": "Independencia",
+    "nombre": "Palmira",
+    "direccion": "Av. Centenario N°2371 – Barrio Palmira, Ref. Al Costado De Venta De Comidas Plaza Norte",
+    "telefono": "01 500 7878",
+    "tamano": "Terminal"
+  },
+  {
+    "departamento": "Áncash",
+    "provincia": "Huari",
+    "distrito": "Huari",
+    "nombre": "Huari",
+    "direccion": "Av. Circunvalación Baja N.° 865. Ref: Frente A La Plaza De Toros.",
+    "telefono": "(01) 500 7878",
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Apurímac",
@@ -207,6 +225,24 @@
     "tamano": "Grande / Co"
   },
   {
+    "departamento": "Apurímac",
+    "provincia": "Abancay",
+    "distrito": "Abancay",
+    "nombre": "Abancay Co",
+    "direccion": "Av. Panamericana S/N - Abancay - Apurímac, Ref. A 100 Metros De La Comisaría De Bellavista, Al Costado De Maderera Vega",
+    "telefono": "(01) 500 7878",
+    "tamano": "Grande / Co"
+  },
+  {
+    "departamento": "Apurímac",
+    "provincia": "Abancay",
+    "distrito": "Curahuasi",
+    "nombre": "Curahuasi",
+    "direccion": "Av. Panamericana S/N. Ref. Al Costado De La Coopertiva San Pedro.",
+    "telefono": "(01) 500 7878",
+    "tamano": "Grande / Co"
+  },
+  {
     "departamento": "Arequipa",
     "provincia": "Arequipa",
     "distrito": "Arequipa",
@@ -219,19 +255,10 @@
     "departamento": "Arequipa",
     "provincia": "Arequipa",
     "distrito": "Arequipa",
-    "nombre": "Aeropuerto Arequipa",
-    "direccion": "Aeropuerto Internacional Alfredo Rodríguez",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Arequipa",
-    "provincia": "Arequipa",
-    "distrito": "Arequipa",
     "nombre": "Mall Lambramani",
     "direccion": "Av. Lambramani 325, Arequipa - Arequipa- Arequipa, Ref. Dentro Del Mall Lambramani (Sotano Piso -4)",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "Arequipa",
@@ -240,7 +267,7 @@
     "nombre": "Av Lima",
     "direccion": "Av. Lima N° 406 – Alto Selva Alegre - Arequipa, Ref. Esquina Con Av. Obrera Cuadra 20",
     "telefono": "(01) 500 7878",
-    "tamano": "Micro"
+    "tamano": "Mini-Micro"
   },
   {
     "departamento": "Arequipa",
@@ -258,7 +285,7 @@
     "nombre": "Plaza La Tomilla",
     "direccion": "Av. Ramón Castilla N° 1000 - B La Tomilla Cayma - Referencia: En La Misma Plaza Tomilla",
     "telefono": "(01) 500 7878",
-    "tamano": "Mini-Micro"
+    "tamano": "Micro"
   },
   {
     "departamento": "Arequipa",
@@ -294,7 +321,7 @@
     "nombre": "Av Pumacahua",
     "direccion": "Urb. San Felipe Av Pumacahua Lt 14, Cerro Colorado Arequipa, Ref. A Dos Cdras. Antes De Llegar Al Metro Cencosud / Ex Notaria Concha Revilla.",
     "telefono": "(01) 500 - 7878",
-    "tamano": "Pequeña"
+    "tamano": "Mediana"
   },
   {
     "departamento": "Arequipa",
@@ -366,7 +393,7 @@
     "nombre": "Miraflores Arequipa",
     "direccion": "Urb. Residencial Felipe Santiago Salaverry - Calle Teniente Rodríguez Mz. H Lt. 11, Miraflores - Arequipa - Arequipa, Ref. A Media Cdra. De La Compañia De Bombero De Miraflores",
     "telefono": "(01) 500 7878",
-    "tamano": "Micro"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Arequipa",
@@ -488,15 +515,6 @@
   {
     "departamento": "Arequipa",
     "provincia": "Islay",
-    "distrito": "Mollendo",
-    "nombre": "Cercado Mollendo",
-    "direccion": "Calle Dean Valdivia 388 Cercado, Referencia: Esquina Con Blondel",
-    "telefono": "(01) 500 7878",
-    "tamano": "Micro"
-  },
-  {
-    "departamento": "Arequipa",
-    "provincia": "Islay",
     "distrito": "Cocachacra",
     "nombre": "Cocachacra",
     "direccion": "Centro Poblado Cocachacra Mz. N5 Sub-Lote 5B Calle Dean Valdivia, Cocachacra - Islay - Arequipa, Ref. Del Parque San Francisco Una Cdra. Hacia Abajo",
@@ -519,15 +537,6 @@
     "nombre": "Ayacucho Co",
     "direccion": "Aa.Hh Complejo Artesanal T1 Lt1 - Ayacucho - Referencia : A Una Cuadra De La Puerta 2 Del Terminal Terrestre Libertadores De América",
     "telefono": "01 5007878",
-    "tamano": "Grande / Co"
-  },
-  {
-    "departamento": "Ayacucho",
-    "provincia": "Huamanga",
-    "distrito": "Ayacucho",
-    "nombre": "Aeropuerto Ayacucho",
-    "direccion": "Aeropuerto Internacional Alfredo Mendívil Duarte De Ayacucho",
-    "telefono": "",
     "tamano": "Grande / Co"
   },
   {
@@ -582,7 +591,7 @@
     "nombre": "Cajamarca Horacio Zevallos",
     "direccion": "Jr. Emilio Barrantes Mz X Lote 3 Urb. Horacio Zevallos - Cajamarca. Referencia A Una Cuadra De La Universidad Privada Del Norte (Upn) Y Vía De Evitamiento Norte Cuadra 13.",
     "telefono": "01 5007878",
-    "tamano": "Mediana"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Cajamarca",
@@ -591,16 +600,7 @@
     "nombre": "Barrio San Jose",
     "direccion": "Jr. Chanchamayo N° 1162 - Barrio San José Cajamarca, Referencia: Paralela Con Jr. Huancavelica Y Jr. Sara Macdougall.",
     "telefono": "01 5007878",
-    "tamano": "Mediana"
-  },
-  {
-    "departamento": "Cajamarca",
-    "provincia": "Cajamarca",
-    "distrito": "Cajamarca",
-    "nombre": "Aeropuerto Cajamarca",
-    "direccion": "Aeropuerto Mayor General Fap Armando Revoredo Iglesias",
-    "telefono": "",
-    "tamano": "Terminal"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Cajamarca",
@@ -652,7 +652,7 @@
     "provincia": "Celendin",
     "distrito": "Celendin",
     "nombre": "Celendin",
-    "direccion": "Jr. Pedro Ortiz Montoya 148, Referencia: Esquina Con Av. Amazonas",
+    "direccion": "Jirón San Juan N.° 623. Ref.  Esquina Con Jirón José Gálvez Y A Una Cdra. Del Pedagógico.",
     "telefono": "(01) 500 7878",
     "tamano": "Grande / Co"
   },
@@ -768,15 +768,6 @@
     "departamento": "Callao",
     "provincia": "Callao",
     "distrito": "Callao",
-    "nombre": "Aeropuerto Callao",
-    "direccion": "Aeropuerto Internacional Jorge Chavez",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Callao",
-    "provincia": "Callao",
-    "distrito": "Callao",
     "nombre": "Av Bertello Callao",
     "direccion": "Av. Alejandro Bertello Bollati Mz. B Lt. 20 Y 21 – Urb. Progresiva Bahía Blanca – Callao - Callao - Callao, Ref. Frente Al Mercado Costa Azul",
     "telefono": "(01) 500 7878",
@@ -790,15 +781,6 @@
     "direccion": "Av. Saenz Peña N° 414 - 416 - Callao - Callao, Ref. Cruce Con Av. Marco Polo",
     "telefono": "(01) 500 7878",
     "tamano": "Micro"
-  },
-  {
-    "departamento": "Callao",
-    "provincia": "Callao",
-    "distrito": "Bellavista",
-    "nombre": "Bellavista Callao",
-    "direccion": "Av. Elmer Faucett 1641 - Urb. Jardines Virú Mz. B Lt 46, Bellavista - Callao, Ref. A 2 Cuadras Del Cruce De Av. Faucett Con Av. Venezuela",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
   },
   {
     "departamento": "Callao",
@@ -855,11 +837,20 @@
     "tamano": "Pequeña"
   },
   {
-    "departamento": "Cusco",
-    "provincia": "Cusco",
-    "distrito": "Cusco",
-    "nombre": "Aeropuerto Cusco",
-    "direccion": "Aeropuerto Internacional Alejandro Velasco Astete",
+    "departamento": "Callao",
+    "provincia": "Callao",
+    "distrito": "Bellavista",
+    "nombre": "Av. Faucett  Bellavista",
+    "direccion": "Av. Elmer Faucett 1641 - Urb. Jardines Virú Mz. B Lt 46, Bellavista - Callao, Ref. A 2 Cuadras Del Cruce De Av. Faucett Con Av. Venezuela",
+    "telefono": "(01) 500 7878",
+    "tamano": "Micro"
+  },
+  {
+    "departamento": "Callao",
+    "provincia": "Callao",
+    "distrito": "Bellavista",
+    "nombre": "Av. José Galvez Bellavista",
+    "direccion": "Av. Jose Galvez 1383 - Bellavista, Callao - Callao, Ref. A 2 Cdrs. De Farenet Del Óvalo La Perla",
     "telefono": "",
     "tamano": "Terminal"
   },
@@ -924,7 +915,7 @@
     "nombre": "Urb. Bancopata Av. Industrial",
     "direccion": "Av. Industrial Urb. Bancopata J-20, Santiago - Cusco, Ref. A 2 Cdras. Del Ovalo Pachacutec, Frente A La Empresa Coca Cola",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "Cusco",
@@ -964,6 +955,24 @@
   },
   {
     "departamento": "Cusco",
+    "provincia": "Cusco",
+    "distrito": "Cusco",
+    "nombre": "Collasuyo",
+    "direccion": "Fracción A, Mz. O - Lt. 12. Urb. Ucchullo. Ref. Ingresa Por La Av. Universitaria Y Avanza Una Cdra. Desde La Puerta N.° 6 De La Unsaac, En Dirección A La Av. Collasuyo.",
+    "telefono": "01 500 7878",
+    "tamano": "Pequeña"
+  },
+  {
+    "departamento": "Cusco",
+    "provincia": "Cusco",
+    "distrito": "Wanchaq",
+    "nombre": "Av. Huayruropata",
+    "direccion": "Av. Tomasa Tito Condemayta N1706, Ref. Al Costado Del Terminal De Sicuani De Buses Rápidos Por La Via Del Ipd",
+    "telefono": "01 500 7878",
+    "tamano": "Micro"
+  },
+  {
+    "departamento": "Cusco",
     "provincia": "Anta",
     "distrito": "Anta",
     "nombre": "Anta Izcuchaca",
@@ -993,15 +1002,6 @@
     "departamento": "Cusco",
     "provincia": "Canchis",
     "distrito": "Sicuani",
-    "nombre": "Sicuani Co Ovalo San Andres",
-    "direccion": "Prolong. Av. Arequipa 1010 S/N, Ref: Al Costado Del Grifo Guadalupe En El Óvalo San Andrés",
-    "telefono": "015007878",
-    "tamano": "Grande / Co"
-  },
-  {
-    "departamento": "Cusco",
-    "provincia": "Canchis",
-    "distrito": "Sicuani",
     "nombre": "Sicuani Av Manuel Callo",
     "direccion": "Jr. Inambari Nro. 208, Sicuani - Canchis - Cusco, Ref. Al Frente Del Bcp Y De Caja Piura",
     "telefono": "015007878",
@@ -1018,12 +1018,21 @@
   },
   {
     "departamento": "Cusco",
+    "provincia": "Canchis",
+    "distrito": "Sicuani",
+    "nombre": "Sicuani Av Confederacion Co",
+    "direccion": "Av. Confederacion N° 659, Ref. Al Frente Del Ovalo Entrada De Sicuani / Al Frente De La Comisaria De Torcoma",
+    "telefono": "015007878",
+    "tamano": "Grande / Co"
+  },
+  {
+    "departamento": "Cusco",
     "provincia": "Chumbivilcas",
     "distrito": "Santo Tomas",
     "nombre": "Santo Tomas",
     "direccion": "Calle Bolognesi Mz. 02 Lt. 25, Santo Tomas - Chumbivilcas - Cusco, Ref. A Espaldas De La Polleria Pico Dorado Y A Media Cdra. De La Av Santa Barbara",
     "telefono": "(01) 500 7878",
-    "tamano": "Grande / Co"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Cusco",
@@ -1050,7 +1059,7 @@
     "nombre": "Pichari",
     "direccion": "Asoc. Gral. Juan Velasco A. Mz. B Lt. 2 , Pichari - La Convencion – Cusco, Ref. Al Costado De Techo Propio",
     "telefono": "01 500 7878",
-    "tamano": "Terminal"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Cusco",
@@ -1066,7 +1075,7 @@
     "provincia": "Quispicanchi",
     "distrito": "Ocongate",
     "nombre": "Ocongate",
-    "direccion": "Sect. Mayo Ucjo S/N, Ocongate - Quispicanchi - Cusco, Ref. A La Espalda Del Terminal De Buses De Ocongate / A Orillas De La Carreta A Mazuko",
+    "direccion": "Av. Ausangate S/N, Barrio Túpac Amaru. Ref: Al Costado De La Carpintería Emmanuel. A Orillas De La Carretera Interoceánica A Mazuko.",
     "telefono": "(01) 500 7878",
     "tamano": "Grande / Co"
   },
@@ -1118,8 +1127,17 @@
   {
     "departamento": "Huánuco",
     "provincia": "Huanuco",
+    "distrito": "Amarilis",
+    "nombre": "Amarilis Co",
+    "direccion": "Jr. Los Pinos Lote 3 -D2 Urb Los Pinos - Amarilis - Huánuco, Ref. A La Espalda De Toyota Huánuco",
+    "telefono": "(01) 500 7878",
+    "tamano": "Grande / Co"
+  },
+  {
+    "departamento": "Huánuco",
+    "provincia": "Huanuco",
     "distrito": "Huanuco",
-    "nombre": "Jr Aguilar",
+    "nombre": "Jr Mayro",
     "direccion": "Jr. Mayro N° 344, Ref. A Una Cdra. Del Parque San Pedro",
     "telefono": "(01) 500 7878",
     "tamano": "Pequeña"
@@ -1127,11 +1145,11 @@
   {
     "departamento": "Huánuco",
     "provincia": "Huanuco",
-    "distrito": "Amarilis",
-    "nombre": "Amarilis Co",
-    "direccion": "Jr. Los Pinos Lote 3 -D2 Urb Los Pinos - Amarilis - Huánuco, Ref. A La Espalda De Toyota Huánuco",
-    "telefono": "(01) 500 7878",
-    "tamano": "Grande / Co"
+    "distrito": "Pillco Marca",
+    "nombre": "Cayhuayna",
+    "direccion": "Av. Pilcomarca N.° 133 - Cayhuayna - Huánuco Referencia: Frente Al Grifo Delta.",
+    "telefono": "01 500 7878",
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Huánuco",
@@ -1185,7 +1203,7 @@
     "nombre": "Ica Av. Jj Elias",
     "direccion": "Manzana B, Sub-Lote 02 Del Fundo La Palma Ica, Ref. Cruce De Av. Cutervo Con Av. J.J Elias",
     "telefono": "(01) 500 7878",
-    "tamano": "Micro"
+    "tamano": "Mini-Micro"
   },
   {
     "departamento": "Ica",
@@ -1203,7 +1221,7 @@
     "nombre": "La Tinguiña",
     "direccion": "Calle Francisco Sales Sotelo N° 298 Sub Lote 3, La Tinguiña - Ica – Ica, Ref. Cruce De La Av.Frncisco Sales Sotelo Y Av. Jose Carlos Mariategui",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "Ica",
@@ -1289,15 +1307,6 @@
   {
     "departamento": "Ica",
     "provincia": "Nazca",
-    "distrito": "El Ingenio",
-    "nombre": "El Ingenio",
-    "direccion": "Av. Principal Tulin 204, El Ingenio - Nazca - Ica, Ref. Fremte A A La Plaza De Tulin",
-    "telefono": "(01) 500 7878",
-    "tamano": "Mediana"
-  },
-  {
-    "departamento": "Ica",
-    "provincia": "Nazca",
     "distrito": "Marcona",
     "nombre": "San Juan De Marcona",
     "direccion": "A. H. San Martín De Porres E-28 San Juan De Marcona - Nazca - Ica, Ref. Entre El Hotel San Martin Y El Minimarket Lana",
@@ -1311,7 +1320,7 @@
     "nombre": "Vista Alegre Co",
     "direccion": "Carretera Panamericana Sur N\\U00B0 906, Vista Alegre - Nazca -\\U00A0Ica, Ref. Frente Al Aeropuerto De Vista Alegre",
     "telefono": "",
-    "tamano": "Grande / Co"
+    "tamano": "Terminal"
   },
   {
     "departamento": "Ica",
@@ -1353,15 +1362,6 @@
     "departamento": "Junín",
     "provincia": "Huancayo",
     "distrito": "Huancayo",
-    "nombre": "Terminal De Bus",
-    "direccion": "Av. Evitamiento S/N - Counter N°13",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Junín",
-    "provincia": "Huancayo",
-    "distrito": "Huancayo",
     "nombre": "Terminal Los Andes",
     "direccion": "Av. Ferrocarril S/N - Huancayo - Counter N° 14, Ref. Terminal Terrestre Los Andes, Frente Al Open Plaza",
     "telefono": "(01) 500 7878",
@@ -1384,24 +1384,6 @@
     "direccion": "Jr. 28 De Julio N° 935, Ref. Esquina 28 De Julio Y Santos Chocano",
     "telefono": "(01) 500 7878",
     "tamano": "Mini-Micro"
-  },
-  {
-    "departamento": "Junín",
-    "provincia": "Huancayo",
-    "distrito": "Chilca",
-    "nombre": "Chilca Leoncio Prado",
-    "direccion": "Jr. Leonico Prado 656, Chilca – Huancayo - Junín Referencia: Esquina Con Jiron Jose Olaya",
-    "telefono": "01 5007878",
-    "tamano": "Grande / Co"
-  },
-  {
-    "departamento": "Junín",
-    "provincia": "Huancayo",
-    "distrito": "El Tambo",
-    "nombre": "Av Mariscal Castilla Co Parque Industrial",
-    "direccion": "Av Mariscal Castilla 2769 Referencia : Frente Al Colegio Andres Bello",
-    "telefono": "(01) 500 - 7878",
-    "tamano": "Grande / Co"
   },
   {
     "departamento": "Junín",
@@ -1453,9 +1435,36 @@
     "provincia": "Huancayo",
     "distrito": "Sapallanga",
     "nombre": "Sapallanga",
-    "direccion": "Ca. Coronel Cisneros 598, Sapallanga – Huancayo – Junin, Ref. Esquina Con Av. Mariscal Caceres",
+    "direccion": "Ca. Coronel Cisneros 598, Ref. Esquina Con Av. Mariscal Caceres",
     "telefono": "01 500 7878",
+    "tamano": "Pequeña"
+  },
+  {
+    "departamento": "Junín",
+    "provincia": "Huancayo",
+    "distrito": "Huancayo",
+    "nombre": "Av Palian",
+    "direccion": "Av. Palián Mz. G  - Lt. 22, Ref. A Dos Cdras. Del Colegio Asunción De Palián",
+    "telefono": "(01) 500 7878",
     "tamano": "Terminal"
+  },
+  {
+    "departamento": "Junín",
+    "provincia": "Huancayo",
+    "distrito": "Chilca",
+    "nombre": "Chilca Co Leoncio Prado",
+    "direccion": "Jr. Leonico Prado 656, Chilca – Huancayo - Junín Referencia: Esquina Con Jiron Jose Olaya",
+    "telefono": "01 5007878",
+    "tamano": "Grande / Co"
+  },
+  {
+    "departamento": "Junín",
+    "provincia": "Huancayo",
+    "distrito": "El Tambo",
+    "nombre": "Av Mariscal Castilla  Parq Industrial",
+    "direccion": "Av Mariscal Castilla 2769  Referencia : Frente Al Colegio Andres Bello",
+    "telefono": "(01) 500 - 7878",
+    "tamano": "Grande / Co"
   },
   {
     "departamento": "Junín",
@@ -1605,15 +1614,6 @@
     "departamento": "La Libertad",
     "provincia": "Trujillo",
     "distrito": "Trujillo",
-    "nombre": "Aperopuerto Trujillo",
-    "direccion": "Aeropuerto Internacional Capitán Fap Carlos Martinez De Pinillos",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "La Libertad",
-    "provincia": "Trujillo",
-    "distrito": "Trujillo",
     "nombre": "Calle Santa Cruz - America Sur",
     "direccion": "Calle Santa Cruz N° 389 Chicago - Trujillo - La Libertad, Ref. A Media Cdra. De La Av. America Sur/A Media Cuadra Del Estadio Chan Chan.",
     "telefono": "(01) 500 7878",
@@ -1626,7 +1626,7 @@
     "nombre": "Av Hnos Uceda - America Norte",
     "direccion": "Av. Hermanos Uceda Meza N° 269 Urb Miraflores Ii Etapa - Trujillo - Trujillo - La Libertad, Ref. A Una Cdra. De Av. America Norte. / Entre Av. Miraflores Y Av. Salvador Lara",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "La Libertad",
@@ -1723,7 +1723,7 @@
     "provincia": "Trujillo",
     "distrito": "Moche",
     "nombre": "Moche",
-    "direccion": "Av. La Marina Lote 25 - B – Moche – Trujillo - La Libertad, Ref. A Media Cdra De La Comisaría De Moche",
+    "direccion": "Calle Elio Jacobo Mz. D - Lt. 13. Cruce Con Av. La Marina A Una Cdra. De Essalud Moche. Frente Al Parque El Paraíso.",
     "telefono": "(01) 500 7878",
     "tamano": "Pequeña"
   },
@@ -1735,6 +1735,24 @@
     "direccion": "Av. Larco 865, Trujillo - Trujillo - La Libertad, Ref. Mz X Lt 28 Cui San Andres V Etapa Tercer Sector",
     "telefono": "(01) 500 7878",
     "tamano": "Pequeña"
+  },
+  {
+    "departamento": "La Libertad",
+    "provincia": "Trujillo",
+    "distrito": "El Porvenir",
+    "nombre": "Av Manco Inca",
+    "direccion": "Calle Manco Inca 0522 Pp .Jj, Ref. Cruce Con Av. Pumacahua Y A 1 Cdra. De Sedalib",
+    "telefono": "01 500 7878",
+    "tamano": "Pequeña"
+  },
+  {
+    "departamento": "La Libertad",
+    "provincia": "Trujillo",
+    "distrito": "La Esperanza",
+    "nombre": "Urb Manuel Arevalo",
+    "direccion": "Mz. B21 Lt. 05 Urb Manuel Arevalo Iii Etapa B, Ref. Cruce Con Av. Cahuide A Una Cdra. Del Complejo Deportivo Paz Y Amistad",
+    "telefono": "01 500 7878",
+    "tamano": "Micro"
   },
   {
     "departamento": "La Libertad",
@@ -1768,7 +1786,7 @@
     "provincia": "Chepen",
     "distrito": "Pacanga",
     "nombre": "Pacanguilla",
-    "direccion": "Carretera Panamericana # 835 - Urb. Pacanguilla - Distrito Pacanga, Referencia: En La Misma Panamericana",
+    "direccion": "Carretera Panamericana N.° 1049 Urb. Pacanguilla. Ref. A Una Cdra. Del Establecimiento De Salud Pacanguilla.",
     "telefono": "01 5007878",
     "tamano": "Mediana"
   },
@@ -1813,7 +1831,7 @@
     "provincia": "Pacasmayo",
     "distrito": "Pacasmayo",
     "nombre": "Pacasmayo Las Palmeras",
-    "direccion": "Ctra. Panamericana Norte N° Mz. P Lt. 4A - A.H. Las Palmeras, Referencia: Entre Av. Sucre Y Av. Leoncio Prado",
+    "direccion": "Av. Panamericana Mz. 023 Lt. 003 Sector La Palmera, Ref. Paradero Del Muro Azul, Panamericana Norte Con Cruce Con Av. Huánuco, Sector Las Palmera",
     "telefono": "(01) 500 7878",
     "tamano": "Grande / Co"
   },
@@ -1884,15 +1902,6 @@
     "departamento": "Lambayeque",
     "provincia": "Chiclayo",
     "distrito": "Chiclayo",
-    "nombre": "Aeropuertochiclayo",
-    "direccion": "Aeropuerto Internacional Capitán Fap José Abelardo Quiñones Gonzáles",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Lambayeque",
-    "provincia": "Chiclayo",
-    "distrito": "Chiclayo",
     "nombre": "Av Las Americas",
     "direccion": "Av. Las Américas Lt. 42 Mz. D, Urb. Monterrico - I Etapa, Chiclayo - Chiclayo - Lambayeque, Ref. A Media Cdra. Entre La Av. Colectora Y Av. Las Americas Y A Media Cdra. Del Grifo Sr. De Sipán",
     "telefono": "(01) 500 7878",
@@ -1948,7 +1957,7 @@
     "provincia": "Chiclayo",
     "distrito": "Pimentel",
     "nombre": "Pimentel",
-    "direccion": "Calle Miguel Grau Mz B Lote 3 - Pimentel - Chiclayo - Lambayeque, Ref. Al Costado De La Comisaria De Pimentel",
+    "direccion": "Calle Juan Velasco Alvarado N.° 472. Ref. Intersección Con La Calle Ciro Alegría. A Unas Cdras. Del Centro De Salud Pimentel.",
     "telefono": "(01) 500 7878",
     "tamano": "Pequeña"
   },
@@ -2056,9 +2065,18 @@
     "provincia": "Lambayeque",
     "distrito": "Tucume",
     "nombre": "Tucume",
-    "direccion": "Av. Federico Villarreal N° 982 (Ctra. Fernando Belaunde Terry), Referencia: A Media Cdra. Del Cementerio Jardines De La Paz",
+    "direccion": "Calle Federico Villarreal Nro. 1157, Ref. Frente Al Molino Santamaría",
     "telefono": "(01) 500 7878",
     "tamano": "Mediana"
+  },
+  {
+    "departamento": "Lambayeque",
+    "provincia": "Lambayeque",
+    "distrito": "Mochumi",
+    "nombre": "Mochumi",
+    "direccion": "Calle San Martín N°448, Ref. Altura De La Comisaría De Mochumí.",
+    "telefono": "01 500 7878",
+    "tamano": "Micro"
   },
   {
     "departamento": "Lima",
@@ -2103,14 +2121,14 @@
     "nombre": "Ancon",
     "direccion": "Carretera Serpentín De Pasamayo Mz. G Lt. 3 Sublt. B - Asoc. De Prop. Casa Huerta Ind. Pecuarias San Pedro Zona 4, Ancón - Lima-Lima, Ref. A 1 Cdra. Del Ovalo De Ancón",
     "telefono": "(01) 500 7878",
-    "tamano": "Micro"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "Ate-Vitarte",
     "nombre": "Huaycan Entrada",
-    "direccion": "Av. Andrés Avelino Cáceres Mz G Lt. 14, 1Er Piso Prog De Viv. Philadelfia De Ate Iv Etapa, Ate Vitarte - Lima - Lima, Ref. A Una Cdra. De La Ctra. Central, Paradero El Lavadero",
+    "direccion": "Ctra. Central Km. 17.5 Mz. I Lt. 1 Praderas De Pariachi, Ref. Misma Ctra. Central A Una Cdra. Del Paradero El Lavadero Y Dos Cdras. Del Grifo El Negro",
     "telefono": "(01) 500 7878",
     "tamano": "Pequeña"
   },
@@ -2157,7 +2175,7 @@
     "nombre": "Santa Clara",
     "direccion": "Av. Pedro Ruíz Gallo Mz. H Lt. 3. Asoc. Viv. Villa San Luis, Santa Clara - Ate Vitarte - Limaref: Entre El Real Plaza Y La Utp Santa Clara",
     "telefono": "(01) 500 7878",
-    "tamano": "Mediana"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Lima",
@@ -2203,15 +2221,6 @@
     "direccion": "Av. Horacio Zeballos Mz. V Lt. 12 Prog. Viv. Residencial Pariachi (Sec. 031) Zona 5, Ate - Lima - Lima, Ref. Frente Al Circuito De Manejo Garcilaso De La Vega",
     "telefono": "(01) 500 7878",
     "tamano": "Mediana"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Ate-Vitarte",
-    "nombre": "Los Virreyes - Ate (Por Definir)",
-    "direccion": "Av. Los Virreyes Mz. A Lt. 21 Urb. Tilda Sec. 010 Zn. 03, Ref. A 2 Cdras. Del Innova Schools De Ate Vitarte",
-    "telefono": "01 500 7878",
-    "tamano": "Terminal"
   },
   {
     "departamento": "Lima",
@@ -2333,15 +2342,6 @@
   {
     "departamento": "Lima",
     "provincia": "Lima",
-    "distrito": "Cieneguilla",
-    "nombre": "Reparto San Luis",
-    "direccion": "San Luis",
-    "telefono": "(01) 500 7878",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
     "distrito": "Comas",
     "nombre": "Av Univ. Retablo",
     "direccion": "Av. Universitaria N° 7241, Referencia: Ex Boulevard De Retablo / A 2 Cdras Del Metro De Belaunde",
@@ -2370,19 +2370,10 @@
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "Comas",
-    "nombre": "Av Tupac Amaru Cdra. 57",
-    "direccion": "Av. Tupac Amaru 5725-5727 - Urb. Huaquillay I Etapa, Comas - Lima - Lima, Ref. A Media Cdra. Del Banco De La Nación",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Comas",
     "nombre": "Av. Univ. Parque Sinchi Roca",
     "direccion": "Av. Universitaria Norte Mzn. Q1 Lte. 030 Urb. Primavera,Comas-Lima - Lima, Ref. A Media Cdra. Del Ingreso Al Parque Zona Sinchi Roca",
     "telefono": "(01) 500 7878",
-    "tamano": "Mediana"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Lima",
@@ -2418,15 +2409,6 @@
     "nombre": "La Cincuenta",
     "direccion": "Av. Tupac Amaru N° 4708 - 4710, Ref. A Una Cdra. Del Paradero Estación Naranjal",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Independencia",
-    "nombre": "Plaza Norte S. Express",
-    "direccion": "Av. Gerardo Unger Nro. 6917 Int. Lb 19",
-    "telefono": "",
     "tamano": "Micro"
   },
   {
@@ -2451,24 +2433,6 @@
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "Jesus Maria",
-    "nombre": "Av. San Felipe",
-    "direccion": "Av. San Felipe 1195 - Jesús María",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Jesus Maria",
-    "nombre": "Av. Arenales",
-    "direccion": "Av. Arenales 391, Referencia: A 2 Cdras. De Av. 28 De Julio A La Espalda De La Utp",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Jesus Maria",
     "nombre": "Jesus Maria",
     "direccion": "Av. Mariscal Luzuriaga 584-586 Jesús María - Lima, Ref. A Cuadra Y Media Del Parque San José, Paralelo A La Av. Mello Franco",
     "telefono": "(01) 500 7878",
@@ -2481,7 +2445,7 @@
     "nombre": "Av La Fontana",
     "direccion": "Av La Fontana 440 - La Molina (Cc La Rotonda Ii Local 1018)",
     "telefono": "(01) 500 7878",
-    "tamano": "Micro"
+    "tamano": "Mini-Micro"
   },
   {
     "departamento": "Lima",
@@ -2532,15 +2496,6 @@
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "La Victoria",
-    "nombre": "Jr. Luna Pizarro",
-    "direccion": "Jr. Luna Pizarro N° 701 - La Victoria, Referencia: Esquina Hipólito Unanue",
-    "telefono": "01 500 7878",
-    "tamano": "Solo Envíos"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "La Victoria",
     "nombre": "Jr. Raymondi",
     "direccion": "Jr. Antonio Raymondi Nro. 113",
     "telefono": "015007878",
@@ -2558,24 +2513,6 @@
   {
     "departamento": "Lima",
     "provincia": "Lima",
-    "distrito": "La Victoria",
-    "nombre": "Area Shalom Empresas",
-    "direccion": "Direccion",
-    "telefono": "01 5007878",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "La Victoria",
-    "nombre": "Caja Transporte Mexico",
-    "direccion": "Cargando",
-    "telefono": "(01) 500 7878",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
     "distrito": "Lince",
     "nombre": "Jr Casanova Con Petit Thouars",
     "direccion": "Jr. Domingo Casanova N°318 Lince - Lima, Ref. Cruce Con Petit Thouars",
@@ -2589,7 +2526,7 @@
     "nombre": "Av Jose Leal Cdra 6",
     "direccion": "Av. Coronel José Leal 648, Urb. Fundo Lobatón, Lince - Lince, Ref. Paralela A La Cdra. 6 De La Av. Canevaro",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "Lima",
@@ -2616,7 +2553,7 @@
     "nombre": "Av. Angelica Gamarra",
     "direccion": "Av. Angelica Gamarra De Leon Valverde N° 621 Urb El Trebol, Los Olivos - Lima, Ref. A La Altura Del Kfc / Cruce Con Av. Alfa",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "Lima",
@@ -2676,28 +2613,10 @@
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "Lurigancho",
-    "nombre": "Cd. Talleres-Huachipa",
-    "direccion": "V",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Lurigancho",
     "nombre": "Chosica",
     "direccion": "El Sol 124 (Parque Echenique) Lurigancho - Chosica",
     "telefono": "(01) 500 7878",
     "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Lurigancho",
-    "nombre": "Huachipa Co",
-    "direccion": "Huachipa Este - Manzana A18 Lote 1, 2, 3 Calle B, Calle 08, Calle A, Ref. Al Costado De Industrias Eléctricas Kba",
-    "telefono": "(01) 500 7878",
-    "tamano": "Grande / Co"
   },
   {
     "departamento": "Lima",
@@ -2712,19 +2631,10 @@
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "Lurigancho",
-    "nombre": "Huachipa Co 2",
-    "direccion": "Huachipa Este - Manzana A18 Lote 1, 2, 3 Calle B, Calle 08, Calle A, Ref. Al Costado De Industrias Eléctricas Kba",
-    "telefono": "(01) 500 7878",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Lurigancho",
     "nombre": "Av Las Torres",
     "direccion": "Av. Las Torres Sub. Lt. 18A - 1D, Fundo Huachipa, Parcela Media, Lurigancho - Lima - Lima, Ref. Al Frente Del Cruce Con Av. Media Luna",
     "telefono": "01 500 7878",
-    "tamano": "Terminal"
+    "tamano": "Micro"
   },
   {
     "departamento": "Lima",
@@ -2774,56 +2684,11 @@
   {
     "departamento": "Lima",
     "provincia": "Lima",
-    "distrito": "Miraflores",
-    "nombre": "Av. Jose Pardo",
-    "direccion": "Av. Jose Pardo N?533",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Miraflores",
-    "nombre": "Calle Berlin",
-    "direccion": "Calle Berlín 219 - Miraflores",
-    "telefono": "015007878",
-    "tamano": "Agente"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Miraflores",
-    "nombre": "Av. Roosevelt",
-    "direccion": "Av. Roosevelt 6297 (Antes Rep. Panamá) - Miraflores",
-    "telefono": "(01) 500 7878",
-    "tamano": "Agente"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Miraflores",
-    "nombre": "Av. Alfredo Benavides",
-    "direccion": "Av. Alfredo Benavides 1851 - Miraflores, Ref. Al Costado Del Bembos Aurora Benavides",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Miraflores",
-    "nombre": "Av. Comandante Espinar",
-    "direccion": "Av. Comandante Espinar 330-Miraflores, Ref. Entre El Cruce De Calle Enrique Palacios Y La Av. Comandante Espinar",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
     "distrito": "Pachacamac",
     "nombre": "La Curva De Manchay",
     "direccion": "Av. Prolongación De La Av. La Molina Mz. E Lote 21. Ah Paul Poblet Lind, Pachacamac - Lima, Ref. A Media Cdra. De Mi Banco",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "Lima",
@@ -2832,7 +2697,7 @@
     "nombre": "Manchay Tres Marias",
     "direccion": "Av. Victor Malasquez Mz. B11 Sub-Lote 06-A - Aahh Centro Poblado Rural Los Huertos De Manchay Sector B Pachacamac - Lima, Ref. A Media Cdra. Del Paradero",
     "telefono": "(01) 500 7878",
-    "tamano": "Micro"
+    "tamano": "Mini-Micro"
   },
   {
     "departamento": "Lima",
@@ -2848,7 +2713,7 @@
     "provincia": "Lima",
     "distrito": "Pachacamac",
     "nombre": "El Retamal",
-    "direccion": "Av. Victor Malasquez Mz. B Lt. 16 – Asociación De Vivienda “El Sol De San Fernando” Zona 5 – Quebrada De Manchay, Pachacámac - Lima - Lima, Ref. A 2 Cdras. Del Cruce Con Av. Unión",
+    "direccion": "Av. Victor Malasquez Mz. B Lt. 16 – Asociación De Vivienda “El Sol De San Fernando” Zona 5 – Quebrada De Manchay, Ref. A 2 Cdras. Del Cruce Con Av. Unión",
     "telefono": "01 500 7878",
     "tamano": "Mediana"
   },
@@ -2901,15 +2766,6 @@
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "Punta Hermosa",
-    "nombre": "Almacenes Bsf",
-    "direccion": "Car. Autopista Panamericana Sur N° 2001 (Km. 38) Interior H02A - Punta Hermosa",
-    "telefono": "(01) 500 7878",
-    "tamano": "Grande / Co"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Punta Hermosa",
     "nombre": "Punta Hermosa",
     "direccion": "Av. Garcia Rada Mz.B Lt.04, Aahh Asociacion De Vivienda Y Desarrollo Integral Nueva Generacion, Punta Hermosa - Lima, Ref. A Una Cdra. Del Paradero Peatonal De Punta Hermosa",
     "telefono": "(01) 500 7878",
@@ -2937,15 +2793,6 @@
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "San Borja",
-    "nombre": "Av. Javier Prado",
-    "direccion": "Av. Javier Prado Este N? 1810 - Est. 05 Mz. A - 1 Lt. 04",
-    "telefono": "(01) 500 7878",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "San Borja",
     "nombre": "Aviacion 2819",
     "direccion": "Av. Aviación 2819, Urb. San Borja Sur, Referencia: Al Frente De Bembos",
     "telefono": "(01) 500 7878",
@@ -2955,55 +2802,10 @@
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "San Borja",
-    "nombre": "Aviacion 2999",
-    "direccion": "Av. Aviación 2999, Referencia: A 1 Cdra. De La Estación Del Tren San Borja Sur",
-    "telefono": "(01) 500 7878",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "San Borja",
     "nombre": "Av. Angamos",
     "direccion": "Av. Angamos Este 2521 (Ex Av. Primavera) - Conjunto Habitacional Limatambo - San Borja. Ref. Cerca Al Cruce De Av. Angamos Este Con Av. Principal",
     "telefono": "(01) 500 7878",
     "tamano": "Mini-Micro"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "San Isidro",
-    "nombre": "Riv. Navarrete",
-    "direccion": "Av. Rivera Navarrete 465, Referencia: Cruce De Javier Prado Con Rivera Navarrete",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "San Isidro",
-    "nombre": "Corpac",
-    "direccion": "Calle 21 785, Referencia: Al Costado Del Ministerio Del Interior",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "San Isidro",
-    "nombre": "Calle Las Begonias",
-    "direccion": "Calle Las Begonias 774 - San Isidro",
-    "telefono": "(01) 500 7878",
-    "tamano": "Agente"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "San Isidro",
-    "nombre": "Calle Miguel Dasso",
-    "direccion": "Calle Miguel Dasso 126 - San Isidro, Ref. En El Cruce De Calle Leonidas Yerovi Y Calle Miguel Dasso",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
   },
   {
     "departamento": "Lima",
@@ -3147,7 +2949,7 @@
     "nombre": "Atocongo",
     "direccion": "Av. De Los Héroes N° 228 - San Juan De Miraflores - (Estación Atocongo)",
     "telefono": "(01) 500 7878",
-    "tamano": "Micro"
+    "tamano": "Mini-Micro"
   },
   {
     "departamento": "Lima",
@@ -3197,15 +2999,6 @@
   {
     "departamento": "Lima",
     "provincia": "Lima",
-    "distrito": "San Luis",
-    "nombre": "Pruebaaposucursal",
-    "direccion": "Calle Rio Marañon 189",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
     "distrito": "San Martin De Porres",
     "nombre": "Fiori",
     "direccion": "Av. Miguel Angel N° 235 - Urb. Fiori 4Ta Etapa Mz. N-1 Lt. 04 U.I N°6, San Martín De Porres - Lima, Ref. A 1 Cdra. Del Cruce Con Av. Marco Polo",
@@ -3246,7 +3039,7 @@
     "nombre": "Av. Peru 15",
     "direccion": "Av. Perú 1589, San Martin De Porres - Lima. Referencia: A Dos Cuadras Del Cruce Con La Av. Canadá.",
     "telefono": "01 5007878",
-    "tamano": "Micro"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Lima",
@@ -3282,7 +3075,7 @@
     "nombre": "Germán Aguirre",
     "direccion": "Av. German Aguirre Ugarte 649 Urb. San German - San Martin De Porres, Ref. A La Altura De La Cuadra 6 De La Av. German Aguirre Y A 3 Cuadras De Av. Tomas Valle",
     "telefono": "(01) 500 7878",
-    "tamano": "Micro"
+    "tamano": "Mini-Micro"
   },
   {
     "departamento": "Lima",
@@ -3309,7 +3102,7 @@
     "nombre": "Av Jose Granda Cdra. 25",
     "direccion": "Av. Jose Granda 2546 - San Martin De Porres -Lima - Lima, Ref. A Una Cdra. Del Óvalo Jose Granda Y Av. Universitaria",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Mini-Micro"
   },
   {
     "departamento": "Lima",
@@ -3354,7 +3147,7 @@
     "nombre": "Smp Av Pacasmayo",
     "direccion": "Av. Pacasmayo Mz. A Lt. 03 – Urb. Santa Fe De Naranjal, San Martín De Porres - Lima - Lima, Ref. A 3 Cdras. Del Cruce Con Av. El Sol De Naranjal",
     "telefono": "01 500 7878",
-    "tamano": "Terminal"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Lima",
@@ -3378,28 +3171,10 @@
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "Santa Anita",
-    "nombre": "Av Huarochiri Envios",
-    "direccion": "Av. Huarochiri Mz. D8 Lt. 13, Urb. Los Cedros, Santa Anita - Lima, Ref. A Media Cdra. Del Cruce Con Av. Santa Rosa",
-    "telefono": "(01) 500 7878",
-    "tamano": "Solo Envíos"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Santa Anita",
     "nombre": "Urb Universal",
     "direccion": "Jr. Cesar Vallejo 302 Mz. B1 Lt. 02 Urb Universal, Santa Anita- Lima-Lima, Ref. A 1 Cdra. Del Cruce Con Av. Tupac Amaru",
     "telefono": "(01) 500 7878",
     "tamano": "Micro"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Santa Anita",
-    "nombre": "Av. Ferrocarril - Santa Anita (Por Definir)",
-    "direccion": "Av. El Ferrocarril 530 Cooperativa. Los Chancas De Andahuaylas Mz. F1 Lt. 06, Ref. A 2 Cdras. Del Innova Schools De Ate Vitarte",
-    "telefono": "01 500 7878",
-    "tamano": "Terminal"
   },
   {
     "departamento": "Lima",
@@ -3423,46 +3198,10 @@
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "Santiago De Surco",
-    "nombre": "Av. Primavera 120",
-    "direccion": "Av. Primavera Nº 120 Tda. A-21 – Urb. Tambo De Monterrico",
-    "telefono": "01 5007878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Santiago De Surco",
-    "nombre": "Av. Primavera 1314",
-    "direccion": "Av. Primavera N° 1314, Urb. C.C. Monterrico - Surco, Referencia: Cruce Jr. El Polo",
-    "telefono": "(01) 500 7878",
-    "tamano": "Agente"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Santiago De Surco",
-    "nombre": "Av. Primavera 264",
-    "direccion": "Av. Primavera 264 Tda 187 C.C. Chacarilla – Santiago De Surco - Lima - Lima, Ref. C.C. Chacarilla Primer Piso (Puerta Principal Del Centro Comercial)",
-    "telefono": "(01) 500 7878",
-    "tamano": "Agente"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Santiago De Surco",
     "nombre": "Surco Mateo Pumacahua",
     "direccion": "Av. San Juan Mz A Lote 01 Mateo Pumacahua - Surco, Ref. A 2 Cuadras De La Av. Tupac Amaru Entre El Límite De Chorrillos Y Surco",
     "telefono": "(01) 500 7878",
     "tamano": "Micro"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Santiago De Surco",
-    "nombre": "Av. Tomás Marsano",
-    "direccion": "Av. Tomás Marsano 3767 - Santiago De Surco, Ref. A Media Cuadra De La Estación De Tren Ayacucho",
-    "telefono": "(01) 500 7878",
-    "tamano": "Terminal"
   },
   {
     "departamento": "Lima",
@@ -3486,15 +3225,6 @@
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "Surquillo",
-    "nombre": "Av. Aramburu",
-    "direccion": "Av. Aramburú 808, Referencia: A 2 Cdras. De La Av. Panamá",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Surquillo",
     "nombre": "Av. Principal",
     "direccion": "Lt. 12 Mz. G, Av. Principal 995 (Ex Av. Uno) Urb. Los Sauces 2Da Etapa, Surquillo, Ref. Cruce Con A. Manuel Villarán",
     "telefono": "(01) 500 7878",
@@ -3507,7 +3237,7 @@
     "nombre": "Av. Cesar Vallejo",
     "direccion": "Av. Cesar Vallejo, Mz. F Lt. 1 - Sect. 2, Referencia: Frente A Essalud, Al Costado Del Mercado Villa Sur",
     "telefono": "(01) 500 7878",
-    "tamano": "Micro"
+    "tamano": "Mini-Micro"
   },
   {
     "departamento": "Lima",
@@ -3540,19 +3270,10 @@
     "departamento": "Lima",
     "provincia": "Lima",
     "distrito": "Villa El Salvador",
-    "nombre": "Prueba Sistemas",
-    "direccion": "Av Pruebas.",
-    "telefono": "963569570",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Lima",
-    "distrito": "Villa El Salvador",
     "nombre": "Av Revolución",
     "direccion": "Av. Revolución Mz. J Lt. 19, Sector Tercero, Grupo Residencial 9, Pueblo Joven Villa El Salvador, Villa El Salvador - Lima - Lima, Ref. Cerca Al Cruce Con Av. Jose Carlos Mariategui",
     "telefono": "01 500 7878",
-    "tamano": "Terminal"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Lima",
@@ -3579,7 +3300,7 @@
     "nombre": "Av. Lima - Vmt",
     "direccion": "Av. Lima 2208 José Gálvez- Villa María Del Triunfo, Referencia: A Dos Cdras. De La Curva José Gálvez",
     "telefono": "(01) 500 7878",
-    "tamano": "Micro"
+    "tamano": "Mini-Micro"
   },
   {
     "departamento": "Lima",
@@ -3597,7 +3318,7 @@
     "nombre": "Nueva Esperanza Vmt",
     "direccion": "Av. 26 De Noviembre, 1728B - 1728C Mz. 90 Sub Lote. 19B Pueblo Joven Nueva Esperanza, Villa Maria Del Triunfo - Lima, Ref. A 3 Cdras. Del Mercado Virgen De Lourdes",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "Lima",
@@ -3606,7 +3327,70 @@
     "nombre": "La Tablada Zona Nueva",
     "direccion": "Av. Pachacútec N° 4465, Mz. 36, Lt. 18 Zona Nueva Esperanza - P.J. César Vallejo - Villa María Del Triunfo - Lima - Lima, Ref. Al Frente Del Cruce Con Av. 01 De Mayo",
     "telefono": "01 500 7878",
-    "tamano": "Terminal"
+    "tamano": "Pequeña"
+  },
+  {
+    "departamento": "Lima",
+    "provincia": "Lima",
+    "distrito": "Ate-Vitarte",
+    "nombre": "Av Los Virreyes - Ate",
+    "direccion": "Av. Los Virreyes Mz. A Lt. 21 Urb. Tilda Sec. 010 Zn. 03, Ref. A 2 Cdras. Del Innova Schools De Ate Vitarte",
+    "telefono": "01 500 7878",
+    "tamano": "Micro"
+  },
+  {
+    "departamento": "Lima",
+    "provincia": "Lima",
+    "distrito": "Chorrillos",
+    "nombre": "Megaplaza Chorrillos",
+    "direccion": "Av. Alameda Sur 5, Chorrillos 15067, Ref. Cruce De Av. Alameda Sur Conav. Alameda San Marcos",
+    "telefono": "(01) 500 7878",
+    "tamano": "Punto Pro"
+  },
+  {
+    "departamento": "Lima",
+    "provincia": "Lima",
+    "distrito": "Independencia",
+    "nombre": "Megaplaza Independencia",
+    "direccion": "Centro Comercial Mega Plaza Av. Alfredo Mendiola 3698 Lima - Independencia. Ref. Primer Piso De Mega Plaza / Al Costado Del Estacionamiento De Bicicleta",
+    "telefono": "(01) 500 7878",
+    "tamano": "Mega Plaza Independencia"
+  },
+  {
+    "departamento": "Lima",
+    "provincia": "Lima",
+    "distrito": "Jesus Maria",
+    "nombre": "Real Plaza Salaverry",
+    "direccion": "Centro Comercial Real Plaza Salaverry, Av. Gral. Salaverry 2370, Jesús María 15076, Ref. Frente A La Escuela De Postgrado Utp",
+    "telefono": "(01) 500 7878",
+    "tamano": "Punto Pro"
+  },
+  {
+    "departamento": "Lima",
+    "provincia": "Lima",
+    "distrito": "La Molina",
+    "nombre": "Parque La Molina",
+    "direccion": "Av. La Molina 2448, La Molina 15026, La Molina - Lima - Lima, Ref. Estacionamiento Nivel -3",
+    "telefono": "(01) 500 7878",
+    "tamano": "Punto Pro"
+  },
+  {
+    "departamento": "Lima",
+    "provincia": "Lima",
+    "distrito": "Miraflores",
+    "nombre": "Larcomar",
+    "direccion": "Malecón De La Reserva 610, Miraflores 15074, Miraflores - Lima - Lima, Ref. Sótano Nivel A",
+    "telefono": "01 5007878",
+    "tamano": "Punto Pro"
+  },
+  {
+    "departamento": "Lima",
+    "provincia": "Lima",
+    "distrito": "Santa Anita",
+    "nombre": "Av El Ferrocarril Sta Anita",
+    "direccion": "Av. El Ferrocarril 530 Cooperativa. Los Chancas De Andahuaylas Mz. F1 Lt. 06, Ref. A Media Cdra. Del Cruce Con Av. Ruiseñores.",
+    "telefono": "01 500 7878",
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Lima",
@@ -3642,15 +3426,6 @@
     "nombre": "Cañete San Vicente",
     "direccion": "Aa.Hh. Víctor Andrés Belaunde Mz. B Lt. 12, San Vicente De Cañete - Cañete - Lima",
     "telefono": "01 5007878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Cañete",
-    "distrito": "San Vicente De Canet",
-    "nombre": "Jr. Santa Rita - Cañete (Por Definir)",
-    "direccion": "Jr. Santa Rita 399, Ref. Cruce Con Av. Libertadores",
-    "telefono": "(01) 500 7878",
     "tamano": "Pequeña"
   },
   {
@@ -3705,7 +3480,7 @@
     "nombre": "Chancay",
     "direccion": "Prolongación San Martín N°403 Chancay - Referencia: A Una Cdra. De La Av. Panamericana Norte",
     "telefono": "(01) 500 7878",
-    "tamano": "Micro"
+    "tamano": "Mediana"
   },
   {
     "departamento": "Lima",
@@ -3713,15 +3488,6 @@
     "distrito": "San Antonio",
     "nombre": "Jicamarca",
     "direccion": "Av. Sinchi Roca Mz. P Lt. 16A P Lote 16A, Aahh Las Praderas De Jicamarca – Sector El Cercado – Anexo 22 Jicamarca – Huarochiri, Ref. Cerca Al Arco Porton De Jicamarca",
-    "telefono": "(01) 500 7878",
-    "tamano": "Grande / Co"
-  },
-  {
-    "departamento": "Lima",
-    "provincia": "Huaura",
-    "distrito": "Huacho",
-    "nombre": "Salaverry Huacho Co",
-    "direccion": "Prolongación Salaverry N° 764 Huacho - Referencia : Cruce Con La Av La Paz",
     "telefono": "(01) 500 7878",
     "tamano": "Grande / Co"
   },
@@ -3754,6 +3520,15 @@
   },
   {
     "departamento": "Lima",
+    "provincia": "Huaura",
+    "distrito": "Huacho",
+    "nombre": "San Martín Huacho Co",
+    "direccion": "Prolongación San Martín N.° 1087, Ref. Al Frente De La Pazuela Víctor Raúl Haya De La Torre.",
+    "telefono": "(01) 500 7878",
+    "tamano": "Grande / Co"
+  },
+  {
+    "departamento": "Lima",
     "provincia": "Oyon",
     "distrito": "Churin",
     "nombre": "Churín",
@@ -3774,28 +3549,10 @@
     "departamento": "Loreto",
     "provincia": "Maynas",
     "distrito": "Iquitos",
-    "nombre": "Puerto Iquitos",
-    "direccion": ".......",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Loreto",
-    "provincia": "Maynas",
-    "distrito": "Iquitos",
     "nombre": "Iquitos Co Jr. Bolognesi",
     "direccion": "Jr. Francisco Bolognesi #941 Con Jr. Bermúdez, Iquitos - Maynas - Loreto, Ref. Frente A La Universidad Nacional De La Amazonia Peruana",
     "telefono": "(01) 500 7878",
     "tamano": "Grande / Co"
-  },
-  {
-    "departamento": "Loreto",
-    "provincia": "Maynas",
-    "distrito": "Iquitos",
-    "nombre": "Aeropuerto Iquitos",
-    "direccion": "Aeropuerto Coronel Francisco Secada Vignetta",
-    "telefono": "",
-    "tamano": "Terminal"
   },
   {
     "departamento": "Loreto",
@@ -3829,9 +3586,9 @@
     "provincia": "Maynas",
     "distrito": "Iquitos San Juan Bautista",
     "nombre": "Av Jose A. Quiñones",
-    "direccion": "Av. José Abelardo Quiñones # 2475 San Juan Bautista - Maynas - Loreto, Ref. Frente A La Universidad Científica Del Perú (Ucp)",
+    "direccion": "Calle Miraflores 3, Ap Comunidad Camp. Ref. Calle Miraflores Con Av. José Abelardo Quiñones Al Costado De La Discoteca Kali.",
     "telefono": "(01) 500 7878",
-    "tamano": "Punto Pro"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Loreto",
@@ -3852,15 +3609,6 @@
     "tamano": "Grande / Co"
   },
   {
-    "departamento": "Loreto",
-    "provincia": "Alto Amazonas",
-    "distrito": "Yurimaguas",
-    "nombre": "Puerto Yurimaguas",
-    "direccion": "Shalom",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
     "departamento": "Madre de Dios",
     "provincia": "Tambopata",
     "distrito": "Tambopata",
@@ -3868,15 +3616,6 @@
     "direccion": "Av. Ucayali N° 473 - Tambopata - Tambopata - Madre De Dios, Ref. Al Costado De Motos Ssenda. Al Frente Del Colegio Santa Fe",
     "telefono": "(01) 500 7878",
     "tamano": "Grande / Co"
-  },
-  {
-    "departamento": "Madre de Dios",
-    "provincia": "Tambopata",
-    "distrito": "Tambopata",
-    "nombre": "Aeropuerto Puerto Maldonado",
-    "direccion": "Aeropuerto Internacional Padre Aldamiz",
-    "telefono": "",
-    "tamano": "Terminal"
   },
   {
     "departamento": "Madre de Dios",
@@ -3912,7 +3651,7 @@
     "nombre": "El Triunfo",
     "direccion": "Av. Interoceanica Km. 1 , Las Piedras - Tambopata - Madre De Dios, Ref. Al Costado Del Grifo Virgen Natividad",
     "telefono": "01 5007878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "Madre de Dios",
@@ -4029,7 +3768,7 @@
     "nombre": "Av. Luis Eguiguren",
     "direccion": "Av. Málaga Mz. A Lt.20 Int. 105 Piura, Ref. A Media Cuadra De Honda Del Peru S.A. En El Cruce De Av. Luis Eguiguren Con Sullana Norte",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Mini-Micro"
   },
   {
     "departamento": "Piura",
@@ -4039,15 +3778,6 @@
     "direccion": "Av. Grau Manzana N, Lote 33 - Urbanización La Alborada. Ref. Grau Con Marcavelica",
     "telefono": "015007878",
     "tamano": "Micro"
-  },
-  {
-    "departamento": "Piura",
-    "provincia": "Piura",
-    "distrito": "Piura",
-    "nombre": "Aeropuerto Piura",
-    "direccion": "Aeropuerto Internacional Guillermo Concha Ibérico",
-    "telefono": "",
-    "tamano": "Terminal"
   },
   {
     "departamento": "Piura",
@@ -4065,7 +3795,7 @@
     "nombre": "Av Tacna",
     "direccion": "Av. Tacna 503 Castilla - Piura, Referencia: Frente A Ugel De Castilla",
     "telefono": "",
-    "tamano": "Mediana"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Piura",
@@ -4092,7 +3822,7 @@
     "nombre": "La Union",
     "direccion": "Av. Lima N° 590 Referencia : Frente A Tiendas Chancafe",
     "telefono": "(01) 500 7878",
-    "tamano": "Mediana"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Piura",
@@ -4137,7 +3867,7 @@
     "nombre": "Av. Gullman",
     "direccion": "A.A.H.H. Consuelo De Velasco 1 Etapa Sector B Mz Lt.18 26 De Octubre – Piura, Ref. Cruce Av. Circunvalación Con Av. Gullman Al Costado De La Ferreteria Los Reyes",
     "telefono": "(01) 500 7878",
-    "tamano": "Mediana"
+    "tamano": "Micro"
   },
   {
     "departamento": "Piura",
@@ -4223,20 +3953,20 @@
   {
     "departamento": "Piura",
     "provincia": "Sullana",
-    "distrito": "Bellavista",
-    "nombre": "Bellavista Sullana",
-    "direccion": "Calle Moquegua 381, Bellavista, Ref. Rest. Parrilladas Chavelos",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Piura",
-    "provincia": "Sullana",
     "distrito": "Ignacio Escudero",
     "nombre": "Ignacio Escudero",
     "direccion": "Av. Panamericana Calle 26 Lote 3, Ignacio Escudero - Sullana - Piura, Ref. Frente A La Institución Educativa Ignacio Escudero",
     "telefono": "(01) 500 7878",
     "tamano": "Mediana"
+  },
+  {
+    "departamento": "Piura",
+    "provincia": "Sullana",
+    "distrito": "Bellavista",
+    "nombre": "Sullana Bellavista",
+    "direccion": "Calle Moquegua 381, Bellavista, Ref. Rest. Parrilladas Chavelos",
+    "telefono": "(01) 500 7878",
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Piura",
@@ -4254,7 +3984,7 @@
     "nombre": "Talara Alta 9 De Octubre",
     "direccion": "Mz. N-10 Aa.Hh 9 De Octubre Talara Alta, Pariñas - Talara - Piura, Ref. A 1 Cdra. Antes De Amecfa",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "Piura",
@@ -4353,7 +4083,7 @@
     "nombre": "Desaguadero",
     "direccion": "Av. Panamericana N° 1158 - 1160, Desaguadero - Chucuito - Puno, Ref. Al Costado Del Grifo Bartolomé",
     "telefono": "(01) 500 7878",
-    "tamano": "Grande / Co"
+    "tamano": "Pequeña"
   },
   {
     "departamento": "Puno",
@@ -4399,15 +4129,6 @@
     "direccion": "Jr. Porvenir N° 228 Urb. Las Mercedes, San Roman - Puno, Ref. A Una Cdra. De La Av. Circunvalacion Oeste - A Una Cdra. Del Terminal Las Mercedes",
     "telefono": "(01) 500 7878",
     "tamano": "Mediana"
-  },
-  {
-    "departamento": "Puno",
-    "provincia": "San Roman",
-    "distrito": "Juliaca",
-    "nombre": "Aeropuerto Juliaca",
-    "direccion": "Aeropuerto Internacional Inca Manco Capac",
-    "telefono": "",
-    "tamano": "Terminal"
   },
   {
     "departamento": "Puno",
@@ -4470,7 +4191,7 @@
     "nombre": "Moyobamba Centro",
     "direccion": "Jr. Serafín Filomeno N°279, Moyobamba - Moyobamba - San Martín, Ref. A Una Cuadra Imedia Del Cumo (Centro Cultural De Moyobamba)",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "San Martín",
@@ -4602,15 +4323,6 @@
     "departamento": "San Martín",
     "provincia": "San Martin",
     "distrito": "Tarapoto",
-    "nombre": "Aeropuerto Tarapoto",
-    "direccion": "Aeropuerto Guillermo Del Castillo Paredes",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "San Martín",
-    "provincia": "San Martin",
-    "distrito": "Tarapoto",
     "nombre": "Jr. Tahuantinsuyo",
     "direccion": "Jr. Tahuantinsuyo N° 158 - Tarapoto - San Martín, Ref. Al Costado Del Grifo San Martín",
     "telefono": "(01) 500 7878",
@@ -4632,7 +4344,7 @@
     "nombre": "Tarapoto La Banda De Shilcayo",
     "direccion": "Jr. Perú N°186, Referencia: A 2 Cdrs. De La Plaza De La Banda De Shilcayo",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "San Martín",
@@ -4650,7 +4362,7 @@
     "nombre": "Av Fernando Belaunde",
     "direccion": "Av. Fernando Belaunde C-09 Mz H6 (21), Lt. 04, Cercado De Tocache, Ref. Frente Al Mercadillo De Tocache",
     "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
+    "tamano": "Micro"
   },
   {
     "departamento": "San Martín",
@@ -4692,15 +4404,6 @@
     "departamento": "Tacna",
     "provincia": "Tacna",
     "distrito": "Tacna",
-    "nombre": "Aeropuerto Tacna",
-    "direccion": "Aeropuerto Internacional Coronel Carlos Ciriani Santa Rosa",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Tacna",
-    "provincia": "Tacna",
-    "distrito": "Tacna",
     "nombre": "Av. Arias Araguez",
     "direccion": "Calle Arias Araguez N° 836 Tacna, Ref. A Una Cdra. Antes De Llegar Al Coliseo Perú",
     "telefono": "(01) 500 7878",
@@ -4731,7 +4434,7 @@
     "nombre": "Tacna Ciudad Nueva",
     "direccion": "Ciudad Nueva Mz 46 Lt 12 Comité 10 Ciudad Nueva - Tacna, Ref. A Una Cdra. De La Plaza José Olaya De Ciudad Nueva",
     "telefono": "(01) 500 7878",
-    "tamano": "Micro"
+    "tamano": "Mini-Micro"
   },
   {
     "departamento": "Tacna",
@@ -4791,15 +4494,6 @@
     "departamento": "Tumbes",
     "provincia": "Tumbes",
     "distrito": "Tumbes",
-    "nombre": "Aeropuerto Tumbes",
-    "direccion": "Aeropuerto Internacional Pedro Canga Rodríguez",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Tumbes",
-    "provincia": "Tumbes",
-    "distrito": "Tumbes",
     "nombre": "Pampa Grande Tumbes",
     "direccion": "Mz. 0U Lt. 00A Aa.Hh. Pampa Grande, Tumbes, Ref. Frente A La Av. Universitaria, Y Al Frente A La Iglesia Mormones Y Al Lado De Un Lavadero De Autos.",
     "telefono": "(01) 500 7878",
@@ -4811,15 +4505,6 @@
     "distrito": "Corrales",
     "nombre": "Corrales",
     "direccion": "Av. Huáscar Nº 311 Int. 01 Centro, Corrales - Tumbes, Ref. A Espaldas De La Plaza De Armas",
-    "telefono": "(01) 500 7878",
-    "tamano": "Pequeña"
-  },
-  {
-    "departamento": "Tumbes",
-    "provincia": "Tumbes",
-    "distrito": "La Cruz",
-    "nombre": "La Cruz Tumbes",
-    "direccion": "Jr. Piura 105 Caleta La Cruz, La Cruz - Tumbes, Ref. Frente A Ctr. Panamericana Norte Y Al Frente De Motorepuestos Y Multiservicios Lujan",
     "telefono": "(01) 500 7878",
     "tamano": "Pequeña"
   },
@@ -4863,15 +4548,6 @@
     "departamento": "Ucayali",
     "provincia": "Coronel Portillo",
     "distrito": "Pucallpa Calleria",
-    "nombre": "Aeropuerto Pucallpa",
-    "direccion": "Aeropuerto David Abensur Rengifo",
-    "telefono": "",
-    "tamano": "Terminal"
-  },
-  {
-    "departamento": "Ucayali",
-    "provincia": "Coronel Portillo",
-    "distrito": "Pucallpa Calleria",
     "nombre": "Calleria Av Saenz Peña",
     "direccion": "Av. Saenz Peña 229, Calleria - Coronel Portillo - Ucayali, Ref. A Dos Cuadras Del Ovalo De Federico Basadre Y Saenz Peña",
     "telefono": "(01) 500 7878",
@@ -4884,7 +4560,7 @@
     "nombre": "Pucallpa Co Federico Basadre",
     "direccion": "Carretera Federico Basadre Km 6.800 Yarinacocha - Coronel Portillo - Ucayali, Ref. Entrada Del Asentamiento Humano Alan Sisley/Al Costado De La Empresa Jvj Service Oriente Sac",
     "telefono": "(01) 500 7878",
-    "tamano": "Grande / Co"
+    "tamano": "Terminal"
   },
   {
     "departamento": "Ucayali",
