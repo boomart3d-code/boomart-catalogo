@@ -44,5 +44,6 @@ SQL
 "${PSQL[@]}" < "$ROOT/migrations/202612180001_envios_sin_clave_pago.sql"
 "${PSQL[@]}" < "$ROOT/migrations/202612180002_envios_montos.sql"
 "${PSQL[@]}" < "$ROOT/migrations/202612190001_envios_cobros.sql"
+"${PSQL[@]}" < "$ROOT/migrations/202612260001_envios_clave_retiro.sql"
 "${PSQL[@]}" -t < "$HERE/envios_despacho.test.sql" 2>&1 | grep -E "NOTICE|ERROR|Falla" | sed -e 's/^psql:<stdin>:[0-9]*: //'
 docker rm -f "$NAME" >/dev/null

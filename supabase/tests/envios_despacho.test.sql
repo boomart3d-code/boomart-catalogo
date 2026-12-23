@@ -179,4 +179,21 @@ select set_config('request.jwt.claims', '{"email":"monica@envios.test"}', true);
 select pg_temp.ok(not public.envios_pago_deshacer('NV-90007'), 'recibido por Studio: ya no se deshace');
 reset role;
 
+-- ---------------- Clave de retiro en agencia (23-dic) ----------------
+set local role anon;
+select pg_temp.ok(not has_function_privilege(current_user, 'public.envios_retiro_lista()', 'execute'), 'anon no ve claves de retiro');
+select pg_temp.ok(not has_table_privilege(current_user, 'public.envios_retiro', 'select'), 'anon no lee la tabla de claves');
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claims', '{"email":"monica@envios.test"}', true);
+select pg_temp.ok(public.envios_retiro_guardar('NV-90001', ' 4821 ') = '4821', 'clave de retiro: guarda');
+select pg_temp.ok(public.envios_retiro_lista() ->> 'NV-90001' = '4821', 'clave de retiro: se recuerda');
+select pg_temp.ok(public.envios_retiro_guardar('NV-90001', '5930') = '5930', 'clave de retiro: acepta otra');
+select pg_temp.ok(public.envios_retiro_lista() ->> 'NV-90001' = '5930', 'clave de retiro: se corrige');
+select pg_temp.ok(public.envios_retiro_guardar('NV-90001', '') = '', 'clave de retiro: borrar');
+select pg_temp.ok(not public.envios_retiro_lista() ? 'NV-90001', 'clave de retiro: se borra');
+select set_config('request.jwt.claims', '{"email":"extrano@envios.test"}', true);
+select pg_temp.ok(pg_temp.motivo($$select public.envios_retiro_lista()$$) is distinct from 'ok', 'clave de retiro: un extrano no la ve');
+reset role;
+
 rollback;

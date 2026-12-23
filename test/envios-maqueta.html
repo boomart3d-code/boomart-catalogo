@@ -102,6 +102,12 @@
       D.push({ id: "d" + D.length, nv: e.nv, estado: "pendiente", pago: arguments[0].p_pago, agencia_envio: arguments[0].p_agencia || "", guia: p_guia || "", voucher: p_voucher || "", creado_en: new Date().toISOString(), creado_por: "Mónica", email: me });
       return { id: "d" + (D.length - 1), nv: e.nv };
     },
+    envios_retiro_lista() { return Object.assign({}, R.retiro || {}); },
+    envios_retiro_guardar({ p_nv, p_clave }) {
+      R.retiro = R.retiro || {};
+      if (p_clave) R.retiro[p_nv] = p_clave; else delete R.retiro[p_nv];
+      return { data: p_clave, error: null };
+    },
     envios_cobros() {
       const base = [
         { nv: "NV-90002", cliente_nombre: "Señora Ficticia Rojas", cliente_telefono: "922222222", productos: [{ nombre: "Visor Cyclops", cantidad: 1 }],

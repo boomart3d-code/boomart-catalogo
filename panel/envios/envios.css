@@ -139,6 +139,13 @@ input:focus { outline: none; border-color: var(--text); }
 .indrive { width: 100%; min-height: 52px; margin: 6px 0 2px; border: 0; border-radius: 12px; background: #c1f11d; color: #111;
   font-weight: 900; font-size: 1.05rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .rotulo { width: 100%; min-height: 52px; margin: 6px 0 2px; border: 2px solid #111; border-radius: 12px; background: #fff; color: #111; font-weight: 800; font-size: 1rem; }
+.retiro { margin: 8px 0; padding: 10px; border: 2px dashed #111; border-radius: 12px; background: #fff; }
+.retiro label { display: block; font-weight: 800; margin-bottom: 6px; }
+.retiro-fila { display: flex; gap: 8px; }
+.retiro-fila input { flex: 1; min-width: 0; min-height: 48px; border: 2px solid #ddd6ca; border-radius: 10px; padding: 0 12px; font-size: 1.3rem; font-weight: 800; letter-spacing: .12em; }
+.retiro-fila input::placeholder { font-size: .95rem; font-weight: 600; letter-spacing: 0; }
+.retiro-fila button { min-height: 48px; padding: 0 14px; border: 0; border-radius: 10px; background: #111; color: #fff; font-weight: 800; }
+.retiro-wa { width: 100%; min-height: 50px; margin-top: 8px; border: 0; border-radius: 10px; background: #1faa59; color: #fff; font-weight: 800; font-size: 1rem; }
 .indrive small { font-weight: 600; font-size: .78rem; opacity: .75; }
 .toast { position: fixed; left: 12px; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 30; background: var(--text);
   color: #fff; padding: 14px 16px; border-radius: 14px; font-weight: 700; box-shadow: 0 6px 24px #0004; }

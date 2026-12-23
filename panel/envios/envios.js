@@ -80,8 +80,8 @@
     show("app");
     installTip();
     clearInterval(timer);
-    timer = setInterval(() => { if (document.visibilityState === "visible" && $("#sheet").hidden) load().catch(() => {}); }, 60000);
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && $("#sheet").hidden) load().catch(() => {}); });
+    timer = setInterval(() => { if (document.visibilityState === "visible" && $("#sheet").hidden && !document.activeElement?.dataset?.retiro) load().catch(() => {}); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && $("#sheet").hidden && !document.activeElement?.dataset?.retiro) load().catch(() => {}); });
   }
 
   function installTip() {
@@ -92,9 +92,13 @@
   }
 
   // ------------------------------------------------------------------ datos
+  let retiro = {};          // claves de retiro guardadas, por número de venta
+  const borradores = {};    // lo escrito y todavía sin guardar (la lista se repinta sola)
   async function load() {
-    const [r, rc, rn] = await Promise.all([
-      sb.rpc("envios_lista", { p_dias: 7 }), sb.rpc("envios_cobros"), sb.rpc("envios_nuevos", { p_dias: 3 })]);
+    const [r, rc, rn, rk] = await Promise.all([
+      sb.rpc("envios_lista", { p_dias: 30 }), sb.rpc("envios_cobros"), sb.rpc("envios_nuevos", { p_dias: 3 }),
+      sb.rpc("envios_retiro_lista")]);
+    retiro = rk.error ? retiro : (rk.data || {});
     if (r.error) throw r.error;
     data = r.data || { envios: [] };
     cobros = rc.error ? [] : (rc.data || []);
@@ -269,6 +273,51 @@
       + `<tr class="${Number(e.saldo || 0) > 0.009 ? "falta" : ""}"><td>Falta pagar</td><td class="num">${soles(e.saldo)}</td></tr></table>`;
   }
 
+  // Clave con la que el cliente recoge en la agencia. No es la clave interna del rótulo.
+  function claveRetiro(e) {
+    if (grupo(e) === "local") return "";
+    const guardada = retiro[e.nv] || "", valor = borradores[e.nv] ?? guardada;
+    const agencia = (CANAL[e.canal] || CANAL.local).nombre;
+    return `<div class="retiro">
+      <label for="retiro-${esc(e.nv)}">🔑 Clave para recoger en ${esc(agencia)}</label>
+      <div class="retiro-fila"><input id="retiro-${esc(e.nv)}" data-retiro="${esc(e.nv)}" value="${esc(valor)}" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="Escríbela aquí">
+        <button type="button" data-retiro-guardar="${esc(e.nv)}">Guardar</button></div>
+      ${guardada ? `<button class="retiro-wa" type="button" data-retiro-wa="${esc(e.nv)}">💬 Enviar clave por WhatsApp</button>` : ""}
+    </div>`;
+  }
+
+  async function guardarRetiro(nv) {
+    const clave = ($(`[data-retiro="${nv}"]`).value || "").trim();
+    if (clave && !/^[A-Za-z0-9-]{3,20}$/.test(clave)) return toast("La clave debe tener de 3 a 20 letras o números.");
+    const e = (data.envios || []).find((x) => x.nv === nv);
+    const otro = clave && (data.envios || []).find((x) => x.nv !== nv && retiro[x.nv] === clave && x.cliente_telefono !== e.cliente_telefono);
+    if (otro && !confirm(`La clave ${clave} ya la tiene ${quien(otro)} (${otro.nv}). ¿Usarla también aquí?`)) return;
+    const r = await sb.rpc("envios_retiro_guardar", { p_nv: nv, p_clave: clave });
+    if (r.error) return toast("No se guardó: " + r.error.message);
+    if (clave) retiro[nv] = clave; else delete retiro[nv];
+    delete borradores[nv];
+    render();
+    toast(clave ? "Clave guardada ✓" : "Clave borrada");
+  }
+
+  // Abre WhatsApp con el mensaje listo; lo envía Mónica.
+  function enviarRetiro(nv) {
+    const e = (data.envios || []).find((x) => x.nv === nv), clave = retiro[nv];
+    if (!e || !clave) return;
+    if (borradores[nv] !== undefined && borradores[nv].trim() !== clave) return toast("Primero toca «Guardar».");
+    const tel = telLink(e.cliente_telefono, e.cliente_pais);
+    if (!tel) return toast("Este cliente no tiene número registrado.");
+    const saldo = Number(e.saldo || 0);
+    const pregunta = tieneMontos(e) && saldo <= 0.009 ? ""
+      : (saldo > 0.009 ? `Studio todavía muestra que falta ${soles(saldo)}.\n\n` : "") + "¿Ya verificaste que el cliente pagó?";
+    if (pregunta && !confirm(pregunta)) return;
+    const agencia = (CANAL[e.canal] || CANAL.local).nombre;
+    const texto = `Hola ${(e.cliente_nombre || "").split(" ")[0]}, tu pedido de BoomArt va por ${agencia}`
+      + (e.agencia ? ` (${e.agencia.replace(/^✈ POR AVIÓN · /, "")})` : "")
+      + `.\nTu clave para recogerlo es: *${clave}*\nLleva tu documento y no compartas la clave con nadie.`;
+    window.open(`https://wa.me/${tel}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+  }
+
   function cardPend(e) {
     const u = urgency(e), c = CANAL[e.canal] || CANAL.local;
     const taller = e.produccion && !/listo|entregado/i.test(e.produccion);
@@ -285,6 +334,7 @@
       ${destino(e)}
       ${e.cobrar_envio_antes ? '<div class="warnline">⚠ Agente Olva: cobra el envío al cliente ANTES de salir.</div>' : ""}
       ${e.notas_envio ? `<div class="meta">Nota: ${esc(e.notas_envio)}</div>` : ""}
+      ${claveRetiro(e)}
       <button class="rotulo" type="button" data-rotulo="${esc(e.nv)}">🖨️ Imprimir rótulo</button>
       <button class="go" data-nv="${esc(e.nv)}">✓ Marcar como enviado</button>
     </article>`;
@@ -302,6 +352,7 @@
       <div class="done-line">✓ Enviado ${esc(fmtWhen(e.enviado_en))}${e.enviado_por ? " por " + esc(e.enviado_por) : ""}
         ${(d && d.guia) || e.guia ? `<small>Guía: ${esc((d && d.guia) || e.guia)}</small>` : ""}
         ${pendStudio ? "<small>Studio lo registrará en unos minutos.</small>" : ""}</div>
+      ${claveRetiro(e)}
       ${d && d.voucher ? `<img class="voucher-img" data-voucher="${esc(d.voucher)}" alt="Voucher del envío">` : ""}
       ${d && d.deshacer ? `<button class="ghost" style="width:100%;margin-top:10px" data-undo="${esc(e.nv)}">Me equivoqué: deshacer</button>` : ""}
     </article>`;
@@ -363,7 +414,15 @@
     btn.disabled = false;
   }
 
+  $("#list").addEventListener("input", (ev) => {
+    if (ev.target.dataset.retiro) borradores[ev.target.dataset.retiro] = ev.target.value;
+  });
+
   $("#list").addEventListener("click", async (ev) => {
+    const kg = ev.target.closest("[data-retiro-guardar]");
+    if (kg) { guardarRetiro(kg.dataset.retiroGuardar); return; }
+    const kw = ev.target.closest("[data-retiro-wa]");
+    if (kw) { enviarRetiro(kw.dataset.retiroWa); return; }
     const rot = ev.target.closest("[data-rotulo]");
     if (rot) { imprimirRotulo(rot); return; }
     const ind = ev.target.closest("[data-indrive]");
