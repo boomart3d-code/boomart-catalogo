@@ -285,6 +285,7 @@
       ${destino(e)}
       ${e.cobrar_envio_antes ? '<div class="warnline">⚠ Agente Olva: cobra el envío al cliente ANTES de salir.</div>' : ""}
       ${e.notas_envio ? `<div class="meta">Nota: ${esc(e.notas_envio)}</div>` : ""}
+      <button class="rotulo" type="button" data-rotulo="${esc(e.nv)}">🖨️ Imprimir rótulo</button>
       <button class="go" data-nv="${esc(e.nv)}">✓ Marcar como enviado</button>
     </article>`;
   }
@@ -335,7 +336,36 @@
     el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => (el.hidden = true), 6000);
   }
 
+  // El rótulo es el mismo PDF de Studio. Primero se descarga y después, con un segundo toque, se abre
+  // el menú del teléfono (Safari solo permite compartir como respuesta directa a un toque).
+  const rotulos = {};
+  async function imprimirRotulo(btn) {
+    const nv = btn.dataset.rotulo, listo = rotulos[nv];
+    if (listo) {
+      if (navigator.canShare && navigator.canShare({ files: [listo.file] })) {
+        try { await navigator.share({ files: [listo.file] }); return; } catch (err) { if (err.name === "AbortError") return; }
+      }
+      window.open(listo.url, "_blank", "noopener");
+      return;
+    }
+    btn.disabled = true; btn.textContent = "Buscando el rótulo…";
+    try {
+      const r = await sb.storage.from("envios-rotulos").createSignedUrl(nv + ".pdf", 600);
+      if (r.error || !r.data) throw new Error("sin rótulo");
+      const pdf = await withTimeout(fetch(r.data.signedUrl, { cache: "no-store" }), 20000);
+      if (!pdf.ok) throw new Error("sin rótulo");
+      rotulos[nv] = { url: r.data.signedUrl, file: new File([await pdf.blob()], "Rotulo " + nv + ".pdf", { type: "application/pdf" }) };
+      btn.textContent = "🖨️ Listo: toca para imprimir";
+    } catch (_) {
+      btn.textContent = "🖨️ Imprimir rótulo";
+      toast("El rótulo todavía no está disponible. Sube solo cuando Studio está abierto; prueba en unos minutos.");
+    }
+    btn.disabled = false;
+  }
+
   $("#list").addEventListener("click", async (ev) => {
+    const rot = ev.target.closest("[data-rotulo]");
+    if (rot) { imprimirRotulo(rot); return; }
     const ind = ev.target.closest("[data-indrive]");
     if (ind) { pedirInDrive(ind.dataset.indrive); return; }
     const go = ev.target.closest("[data-nv]");
