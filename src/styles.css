@@ -6344,3 +6344,10 @@ body .pp-rating a {
 .collection-tile:not(.collection-tile-corporate):not(.collection-tile-text),.collections-grid .collection-tile:not(.collection-tile-corporate):not(.collection-tile-text),.collections-carousel .collection-tile:not(.collection-tile-corporate):not(.collection-tile-text){background:#fff;color:#111;border:1px solid #e6dccd}
 .collection-tile:not(.collection-tile-corporate):not(.collection-tile-text) img,.collections-grid .collection-tile:not(.collection-tile-corporate) img{background:#fff}
 .collection-tile:not(.collection-tile-corporate):not(.collection-tile-text)>span,.collection-tile:not(.collection-tile-corporate):not(.collection-tile-text)>strong{color:#111}
+
+/* Shalom por avión */
+.reg-air { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; cursor: pointer; }
+.reg-air[hidden] { display: none; }
+.reg-air input { width: 22px; height: 22px; flex: 0 0 22px; }
+.reg-air small { display: block; }
+.reg-agency-chosen[hidden] { display: none; }

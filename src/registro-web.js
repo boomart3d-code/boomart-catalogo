@@ -393,6 +393,7 @@
             <div class="reg-agency-results" role="listbox"></div>
             <div class="reg-agency-chosen" hidden></div>
             <p class="reg-hint reg-agent-note" role="note" hidden>${esc(OLVA_AGENT_NOTE)}</p>
+            <label class="reg-air"><input type="checkbox" name="shalom_air"><span><b>Enviar por avión</b><small>Sujeto a disponibilidad de Shalom en tu destino. La tarifa aérea es distinta a la terrestre.</small></span></label>
           </div>
           <p class="reg-delivery reg-pickup" data-delivery="pickup" hidden><b>Recojo en taller privado:</b> ${PICKUP_TEXT}</p>
         </fieldset>
@@ -462,6 +463,8 @@
         results.innerHTML = "";
       }
       const changed = agencyCarrier !== m;
+      const air = container.querySelector(".reg-air");
+      if (air) air.hidden = m !== "shalom";
       agencyCarrier = m;
       if (agencyLabelEl) agencyLabelEl.textContent = m === "olva" ? "Busca tu tienda o agente Olva" : "Busca tu agencia Shalom";
       if (changed) showChosen();
@@ -552,6 +555,9 @@
         // Con Olva, el catálogo debe estar cargado para saber si el punto es tienda o agente.
         if (data.delivery_method === "olva") await agencies("olva");
         const result = await saveProfile({ ...data, phone: normalizePhone(data.phone) }, opts.context || "");
+        const air = data.delivery_method === "shalom" && field("shalom_air").checked;
+        const saved = await sb.rpc("registro_envio_aereo", { p_token: token(), p_aereo: air });
+        if (saved.error && air) throw new Error("No se pudo registrar el envío por avión. Intenta de nuevo.");
         if (typeof opts.onSaved === "function") opts.onSaved(result);
       } catch (err) {
         errorEl.textContent = err.message;
@@ -564,6 +570,8 @@
 
     syncDelivery();
     showChosen();
+    // La elección de envío aéreo ya guardada se vuelve a marcar.
+    if (sb) sb.rpc("registro_envio_aereo", { p_token: token() }).then((r) => { if (r && r.data === true && field("shalom_air")) field("shalom_air").checked = true; }, () => {});
     return form;
   }
 
