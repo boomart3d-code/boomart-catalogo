@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generadoEl": "2026-12-22",
+  "generadoEl": "2026-12-23",
   "moneda": "PEN",
   "productos": 463,
   "filas": 520,
@@ -19,9 +19,9 @@
     "unknown": 1
   },
   "filasElegiblesParaAnuncios": 519,
-  "sha256Jsonl": "e0ad8f5b98658a56f971d24b3a451a4bd779657fb0d73b80599530c039ed185b",
-  "sha256Csv": "b6614106ce4c5821dba94624efdb32a62b1fb1a7b2049ae56c0da61998f17851",
-  "sha256Txt": "6f6ae3c1b1c33787a3030ba39806fcd0837e5b863588d67d8a11b074d8d528a0",
+  "sha256Jsonl": "a7b27a3cd6eb4cc37fa553944221f84bef2f92e7bcb65d709540100d856a8f95",
+  "sha256Csv": "0bbd0128f1ed40fb99056717d2849828d55ce0ad79f5cbacbb7ef8ea29be5571",
+  "sha256Txt": "279601ba18780951c7d5b15b302d82dbd9f4210c557f501873ac0ebc46b864cc",
   "archivos": {
     "csv": "https://boomart.pe/feed-openai.csv",
     "txt": "https://boomart.pe/feed-openai.txt",
