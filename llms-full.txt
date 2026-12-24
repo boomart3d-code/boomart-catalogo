@@ -5,7 +5,7 @@ Envios a todo el pais. Precios en soles peruanos (S/). Fabricacion bajo pedido: 
 (cada pieza indica el suyo), desde la confirmacion del pago (pago completo, o adelanto del 50 % con Yape, Plin o transferencia y el resto al envio). Pedidos por WhatsApp: https://wa.me/51925666542
 
 Total de piezas: 463
-Actualizado: 2026-12-23
+Actualizado: 2026-12-24
 Fuente estructurada: https://boomart.pe/catalogo.json
 
 ---
