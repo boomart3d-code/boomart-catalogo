@@ -709,23 +709,63 @@
   // Studio lo muestre en "Pedidos web por validar" — no es una venta hasta que
   // BoomArt lo valida. Si la función nueva no respondiera, se usa la anterior
   // para que al menos se detenga el remarketing y se consuma el cupón.
+  // El pedido viaja con «keepalive» (no se corta al saltar a WhatsApp) y queda anotado en el
+  // celular hasta que la base confirme: si algo falla, se reintenta al volver a la página.
+  const PENDING_KEY = "boomart_pedido_pendiente_v1";
+  async function enviarPedido(body) {
+    const res = await fetch(`${config.url}/rest/v1/rpc/registro_web_pedido_enviar`, {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json", apikey: config.publishableKey, Authorization: `Bearer ${config.publishableKey}` },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    return res.json();
+  }
+  function anotarPendiente(body) {
+    try {
+      if (!storage) return;
+      if (body) storage.setItem(PENDING_KEY, JSON.stringify({ body, en: Date.now() }));
+      else storage.removeItem(PENDING_KEY);
+    } catch (err) {}
+  }
+  let reenviando = false;
+  async function reintentarPendiente() {
+    if (reenviando || !sb || !storage) return;
+    let p = null;
+    try { p = JSON.parse(storage.getItem(PENDING_KEY) || "null"); } catch (err) {}
+    if (!p || !p.body) return;
+    if (Date.now() - p.en > 3 * 86400000) return anotarPendiente(null);
+    reenviando = true;
+    try {
+      const data = await enviarPedido(p.body);
+      if (data && (data.ok || (data.error && data.error !== "interno"))) anotarPendiente(null);
+    } catch (err) {}
+    reenviando = false;
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reintentarPendiente(); });
+  reintentarPendiente();
+
   document.addEventListener("boomart:order-sent", async (event) => {
     if (!sb) return;
     const detail = (event && event.detail) || {};
     const cupon = Boolean(detail.couponApplied);
     let saved = false;
     if (detail.pedido) {
+      const body = { p_token: token(), p_cupon: cupon, p_pedido: detail.pedido };
+      anotarPendiente(body);
+      reenviando = true;
       for (let attempt = 0; attempt < 3 && !saved; attempt += 1) {
         try {
-          const { data, error } = await sb.rpc("registro_web_pedido_enviar", {
-            p_token: token(), p_cupon: cupon, p_pedido: detail.pedido
-          });
-          if (!error && data && data.ok) saved = true;
-          else if (!error && data && data.error && data.error !== "interno") break;
+          const data = await enviarPedido(body);
+          if (data && data.ok) saved = true;
+          else if (data && data.error && data.error !== "interno") { anotarPendiente(null); break; }
         } catch (err) {}
         if (!saved) await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
       }
     }
+    reenviando = false;
+    if (saved) anotarPendiente(null);
     if (!saved) {
       try {
         await sb.rpc("registro_web_pedido", { p_token: token(), p_cupon: cupon });

@@ -6,7 +6,7 @@ window.BOOMART_CHECKOUT = {
   // Numero de WhatsApp de atencion y recepcion de pedidos (formato: codigo de pais + numero, sin + ni espacios).
   whatsappNumber: "51925666542",
 
-  // Desde el 11/12/2026 toda venta web se paga al 100 % (ya no hay adelanto del 50 %).
+  // Desde el 23/12/2026: con Yape, Plin o transferencia se puede adelantar el 50 % (con tarjeta, 100 %).
   // Los pedidos personalizados o muy grandes siguen coordinándose por WhatsApp.
   advanceRate: 1,
 

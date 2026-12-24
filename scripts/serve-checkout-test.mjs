@@ -43,6 +43,13 @@ const bootstrap = `(() => {
     document.body.appendChild(el); status();
   });
   window.open = () => { opened++; status(); return {}; };
+  const redReal = window.fetch.bind(window);
+  window.fetch = async (u, o) => {
+    if (!String(u).includes('/rest/v1/rpc/registro_web_pedido_enviar')) return redReal(u, o);
+    const args = JSON.parse(o.body);
+    orders++; if(profile)profile.cupon_disponible=false; window.__pedido = args.p_pedido; status();
+    return { ok:true, json: async () => ({ok:true,codigo:args.p_pedido.codigo}) };
+  };
   if (scenario !== 'unavailable') window.supabase = { createClient:() => ({ rpc:async(name,args) => {
     if (name === 'registro_web_perfil') return {data:profile,error:null};
     if (name === 'registro_cliente_guardar') return {data:{draft_ref:'REG-PRUEBA',import_code:args.p_complete?'BA-00000':null,status:'complete'},error:null};

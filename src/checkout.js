@@ -127,7 +127,9 @@
   // Al tocar un medio de pago se pasa directo a pagar (pedido de Adrián, 16-dic-2026).
   let pagoPendiente = null; // medio que espera a que termine la ruleta
   let esperaRuleta = null;
-  // Desde el 11/12/2026 toda venta web se paga al 100 % (sin adelanto del 50 %).
+  // Desde el 23/12/2026 (pedido de Adrián) Yape, Plin y transferencia permiten adelantar el 50 % y
+  // pagar el resto al envío. Con tarjeta (Culqi) se paga siempre el 100 %.
+  let pagoAdelanto = false;
 
   // Ruleta de descuento (2026-12-01, reemplaza al cupon del 10%): texto de la
   // fila de descuento con el porcentaje ganado. En polos la fila no se toca.
@@ -758,14 +760,18 @@
     const card = isCardPayment();
     const baseCents = Math.round(t.total * 100);
     const cupon = ruletaCupon();
+    const advance = pagoAdelanto && !card;
+    const payCents = advance ? Math.round(baseCents / 2) : baseCents;
     return {
       card,
+      advance,
+      rest: (baseCents - payCents) / 100,
       couponApplied: Boolean(t.couponApplied),
       // Tiene un cupón vigente, pero es del otro medio de pago: no descuenta y se avisa.
       couponSkipped: !polos && Boolean(selectedPaymentMethod) && !t.couponApplied && Boolean(cupon) && cupon.medio !== "todos" && cupon.medio !== medioDelPago(),
       cupon,
       base: baseCents / 100,
-      pay: baseCents / 100
+      pay: payCents / 100
     };
   }
   const medioDelPago = () => (selectedPaymentMethod ? (isCardPayment() ? "linea" : "manual") : null);
@@ -793,11 +799,16 @@
   function refreshPaymentAmounts() {
     const plan = paymentPlan(window.BoomartCart.getState());
     paymentAdvanceAmountEl.textContent = money(plan.pay);
+    const hint = paymentAdvanceAmountEl.parentElement;
+    if (hint && hint.firstChild && hint.firstChild.nodeType === 3) {
+      hint.firstChild.textContent = plan.advance ? "Pagas ahora el adelanto del 50 %: " : "Pagas el total de tus productos: ";
+    }
     renderSummaryStep();
   }
 
   function renderPaymentStep() {
     selectedPaymentMethod = null;
+    pagoAdelanto = false;
     setRuletaMedio(null);
     pagoPendiente = null;
     clearTimeout(esperaRuleta);
@@ -957,8 +968,28 @@
       }
       const skippedNote = couponSkippedNote(plan);
       if (skippedNote) paymentDetailEl.insertAdjacentHTML("afterbegin", skippedNote);
+      if (!plan.card) paymentDetailEl.insertAdjacentHTML("afterbegin", planChoiceHtml(plan));
       confirmWhatsappBtn.disabled = false;
   }
+
+  function planChoiceHtml(plan) {
+    const half = Math.round(plan.base * 50) / 100;
+    const option = (value, title, note) => `
+      <label style="display:flex;gap:10px;align-items:flex-start;padding:12px;margin:0 0 8px;border:2px solid ${pagoAdelanto === value ? "var(--red, #e1132f)" : "rgba(127,127,127,0.35)"};border-radius:10px;cursor:pointer;">
+        <input type="radio" name="planPago" value="${value ? "adelanto" : "total"}"${pagoAdelanto === value ? " checked" : ""} style="margin-top:4px;">
+        <span><strong>${title}</strong><br><small>${note}</small></span>
+      </label>`;
+    return `<div class="payment-plan" role="radiogroup" aria-label="Cuánto pagar ahora">
+      ${option(false, `Pagar todo: ${money(plan.base)}`, "No queda saldo pendiente.")}
+      ${option(true, `Adelanto del 50 %: ${money(half)}`, `El otro 50 % (${money((Math.round(plan.base * 100) - Math.round(half * 100)) / 100)}) lo pagas al envío.`)}
+    </div>`;
+  }
+
+  paymentDetailEl.addEventListener("change", (event) => {
+    if (event.target.name !== "planPago") return;
+    pagoAdelanto = event.target.value === "adelanto";
+    renderPaymentDetail();
+  });
 
   paymentDetailEl.addEventListener("click", async (event) => {
     const copyBtn = event.target.closest("[data-copy-value]");
@@ -1039,7 +1070,7 @@
       codigo: code,
       metodo: selectedPaymentMethod || "",
       metodo_label: (method && (method.label || method.gateway)) || selectedPaymentMethod || "",
-      modalidad: "total",
+      modalidad: plan.advance ? "adelanto" : "total",
       tarjeta: Boolean(plan.card),
       destino: destinationLabel(),
       total: plan.base,
@@ -1077,7 +1108,7 @@
       "",
       ...couponLines,
       `Total de productos: ${money(state.totals.total)}`,
-      `Pago total: ${money(plan.pay)}`,
+      ...(plan.advance ? [`Adelanto del 50 %: ${money(plan.pay)}`, `Saldo al envío: ${money(plan.rest)}`] : [`Pago total: ${money(plan.pay)}`]),
       `He realizado el pago mediante ${methodLabel}.`,
       `Destino: ${destinationLabel()}`,
       `WhatsApp: ${customer.phone}`,
@@ -1310,6 +1341,12 @@
       doneTextEl.innerHTML = codeHtml + DONE_TEXT_DEFAULT;
     }
     reopenWhatsappLink.href = url;
+    // Primero se guarda el pedido: en el celular, abrir WhatsApp puede congelar la página.
+    document.dispatchEvent(
+      new CustomEvent("boomart:order-sent", {
+        detail: { couponApplied: plan.couponApplied, pedido: orderPayload(state, plan, code) }
+      })
+    );
     window.open(url, "_blank", "noopener");
     trackEvt("pedido_whatsapp", {
       c: state.totals.itemCount,
@@ -1318,11 +1355,6 @@
         items: state.lines.slice(0, 20).map(l => ({ id: String(l.productId).slice(0,80), cantidad: l.quantity, variante: String(l.variantLabel || "").slice(0,60) })),
         items_truncados: state.lines.length > 20 ? "si" : "no" },
     });
-    document.dispatchEvent(
-      new CustomEvent("boomart:order-sent", {
-        detail: { couponApplied: plan.couponApplied, pedido: orderPayload(state, plan, code) }
-      })
-    );
     showStep("done");
 
     // Reseñas de Clientes en Google: ofrece al comprador recibir la encuesta por correo (Google la envía).

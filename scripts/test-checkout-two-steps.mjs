@@ -93,6 +93,7 @@ function paymentContext(pct, code = "", medioCupon = "manual") {
   };
   for (const key of ["summaryLinesEl", "summaryCouponRow", "summaryDiscountRow", "summarySubtotalEl", "summaryDiscountEl", "summaryTotalEl", "summaryCustomerEl", "summaryShippingLabel", "summaryShippingValue", "deliveryTermsEl", "paymentAdvanceAmountEl"]) ctx[key] = { textContent: "", innerHTML: "", hidden: false, label: { textContent: "🎁 Descuento ruleta" }, querySelector() { return this.label; } };
   ctx.isCardPayment = () => ctx.card;
+  ctx.pagoAdelanto = false;
   ctxRef.ctx = ctx;
   vm.createContext(ctx);
   vm.runInContext(`${ruletaLabelSource}\n${planSource}\n${summarySource}\n${refreshSource}`, ctx);
@@ -269,3 +270,14 @@ test("al tocar el medio de pago se pasa directo a pagar (tras la ruleta si aún 
   assert.match(checkout, /if \(!pagoPendiente \|\| ruletaPorGirar\(\)\) return;/);
 });
 
+
+test("adelanto del 50 %: solo sin tarjeta, y las dos mitades suman el total", () => {
+  for (const [card, total, pay, rest] of [[false, 225, 112.5, 112.5], [false, 99.99, 50, 49.99], [true, 225, 225, 0]]) {
+    const ctx = { card, pagoAdelanto: true, polos: false, selectedPaymentMethod: card ? "culqi" : "yape", isCardPayment: () => card,
+      medioDelPago: () => (card ? "linea" : "manual"), ruletaCupon: () => null, window: {} };
+    vm.createContext(ctx);
+    vm.runInContext(planSource.slice(0, planSource.indexOf("const medioDelPago")), ctx);
+    const plan = ctx.paymentPlan({ totals: { total, couponApplied: false } });
+    assert.deepEqual([plan.pay, plan.rest, plan.advance], [pay, rest, !card]);
+  }
+});

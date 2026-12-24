@@ -313,7 +313,7 @@
       // Venta BA y lo pasa al carrito normal (ruleta, registro, Yape/Plin o Culqi). El precio lo vuelve a
       // imponer el servidor; aquí solo se muestra.
       (function () {
-        var SCRIPTS = ["/src/checkout-config.js?v=19","/src/cart.js?v=19","/src/checkout.js?v=49","/src/products-loader.js?v=6","https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js","/src/supabase-config.js?v=1","/src/registro-web.js?v=9","/src/ruleta.js?v=9"];
+        var SCRIPTS = ["/src/checkout-config.js?v=19","/src/cart.js?v=19","/src/checkout.js?v=50","/src/products-loader.js?v=6","https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js","/src/supabase-config.js?v=1","/src/registro-web.js?v=13","/src/ruleta.js?v=9"];
         var $ = function (id) { return document.getElementById(id); };
         var codigo = (new URLSearchParams(location.search).get("p") || "").trim().toUpperCase();
         var producto = null, listo = false, cargando = null;
