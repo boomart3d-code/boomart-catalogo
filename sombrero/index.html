@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HM5C8Q1394"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HM5C8Q1394');
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Test del Sombrero Seleccionador: ¿a qué casa de Hogwarts perteneces? | BoomArt</title>
+    <meta name="description" content="El Sombrero de Bum te hace 12 preguntas divertidas y te dice a qué casa de Hogwarts perteneces: Gryffindor, Hufflepuff, Ravenclaw o Slytherin. Gratis, con tu nombre y para compartir.">
+    <link rel="canonical" href="https://boomart.pe/sombrero/">
+    <link rel="icon" type="image/svg+xml" href="../assets/boomart-mark.svg?v=8">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/app-icon-180.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BoomArt">
+    <meta property="og:title" content="¿A qué casa de Hogwarts perteneces? · El Sombrero de Bum">
+    <meta property="og:description" content="12 preguntas, un sombrero con mucha personalidad y tu casa con tu nombre. ¿Te atreves?">
+    <meta property="og:url" content="https://boomart.pe/sombrero/">
+    <meta property="og:image" content="https://boomart.pe/assets/sombrero/gran-salon.webp">
+    <meta property="og:locale" content="es_PE">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" as="image" href="../assets/sombrero/gran-salon.webp">
+    <link rel="preload" as="image" href="../assets/sombrero/sombrero-base.webp">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://boomart.pe/sombrero/#app",
+          "name": "El Sombrero de Bum: test de casas de Hogwarts",
+          "alternateName": ["Test del Sombrero Seleccionador", "¿A qué casa de Hogwarts perteneces?", "Test de Hogwarts"],
+          "url": "https://boomart.pe/sombrero/",
+          "description": "Test gratuito de 12 preguntas para descubrir tu casa de Hogwarts (Gryffindor, Hufflepuff, Ravenclaw o Slytherin), con tarjeta para compartir con tu nombre.",
+          "applicationCategory": "EntertainmentApplication",
+          "genre": "Test de personalidad",
+          "operatingSystem": "Web (Android, iPhone y computadora)",
+          "inLanguage": "es-PE",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PEN" },
+          "publisher": { "@type": "Organization", "name": "BoomArt", "url": "https://boomart.pe/" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "¿Cómo decide el sombrero mi casa?", "acceptedAnswer": { "@type": "Answer", "text": "Cada respuesta suma puntos a la casa cuyos rasgos refleja: valentía (Gryffindor), lealtad y justicia (Hufflepuff), curiosidad e ingenio (Ravenclaw) o ambición y astucia (Slytherin). Al final el sombrero escucha tu pedido, como en los libros, y lo usa para desempatar." } },
+            { "@type": "Question", "name": "¿Se guardan mis respuestas?", "acceptedAnswer": { "@type": "Answer", "text": "No. El test se resuelve en tu teléfono o computadora y tus respuestas no se envían a ningún lado." } },
+            { "@type": "Question", "name": "¿Cómo comparto mi resultado?", "acceptedAnswer": { "@type": "Answer", "text": "Al terminar, toca «Compartir mi casa» para guardar o enviar una imagen vertical con tu nombre, lista para WhatsApp o historias, o «Reta a tus amigos» para mandarles el enlace." } }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../src/styles.css?v=74">
+    <link rel="stylesheet" href="sombrero.css?v=1">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="BoomArt inicio">
+        <img class="brand-logo" src="../assets/boomart-logo.svg" alt="BoomArt">
+        <span><strong>BOOM ART</strong><small>Catálogo 3D</small></span>
+      </a>
+      <nav aria-label="Secciones del sitio">
+        <a href="../index.html#catalogo">Catálogo</a>
+        <a href="../categoria/harry-potter/">Harry Potter</a>
+        <a href="https://wa.me/51925666542" target="_blank" rel="noreferrer">WhatsApp</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="sb-stage" id="stage" aria-live="polite">
+        <div class="sb-velas" id="velas" aria-hidden="true"></div>
+        <div class="sb-top sb-hide" id="top">
+          <div class="sb-progreso" id="progreso" aria-hidden="true"></div>
+          <button type="button" class="sb-sonido" id="sonido" aria-label="Silenciar">🔊</button>
+        </div>
+
+        <!-- portada -->
+        <div class="sb-portada" id="portada">
+          <div class="sb-bum-grande"><img src="../assets/bum/bum-saluda.svg" alt="Bum, la impresora de BoomArt"></div>
+          <p class="eyebrow">Test de Hogwarts · gratis</p>
+          <h1>El Sombrero de Bum <span>¿A qué casa perteneces?</span></h1>
+          <p class="sb-reto sb-hide" id="reto"></p>
+          <p>Bum imprimió un sombrero que lee mentes (y opina de todo). Responde 12 preguntas y descubre tu casa con tu nombre.</p>
+          <p class="sb-meta"><span>12 preguntas</span><span>·</span><span>2 minutos</span><span>·</span><span>con sonido 🔊</span></p>
+          <button type="button" class="sb-boton" id="empezar">¡Ponerme el sombrero!</button>
+        </div>
+
+        <!-- escena del sombrero -->
+        <div class="sb-escena sb-hide" id="escena">
+          <div class="sb-hat" id="hat">
+            <img id="hatImg" src="../assets/sombrero/sombrero-base.webp" alt="El Sombrero de Bum">
+            <div class="sb-boquilla sb-hide" id="boquilla"></div>
+            <div class="sb-pct sb-hide" id="pct"></div>
+          </div>
+        </div>
+        <div class="sb-bum-grande sb-hide" id="bumGrande"><img src="../assets/bum/bum-imprime.svg" alt="Bum imprimiendo"></div>
+        <div class="sb-globo sb-hide" id="globo"></div>
+        <div class="sb-panel" id="panel"></div>
+        <div class="sb-bum sb-hide" id="bum"><img id="bumImg" src="../assets/bum/bum-curioso.svg" alt=""></div>
+
+        <canvas class="sb-confeti" id="confeti" aria-hidden="true"></canvas>
+        <div class="sb-flash" id="flash" aria-hidden="true"></div>
+        <div class="sb-anuncio sb-hide" id="anuncio"></div>
+        <img class="sb-mascota sb-hide" id="mascota" alt="">
+      </section>
+
+      <!-- resultado -->
+      <section class="sb-res sb-hide" id="resultado">
+        <div class="sb-tarjeta">
+          <p class="pre" id="rPre"></p>
+          <h2 id="rCasa"></h2>
+          <p class="nombre" id="rNombre"></p>
+          <img class="m" id="rMascota" alt="">
+          <div class="sb-rasgos" id="rRasgos"></div>
+          <p class="sb-desc" id="rDesc"></p>
+          <p class="sb-desc" id="rSala"></p>
+          <div class="sb-barras" id="rBarras"></div>
+          <p class="sb-nota" id="rNota"></p>
+        </div>
+        <div class="sb-acciones">
+          <button type="button" class="sb-boton wa" id="bImagen">Compartir mi casa 📲</button>
+          <button type="button" class="sb-boton sec" id="bReto">Reta a tus amigos</button>
+        </div>
+        <h2 class="sb-sec-titulo">Tu casa en tu repisa</h2>
+        <p class="sb-sec-sub">Lo hacemos en BoomArt, impreso en 3D y pintado a mano.</p>
+        <div class="sb-productos" id="rProductos"></div>
+        <p class="sb-pedido sb-hide" id="rPedido">¿Quieres a un personaje de tu casa en tu repisa? <a href="../impresion-3d-personalizada/?src=sombrero">Lo imprimimos a pedido</a>.</p>
+        <button type="button" class="sb-repetir" id="bRepetir">Volver a ponerme el sombrero</button>
+      </section>
+
+      <section class="sb-res sb-info" id="info">
+        <h2>¿Cómo funciona el test del Sombrero de Bum?</h2>
+        <p>Cada respuesta suma puntos a la casa cuyos rasgos refleja: valentía y arrojo (Gryffindor), lealtad y justicia (Hufflepuff), curiosidad e ingenio (Ravenclaw), ambición y astucia (Slytherin). Las preguntas se basan en lo que los estudios de psicología sobre los fans de Harry Potter encontraron en cada casa.</p>
+        <h3>¿El sombrero escucha lo que le pido?</h3>
+        <p>Sí, como en los libros: al final te pregunta si tienes una casa favorita. Si tus respuestas son claras, manda tu personalidad; si estás entre dos casas, tu pedido desempata.</p>
+        <h3>¿Se guardan mis respuestas?</h3>
+        <p>No. Todo se resuelve en tu teléfono.</p>
+        <p class="sb-fuente">Test de fans hecho por BoomArt. Harry Potter y sus nombres pertenecen a sus dueños.</p>
+      </section>
+    </main>
+    <script src="sombrero.js?v=1" defer></script>
+    <script src="../src/track.js?v=8" defer></script>
+  </body>
+</html>
