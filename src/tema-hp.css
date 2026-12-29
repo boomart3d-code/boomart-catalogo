@@ -66,7 +66,8 @@ body.tema-hp .footer a { color: var(--hp-oro); }
 body.tema-hp main.cat--hp { position: relative; z-index: 1; color: #ece3cf; padding-top: clamp(96px, 22vw, 150px); }
 .cat--hp .cat-crumbs, .cat--hp .cat-crumbs a { color: #cdbf9f; }
 .cat--hp .eyebrow { color: var(--hp-oro); font-family: "Cinzel", Georgia, serif; letter-spacing: .14em; }
-.cat--hp h1 { font: 900 clamp(1.9rem, 6.4vw, 3.2rem) / 1.05 "Cinzel Decorative", "Cinzel", Georgia, serif; color: var(--hp-oro);
+.cat--hp > :not(.hp-deco) { position: relative; z-index: 1; } /* el contenido va delante de las velas */
+body.tema-hp .cat--hp h1 { font: 900 clamp(1.75rem, 6.2vw, 3.1rem) / 1.08 "Cinzel Decorative", "Cinzel", Georgia, serif; text-transform: none; letter-spacing: .01em; color: var(--hp-oro);
   text-shadow: 0 3px 0 rgba(0, 0, 0, .6), 0 0 26px rgba(233, 199, 123, .25); }
 .cat--hp .cat-intro { position: relative; padding: 18px 20px 8px; border-radius: 6px; color: var(--hp-tinta);
   background: radial-gradient(140% 120% at 50% 0%, #fbf3dc 0%, #efdcb1 58%, #d8bb83 100%); border: 1px solid #a17a43;
@@ -100,7 +101,8 @@ body.tema-hp main.cat--hp { position: relative; z-index: 1; color: #ece3cf; padd
 /* ---------- fichas de producto de Harry Potter ---------- */
 body.tema-hp main.pp { position: relative; z-index: 1; }
 body.tema-hp main.pp .pp-crumbs, body.tema-hp main.pp .pp-crumbs a { color: #cdbf9f; }
-body.tema-hp main.pp h1 { font-family: "Cinzel", Georgia, serif; font-weight: 900; color: var(--hp-oro); }
+body.tema-hp main.pp > :not(.hp-deco) { position: relative; z-index: 1; }
+body.tema-hp main.pp .pp-info h1 { font-family: "Cinzel", Georgia, serif; font-weight: 900; text-transform: none; color: var(--hp-oro); }
 
 @media (prefers-reduced-motion: reduce) {
   .hp-estandartes i, .hp-velas b, .hp-velas b::before, .hp-lechuza, .hp-snitch, .hp-test img { animation: none !important; }
