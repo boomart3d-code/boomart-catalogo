@@ -435,7 +435,7 @@
   async function tarjeta() {
     const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
     try { await Promise.all([document.fonts.load('900 100px "Cinzel"'), document.fonts.load('900 80px "Barlow Condensed"'), document.fonts.load('italic 60px "IM Fell English"')]); } catch (_) {}
-    const [fondo, mago, logo, arte] = await Promise.all([cargaImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(Escenario.xml().replace("<svg ", '<svg width="1200" height="800" '))), cargaImg(TEMA.mago + resultado.mago + ".webp"), cargaImg("../../assets/boomart-logo.svg"), premio ? cargaImg(TEMA.arte + premio.cromo.id + ".webp") : null]);
+    const [fondo, mago, logo, arte] = await Promise.all([cargaImg(Escenario.fondo()), cargaImg(TEMA.mago + resultado.mago + ".webp"), cargaImg("../../assets/boomart-logo.svg"), premio ? cargaImg(TEMA.arte + premio.cromo.id + ".webp") : null]);
     if (fondo) { const k = Math.max(W / fondo.width, H / fondo.height); x.drawImage(fondo, (W - fondo.width * k) / 2, (H - fondo.height * k) / 2, fondo.width * k, fondo.height * k); }
     const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(8,6,18,.82)"); g.addColorStop(.45, "rgba(8,6,18,.45)"); g.addColorStop(1, "rgba(8,6,18,.95)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.textAlign = "center";

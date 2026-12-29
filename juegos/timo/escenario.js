@@ -1,185 +1,177 @@
-/* La torre de los exámenes: escenario original del TIMO, dibujado en SVG y con vida propia.
-   Escenario.monta(stage) · reloj(fraccion, corriendo) · tension(si) · acierto() · fallo() · fiesta() · xml() */
+/* La torre de los exámenes: el fondo del TIMO (vertical u horizontal) con todo lo que se mueve encima.
+   Escenario.monta(stage, trueno) · reloj(fraccion, corriendo) · tension(si) · acierto() · fallo() · fiesta() · rayo() · fondo() */
 (function (raiz) {
   "use strict";
-  // azar fijo: la torre se ve igual en cada visita
-  let semilla = 41;
-  const r = () => ((semilla = (semilla * 9301 + 49297) % 233280) / 233280);
+  const RUTA = "../../assets/juegos/timo/";
   const n = (v) => Math.round(v * 10) / 10;
 
-  function muro() {
-    let s = '<rect width="1200" height="800" fill="url(#muro)"/>';
-    for (let f = 0; f < 17; f++) {
-      const y = f * 48, des = f % 2 ? 0 : 55;
-      for (let x = -des; x < 1200; x += 110) s += '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="106" height="44" rx="7" fill="#ffffff" opacity="' + n(0.012 + r() * 0.03) + '"/>';
-    }
+  // medidas tomadas sobre cada fondo (en píxeles de la imagen)
+  const FONDOS = {
+    v: {
+      w: 756, h: 1344, dy: 100, vent: [378, 474, 150], herr: 160,
+      arriba: "M180 675 C162 682 157 700 161 714 C167 740 200 756 205 774 L205 786 L217 786 L217 774 C222 756 255 740 261 714 C265 700 260 682 242 675 Z",
+      abajo: "M205 784 C200 806 168 818 161 850 C154 880 170 892 188 897 Q211 902 234 897 C252 892 268 880 261 850 C254 818 222 806 217 784 Z",
+      arena: { x: 211, izq: 150, der: 272, tope: 698, cuello: 783, fondo: 899, monton: 62 },
+      cara: [539, 703, 29, 34],
+      pend: { clip: "M513 800 C515 784 522 782 527 779 C532 764 548 764 553 779 C558 782 565 784 567 800 V933 H513 Z", x: 540, y: 772, largo: 126, r: 17, caja: [513, 767, 54, 166] },
+      faroles: [[98, 305], [658, 305]], tintero: [701, 860], aves: [530, 760], k: 1.2,
+    },
+    h: {
+      w: 1344, h: 756, dy: 50, vent: [878, 267, 150], herr: 160,
+      arriba: "M655 358 C640 365 637 385 642 398 C649 418 672 430 677 443 L677 451 L689 451 L689 443 C694 430 717 418 724 398 C729 385 726 365 711 358 Z",
+      abajo: "M677 449 C672 464 650 476 643 495 C635 520 645 534 662 539 Q683 544 704 539 C721 534 731 520 723 495 C716 476 694 464 689 449 Z",
+      arena: { x: 683, izq: 634, der: 732, tope: 372, cuello: 449, fondo: 542, monton: 52 },
+      cara: [1072.5, 379, 27, 30],
+      pend: { clip: "M1050 466 C1052 453 1058 452 1062 450 C1066 438 1082 438 1086 450 C1091 452 1096 453 1098 466 V578 H1050 Z", x: 1074, y: 444, largo: 105, r: 13, caja: [1050, 437, 48, 141] },
+      faroles: [[499, 150], [1212, 137]], tintero: [1264, 518], aves: [250, 520], k: 1,
+    },
+  };
+
+  // Manchita: la criatura de tinta de la torre (asoma del tintero cuando fallas)
+  function manchita(F) {
+    const [x, y] = F.tintero, k = F.k;
+    return '<clipPath id="boca"><rect x="' + (x - 90) + '" y="' + (y - 140) + '" width="180" height="140"/></clipPath><g clip-path="url(#boca)"><g class="te-manchita">' +
+      '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' +
+      '<path d="M-26 8 C-40 -12 -36 -46 -20 -58 C-12 -68 -18 -82 -6 -84 C0 -70 14 -80 22 -62 C40 -48 42 -10 26 8 Z" fill="#161c38" stroke="#05070f" stroke-width="3.5"/>' +
+      '<g class="te-ojos"><ellipse cx="-11" cy="-36" rx="10" ry="13" fill="#fff"/><ellipse cx="14" cy="-36" rx="10" ry="13" fill="#fff"/><circle cx="-9" cy="-33" r="5" fill="#0b0f1f"/><circle cx="12" cy="-33" r="5" fill="#0b0f1f"/></g>' +
+      '<path d="M-9 -12 q10 9 21 0" fill="none" stroke="#8ff0df" stroke-width="3.5" stroke-linecap="round"/></g></g></g>';
+  }
+
+  function arena(F) {
+    const a = F.arena;
+    let s = '<clipPath id="bulboA"><path d="' + F.arriba + '"/></clipPath><clipPath id="bulboB"><path d="' + F.abajo + '"/></clipPath>';
+    s += '<g clip-path="url(#bulboA)"><path id="arenaArriba" fill="url(#oro)"/></g><g clip-path="url(#bulboB)"><path id="arenaAbajo" fill="url(#oro)"/></g>';
+    s += '<g id="chorro" opacity="0"><path class="te-chorro" d="M' + a.x + " " + (a.cuello - 6) + " V" + (a.fondo - 6) + '" stroke="#ffd77a" stroke-width="' + n(3.4 * F.k) + '" stroke-dasharray="7 4" fill="none"/></g>';
+    // el brillo del vidrio queda por delante de la arena
+    s += '<path d="' + F.arriba + '" fill="none" stroke="#e8f7ff" stroke-width="2" opacity=".35"/><path d="' + F.abajo + '" fill="none" stroke="#e8f7ff" stroke-width="2" opacity=".35"/>';
     return s;
   }
 
-  function estante(x0, ancho) {
-    let s = '<rect x="' + x0 + '" y="70" width="' + ancho + '" height="660" rx="10" fill="#241610" stroke="#8a5a34" stroke-width="6"/>';
-    const colores = ["#1f6f73", "#8c3b2e", "#c08a3e", "#33507a", "#5b7a3a", "#6d3f63", "#a9672f", "#2d5b55"];
-    for (let fila = 0; fila < 5; fila++) {
-      const base = 190 + fila * 130;
-      let x = x0 + 14;
-      while (x < x0 + ancho - 30) {
-        const w = 13 + r() * 17, h = 62 + r() * 44, c = colores[Math.floor(r() * colores.length)];
-        if (r() < 0.07) { x += w; continue; }
-        s += '<rect x="' + n(x) + '" y="' + n(base - h) + '" width="' + n(w) + '" height="' + n(h) + '" rx="3" fill="' + c + '" stroke="#0c0806" stroke-width="2.5"/>' +
-             '<rect x="' + n(x + 2) + '" y="' + n(base - h + 12) + '" width="' + n(w - 4) + '" height="4" fill="#e8c57a" opacity=".55"/>';
-        x += w + 2;
-      }
-      s += '<rect x="' + (x0 + 4) + '" y="' + base + '" width="' + (ancho - 8) + '" height="13" fill="#6b4226" stroke="#0c0806" stroke-width="2.5"/>';
-    }
+  function reloj(F) {
+    const [cx, cy, rx, ry] = F.cara, p = F.pend;
+    let s = "";
+    const aguja = (cls, largo, ancho, color) => '<g class="' + cls + '" style="transform-origin:' + cx + "px " + cy + 'px"><path d="M' + cx + " " + n(cy + largo * 0.18) + " V" + n(cy - largo) + '" stroke="' + color + '" stroke-width="' + ancho + '" stroke-linecap="round"/></g>';
+    s += aguja("te-aguja hora", ry * 0.5, 5, "#2a1608") + aguja("te-aguja minuto", ry * 0.74, 3.4, "#2a1608") + aguja("te-aguja seg", ry * 0.82, 1.8, "#a42b2b") +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="3.6" fill="#7a4f22"/>';
+    s += '<clipPath id="cajaPendulo"><path d="' + p.clip + '"/></clipPath><g clip-path="url(#cajaPendulo)">' +
+      '<g class="te-pendulo" style="transform-origin:' + p.x + "px " + p.y + 'px"><path d="M' + p.x + " " + p.y + " v" + p.largo + '" stroke="#c99a52" stroke-width="3.5"/>' +
+      '<circle cx="' + p.x + '" cy="' + (p.y + p.largo) + '" r="' + p.r + '" fill="url(#laton)" stroke="#3a240e" stroke-width="2.5"/></g>' +
+      '<path d="M' + p.caja[0] + " " + (p.caja[1] + p.caja[3] * 0.62) + " l" + p.caja[2] + " " + -p.caja[3] * 0.42 + " v" + p.caja[3] * 0.12 + " l" + -p.caja[2] + " " + p.caja[3] * 0.42 + ' z" fill="#fff" opacity=".13"/></g>';
     return s;
   }
 
-  function ventana() {
-    let s = '<g><circle cx="600" cy="300" r="184" fill="#120c0a"/><circle cx="600" cy="300" r="170" fill="url(#cielo)"/><g clip-path="url(#ojo)">';
-    for (let i = 0; i < 40; i++) s += '<circle class="te-estrella" cx="' + n(440 + r() * 320) + '" cy="' + n(140 + r() * 320) + '" r="' + n(0.8 + r() * 1.8) + '" fill="#fdf6d8" style="animation-delay:' + n(-r() * 4) + 's"/>';
-    s += '<circle cx="668" cy="232" r="34" fill="#f4ecc4"/><circle cx="656" cy="224" r="7" fill="#d9cf9e"/><circle cx="680" cy="244" r="5" fill="#d9cf9e"/>';
-    const nube = (x, y, k, cls, color) => '<g class="' + cls + '"><g transform="translate(' + x + ' ' + y + ') scale(' + k + ')" fill="' + color + '"><ellipse cx="0" cy="0" rx="78" ry="24"/><ellipse cx="-30" cy="-15" rx="36" ry="24"/><ellipse cx="22" cy="-20" rx="44" ry="30"/></g></g>';
-    s += nube(470, 260, 1, "te-nube a", "#1c3440") + nube(690, 350, 1.2, "te-nube b", "#24424e") + nube(560, 440, 1.5, "te-nube c", "#14262f");
-    s += '<g class="te-rayo" opacity="0"><rect x="420" y="120" width="360" height="360" fill="#cfeaff" opacity=".5"/><path d="M560 130 L528 250 L566 246 L530 372 L548 372 L516 462 L598 330 L566 334 L604 224 L570 228 L592 130 Z" fill="#fffdf0" stroke="#9fd6ff" stroke-width="5"/></g>';
-    s += '<g class="te-lluvia" stroke="#bfe4ee" stroke-width="1.6" opacity=".35">';
-    for (let i = 0; i < 46; i++) { const x = 430 + r() * 360, y = 60 + r() * 420; s += '<path d="M' + n(x) + " " + n(y) + "l-9 26\"/>"; }
-    s += "</g></g>";
-    // herrería de la ventana: anillos y estrella de ocho puntas
-    s += '<g fill="none" stroke="#b7793f" stroke-width="9"><circle cx="600" cy="300" r="170"/><circle cx="600" cy="300" r="62" stroke-width="6"/>';
-    for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4; s += '<path stroke-width="5" d="M' + n(600 + 62 * Math.cos(a)) + " " + n(300 + 62 * Math.sin(a)) + " L" + n(600 + 170 * Math.cos(a)) + " " + n(300 + 170 * Math.sin(a)) + '"/>'; }
-    s += '</g><circle cx="600" cy="300" r="184" fill="none" stroke="#5a3a22" stroke-width="16"/><circle cx="600" cy="300" r="192" fill="none" stroke="#d9a25c" stroke-width="3"/>';
-    for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8; s += '<circle cx="' + n(600 + 184 * Math.cos(a)) + '" cy="' + n(300 + 184 * Math.sin(a)) + '" r="4.5" fill="#e8c57a"/>'; }
+  function cielo(F) {
+    const [cx, cy, r] = F.vent;
+    let s = '<clipPath id="ojo"><circle cx="' + cx + '" cy="' + cy + '" r="' + (r - 2) + '"/></clipPath><g clip-path="url(#ojo)">';
+    for (let i = 0; i < 14; i++) {
+      const a = i * 2.4, d = 28 + ((i * 37) % (r - 40));
+      s += '<circle class="te-estrella" cx="' + n(cx + d * Math.cos(a)) + '" cy="' + n(cy + d * Math.sin(a) - 20) + '" r="' + (i % 3 ? 1.6 : 2.6) + '" fill="#fff7da" style="animation-delay:' + n(-i * 0.45) + 's"/>';
+    }
+    const nube = (x, y, k, cls) => '<g class="te-nube ' + cls + '"><g transform="translate(' + x + " " + y + ") scale(" + k + ')" fill="url(#vapor)"><ellipse rx="92" ry="24"/><ellipse cx="-34" cy="-14" rx="44" ry="24"/><ellipse cx="30" cy="-18" rx="50" ry="28"/></g></g>';
+    s += nube(cx - 70, cy + 8, 1, "a") + nube(cx + 50, cy + 84, 1.2, "b") + nube(cx - 10, cy - 76, 0.7, "c");
+    s += '<g class="te-lluvia" stroke="#cfe6ff" stroke-width="1.8" opacity=".42">';
+    for (let i = 0; i < 54; i++) { const x = cx - r + ((i * 53) % (2 * r)), y = cy - r - 30 + ((i * 97) % (2 * r + 40)); s += '<path d="M' + x + " " + y + 'l-8 24"/>'; }
+    s += "</g>";
+    s += '<g class="te-rayo" opacity="0"><rect x="' + (cx - r) + '" y="' + (cy - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" fill="#d6ecff" opacity=".62"/>' +
+      '<path transform="translate(' + (cx - 52) + " " + cy + ')" d="M0 -148 L-34 -20 L4 -26 L-30 96 L-10 94 L-44 150 L40 40 L6 46 L44 -60 L10 -54 L34 -148 Z" fill="#fffef4" stroke="#8fd0ff" stroke-width="5"/></g>';
     return s + "</g>";
   }
 
-  function farol(x, y, k, demora) {
-    return '<g class="te-farol" style="transform-origin:' + x + 'px 0px;animation-delay:' + demora + 's">' +
-      '<path d="M' + x + " 0V" + (y - 40 * k) + '" stroke="#8a6a45" stroke-width="3" stroke-dasharray="9 4"/>' +
-      '<g transform="translate(' + x + " " + y + ") scale(" + k + ')"><circle class="te-halo" r="92" fill="url(#halo)"/>' +
-      '<path d="M-22 -34 L0 -52 L22 -34 Z" fill="#8a5a34" stroke="#140d09" stroke-width="3"/>' +
-      '<path d="M-24 -34 H24 L18 26 H-18 Z" fill="#f7c65a" class="te-vidrio" stroke="#3a2414" stroke-width="5"/>' +
-      '<path d="M0 -34 V26 M-22 -8 H22" stroke="#3a2414" stroke-width="3.5"/>' +
-      '<path d="M-20 26 H20 L10 40 H-10 Z" fill="#8a5a34" stroke="#140d09" stroke-width="3"/>' +
-      '<path class="te-llama" d="M0 -20 C 9 -6 8 8 0 10 C -8 8 -9 -6 0 -20 Z" fill="#fff4c2"/></g></g>';
-  }
-
-  // reloj de arena gigante: su arena es el tiempo que te queda
-  function relojArena() {
-    const vidrio = "M398 332 C398 376 438 388 440 408 C438 428 398 440 398 484 L502 484 C502 440 462 428 460 408 C462 388 502 376 502 332 Z";
-    return '<g class="te-arenero"><ellipse cx="450" cy="514" rx="78" ry="12" fill="#000" opacity=".4"/>' +
-      '<clipPath id="bulbos"><path d="' + vidrio + '"/></clipPath>' +
-      '<path d="' + vidrio + '" fill="#bfe8ee" opacity=".16"/>' +
-      '<g clip-path="url(#bulbos)"><rect id="arenaArriba" x="390" y="340" width="120" height="68" fill="url(#arena)"/>' +
-      '<path id="arenaAbajo" d="M390 484 Q450 484 510 484 V500 H390 Z" fill="url(#arena)"/>' +
-      '<path id="chorro" class="te-chorro" d="M450 406 V484" stroke="#ffd77a" stroke-width="4" stroke-dasharray="6 4" opacity="0"/></g>' +
-      '<path d="' + vidrio + '" fill="none" stroke="#d9f3f5" stroke-width="3" opacity=".8"/>' +
-      '<path d="M408 340 C410 370 428 382 432 396" fill="none" stroke="#fff" stroke-width="5" opacity=".45" stroke-linecap="round"/>' +
-      '<g fill="#a9672f" stroke="#1b0f08" stroke-width="4"><rect x="380" y="312" width="140" height="22" rx="8"/><rect x="380" y="482" width="140" height="24" rx="8"/></g>' +
-      '<g stroke="#c58a46" stroke-width="10" stroke-linecap="round"><path d="M390 336 V480 M510 336 V480"/></g>' +
-      '<g fill="#e8c57a"><circle cx="390" cy="323" r="5"/><circle cx="510" cy="323" r="5"/><circle cx="390" cy="494" r="5"/><circle cx="510" cy="494" r="5"/></g></g>';
-  }
-
-  function relojPendulo() {
-    let s = '<g><rect x="722" y="250" width="100" height="262" rx="16" fill="#4a2c1a" stroke="#150c07" stroke-width="5"/>' +
-      '<path d="M722 262 Q772 208 822 262 Z" fill="#5e3a22" stroke="#150c07" stroke-width="5"/><circle cx="772" cy="228" r="8" fill="#e8c57a"/>' +
-      '<rect x="740" y="362" width="64" height="134" rx="10" fill="#1b100a" stroke="#b7793f" stroke-width="3"/>' +
-      '<g class="te-pendulo" style="transform-origin:772px 366px"><path d="M772 366 V458" stroke="#d9a25c" stroke-width="5"/><circle cx="772" cy="464" r="19" fill="#e8b45c" stroke="#7a4f22" stroke-width="4"/></g>' +
-      '<circle cx="772" cy="308" r="40" fill="#f6ecd2" stroke="#b7793f" stroke-width="7"/>';
-    for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; s += '<circle cx="' + n(772 + 31 * Math.cos(a)) + '" cy="' + n(308 + 31 * Math.sin(a)) + '" r="' + (i % 3 ? 1.6 : 3) + '" fill="#4a2c1a"/>'; }
-    s += '<g class="te-aguja lenta" style="transform-origin:772px 308px"><path d="M772 308 V290" stroke="#2a1608" stroke-width="5" stroke-linecap="round"/></g>' +
-      '<g class="te-aguja" style="transform-origin:772px 308px"><path d="M772 308 V280" stroke="#a02c2c" stroke-width="3" stroke-linecap="round"/></g><circle cx="772" cy="308" r="4.5" fill="#2a1608"/></g>';
-    return s;
-  }
-
-  // atril con una pluma que escribe sola
-  function atril() {
-    return '<g><path d="M300 640 L322 560 H386 L408 640 Z" fill="#5e3a22" stroke="#150c07" stroke-width="5"/>' +
-      '<path d="M286 566 L300 506 L418 494 L424 556 Z" fill="#f1e3bd" stroke="#5a3a1c" stroke-width="4"/>' +
-      '<path class="te-tinta" d="M308 520 q14 -8 26 0 t26 -2 t26 -2 t20 -1 M310 536 q14 -8 26 0 t26 -2 t26 -2" fill="none" stroke="#2b3550" stroke-width="3" stroke-linecap="round"/>' +
-      '<g class="te-pluma"><path d="M372 532 C 392 500 420 470 452 462 C 446 488 420 520 376 534 Z" fill="#e9f1f4" stroke="#27434c" stroke-width="3"/><path d="M366 540 L440 470" stroke="#27434c" stroke-width="3"/></g></g>';
-  }
-
-  // Manchita: la criatura de tinta de la torre (asoma del tintero cuando fallas)
-  function manchita() {
-    return '<g><g class="te-manchita"><path d="M806 560 C 790 560 788 524 800 508 C 806 496 802 484 812 482 C 818 492 830 486 838 500 C 856 516 856 556 840 560 Z" fill="#141b33" stroke="#05070f" stroke-width="3"/>' +
-      '<g class="te-ojos"><ellipse cx="813" cy="522" rx="9" ry="12" fill="#fff"/><ellipse cx="835" cy="522" rx="9" ry="12" fill="#fff"/><circle cx="815" cy="525" r="4.5" fill="#0b0f1f"/><circle cx="833" cy="525" r="4.5" fill="#0b0f1f"/></g>' +
-      '<path d="M815 543 q9 8 18 0" fill="none" stroke="#7fe3d4" stroke-width="3" stroke-linecap="round"/></g>' +
-      '<path d="M792 548 H852 L846 596 Q822 608 798 596 Z" fill="#2c6b73" stroke="#08181b" stroke-width="4"/><rect x="796" y="538" width="52" height="13" rx="5" fill="#3f8d94" stroke="#08181b" stroke-width="4"/>' +
-      '<path d="M804 560 q-3 16 2 26" fill="none" stroke="#bfeee8" stroke-width="4" opacity=".6" stroke-linecap="round"/></g>';
-  }
-
-  function dibujo() {
-    semilla = 41;
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><defs>' +
-      '<linearGradient id="muro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d25"/><stop offset=".55" stop-color="#153541"/><stop offset="1" stop-color="#0a151b"/></linearGradient>' +
-      '<linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1b33"/><stop offset="1" stop-color="#2f6d74"/></linearGradient>' +
-      '<linearGradient id="arena" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#e3a33c"/></linearGradient>' +
-      '<radialGradient id="halo"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".16"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>' +
-      '<clipPath id="ojo"><circle cx="600" cy="300" r="170"/></clipPath></defs>' +
-      muro() + estante(14, 292) + estante(894, 292) + ventana() +
-      '<rect y="700" width="1200" height="100" fill="#1d120c"/><path d="M0 702 H1200" stroke="#6b4226" stroke-width="8"/>' +
-      relojArena() + relojPendulo() + atril() + manchita() +
-      farol(380, 190, 0.8, -0.4) + farol(826, 168, 0.9, -1.7) + farol(330, 330, 0.55, -2.6) + farol(886, 320, 0.55, -1.1) +
-      '<g id="aves"></g></svg>';
+  function dibujo(clave) {
+    const F = FONDOS[clave], [cx, cy] = F.vent;
+    let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ' + F.dy + " " + F.w + " " + F.h + '" preserveAspectRatio="xMidYMid slice"><defs>' +
+      '<linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a6"/><stop offset="1" stop-color="#d9932f"/></linearGradient>' +
+      '<radialGradient id="laton" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe6a8"/><stop offset=".6" stop-color="#d79c48"/><stop offset="1" stop-color="#8a5a24"/></radialGradient>' +
+      '<radialGradient id="vapor"><stop offset="0" stop-color="#e6e2ff" stop-opacity=".34"/><stop offset="1" stop-color="#e6e2ff" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="halo"><stop offset="0" stop-color="#ffd584" stop-opacity=".75"/><stop offset=".45" stop-color="#ffb347" stop-opacity=".24"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="frio"><stop offset="0" stop-color="#9fd2ff" stop-opacity=".7"/><stop offset="1" stop-color="#5aa0ff" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a24" stop-opacity="0"/><stop offset="1" stop-color="#101a24"/></linearGradient></defs>' +
+      '<rect x="0" y="' + (F.h - 2) + '" width="' + F.w + '" height="' + (F.dy + 4) + '" fill="#101a24"/>' +
+      '<image href="' + RUTA + "fondo-" + clave + '.webp" x="0" y="0" width="' + F.w + '" height="' + F.h + '"/>' +
+      '<rect x="0" y="' + (F.h - 90) + '" width="' + F.w + '" height="92" fill="url(#piso)"/>' +
+      cielo(F) + '<image href="' + RUTA + "rejilla-" + clave + '.webp" x="' + (cx - F.herr) + '" y="' + (cy - F.herr) + '" width="' + 2 * F.herr + '" height="' + 2 * F.herr + '"/>' +
+      arena(F) + reloj(F);
+    F.faroles.forEach(([x, y], i) => {
+      const k = F.k;
+      s += '<g class="te-halo" style="animation-delay:' + n(-i * 1.3) + 's;transform-origin:' + x + "px " + y + 'px"><circle cx="' + x + '" cy="' + y + '" r="' + n(96 * k) + '" fill="url(#halo)"/></g>' +
+        '<circle class="te-frio" cx="' + x + '" cy="' + y + '" r="' + n(100 * k) + '" fill="url(#frio)" opacity="0"/>' +
+        '<ellipse class="te-llama" cx="' + x + '" cy="' + y + '" rx="' + n(6 * k) + '" ry="' + n(13 * k) + '" fill="#fff6cf" style="animation-delay:' + n(-i * 0.3) + 's"/>';
+    });
+    for (let i = 0; i < 18; i++) s += '<circle class="te-polvo" cx="' + n(((i * 131) % F.w)) + '" cy="' + n(F.aves[0] + ((i * 89) % (F.aves[1] - F.aves[0] + 160)) - 60) + '" r="' + (i % 4 ? 1.6 : 2.6) + '" fill="#ffe7a3" style="animation-delay:' + n(-i * 0.7) + 's"/>';
+    return s + manchita(F) + '<g id="aves"></g></svg>';
   }
 
   // ---------- vida ----------
-  let caja = null, svg = null, temporizadores = [];
+  let caja = null, svg = null, clave = "v", temporizadores = [], arenaAhora = [1, false], alTronar = null;
   const quieto = () => raiz.matchMedia && raiz.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const orientacion = () => (raiz.innerWidth > raiz.innerHeight ? "h" : "v");
   const q = (s) => svg && svg.querySelector(s);
   function clase(nombre, ms) {
     if (!caja) return;
     caja.classList.remove(nombre); void caja.offsetWidth; caja.classList.add(nombre);
     if (ms) setTimeout(() => caja.classList.remove(nombre), ms);
   }
-  let alTronar = null;
   function relampago() { clase("rayo", 900); if (alTronar) alTronar(); }
 
-  // ave de papel: un examen plegado que cruza la torre
-  function ave(y, haciaIzq, tam) {
-    const g = q("#aves"); if (!g) return;
-    const a = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    a.setAttribute("class", "te-ave" + (haciaIzq ? " izq" : ""));
-    a.innerHTML = '<g transform="translate(0 ' + n(y) + ") scale(" + (haciaIzq ? -tam : tam) + " " + tam + ')"><g class="te-vuela"><path class="te-ala" d="M-4 -2 L-26 -34 L14 -6 Z" fill="#d8ccab" stroke="#4a3a20" stroke-width="2"/>' +
-      '<path d="M-34 6 L-8 -4 L30 -8 L44 -16 L34 2 L-6 10 Z" fill="#f4ecd2" stroke="#4a3a20" stroke-width="2"/>' +
-      '<path class="te-ala" d="M-10 0 L-16 -30 L18 -4 Z" fill="#fff8e4" stroke="#4a3a20" stroke-width="2"/><path d="M-12 -18 L2 -12 M-8 -12 L6 -7" stroke="#8a7a58" stroke-width="1.5"/></g></g>';
-    g.appendChild(a); setTimeout(() => a.remove(), 5200);
+  // fraccion = tiempo que queda (1 = toda la arena arriba)
+  function ponArena(fraccion, corriendo) {
+    arenaAhora = [fraccion, corriendo];
+    const F = FONDOS[clave], a = F.arena, f = Math.max(0, Math.min(1, fraccion));
+    const arriba = q("#arenaArriba"), abajo = q("#arenaAbajo"), chorro = q("#chorro");
+    if (!arriba) return;
+    const y = a.cuello - (a.cuello - a.tope) * Math.pow(f, 0.75), hondo = f > 0.02 && f < 0.98 ? (a.cuello - a.tope) * 0.1 : 0;
+    arriba.setAttribute("d", f <= 0.001 ? "M0 0" : "M" + a.izq + " " + n(y) + " Q" + a.x + " " + n(y + hondo * 2) + " " + a.der + " " + n(y) + " V" + (a.cuello + 6) + " H" + a.izq + " Z");
+    const alto = a.monton * Math.pow(1 - f, 0.8), base = a.fondo + 6;
+    abajo.setAttribute("d", alto < 1 ? "M0 0" : "M" + a.izq + " " + n(a.fondo - alto * 0.45) + " Q" + a.x + " " + n(a.fondo - alto * 1.55) + " " + a.der + " " + n(a.fondo - alto * 0.45) + " V" + base + " H" + a.izq + " Z");
+    chorro.setAttribute("opacity", corriendo && f > 0 ? "1" : "0");
   }
-  function bandada(cuantas) { for (let i = 0; i < cuantas; i++) setTimeout(() => ave(220 + Math.random() * 260, Math.random() < 0.5, 0.7 + Math.random() * 0.6), i * 160); }
+
+  // ave de papel: un examen plegado que cruza la torre
+  function ave(haciaIzq, tam) {
+    const g = q("#aves"); if (!g) return;
+    const F = FONDOS[clave], y = F.aves[0] + Math.random() * (F.aves[1] - F.aves[0]), t = tam * F.k;
+    const a = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    a.setAttribute("class", "te-ave");
+    a.style.setProperty("--de", (haciaIzq ? F.w + 60 : -60) + "px");
+    a.style.setProperty("--a", (haciaIzq ? -60 : F.w + 60) + "px");
+    a.innerHTML = '<g transform="translate(0 ' + n(y) + ") scale(" + (haciaIzq ? -t : t) + " " + t + ')"><g class="te-vuela"><path class="te-ala" d="M-4 -2 L-26 -34 L14 -6 Z" fill="#d8ccab" stroke="#3a2c14" stroke-width="2.5"/>' +
+      '<path d="M-34 6 L-8 -4 L30 -8 L44 -16 L34 2 L-6 10 Z" fill="#f4ecd2" stroke="#3a2c14" stroke-width="2.5"/>' +
+      '<path class="te-ala" d="M-10 0 L-16 -30 L18 -4 Z" fill="#fff8e4" stroke="#3a2c14" stroke-width="2.5"/><path d="M-12 -18 L2 -12 M-8 -12 L6 -7" stroke="#8a7a58" stroke-width="1.6"/></g></g>';
+    g.appendChild(a); setTimeout(() => a.remove(), 6200);
+  }
+  function bandada(cuantas) { for (let i = 0; i < cuantas; i++) setTimeout(() => ave(Math.random() < 0.5, 0.7 + Math.random() * 0.6), i * 160); }
 
   function ciclo(fn, min, max) {
     const paso = () => { temporizadores.push(setTimeout(() => { if (!document.hidden) fn(); paso(); }, min + Math.random() * (max - min))); };
     paso();
   }
 
-  const API = {
-    xml: () => dibujo(),
+  function pinta() {
+    clave = orientacion();
+    caja.innerHTML = dibujo(clave); svg = caja.querySelector("svg");
+    ponArena(arenaAhora[0], arenaAhora[1]);
+  }
+
+  raiz.Escenario = {
+    fondo: () => RUTA + "fondo-v.webp",
     monta(stage, trueno) {
       alTronar = trueno || null;
       caja = document.createElement("div"); caja.className = "t-escena"; caja.setAttribute("aria-hidden", "true");
-      caja.innerHTML = dibujo(); svg = caja.querySelector("svg");
       stage.insertBefore(caja, stage.firstChild);
+      pinta();
+      raiz.addEventListener("resize", () => { if (orientacion() !== clave) pinta(); });
       temporizadores.forEach(clearTimeout); temporizadores = [];
       if (quieto()) return;
       ciclo(relampago, 7000, 15000);
-      ciclo(() => ave(220 + Math.random() * 240, Math.random() < 0.5, 0.65 + Math.random() * 0.5), 3500, 8000);
+      ciclo(() => ave(Math.random() < 0.5, 0.65 + Math.random() * 0.5), 3500, 8000);
       ciclo(() => clase("asoma", 2200), 11000, 22000);
-      setTimeout(() => ave(260, false, 1), 900);
+      setTimeout(() => ave(false, 1), 900);
     },
-    // fraccion = tiempo que queda (1 = todo arriba)
-    reloj(fraccion, corriendo) {
-      const f = Math.max(0, Math.min(1, fraccion)), arriba = q("#arenaArriba"), abajo = q("#arenaAbajo"), chorro = q("#chorro");
-      if (!arriba) return;
-      const h = 68 * f; arriba.setAttribute("y", n(408 - h)); arriba.setAttribute("height", n(h));
-      const alto = 66 * (1 - f);
-      abajo.setAttribute("d", "M390 " + n(484 - alto * 0.55) + " Q450 " + n(484 - alto * 1.45) + " 510 " + n(484 - alto * 0.55) + " V500 H390 Z");
-      chorro.setAttribute("opacity", corriendo && f > 0 ? "1" : "0");
-    },
+    reloj: ponArena,
     tension(si) { if (caja) caja.classList.toggle("tenso", !!si); },
     acierto() { clase("bien", 1500); bandada(4); },
     fallo() { clase("mal", 1800); clase("asoma", 2200); relampago(); },
     fiesta() { clase("bien", 3000); bandada(14); },
     rayo: relampago,
   };
-  if (typeof module !== "undefined" && module.exports) module.exports = API; else raiz.Escenario = API;
-})(typeof window !== "undefined" ? window : globalThis);
+})(window);
