@@ -10,7 +10,7 @@
   "use strict";
   const TEMA = {
     preguntas: "preguntas-hp.json?v=1", cromos: "../datos/cromos-hp.json", arte: "../../assets/juegos/cromos/",
-    mago: "../../assets/juegos/timo/mcgonagall-", voz: "../../assets/juegos/timo/voz/", audio: "../../assets/sombrero/audio/", fondoTarjeta: "../../assets/sombrero/gran-salon.webp",
+    mago: "../../assets/juegos/timo/mcgonagall-", voz: "../../assets/juegos/timo/voz/", sfx: "../../assets/juegos/timo/sfx/", musica: "../../assets/juegos/timo/musica.mp3?v=2", audio: "../../assets/sombrero/audio/", fondoTarjeta: "../../assets/sombrero/gran-salon.webp",
     claveVistas: "bm_timo_hp_vistas", enlace: "https://boomart.pe/juegos/timo/",
   };
   const PLAN = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4];
@@ -59,23 +59,48 @@
     if (!sonido || !ctxA) return;
     cargaBuf(TEMA.audio + n + ".mp3").then((b) => { const s = ctxA.createBufferSource(), g = ctxA.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(ctxA.destination); s.start(); }).catch(() => {});
   }
+  function sfx(n, vol) {
+    if (!sonido || !ctxA) return;
+    cargaBuf(TEMA.sfx + n + ".mp3").then((b) => { const s = ctxA.createBufferSource(), g = ctxA.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(ctxA.destination); s.start(); }).catch(() => {});
+  }
+  function golpe(frec, seg, vol, cuando) {
+    if (!sonido || !ctxA) return;
+    const t = ctxA.currentTime + (cuando || 0), o = ctxA.createOscillator(), g = ctxA.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(frec, t); o.frequency.exponentialRampToValueAtTime(frec * 0.6, t + seg);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + seg);
+    o.connect(g); g.connect(ctxA.destination); o.start(t); o.stop(t + seg + 0.02);
+  }
+  const latido = () => { golpe(78, 0.16, 0.5); golpe(66, 0.2, 0.36, 0.2); };
+  // música en bucle sin cortes (con <audio> el mp3 deja un hueco en cada vuelta)
+  function musicaEnBucle() {
+    let fuente = null, quiere = false;
+    return {
+      play() {
+        quiere = true;
+        cargaBuf(TEMA.musica).then((b) => {
+          if (!quiere || fuente) return;
+          fuente = ctxA.createBufferSource(); fuente.buffer = b; fuente.loop = true; fuente.connect(gMus); fuente.start();
+        }).catch(() => {});
+      },
+      pause() { quiere = false; if (fuente) { try { fuente.stop(); } catch (_) {} fuente = null; } },
+    };
+  }
   function iniciaAudio() {
     try {
       if (!ctxA) { const C = window.AudioContext || window.webkitAudioContext; if (C) ctxA = new C(); }
       if (ctxA && ctxA.state === "suspended") ctxA.resume();
       ["tap", "magia", "brillo", "hechizo", "pop", "redoble", "fanfarria", "ovacion", "pergamino"].forEach((n) => cargaBuf(TEMA.audio + n + ".mp3").catch(() => {}));
-      if (!musica) {
-        musica = new Audio(TEMA.audio + "musica.mp3"); musica.loop = true;
-        if (ctxA && ctxA.createMediaElementSource) { const s = ctxA.createMediaElementSource(musica); gMus = ctxA.createGain(); gMus.gain.value = 0.16; s.connect(gMus); gMus.connect(ctxA.destination); }
-        else musica.volume = 0.16;
+      if (!musica && ctxA) {
+        gMus = ctxA.createGain(); gMus.gain.value = 0.18; gMus.connect(ctxA.destination);
+        musica = musicaEnBucle();
       }
-      if (sonido) musica.play().catch(() => {});
+      if (sonido && musica) musica.play();
     } catch (_) {}
   }
   $("sonido").addEventListener("click", () => {
     sonido = !sonido; $("sonido").textContent = sonido ? "🔊" : "🔇";
     if (!sonido) callaVoz();
-    if (musica) { if (sonido) musica.play().catch(() => {}); else musica.pause(); }
+    if (musica) { if (sonido) musica.play(); else musica.pause(); }
   });
 
   // ---------- voz de la profesora (ElevenLabs; los subtítulos y gestos siguen los tiempos de cada palabra) ----------
@@ -85,17 +110,20 @@
     otra: [[0, "¿Otra vez por aquí?", "dudoso"], [1.84, "Muy bien. Veamos si esta vez estudiaste.", "guino"]],
   };
   const CRUDO = {}, DEC = {};
-  ["intro", "otra", "revisa", "nota-e", "nota-s", "nota-a", "nota-t"].forEach((n) => {
-    CRUDO[n] = fetch(TEMA.voz + n + ".mp3").then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
-  });
+  function pide(n) {
+    if (!CRUDO[n]) CRUDO[n] = fetch(TEMA.voz + n + ".mp3").then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+    return CRUDO[n];
+  }
+  ["intro", "otra", "revisa", "nota-e", "nota-s", "nota-a", "nota-t"].forEach(pide);
   function bufVoz(n) {
-    if (!ctxA || !CRUDO[n]) return Promise.resolve(null);
+    if (!ctxA) return Promise.resolve(null);
+    pide(n);
     if (!DEC[n]) DEC[n] = CRUDO[n].then((b) => (b ? new Promise((ok) => ctxA.decodeAudioData(b.slice(0), ok, () => ok(null))) : null));
     return DEC[n];
   }
   let vozActual = null;
-  function bajaMusica() { if (gMus && ctxA) gMus.gain.setTargetAtTime(0.045, ctxA.currentTime, 0.12); else if (musica) musica.volume = 0.05; }
-  function subeMusica() { if (gMus && ctxA) gMus.gain.setTargetAtTime(0.16, ctxA.currentTime, 0.4); else if (musica) musica.volume = 0.16; }
+  function bajaMusica() { if (gMus && ctxA) gMus.gain.setTargetAtTime(0.05, ctxA.currentTime, 0.12); }
+  function subeMusica() { if (gMus && ctxA) gMus.gain.setTargetAtTime(0.18, ctxA.currentTime, 0.4); }
   function callaVoz() { const s = vozActual; vozActual = null; if (s) { try { s.stop(); } catch (_) {} } subeMusica(); }
   // dice una frase; resuelve true al terminar, false si no hay sonido o no cargó a tiempo
   function habla(n, alEmpezar) {
@@ -210,6 +238,7 @@
   let examen = [], i = 0, aciertos = 0, puntos = 0, racha = 0, mejorRacha = 0, reloj = 0, inicioQ = 0, respondida = false, inicioMs = 0;
 
   let sesion = 0, primeraVez = true;
+  Escenario.monta($("stage"), () => sfx("trueno", 0.35));
   $("empezar").addEventListener("click", async () => {
     iniciaAudio(); suena("pergamino", 0.6);
     const b = posEn($("empezar")); estallido(b.x, b.y, 40);
@@ -224,7 +253,7 @@
     const mia = ++sesion, cual = primeraVez ? "intro" : "otra"; primeraVez = false;
     const dijo = await presenta(cual);
     if (mia !== sesion) return;
-    if (dijo === false) { await decir("Silencio en el Gran Comedor…", "¡Que empiece el examen! Pluma en mano."); await espera(1300); }
+    if (dijo === false) { await decir("Silencio en la torre…", "¡Que empiece el examen! Pluma en mano."); await espera(1300); }
     else await espera(350);
     if (mia !== sesion) return;
     pregunta();
@@ -241,15 +270,28 @@
     $("opciones").innerHTML = ops.map((t, k) => '<button type="button" class="t-op" data-t="' + esc(t) + '"><b>' + "ABCD"[k] + "</b><span>" + esc(t) + "</span></button>").join("");
     $("opciones").querySelectorAll(".t-op").forEach((b) => b.addEventListener("click", () => responde(b)));
     decir(q.d === 4 ? "Pregunta legendaria… solo para fans de verdad." : "", q.q);
-    if (q.d === 4) suena("redoble", 0.4);
-    // reloj de arena: cuenta con la hora real (sigue bien aunque el navegador frene la página)
-    inicioQ = Date.now();
+    if (q.d === 4) { suena("redoble", 0.4); Escenario.rayo(); }
+    sfx("hoja", 0.5);
+    inicioQ = 0;
     clearInterval(reloj);
     $("reloj").classList.remove("poco");
+    $("arena").style.transform = "scaleX(1)";
+    Escenario.reloj(1, false); Escenario.tension(false);
+    pide("d/" + q.id); if (examen[i + 1]) pide("q/" + examen[i + 1].id);
+    const mia = sesion, num = i;
+    habla("q/" + q.id).then(() => { if (mia === sesion && num === i && !respondida && !inicioQ) arrancaReloj(); });
+  }
+  // reloj de arena: cuenta con la hora real (sigue bien aunque el navegador frene la página)
+  function arrancaReloj() {
+    inicioQ = Date.now();
+    let ultimoLatido = 0;
+    clearInterval(reloj);
     reloj = setInterval(() => {
       const quedan = Math.max(0, SEG - (Date.now() - inicioQ) / 1000);
       $("arena").style.transform = "scaleX(" + (quedan / SEG) + ")";
-      $("reloj").classList.toggle("poco", quedan <= 5);
+      $("reloj").classList.toggle("poco", quedan <= 7);
+      Escenario.reloj(quedan / SEG, true); Escenario.tension(quedan <= 7);
+      if (quedan <= 7 && quedan > 0 && Date.now() - ultimoLatido > (quedan <= 3 ? 550 : 1000)) { ultimoLatido = Date.now(); latido(); }
       if (quedan <= 0) { clearInterval(reloj); responde(null); }
     }, 100);
   }
@@ -258,7 +300,8 @@
     if (respondida) return;
     respondida = true;
     clearInterval(reloj);
-    const q = examen[i], quedan = Math.max(0, SEG - (Date.now() - inicioQ) / 1000);
+    const q = examen[i], quedan = inicioQ ? Math.max(0, SEG - (Date.now() - inicioQ) / 1000) : SEG;
+    callaVoz(); Escenario.tension(false); Escenario.reloj(quedan / SEG, false);
     const botones = [...$("opciones").querySelectorAll(".t-op")];
     botones.forEach((b) => { b.disabled = true; });
     const correcto = botones.find((b) => b.dataset.t === q.ok);
@@ -273,6 +316,7 @@
       hechizo(racha >= 3 ? "¡Racha x" + racha + "!" : azar(HECHIZO_BIEN), de.x, de.y - 34);
       const p = $("puntos"); p.textContent = puntos.toLocaleString("es-PE"); p.classList.remove("sube"); void p.offsetWidth; p.classList.add("sube");
       suena(racha >= 3 ? "hechizo" : "brillo", 0.55);
+      Escenario.acierto();
       if (racha >= 3) destello();
       gesto(q.d >= 3 ? azar(["emocionado", "sorprendido"]) : azar(["emocionado", "riendo", "picaro"]));
       decir(azar(BIEN) + " +" + gana, "", q.dato);
@@ -283,16 +327,19 @@
       botones.forEach((b) => { if (b !== boton && b !== correcto) b.classList.add("apaga"); });
       hechizo(boton ? "¡Finite!" : "¡Se acabó el tiempo!", de.x, de.y - 34, true);
       suena("pop", 0.7);
+      Escenario.fallo();
       gesto(boton ? azar(["confundido", "dudoso", "sorprendido"]) : "dudoso");
       decir((boton ? azar(MAL) : "¡Se acabó el tiempo!") + " Era: «" + q.ok + "».", "", q.dato);
     }
+    const mia = sesion, num = i;
+    setTimeout(() => { if (mia === sesion && num === i && respondida && !$("panel").classList.contains("t-oculto")) habla("d/" + q.id); }, 650);
     ga("timo_respuesta", { n: i + 1, d: q.d, bien: bien ? 1 : 0 });
     $("siguiente").textContent = i === examen.length - 1 ? "Ver mi nota ▶" : "Siguiente ▶";
     $("siguiente").classList.remove("t-oculto");
   }
 
   $("siguiente").addEventListener("click", () => {
-    suena("tap", 0.6);
+    suena("tap", 0.6); callaVoz();
     i++;
     if (i < examen.length) pregunta(); else nota();
   });
@@ -312,7 +359,7 @@
     gesto(N.mago);
     destello();
     setTimeout(() => habla("nota-" + N.letra.toLowerCase()), N.marco === 3 ? 700 : 150);
-    if (N.marco === 3) { confeti(); suena("fanfarria", 0.7); setTimeout(() => suena("ovacion", 0.5), 400); }
+    if (N.marco === 3) { Escenario.fiesta(); confeti(); suena("fanfarria", 0.7); setTimeout(() => suena("ovacion", 0.5), 400); }
     else if (N.marco) { suena("hechizo", 0.6); estallido(posEn($("merlinImg"), 0.3).x, posEn($("merlinImg"), 0.3).y, 40); }
     else suena("pop", 0.7);
     $("notaLetra").textContent = N.letra;
@@ -351,7 +398,7 @@
     setTimeout(() => $("final").scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" }), 300);
   });
   $("salir").addEventListener("click", () => {
-    clearInterval(reloj); escribiendo++; sesion++; callaVoz(); $("saltar").classList.add("t-oculto");
+    clearInterval(reloj); escribiendo++; sesion++; callaVoz(); Escenario.tension(false); Escenario.reloj(1, false); $("saltar").classList.add("t-oculto");
     modoJuego(false);
     ["top", "reloj", "panel", "nota", "final"].forEach((id) => $(id).classList.add("t-oculto"));
     $("globo").classList.remove("t-oculto");
@@ -388,7 +435,7 @@
   async function tarjeta() {
     const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
     try { await Promise.all([document.fonts.load('900 100px "Cinzel"'), document.fonts.load('900 80px "Barlow Condensed"'), document.fonts.load('italic 60px "IM Fell English"')]); } catch (_) {}
-    const [fondo, mago, logo, arte] = await Promise.all([cargaImg(TEMA.fondoTarjeta), cargaImg(TEMA.mago + resultado.mago + ".webp"), cargaImg("../../assets/boomart-logo.svg"), premio ? cargaImg(TEMA.arte + premio.cromo.id + ".webp") : null]);
+    const [fondo, mago, logo, arte] = await Promise.all([cargaImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(Escenario.xml().replace("<svg ", '<svg width="1200" height="800" '))), cargaImg(TEMA.mago + resultado.mago + ".webp"), cargaImg("../../assets/boomart-logo.svg"), premio ? cargaImg(TEMA.arte + premio.cromo.id + ".webp") : null]);
     if (fondo) { const k = Math.max(W / fondo.width, H / fondo.height); x.drawImage(fondo, (W - fondo.width * k) / 2, (H - fondo.height * k) / 2, fondo.width * k, fondo.height * k); }
     const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(8,6,18,.82)"); g.addColorStop(.45, "rgba(8,6,18,.45)"); g.addColorStop(1, "rgba(8,6,18,.95)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.textAlign = "center";
