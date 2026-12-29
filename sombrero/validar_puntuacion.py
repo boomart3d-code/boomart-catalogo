@@ -92,3 +92,28 @@ for a, b in [("G", "R"), ("S", "R"), ("H", "G")]:
         el, _ = persona({a: 0.5, b: 0.5}, 0.85, None, rnd)
         r[puntuar(el, b, rnd)[0]] += 1
     print(f"mezcla {a}50/{b}50 que pide {b}: {b} {r[b] / 60:.1f} %, {a} {r[a] / 60:.1f} %")
+
+
+# 5) modos de 4, 7 y 11 preguntas (28-dic): certeza que se muestra al elegir y peso del pedido en cada modo
+print("\n--- modos (elige cuántas preguntas) ---")
+P_ID = {q["id"]: q for q in PREG}
+for nombre_modo, m in Q["modos"].items():
+    qs = [P_ID[i] for i in m["preguntas"]]
+    sec_m = Counter(o["s"] for q in qs for o in q["opciones"] if o.get("s"))
+    aciertos = []
+    for casa in CASAS:
+        ok = 0
+        for _ in range(3000):
+            el = [idx(q, casa) if rnd.random() < .65 else rnd.randrange(4) for q in qs]
+            pts, prim = Counter({c: 0 for c in CASAS}), Counter()
+            for q, i in zip(qs, el):
+                o = q["opciones"][i]; pts[o["c"]] += 2; prim[o["c"]] += 1
+                if o.get("s"): pts[o["s"]] += 1
+            emp = [c for c in CASAS if pts[c] == max(pts.values())]          # mismo desempate que la página
+            if len(emp) > 1:
+                mx = max(prim[c] for c in emp); emp = [c for c in emp if prim[c] == mx]
+            ok += (emp[0] if len(emp) == 1 else rnd.choice(emp)) == casa
+        aciertos.append(100 * ok / 3000)
+    print(f"{nombre_modo:9s} {len(qs):2d} preguntas · vecina por casa {dict(sec_m)} · acierto (casa clara 65 %) aprox. {sum(aciertos) / 4:.0f} % "
+          f"(se muestra {m['certeza']} %) · peso del pedido {m['peso']}")
+

@@ -13,7 +13,7 @@
   const azar = (l) => l[Math.floor(Math.random() * l.length)];
   const barajar = (l) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
   const mazos = {}; // las bromas salen como cartas: no se repite ninguna hasta usarlas todas
-  const sinRepetir = (clave, l) => { if (!mazos[clave] || !mazos[clave].length) mazos[clave] = barajar(l.slice()); return mazos[clave].pop(); };
+  const sinRepetirIdx = (clave, n) => { if (!mazos[clave] || !mazos[clave].length) mazos[clave] = barajar([...Array(n).keys()]); return mazos[clave].pop(); };
   const ga = (n, p) => { try { if (window.gtag) gtag("event", n, p || {}); } catch (_) {} };
   const bt = (n, p) => { try { if (window.BoomartTrack) window.BoomartTrack.event(n, p); } catch (_) {} };
   const reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -57,22 +57,96 @@
   };
   const CARA = { G: "sorpresa", H: "base", R: "piensa", S: "picaro" };
   const BUM = { G: "emocionado", H: "saluda", R: "curioso", S: "orgulloso" };
+  const MUCHO = { G: "mucho", H: "mucha", R: "mucho", S: "mucha" }; // mucho valor / mucha lealtad
 
   // ---------- estado ----------
   let datos = null, nombre = "", respuestas = [], pedido = null, resultado = null, puntos = null, segunda = null;
+  let modo = "completo", PREGS = [];   // cuántas preguntas eligió responder (corto / medio / completo) y cuáles son
   let escribiendo = 0;
 
   // ---------- sonido (solo después del primer toque) ----------
-  const SON = {}; let sonido = true, musica = null;
-  const cargaSon = (n, vol) => { try { const a = new Audio(A + "audio/" + n + ".mp3"); a.preload = "auto"; a.volume = vol; SON[n] = a; } catch (_) {} };
-  const suena = (n) => { if (!sonido || !SON[n]) return; try { const a = SON[n].cloneNode(); a.volume = SON[n].volume; a.play().catch(() => {}); } catch (_) {} };
+  // Todo pasa por Web Audio: en iPhone es lo único que deja sonar voz y efectos fuera del toque y bajar la música
+  // mientras habla el sombrero. Si el navegador no lo tiene, se usa <audio> como antes.
+  let sonido = true, musica = null, ctxA = null, gMus = null, vozFuente = null;
+  const VOL = { tap: .5, pop: .6, magia: .55, impresora: .35, redoble: .7, fanfarria: .8, brillo: .4, ovacion: .55, lechuza: .7, hechizo: .6, pergamino: .7 };
+  const MUSICA = .26, MUSICA_VOZ = .09;
+  const BUF = {}, HTML = {};
+  function cargaBuf(url) {
+    if (!ctxA) return Promise.resolve(null);
+    if (!BUF[url]) BUF[url] = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+      .then((b) => new Promise((ok, no) => ctxA.decodeAudioData(b, ok, no))).catch(() => null);
+    return BUF[url];
+  }
+  function tocarBuf(b, vol) {
+    const s = ctxA.createBufferSource(); s.buffer = b;
+    const g = ctxA.createGain(); g.gain.value = vol; s.connect(g); g.connect(ctxA.destination); s.start(); return s;
+  }
+  const sonUrl = (n) => A + "audio/" + n + ".mp3?v=2";
+  const suena = (n) => {
+    if (!sonido) return;
+    if (ctxA) { cargaBuf(sonUrl(n)).then((b) => { if (b && sonido) tocarBuf(b, VOL[n] || .5); }); return; }
+    try { if (!HTML[n]) { HTML[n] = new Audio(sonUrl(n)); HTML[n].volume = VOL[n] || .5; } const a = HTML[n].cloneNode(); a.volume = HTML[n].volume; a.play().catch(() => {}); } catch (_) {}
+  };
   function prepararSonido() {
-    [["tap", .5], ["pop", .6], ["magia", .55], ["impresora", .35], ["redoble", .7], ["fanfarria", .7], ["brillo", .5]].forEach(([n, v]) => cargaSon(n, v));
-    try { musica = new Audio(A + "audio/musica.mp3"); musica.loop = true; musica.volume = .22; if (sonido) musica.play().catch(() => {}); } catch (_) {}
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+    try { const AC = window.AudioContext || window.webkitAudioContext; if (AC && !ctxA) ctxA = new AC(); if (ctxA && ctxA.resume) ctxA.resume(); } catch (_) { ctxA = null; }
+    Object.keys(VOL).forEach((n) => cargaBuf(sonUrl(n)));
+    if (!musica) {
+      try {
+        musica = new Audio(A + "audio/musica.mp3?v=2"); musica.loop = true;
+        if (ctxA && ctxA.createMediaElementSource) {
+          const src = ctxA.createMediaElementSource(musica); gMus = ctxA.createGain(); gMus.gain.value = MUSICA;
+          src.connect(gMus); gMus.connect(ctxA.destination);
+        } else musica.volume = MUSICA;
+        if (sonido) musica.play().catch(() => {});
+      } catch (_) {}
+    }
+    fetch(A + "voz/voz.json?v=1").then((r) => r.json()).then((d) => { VOZ = d; precarga("intro", "nombre-0", "nombre-1", "nombre-2"); }).catch(() => {});
+  }
+  function musicaBaja(b) {
+    const v = b ? MUSICA_VOZ : MUSICA;
+    if (gMus && ctxA) { try { gMus.gain.setTargetAtTime(v, ctxA.currentTime, .12); } catch (_) { gMus.gain.value = v; } }
+    else if (musica) musica.volume = v;
+  }
+
+  // ---------- voz del sombrero (ElevenLabs: una frase por archivo en assets/sombrero/voz) ----------
+  let VOZ = {};
+  const vozUrl = (id) => A + "voz/" + id + ".mp3?v=1";
+  const precarga = (...ids) => ids.forEach((id) => { if (id && VOZ[id]) cargaBuf(vozUrl(id)); });
+  function callaVoz() {
+    if (!vozFuente) return;
+    try { vozFuente.onended = null; vozFuente.stop ? vozFuente.stop() : vozFuente.pause(); } catch (_) {}
+    vozFuente = null; musicaBaja(false);
+  }
+  // reproduce la frase y devuelve { dur, fin } (fin = promesa que se cumple al terminar), o null si no hay voz
+  async function hablar(id) {
+    if (!sonido || !id || !VOZ[id]) return null;
+    callaVoz();
+    if (ctxA) {
+      const b = await Promise.race([cargaBuf(vozUrl(id)), espera(1500).then(() => null)]);
+      if (!b || !sonido) return null;
+      const s = tocarBuf(b, 1); vozFuente = s; musicaBaja(true);
+      const fin = new Promise((ok) => { s.onended = () => { if (vozFuente === s) { vozFuente = null; musicaBaja(false); } ok(); }; });
+      return { dur: b.duration, fin };
+    }
+    try {
+      const a = new Audio(vozUrl(id)); vozFuente = a; musicaBaja(true);
+      const fin = new Promise((ok) => { const c = () => { if (vozFuente === a) { vozFuente = null; musicaBaja(false); } ok(); }; a.onended = c; a.onerror = c; setTimeout(c, (VOZ[id] + 1.5) * 1000); });
+      await a.play(); return { dur: VOZ[id], fin };
+    } catch (_) { musicaBaja(false); return null; }
+  }
+  // la próxima broma de cada casa se elige antes, para tener su voz ya cargada cuando toque
+  const proxima = {};
+  function prepararReacciones() {
+    Object.keys(REACCION).forEach((c) => {
+      if (proxima[c] === undefined) proxima[c] = sinRepetirIdx("r" + c, REACCION[c].length);
+      precarga("r-" + c + "-" + proxima[c]);
+    });
   }
   $("sonido").addEventListener("click", () => {
     sonido = !sonido; $("sonido").textContent = sonido ? "🔊" : "🔇";
     $("sonido").setAttribute("aria-label", sonido ? "Silenciar" : "Activar sonido");
+    if (!sonido) callaVoz();
     if (musica) sonido ? musica.play().catch(() => {}) : musica.pause();
   });
 
@@ -101,25 +175,33 @@
     }
   })();
 
-  // escribe en el globo letra por letra mientras el sombrero «habla»
+  // escribe en el globo letra por letra mientras el sombrero habla (con su voz, si el sonido está activo)
   async function decir(texto, opts) {
     const o = opts || {};
     const yo = ++escribiendo;
+    callaVoz();
     globo.classList.remove("sb-hide");
     estado("habla");
     const html = texto.replace("{nombre}", '<span class="nom">' + esc(nombre || "mago") + "</span>");
+    const v = await hablar(o.voz);
+    if (yo !== escribiendo) return;
     if (reducido || o.rapido) { globo.innerHTML = html; }
     else {
       const plano = html.replace(/<[^>]+>/g, "");
+      const paso = v ? Math.max(10, Math.min(70, (v.dur * 1000 * .82) / Math.ceil(plano.length / 2))) : 16;
       for (let k = 1; k <= plano.length; k += 2) {
         if (yo !== escribiendo) return;
         globo.innerHTML = esc(plano.slice(0, k)) + '<span class="cursor">▍</span>';
-        await espera(16);
+        await espera(paso);
       }
       globo.innerHTML = html;
     }
-    if (yo === escribiendo) estado(o.estado || "idle");
-    if (o.pausa) await espera(o.pausa);
+    const termina = () => { if (yo === escribiendo) estado(o.estado || "idle"); };
+    if (v && o.noEsperar) { v.fin.then(termina); return; }   // las preguntas: las respuestas salen mientras termina de hablar
+    if (v) await Promise.race([v.fin, espera((v.dur + 1) * 1000)]);
+    if (yo !== escribiendo) return;
+    termina();
+    if (o.pausa) await espera(v ? Math.min(o.pausa, 450) : o.pausa);
   }
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const limpiaNombre = (s) => String(s || "").replace(/[<>{}[\]\\/"]/g, "").replace(/\s+/g, " ").trim().slice(0, 18);
@@ -146,7 +228,7 @@
   });
   $("empezar").addEventListener("click", async () => {
     if (!datos) return;
-    prepararSonido(); suena("tap");
+    prepararSonido(); suena("lechuza"); suena("pergamino");
     ga("test_inicio", { test: "sombrero" });
     $("portada").classList.add("sb-hide");
     // el escenario arriba del todo: en celulares bajos el botón queda más abajo y se cortaría el sombrero
@@ -154,12 +236,39 @@
     await imprimir();
   });
 
+  // ---------- la snitch dorada: cruza volando de vez en cuando; si la atrapas, premio (sin puntos, solo gloria) ----------
+  const snitch = $("snitch");
+  let snitchReloj = null, snitchAtrapada = false;
+  function vueloSnitch() {
+    if (snitchAtrapada || reducido || !$("resultado").classList.contains("sb-hide")) return;
+    const st = $("stage"), W = st.clientWidth, H = st.clientHeight;
+    const desdeIzq = Math.random() < .5, y0 = H * (.12 + Math.random() * .3), y1 = H * (.1 + Math.random() * .35);
+    snitch.style.setProperty("--x0", (desdeIzq ? -80 : W + 20) + "px"); snitch.style.setProperty("--x1", (desdeIzq ? W + 20 : -80) + "px");
+    snitch.style.setProperty("--y0", y0 + "px"); snitch.style.setProperty("--y1", y1 + "px");
+    snitch.style.setProperty("--ym", (Math.min(y0, y1) - 40 - Math.random() * 60) + "px");
+    snitch.classList.remove("sb-hide", "vuela"); void snitch.offsetWidth; snitch.classList.add("vuela");
+    snitchReloj = setTimeout(() => { snitch.classList.add("sb-hide"); snitchReloj = setTimeout(vueloSnitch, 22000 + Math.random() * 20000); }, 4200);
+  }
+  snitch.addEventListener("click", () => {
+    if (snitchAtrapada) return;
+    snitchAtrapada = true; clearTimeout(snitchReloj);
+    snitch.classList.remove("vuela"); snitch.classList.add("atrapada");
+    suena("hechizo"); suena("brillo");
+    avisar("🏆 ¡Atrapaste la snitch dorada! 150 puntos para… nadie. Pero qué reflejos.");
+    ga("sombrero_snitch", { test: "sombrero" });
+    setTimeout(() => snitch.classList.add("sb-hide"), 900);
+  });
+  function avisar(t) {
+    const a = $("aviso"); a.textContent = t; a.classList.remove("sb-hide", "on"); void a.offsetWidth; a.classList.add("on");
+    setTimeout(() => a.classList.add("sb-hide"), 3600);
+  }
+
   // ---------- 2 · Bum imprime el sombrero ----------
   async function imprimir() {
     const esc2 = $("escena");
     esc2.classList.remove("sb-hide");
     $("top").classList.remove("sb-hide");
-    velasProgreso(0, datos.preguntas.length + 1);
+    velasProgreso(0, 0);   // las velas aparecen cuando elige cuántas preguntas
     // Bum grande en el centro, imprimiendo
     const grande = $("bumGrande");
     grande.classList.remove("sb-hide");
@@ -182,10 +291,10 @@
     hat.classList.remove("sb-imprime"); hat.style.removeProperty("--corte");
     grande.classList.add("sb-hide");
     bum.classList.remove("sb-hide"); poseBum("orgulloso", true);
-    suena("magia"); cara("sorpresa"); estado("salta");
+    suena("hechizo"); cara("sorpresa"); estado("salta");
     await espera(700);
     cara("base", true);
-    await decir("¡Ah, otra cabeza! Soy el Sombrero de Bum: esta impresora me hizo en 47 minutos y medio, capa por capa. ¿Cómo te llamas?");
+    await decir("¡Ah, otra cabeza! Soy el Sombrero de Bum: esta impresora me hizo en 47 minutos y medio, capa por capa. ¿Cómo te llamas?", { voz: "intro" });
     pedirNombre();
   }
 
@@ -196,26 +305,66 @@
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
       nombre = limpiaNombre(i.value) || "Mago misterioso";
-      suena("tap"); panel.innerHTML = "";
+      suena("hechizo"); panel.innerHTML = "";
       poseBum("emocionado", true);
-      await decir(azar([
+      precarga("modo-pregunta", "modo-corto", "modo-medio", "modo-completo"); prepararReacciones();
+      const saludos = [
         "¿{nombre}? Mmm… tu cabeza se siente interesante. Empecemos.",
         "Mucho gusto, {nombre}. No te muevas, que leo pensamientos (y no se puede hacer trampa).",
         "{nombre}… lindo nombre. Veamos qué hay ahí adentro.",
-      ]), { pausa: 900 });
-      preguntar(0);
+      ];
+      const ns = Math.floor(Math.random() * saludos.length);
+      await decir(saludos[ns], { voz: "nombre-" + ns, pausa: 900 });
+      elegirModo();
+    });
+  }
+
+  // ---------- 3a · ¿cuántas preguntas? (pedido de Adrián: a algunos les parecían demasiadas) ----------
+  const MODOS = [
+    { id: "corto", icono: "⚡", nombre: "Rápido", frase: "¿Apurado? Bueno… pero si me equivoco, la culpa es tuya." },
+    { id: "medio", icono: "🎯", nombre: "Normal", frase: "Buena elección. Ni muy flojo, ni muy intenso." },
+    { id: "completo", icono: "🎩", nombre: "Completo", frase: "¡Así me gusta! Con todas, no se me escapa nada." },
+  ];
+  async function elegirModo() {
+    poseBum("curioso");
+    cara("picaro", true);
+    await decir("Antes de empezar: ¿cuántas preguntas aguantas? Mientras más respondas, más seguro estaré de tu casa.", { voz: "modo-pregunta", noEsperar: true });
+    panel.innerHTML = "";
+    MODOS.forEach((m, n) => {
+      const d = datos.modos[m.id];
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "sb-opcion sb-modo"; b.style.animationDelay = (n * 70) + "ms";
+      b.innerHTML = '<span class="e">' + m.icono + "</span><span><b>" + m.nombre + " · " + d.preguntas.length + " preguntas</b><small>Certeza del sombrero: " + d.certeza + " %</small></span>";
+      b.addEventListener("click", async () => {
+        if (panel.dataset.ocupado) return; panel.dataset.ocupado = "1";
+        suena("tap"); [...panel.children].forEach((x) => x.classList.add(x === b ? "elegida" : "apaga"));
+        modo = m.id;
+        const porId = Object.fromEntries(datos.preguntas.map((q) => [q.id, q]));
+        PREGS = d.preguntas.map((id) => porId[id]).filter(Boolean);
+        respuestas = [];
+        precarga("p-" + PREGS[0].id);
+        ga("test_modo", { test: "sombrero", modo: m.id });
+        await espera(250);
+        cara(m.id === "corto" ? "picaro" : "sorpresa", true);
+        await decir(m.frase, { voz: "modo-" + m.id, pausa: 600 });
+        delete panel.dataset.ocupado;
+        preguntar(0);
+      }, { once: true });
+      panel.appendChild(b);
     });
   }
 
   // ---------- 3 · preguntas ----------
   async function preguntar(k) {
-    const total = datos.preguntas.length;
+    const total = PREGS.length;
+    if (k === 1 && !snitchReloj && !snitchAtrapada) snitchReloj = setTimeout(vueloSnitch, 6000 + Math.random() * 6000);
     if (k >= total) return pedirAlOido();
-    const p = datos.preguntas[k];
+    const p = PREGS[k];
     velasProgreso(k, total + 1);
     poseBum("curioso");
     cara(k % 3 === 2 ? "piensa" : "base");
-    await decir(p.texto);
+    if (PREGS[k + 1]) precarga("p-" + PREGS[k + 1].id);
+    await decir(p.texto, { voz: "p-" + p.id, noEsperar: true });
     const orden = barajar(p.opciones.map((o, i) => i));
     panel.innerHTML = "";
     orden.forEach((i, n) => {
@@ -232,10 +381,13 @@
     suena("tap");
     [...panel.children].forEach((b) => b.classList.add(b === boton ? "elegida" : "apaga"));
     respuestas[k] = i;
-    const casa = datos.preguntas[k].opciones[i].c;
+    const casa = PREGS[k].opciones[i].c;
     cara(CARA[casa], true); poseBum(BUM[casa], true);
     await espera(250);
-    await decir(sinRepetir("r" + casa, REACCION[casa]), { pausa: 800 });
+    const ir = proxima[casa] !== undefined ? proxima[casa] : sinRepetirIdx("r" + casa, REACCION[casa].length);
+    delete proxima[casa];
+    await decir(REACCION[casa][ir], { voz: "r-" + casa + "-" + ir, pausa: 800 });
+    prepararReacciones();
     delete panel.dataset.ocupado;
     preguntar(k + 1);
   }
@@ -243,9 +395,10 @@
   // ---------- 4 · el pedido al oído ----------
   async function pedirAlOido() {
     const p = datos.pedido;
-    velasProgreso(datos.preguntas.length, datos.preguntas.length + 1);
+    velasProgreso(PREGS.length, PREGS.length + 1);
     cara("picaro", true); poseBum("curioso");
-    await decir("Psst… {nombre}… acércate. Dicen que escucho lo que me piden. ¿Tienes una casa favorita?");
+    precarga("d-inicio", "d-ya", "grito-G", "grito-H", "grito-R", "grito-S");
+    await decir("Oye, {nombre}, acércate. Dicen que escucho lo que me piden. ¿Tienes una casa favorita?", { voz: "pedido" });
     panel.innerHTML = "";
     p.opciones.forEach((o, n) => {
       const b = document.createElement("button");
@@ -265,11 +418,11 @@
   function semilla(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return Math.abs(h); }
   function calcular() {
     const pts = { G: 0, H: 0, R: 0, S: 0 }, prim = { G: 0, H: 0, R: 0, S: 0 };
-    datos.preguntas.forEach((p, k) => {
+    PREGS.forEach((p, k) => {
       const o = p.opciones[respuestas[k]];
       pts[o.c] += 2; prim[o.c] += 1; if (o.s) pts[o.s] += 1;
     });
-    if (pedido) pts[pedido] += datos.pedido.peso;
+    if (pedido) pts[pedido] += datos.modos[modo].peso;   // con menos preguntas el pedido pesa menos (validar_puntuacion.py)
     const orden = Object.keys(pts).sort((a, b) => pts[b] - pts[a]);
     let emp = orden.filter((c) => pts[c] === pts[orden[0]]);
     let gana;
@@ -285,23 +438,24 @@
   // ---------- 5 · deliberación y anuncio ----------
   async function deliberar() {
     panel.innerHTML = "";
-    velasProgreso(datos.preguntas.length + 1, datos.preguntas.length + 1);
+    velasProgreso(PREGS.length + 1, PREGS.length + 1);
     const r = calcular(); resultado = r.gana; segunda = r.segunda; puntos = r.pts;
     const C = CASAS[resultado], C2 = CASAS[segunda];
     poseBum("curioso");
     cara("piensa", true);
-    await decir("Mmm… {nombre}… a ver, a ver… no me apures, que soy un sombrero viejo…", { estado: "piensa", pausa: 1100 });
-    await decir("Veo " + C.rasgo + "… mucho " + C.rasgo + "…", { estado: "piensa", pausa: 900 });
+    precarga("d-veo-" + resultado, (r.cerca ? "d-tambien-" : "d-poquito-") + segunda, pedido ? "d-pedido-" + (pedido === resultado ? "si-" : "no-") + pedido : "");
+    await decir("Mmm… {nombre}… a ver, a ver… no me apures, que soy un sombrero viejo…", { voz: "d-inicio", estado: "piensa", pausa: 1100 });
+    await decir("Veo " + C.rasgo + "… " + MUCHO[resultado] + " " + C.rasgo + "…", { voz: "d-veo-" + resultado, estado: "piensa", pausa: 900 });
     if (r.cerca) {
       cara("sorpresa", true); estado("tiembla");
-      await decir("¡Pero también hay " + C2.rasgo + "! ¡Qué difícil! ¡Me estás haciendo sudar el ala!", { estado: "tiembla", pausa: 1100 });
+      await decir("¡Pero también hay " + C2.rasgo + "! ¡Qué difícil! ¡Me estás haciendo sudar el ala!", { voz: "d-tambien-" + segunda, estado: "tiembla", pausa: 1100 });
     } else {
-      await decir("Y un poquito de " + C2.rasgo + "… pero no lo suficiente.", { estado: "piensa", pausa: 900 });
+      await decir("Y un poquito de " + C2.rasgo + "… pero no lo suficiente.", { voz: "d-poquito-" + segunda, estado: "piensa", pausa: 900 });
     }
-    if (pedido && pedido === resultado) await decir("Y me pediste " + CASAS[pedido].nombre + "… sí, ya me lo imaginaba.", { estado: "piensa", pausa: 800 });
-    else if (pedido) await decir("Me pediste " + CASAS[pedido].nombre + "… lo tomo en cuenta, pero…", { estado: "piensa", pausa: 900 });
+    if (pedido && pedido === resultado) await decir("Y me pediste " + CASAS[pedido].nombre + "… sí, ya me lo imaginaba.", { voz: "d-pedido-si-" + pedido, estado: "piensa", pausa: 800 });
+    else if (pedido) await decir("Me pediste " + CASAS[pedido].nombre + "… lo tomo en cuenta, pero…", { voz: "d-pedido-no-" + pedido, estado: "piensa", pausa: 900 });
     cara("sorpresa", true);
-    await decir("¡Ya sé! Tú perteneces a…", { estado: "tiembla" });
+    await decir("¡Ya sé! Tú perteneces a…", { voz: "d-ya", estado: "tiembla" });
     suena("redoble");
     estado("tiembla");
     await espera(reducido ? 300 : 1900);
@@ -309,19 +463,22 @@
   }
 
   async function anunciar(C) {
+    clearTimeout(snitchReloj); snitchReloj = null; snitch.classList.add("sb-hide");
     globo.classList.add("sb-hide");
     cara("grito"); estado("pop");
+    hablar("grito-" + resultado);              // ¡el sombrero grita la casa!
     suena("fanfarria"); suena("brillo");
+    setTimeout(() => suena("ovacion"), 650);   // y la mesa de la casa estalla en aplausos
     const st = $("stage");
     st.style.setProperty("--c1", C.c1); st.style.setProperty("--c2", C.c2);
     st.style.backgroundImage = "url('" + A + "sala-" + resultado + ".webp')";
     st.classList.add("casa");
     const fl = $("flash"); fl.classList.remove("on"); void fl.offsetWidth; fl.classList.add("on");
-    const an = $("anuncio"); an.innerHTML = "<b>¡" + C.nombre.toUpperCase() + "!</b>"; an.style.setProperty("--c2", C.c2); an.classList.remove("sb-hide");
+    const an = $("anuncio"); an.innerHTML = '<img class="escudo" src="' + A + "escudo-" + resultado + '.webp" alt=""><b>¡' + C.nombre.toUpperCase() + "!</b>"; an.style.setProperty("--c2", C.c2); an.classList.remove("sb-hide");
     const m = $("mascota"); m.src = A + "mascota-" + resultado + ".webp"; m.classList.remove("sb-hide");
     poseBum("emocionado", true);
     confeti([C.c1, C.c2, "#ffffff"]);
-    ga("test_resultado", { test: "sombrero", resultado: C.nombre });
+    ga("test_resultado", { test: "sombrero", resultado: C.nombre, modo: modo });
     await espera(reducido ? 600 : 2600);
     mostrarResultado();
   }
@@ -359,6 +516,7 @@
     const C = CASAS[resultado], pct = porcentajes(puntos);
     const res = $("resultado");
     res.style.setProperty("--c1", C.c1); res.style.setProperty("--c2", C.c2);
+    $("rEscudo").src = A + "escudo-" + resultado + ".webp"; $("rEscudo").alt = "Escudo de " + C.nombre;
     $("rPre").textContent = "El Sombrero de Bum dice que " + nombre + " es de";
     $("rCasa").textContent = C.nombre.toUpperCase();
     $("rNombre").textContent = C.emoji + " " + nombre + " " + C.emoji;
@@ -367,10 +525,11 @@
     $("rDesc").textContent = C.desc;
     let nota = "Tu segunda casa: " + CASAS[segunda].nombre + " " + CASAS[segunda].emoji + " (" + pct[segunda] + " %).";
     if (pedido && pedido !== resultado) nota = "Pediste " + CASAS[pedido].nombre + ", pero el sombrero no se equivoca (casi nunca). " + nota;
+    if (modo !== "completo") nota += " Respondiste la versión " + (modo === "corto" ? "rápida" : "normal") + " (certeza " + datos.modos[modo].certeza + " %): para estar " + datos.modos.completo.certeza + " % seguro, vuelve a ponerte el sombrero con todas las preguntas.";
     $("rNota").textContent = nota;
     $("rSala").textContent = "Tu sala común: " + C.sala;
     $("rBarras").innerHTML = "GHRS".split("").sort((a, b) => pct[b] - pct[a]).map((c) =>
-      '<div class="sb-barra"><span>' + CASAS[c].emoji + " " + CASAS[c].nombre + '</span><i><b style="background:' + CASAS[c].c2 + '" data-w="' + pct[c] + '"></b></i><span>' + pct[c] + " %</span></div>").join("");
+      '<div class="sb-barra"><span><img src="' + A + "escudo-" + c + '.webp" alt="">' + CASAS[c].nombre + '</span><i><b style="background:' + CASAS[c].c2 + '" data-w="' + pct[c] + '"></b></i><span>' + pct[c] + " %</span></div>").join("");
     res.classList.remove("sb-hide");
     $("info").classList.remove("sb-hide");
     setTimeout(() => res.querySelectorAll(".sb-barra b").forEach((b) => { b.style.width = b.dataset.w + "%"; }), 120);
@@ -410,14 +569,15 @@
     const C = CASAS[resultado], pct = porcentajes(puntos);
     const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const x = cv.getContext("2d");
-    try { await Promise.all([document.fonts.load('900 120px "Barlow Condensed"'), document.fonts.load('800 60px "Barlow Condensed"')]); } catch (_) {}
-    const [fondo, sombrero, mascota, logo] = await Promise.all([cargaImg(A + "sala-" + resultado + ".webp"), cargaImg(A + "sombrero-grito.webp"), cargaImg(A + "mascota-" + resultado + ".webp"), cargaImg("../assets/boomart-logo.svg")]);
+    try { await Promise.all([document.fonts.load('900 120px "Barlow Condensed"'), document.fonts.load('800 60px "Barlow Condensed"'), document.fonts.load('900 120px "Cinzel"')]); } catch (_) {}
+    const [fondo, sombrero, mascota, logo, escudo] = await Promise.all([cargaImg(A + "sala-" + resultado + ".webp"), cargaImg(A + "sombrero-grito.webp"), cargaImg(A + "mascota-" + resultado + ".webp"), cargaImg("../assets/boomart-logo.svg"), cargaImg(A + "escudo-" + resultado + ".webp")]);
     if (fondo) { const k = Math.max(W / fondo.width, H / fondo.height); x.drawImage(fondo, (W - fondo.width * k) / 2, (H - fondo.height * k) / 2, fondo.width * k, fondo.height * k); }
     const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(8,6,18,.55)"); g.addColorStop(.45, "rgba(8,6,18,.35)"); g.addColorStop(1, "rgba(8,6,18,.92)");
     x.fillStyle = g; x.fillRect(0, 0, W, H);
-    const txt = (t, y, tam, color, peso, borde) => {
-      x.font = (peso || 900) + " " + tam + 'px "Barlow Condensed", "Arial Narrow", sans-serif'; x.textAlign = "center";
-      let s = tam; while (x.measureText(t).width > W - 120 && s > 30) { s -= 4; x.font = (peso || 900) + " " + s + 'px "Barlow Condensed", "Arial Narrow", sans-serif'; }
+    const txt = (t, y, tam, color, peso, borde, fam) => {
+      const f = fam || '"Barlow Condensed", "Arial Narrow", sans-serif';
+      x.font = (peso || 900) + " " + tam + "px " + f; x.textAlign = "center";
+      let s = tam; while (x.measureText(t).width > W - 120 && s > 30) { s -= 4; x.font = (peso || 900) + " " + s + "px " + f; }
       if (borde) { x.lineWidth = borde; x.strokeStyle = "#0c0906"; x.lineJoin = "round"; x.strokeText(t, W / 2, y); }
       x.fillStyle = color; x.fillText(t, W / 2, y);
     };
@@ -426,10 +586,12 @@
     if (sombrero) { const w = 470, h = sombrero.height * w / sombrero.width; x.drawImage(sombrero, (W - w) / 2, 280, w, h); }
     txt(nombre.toUpperCase(), 850, 120, "#ffffff", 900, 14);
     txt("ES DE", 925, 60, "#e8e1d3", 800, 8);
-    txt("¡" + C.nombre.toUpperCase() + "!", 1095, 200, C.c2, 900, 18);
+    txt("¡" + C.nombre.toUpperCase() + "!", 1095, 170, C.c2, 900, 18, '"Cinzel", Georgia, serif');
     x.font = '800 54px "Barlow Condensed", sans-serif'; x.fillStyle = "#ffffff"; x.textAlign = "center";
     x.fillText(C.rasgos.join("  ·  "), W / 2, 1172);
-    if (mascota) { const k = Math.min(460 / mascota.width, 345 / mascota.height); const w = mascota.width * k, h = mascota.height * k; x.drawImage(mascota, (W - w) / 2, 1200, w, h); }
+    // escudo de la casa a la izquierda y su animal a la derecha
+    if (escudo) x.drawImage(escudo, W / 2 - 330, 1215, 300, 300);
+    if (mascota) { const k = Math.min(360 / mascota.width, 345 / mascota.height); const w = mascota.width * k, h = mascota.height * k; x.drawImage(mascota, W / 2 + 10, 1200 + (345 - h) / 2, w, h); }
     // porcentajes en una línea
     const orden = "GHRS".split("").sort((a, b) => pct[b] - pct[a]);
     x.font = '700 44px "Barlow Condensed", sans-serif'; x.fillStyle = "#e8e1d3";
@@ -473,6 +635,6 @@
     st.scrollIntoView({ behavior: "smooth" });
     cara("base", true);
     ga("test_repetir", { test: "sombrero" });
-    preguntar(0);
+    elegirModo();
   });
 })();

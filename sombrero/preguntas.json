@@ -1,127 +1,329 @@
 {
-  "nota": "Test «El Sombrero de Bum» (boomart.pe/sombrero). Cada opción suma 2 a su casa principal (c) y, si trae «s», 1 a una casa vecina. La última pregunta es el pedido al oído (+3, como Harry con «no a Slytherin»). Validación: sombrero/validar_puntuacion.py. Casas: G Gryffindor, H Hufflepuff, R Ravenclaw, S Slytherin.",
-  "preguntas": [
+ "nota": "Test «El Sombrero de Bum» (boomart.pe/sombrero). Cada opción suma 2 a su casa principal (c) y, si trae «s», 1 a una casa vecina. La última pregunta es el pedido al oído (+3, como Harry con «no a Slytherin»). Validación: sombrero/validar_puntuacion.py. Casas: G Gryffindor, H Hufflepuff, R Ravenclaw, S Slytherin.",
+ "preguntas": [
+  {
+   "id": "pasillo",
+   "texto": "Primer día en el castillo. Tienes una hora libre y nadie te vigila. ¿A dónde vas?",
+   "opciones": [
     {
-      "id": "pasillo",
-      "texto": "Primer día en el castillo. Tienes una hora libre y nadie te vigila. ¿A dónde vas?",
-      "opciones": [
-        { "t": "Al bosque prohibido. Si está prohibido, por algo será interesante.", "c": "G" },
-        { "t": "A la sección de la biblioteca que nadie visita.", "c": "R" },
-        { "t": "A las cocinas: ahí se hacen amigos (y se come gratis).", "c": "H" },
-        { "t": "Al despacho del director, a presentarte con el que manda.", "c": "S" }
-      ]
+     "t": "Al bosque prohibido. Si está prohibido, por algo será interesante.",
+     "c": "G"
     },
     {
-      "id": "abuson",
-      "texto": "Un abusón le quita la mochila a un chico más pequeño en pleno pasillo.",
-      "opciones": [
-        { "t": "Te metes en ese momento, aunque sea el doble de grande.", "c": "G" },
-        { "t": "Te quedas con el chico y lo acompañas a pedir ayuda.", "c": "H", "s": "G" },
-        { "t": "Piensas un plan para que no lo vuelva a hacer nunca más.", "c": "R", "s": "S" },
-        { "t": "Le haces ver al abusón que devolverla le conviene… y ahora te debe una.", "c": "S" }
-      ]
+     "t": "A la sección de la biblioteca que nadie visita.",
+     "c": "R"
     },
     {
-      "id": "insulto",
-      "texto": "¿Cuál de estos insultos te dolería más?",
-      "opciones": [
-        { "t": "Cobarde.", "c": "G" },
-        { "t": "Egoísta.", "c": "H" },
-        { "t": "Ignorante.", "c": "R" },
-        { "t": "Del montón.", "c": "S" }
-      ]
+     "t": "A las cocinas: ahí se hacen amigos (y se come gratis).",
+     "c": "H"
     },
     {
-      "id": "grupo",
-      "texto": "Trabajo en grupo, entrega mañana… y nadie ha hecho nada.",
-      "opciones": [
-        { "t": "Tomas el mando y repartes tareas. El crédito, obvio, es tuyo.", "c": "S" },
-        { "t": "Haces tu parte y ayudas al que se quedó atrás.", "c": "H" },
-        { "t": "Lo haces tú solo, pero mejor de lo que pidieron.", "c": "R", "s": "S" },
-        { "t": "Le dices al grupo, en su cara, lo que nadie se atreve a decir.", "c": "G" }
-      ]
-    },
-    {
-      "id": "pueblo",
-      "texto": "Tarde libre en el pueblito mágico. ¿Qué haces?",
-      "opciones": [
-        { "t": "Tienda de bromas: compras fuegos artificiales para ver cuál vuela más alto.", "c": "G" },
-        { "t": "Librería rara del fondo, donde los libros muerden.", "c": "R" },
-        { "t": "Cerveza de mantequilla con tu gente, invitas la primera ronda.", "c": "H" },
-        { "t": "Miras la tienda más exclusiva… y planeas cómo tener una propia.", "c": "S" }
-      ]
-    },
-    {
-      "id": "profesor",
-      "texto": "El profesor explica algo que tú sabes que está mal.",
-      "opciones": [
-        { "t": "Levantas la mano y se lo dices delante de todos.", "c": "G", "s": "R" },
-        { "t": "Lo revisas en tres libros antes de abrir la boca.", "c": "R" },
-        { "t": "Se lo dices después, en privado, para no hacerlo quedar mal.", "c": "H" },
-        { "t": "Te lo guardas. Te va a servir en el examen.", "c": "S" }
-      ]
-    },
-    {
-      "id": "lugar",
-      "texto": "Elige un lugar para pensar en tus cosas:",
-      "opciones": [
-        { "t": "Junto a una chimenea que crepita.", "c": "G", "e": "fuego" },
-        { "t": "En un jardín, con las manos en la tierra.", "c": "H", "e": "tierra" },
-        { "t": "En lo alto de una torre, con viento y estrellas.", "c": "R", "e": "aire" },
-        { "t": "Frente a un lago oscuro y tranquilo.", "c": "S", "e": "agua" }
-      ]
-    },
-    {
-      "id": "poder",
-      "texto": "Te dejan elegir UN poder mágico para siempre:",
-      "opciones": [
-        { "t": "Ganar cualquier duelo.", "c": "G" },
-        { "t": "Saber todo lo que está escrito en cualquier libro.", "c": "R" },
-        { "t": "Curar a cualquier persona.", "c": "H" },
-        { "t": "Que todos hagan lo que tú digas.", "c": "S" }
-      ]
-    },
-    {
-      "id": "amigo",
-      "texto": "Tu mejor amigo rompió algo valioso… y la culpa te la están echando a ti.",
-      "opciones": [
-        { "t": "Lo cubres. Los amigos no se delatan.", "c": "H", "s": "G" },
-        { "t": "Le dices: «o lo confiesas tú, o lo cuento yo».", "c": "G", "s": "H" },
-        { "t": "Demuestras con lógica que no fuiste tú, sin acusar a nadie.", "c": "R" },
-        { "t": "Lo cubres… a cambio de un favor que cobrarás algún día.", "c": "S" }
-      ]
-    },
-    {
-      "id": "caja",
-      "texto": "Aparece una caja mágica con candado y algo se mueve adentro.",
-      "opciones": [
-        { "t": "La abres ya. ¿Qué podría salir mal?", "c": "G" },
-        { "t": "Investigas qué es antes de tocarla.", "c": "R", "s": "H" },
-        { "t": "Llamas a tus amigos: si pasa algo, que nos pase a todos.", "c": "H" },
-        { "t": "Averiguas cuánto vale y quién más la anda buscando.", "c": "S", "s": "R" }
-      ]
-    },
-    {
-      "id": "recuerdo",
-      "texto": "Dentro de 10 años, ¿qué quieres que digan de ti?",
-      "opciones": [
-        { "t": "Que fue valiente cuando nadie más lo fue.", "c": "G" },
-        { "t": "Que siempre se podía contar con él o ella.", "c": "H" },
-        { "t": "Que se le ocurrió algo que nadie había pensado.", "c": "R" },
-        { "t": "Que llegó a la cima, tal como lo dijo.", "c": "S" }
-      ]
+     "t": "Al despacho del director, a presentarte con el que manda.",
+     "c": "S"
     }
-  ],
-  "pedido": {
-    "id": "pedido",
-    "texto": "Psst… el sombrero se acerca a tu oído. Dicen que escucha lo que le pides. ¿Tienes una casa favorita?",
-    "peso": 3,
-    "opciones": [
-      { "t": "Gryffindor, por favor", "c": "G" },
-      { "t": "Hufflepuff, por favor", "c": "H" },
-      { "t": "Ravenclaw, por favor", "c": "R" },
-      { "t": "Slytherin, por favor", "c": "S" },
-      { "t": "No, que decida el sombrero", "c": null }
-    ]
+   ]
+  },
+  {
+   "id": "abuson",
+   "texto": "Un abusón le quita la mochila a un chico más pequeño en pleno pasillo.",
+   "opciones": [
+    {
+     "t": "Te metes en ese momento, aunque sea el doble de grande.",
+     "c": "G"
+    },
+    {
+     "t": "Te quedas con el chico y lo acompañas a pedir ayuda.",
+     "c": "H",
+     "s": "G"
+    },
+    {
+     "t": "Piensas un plan para que no lo vuelva a hacer nunca más.",
+     "c": "R",
+     "s": "S"
+    },
+    {
+     "t": "Le haces ver al abusón que devolverla le conviene… y ahora te debe una.",
+     "c": "S"
+    }
+   ]
+  },
+  {
+   "id": "insulto",
+   "texto": "¿Cuál de estos insultos te dolería más?",
+   "opciones": [
+    {
+     "t": "Cobarde.",
+     "c": "G"
+    },
+    {
+     "t": "Egoísta.",
+     "c": "H"
+    },
+    {
+     "t": "Ignorante.",
+     "c": "R"
+    },
+    {
+     "t": "Del montón.",
+     "c": "S"
+    }
+   ]
+  },
+  {
+   "id": "grupo",
+   "texto": "Trabajo en grupo, entrega mañana… y nadie ha hecho nada.",
+   "opciones": [
+    {
+     "t": "Tomas el mando y repartes tareas. El crédito, obvio, es tuyo.",
+     "c": "S"
+    },
+    {
+     "t": "Haces tu parte y ayudas al que se quedó atrás.",
+     "c": "H"
+    },
+    {
+     "t": "Lo haces tú solo, pero mejor de lo que pidieron.",
+     "c": "R",
+     "s": "S"
+    },
+    {
+     "t": "Le dices al grupo, en su cara, lo que nadie se atreve a decir.",
+     "c": "G"
+    }
+   ]
+  },
+  {
+   "id": "pueblo",
+   "texto": "Tarde libre en el pueblito mágico. ¿Qué haces?",
+   "opciones": [
+    {
+     "t": "Tienda de bromas: compras fuegos artificiales para ver cuál vuela más alto.",
+     "c": "G"
+    },
+    {
+     "t": "Librería rara del fondo, donde los libros muerden.",
+     "c": "R"
+    },
+    {
+     "t": "Cerveza de mantequilla con tu gente, invitas la primera ronda.",
+     "c": "H"
+    },
+    {
+     "t": "Miras la tienda más exclusiva… y planeas cómo tener una propia.",
+     "c": "S"
+    }
+   ]
+  },
+  {
+   "id": "profesor",
+   "texto": "El profesor explica algo que tú sabes que está mal.",
+   "opciones": [
+    {
+     "t": "Levantas la mano y se lo dices delante de todos.",
+     "c": "G",
+     "s": "R"
+    },
+    {
+     "t": "Lo revisas en tres libros antes de abrir la boca.",
+     "c": "R"
+    },
+    {
+     "t": "Se lo dices después, en privado, para no hacerlo quedar mal.",
+     "c": "H"
+    },
+    {
+     "t": "Te lo guardas. Te va a servir en el examen.",
+     "c": "S"
+    }
+   ]
+  },
+  {
+   "id": "lugar",
+   "texto": "Elige un lugar para pensar en tus cosas:",
+   "opciones": [
+    {
+     "t": "Junto a una chimenea que crepita.",
+     "c": "G",
+     "e": "fuego"
+    },
+    {
+     "t": "En un jardín, con las manos en la tierra.",
+     "c": "H",
+     "e": "tierra"
+    },
+    {
+     "t": "En lo alto de una torre, con viento y estrellas.",
+     "c": "R",
+     "e": "aire"
+    },
+    {
+     "t": "Frente a un lago oscuro y tranquilo.",
+     "c": "S",
+     "e": "agua"
+    }
+   ]
+  },
+  {
+   "id": "poder",
+   "texto": "Te dejan elegir UN poder mágico para siempre:",
+   "opciones": [
+    {
+     "t": "Ganar cualquier duelo.",
+     "c": "G"
+    },
+    {
+     "t": "Saber todo lo que está escrito en cualquier libro.",
+     "c": "R"
+    },
+    {
+     "t": "Curar a cualquier persona.",
+     "c": "H"
+    },
+    {
+     "t": "Que todos hagan lo que tú digas.",
+     "c": "S"
+    }
+   ]
+  },
+  {
+   "id": "amigo",
+   "texto": "Tu mejor amigo rompió algo valioso… y la culpa te la están echando a ti.",
+   "opciones": [
+    {
+     "t": "Lo cubres. Los amigos no se delatan.",
+     "c": "H",
+     "s": "G"
+    },
+    {
+     "t": "Le dices: «o lo confiesas tú, o lo cuento yo».",
+     "c": "G",
+     "s": "H"
+    },
+    {
+     "t": "Demuestras con lógica que no fuiste tú, sin acusar a nadie.",
+     "c": "R"
+    },
+    {
+     "t": "Lo cubres… a cambio de un favor que cobrarás algún día.",
+     "c": "S"
+    }
+   ]
+  },
+  {
+   "id": "caja",
+   "texto": "Aparece una caja mágica con candado y algo se mueve adentro.",
+   "opciones": [
+    {
+     "t": "La abres ya. ¿Qué podría salir mal?",
+     "c": "G"
+    },
+    {
+     "t": "Investigas qué es antes de tocarla.",
+     "c": "R",
+     "s": "H"
+    },
+    {
+     "t": "Llamas a tus amigos: si pasa algo, que nos pase a todos.",
+     "c": "H"
+    },
+    {
+     "t": "Averiguas cuánto vale y quién más la anda buscando.",
+     "c": "S",
+     "s": "R"
+    }
+   ]
+  },
+  {
+   "id": "recuerdo",
+   "texto": "Dentro de 10 años, ¿qué quieres que digan de ti?",
+   "opciones": [
+    {
+     "t": "Que fue valiente cuando nadie más lo fue.",
+     "c": "G"
+    },
+    {
+     "t": "Que siempre se podía contar con él o ella.",
+     "c": "H"
+    },
+    {
+     "t": "Que se le ocurrió algo que nadie había pensado.",
+     "c": "R"
+    },
+    {
+     "t": "Que llegó a la cima, tal como lo dijo.",
+     "c": "S"
+    }
+   ]
   }
+ ],
+ "pedido": {
+  "id": "pedido",
+  "texto": "Psst… el sombrero se acerca a tu oído. Dicen que escucha lo que le pides. ¿Tienes una casa favorita?",
+  "peso": 3,
+  "opciones": [
+   {
+    "t": "Gryffindor, por favor",
+    "c": "G"
+   },
+   {
+    "t": "Hufflepuff, por favor",
+    "c": "H"
+   },
+   {
+    "t": "Ravenclaw, por favor",
+    "c": "R"
+   },
+   {
+    "t": "Slytherin, por favor",
+    "c": "S"
+   },
+   {
+    "t": "No, que decida el sombrero",
+    "c": null
+   }
+  ]
+ },
+ "modos": {
+  "corto": {
+   "preguntas": [
+    "pasillo",
+    "insulto",
+    "poder",
+    "recuerdo"
+   ],
+   "peso": 1,
+   "certeza": 90
+  },
+  "medio": {
+   "preguntas": [
+    "pasillo",
+    "insulto",
+    "poder",
+    "recuerdo",
+    "lugar",
+    "abuson",
+    "caja"
+   ],
+   "peso": 2,
+   "certeza": 97
+  },
+  "completo": {
+   "preguntas": [
+    "pasillo",
+    "abuson",
+    "insulto",
+    "grupo",
+    "pueblo",
+    "profesor",
+    "lugar",
+    "poder",
+    "amigo",
+    "caja",
+    "recuerdo"
+   ],
+   "peso": 3,
+   "certeza": 99
+  }
+ },
+ "nota_modos": "Certeza = aciertos simulados de una persona con una casa clara que responde según ella 65 % de las veces (validar_puntuacion.py). Los subconjuntos tienen los puntos de casa vecina equilibrados (cada casa igual). Con menos preguntas el pedido al oído pesa menos para que solo desempate."
 }

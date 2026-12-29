@@ -176,3 +176,128 @@
   .sb-hat, .sb-velas i, .sb-opcion, .sb-bum, .sb-anuncio b, .sb-mascota { animation: none !important; }
   .sb-opcion { opacity: 1; transform: none; }
 }
+
+/* ===================== Mundo mágico (v4, 28-dic-2026): letras, pergamino, carta de Hogwarts, estandartes,
+   escudos y snitch. Pedido de Adrián: que recuerde a la película. ===================== */
+.sb-stage, .sb-res { --hp-titulo: "Cinzel Decorative", "Cinzel", Georgia, serif; --hp-serif: "Cinzel", Georgia, serif; --hp-letra: "IM Fell English", Georgia, serif; --tinta: #3a2414; }
+
+/* lo que dice el sombrero, escrito en pergamino */
+.sb-globo {
+  background: radial-gradient(130% 160% at 25% 15%, #fbf2d9 0%, #f0ddb2 55%, #dcc189 100%); color: var(--tinta);
+  border: 2px solid #8a6634; border-radius: 14px 18px 14px 20px;
+  font: 400 clamp(1.14rem, 5vw, 1.32rem) / 1.32 var(--hp-letra);
+  box-shadow: inset 0 0 24px rgba(120, 80, 30, .35), 0 10px 26px rgba(0, 0, 0, .5);
+}
+.sb-globo::before { border-bottom-color: #8a6634; }
+.sb-globo::after { border-bottom-color: #f5e6c2; }
+.sb-globo .nom { color: #8a1015; font-style: italic; }
+
+/* respuestas: tinta dorada sobre terciopelo */
+.sb-opcion { border-color: rgba(214, 178, 104, .45); background: linear-gradient(180deg, rgba(34, 20, 14, .82), rgba(16, 10, 20, .86)); }
+.sb-opcion:hover, .sb-opcion:focus-visible { border-color: #f1cf85; box-shadow: 0 0 14px rgba(241, 207, 133, .35); }
+.sb-boton { font-family: var(--hp-serif); font-weight: 900; letter-spacing: .06em; }
+
+/* ---------- portada: la carta de Hogwarts ---------- */
+.sb-portada { gap: 10px; padding-top: 0; }
+.sb-lechuza { width: min(64%, 300px); margin: 0 auto -34px; position: relative; z-index: 2; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .55)); animation: sb-llega 1.3s cubic-bezier(.2, .9, .3, 1) both, sb-aletea 2.6s ease-in-out 1.3s infinite; }
+@keyframes sb-llega { 0% { transform: translate(60%, -60%) scale(.4) rotate(14deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes sb-aletea { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.sb-carta {
+  position: relative; text-align: center; padding: 40px 18px 16px; border-radius: 6px; color: var(--tinta);
+  background: radial-gradient(140% 120% at 50% 0%, #fbf3dc 0%, #efdcb1 58%, #d8bb83 100%);
+  border: 1px solid #a17a43; box-shadow: inset 0 0 40px rgba(130, 90, 35, .35), 0 18px 40px rgba(0, 0, 0, .55);
+  animation: sb-abre .9s ease-out .35s both;
+}
+@keyframes sb-abre { 0% { transform: rotateX(70deg) translateY(30px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.sb-lacre {
+  position: absolute; top: -20px; right: 18px; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center;
+  font: 900 1.5rem var(--hp-titulo); color: #f3c9b6; background: radial-gradient(circle at 35% 30%, #d2363a, #8e1116 70%);
+  box-shadow: 0 0 0 4px #a3171c, 0 4px 10px rgba(0, 0, 0, .45); transform: rotate(-12deg);
+}
+.sb-portada .sb-colegio { margin: 0; font: 700 .72rem var(--hp-serif); letter-spacing: .16em; text-transform: uppercase; color: #6b4a22; }
+.sb-portada h1 { margin: 6px 0 4px; color: #2a1a0c; text-shadow: none; font: 900 clamp(1.9rem, 9vw, 2.7rem) / 1.02 var(--hp-titulo); }
+.sb-portada h1 span { color: #8a1015; font: 700 clamp(1.15rem, 5.4vw, 1.5rem) / 1.2 var(--hp-serif); margin-top: 6px; }
+.sb-portada .sb-querido { margin: 6px 0 0; font: italic 400 1.12rem var(--hp-letra); color: #3a2414; text-align: left; }
+.sb-portada .sb-texto { margin: 2px 0 0; font: 400 1.08rem / 1.42 var(--hp-letra); color: #3a2414; text-align: left; }
+.sb-escudos { display: flex; justify-content: center; gap: 10px; margin: 10px 0 4px; }
+.sb-escudos img { width: 44px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .35)); }
+.sb-portada .sb-meta { color: #5a3d1c; font-weight: 700; }
+.sb-portada .sb-firma { margin: 6px 0 0; display: flex; align-items: center; justify-content: flex-end; gap: 8px; font: italic 400 .98rem var(--hp-letra); color: #5a3d1c; }
+.sb-firma img { width: 34px; }
+.sb-portada .sb-reto { color: #2a1a0c; background: rgba(138, 16, 21, .1); border-color: rgba(138, 16, 21, .45); font-family: var(--hp-letra); font-size: 1.05rem; }
+@media (max-height: 760px) {
+  .sb-lechuza { width: min(48%, 220px); margin-bottom: -26px; }
+  .sb-escudos, .sb-portada .sb-firma { display: none; }
+  .sb-carta { padding-top: 30px; }
+}
+
+/* ---------- estandartes de las 4 casas colgando en el Gran Comedor ---------- */
+.sb-estandartes { position: absolute; inset: 0 0 auto 0; height: 100%; pointer-events: none; z-index: 0; }
+.sb-estandartes span {
+  position: absolute; top: 0; width: clamp(34px, 10vw, 46px); height: clamp(66px, 19vw, 92px);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); display: grid; place-items: start center; padding-top: 8px;
+  box-shadow: inset 0 -6px 10px rgba(0, 0, 0, .3); transform-origin: 50% 0; animation: sb-ondea 4.5s ease-in-out infinite;
+}
+.sb-estandartes span img { width: 78%; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .5)); }
+.sb-estandartes .G { left: 6px; background: linear-gradient(90deg, #7a0e12, #a5151b 50%, #7a0e12); border-top: 4px solid #e6b94a; }
+.sb-estandartes .H { left: calc(12px + clamp(34px, 10vw, 46px)); background: linear-gradient(90deg, #b38a12, #e0b52b 50%, #b38a12); border-top: 4px solid #222; animation-delay: -1.2s; }
+.sb-estandartes .R { right: calc(12px + clamp(34px, 10vw, 46px)); background: linear-gradient(90deg, #13205a, #1d3388 50%, #13205a); border-top: 4px solid #b5894e; animation-delay: -2.1s; }
+.sb-estandartes .S { right: 6px; background: linear-gradient(90deg, #0f4224, #18663a 50%, #0f4224); border-top: 4px solid #c9d1cf; animation-delay: -3s; }
+@keyframes sb-ondea { 0%, 100% { transform: rotate(-1.5deg) skewX(-1deg); } 50% { transform: rotate(1.5deg) skewX(1deg); } }
+
+/* ---------- anuncio con el escudo de la casa ---------- */
+.sb-anuncio { top: 26%; }
+.sb-anuncio .escudo { display: block; width: clamp(96px, 30vw, 150px); margin: 0 auto 6px; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .6)); animation: sb-escudo .8s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes sb-escudo { 0% { transform: scale(.2) rotate(-25deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.sb-anuncio b { font-family: var(--hp-serif); font-weight: 900; }
+.sb-mascota { bottom: 6%; width: min(48%, 240px); }
+
+/* ---------- tarjeta del resultado: escudo y bufanda de la casa ---------- */
+.sb-tarjeta { position: relative; margin-top: 44px; padding-top: 74px; border-width: 0; overflow: visible;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .45), inset 0 0 0 2px var(--c2); }
+.sb-tarjeta::before, .sb-tarjeta::after { content: ""; position: absolute; left: 0; right: 0; height: 12px;
+  background: repeating-linear-gradient(90deg, var(--c1) 0 22px, var(--c2) 22px 34px); }
+.sb-tarjeta::before { top: 0; border-radius: 20px 20px 0 0; }
+.sb-tarjeta::after { bottom: 0; border-radius: 0 0 20px 20px; }
+.sb-tarjeta .esc { position: absolute; top: -40px; left: 50%; width: 88px; transform: translateX(-50%); filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .55)); }
+.sb-tarjeta h2 { font-family: var(--hp-serif); font-weight: 900; font-size: clamp(1.9rem, 9.6vw, 3.1rem); }
+.sb-tarjeta .nombre { font-family: var(--hp-letra); font-weight: 400; font-style: italic; font-size: 1.5rem; }
+.sb-tarjeta .pre { font-family: var(--hp-letra); font-weight: 400; font-size: 1.05rem; }
+.sb-barra span:first-child { display: flex; align-items: center; gap: 5px; }
+.sb-barra span img { width: 18px; flex: 0 0 18px; }
+.sb-barra { grid-template-columns: 104px minmax(0, 1fr) 44px; }
+.sb-sec-titulo { font-family: var(--hp-serif); font-weight: 900; }
+
+/* ---------- la snitch dorada ---------- */
+.sb-snitch { position: absolute; left: 0; top: 0; z-index: 10; width: 74px; height: 46px; padding: 0; border: 0; background: none; cursor: pointer; }
+.sb-snitch img { width: 100%; display: block; filter: drop-shadow(0 0 8px rgba(255, 214, 90, .8)); animation: sb-alas .12s linear infinite alternate; }
+@keyframes sb-alas { from { transform: scaleY(1); } to { transform: scaleY(.72); } }
+.sb-snitch.vuela { animation: sb-snitch 4.2s cubic-bezier(.45, .05, .55, .95) forwards; }
+@keyframes sb-snitch {
+  0% { transform: translate(var(--x0), var(--y0)); }
+  30% { transform: translate(calc(var(--x0) * .55 + var(--x1) * .45), var(--ym)); }
+  55% { transform: translate(calc(var(--x0) * .45 + var(--x1) * .55), calc(var(--y0) + 30px)); }
+  75% { transform: translate(calc(var(--x0) * .25 + var(--x1) * .75), var(--ym)); }
+  100% { transform: translate(var(--x1), var(--y1)); }
+}
+.sb-snitch.atrapada img { animation: none; }
+.sb-snitch.atrapada { transition: transform .8s ease-in, opacity .8s; opacity: 0; }
+.sb-aviso { position: absolute; left: 16px; right: 16px; top: 54px; z-index: 11; text-align: center; padding: 12px 14px; border-radius: 12px;
+  background: linear-gradient(180deg, #f1cf85, #c99a43); color: #1b1407; font: 800 1rem / 1.35 Inter, sans-serif; box-shadow: 0 10px 26px rgba(0, 0, 0, .5); }
+.sb-aviso.on { animation: sb-aviso 3.6s ease both; }
+@keyframes sb-aviso { 0% { transform: translateY(-20px); opacity: 0; } 10%, 85% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-lechuza, .sb-carta, .sb-estandartes span, .sb-anuncio .escudo, .sb-snitch, .sb-snitch img, .sb-aviso { animation: none !important; }
+}
+
+/* elegir cuántas preguntas */
+.sb-modo { display: flex; align-items: center; gap: 4px; }
+.sb-modo .e { font-size: 1.5rem; }
+.sb-modo b { display: block; font: 700 1.05rem var(--hp-serif); letter-spacing: .02em; color: #f6e2b0; }
+.sb-modo small { display: block; margin-top: 2px; color: #d9cdb4; font-size: .88rem; font-weight: 600; }
+@media (max-height: 700px) {
+  .sb-portada h1 { font-size: clamp(1.65rem, 8.2vw, 2.2rem); }
+  .sb-portada .sb-texto { font-size: 1rem; line-height: 1.34; }
+  .sb-carta { padding-bottom: 10px; }
+}
