@@ -223,7 +223,7 @@
   }
 
   // ---------- 1 · portada ----------
-  fetch("preguntas.json?v=1").then((r) => r.json()).then((d) => { datos = d; }).catch(() => {
+  fetch("preguntas.json?v=2").then((r) => r.json()).then((d) => { datos = d; }).catch(() => {
     $("empezar").textContent = "Recarga la página"; $("empezar").disabled = true;
   });
   $("empezar").addEventListener("click", async () => {
