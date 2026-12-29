@@ -12868,6 +12868,13 @@ Herramientas web gratuitas, sin registro, pensadas para usarse desde el celular 
 - Como funciona: mas de 100 personajes (protagonistas, familia Weasley, profesores, mortifagos, Orden del Fenix, Dursley, elfos, criaturas, mascotas, fantasmas y el Sombrero Seleccionador) marcados en unas 80 preguntas. Cada respuesta (si, no, probablemente si, probablemente no, no se) cambia la probabilidad de cada personaje y la siguiente pregunta es la que mas informacion da. Unas 12 preguntas en promedio; acierta al primer intento casi 9 de cada 10 veces en simulaciones con jugadores que se equivocan a veces.
 - Resultado: imagen vertical para historias, enlace para retar a los amigos y la figura del personaje si BoomArt la tiene en el catalogo.
 
+#### Sala de juegos de Hogwarts y El TIMO de Harry Potter
+
+- Paginas: https://boomart.pe/juegos/ (sala), https://boomart.pe/juegos/timo/ (trivia) y https://boomart.pe/juegos/album/ (album de cromos).
+- Para que sirve: reune los juegos gratis de Harry Potter de BoomArt. El TIMO es una trivia para saber que tan fan eres: 10 preguntas (3 faciles, 3 medias, 3 dificiles y 1 legendaria) de un banco de casi 150, 20 segundos por pregunta, puntos por rapidez y rachas.
+- Nota: escala de los examenes de Hogwarts segun aciertos: 0 a 3 Troll, 4 o 5 Aceptable, 6 a 8 Supera las expectativas, 9 o 10 Extraordinario.
+- Cromos: si apruebas, ganas un cromo al azar (bronce, plata u oro segun la nota) de una coleccion de 24 criaturas y objetos magicos; el album se guarda en el telefono, sin registro.
+
 
 ## BoomArt Polos
 
