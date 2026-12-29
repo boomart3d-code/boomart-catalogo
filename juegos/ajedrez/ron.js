@@ -19,7 +19,7 @@
   function carga(id) {
     const ctx = op.ctx();
     if (!ctx) return Promise.reject("sin audio");
-    if (!BUF[id]) BUF[id] = fetch(RUTA + "voz/" + id + ".mp3?v=2").then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+    if (!BUF[id]) BUF[id] = fetch(RUTA + "voz/" + id + ".mp3?v=3").then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
       .then((b) => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)));
     return BUF[id];
   }
