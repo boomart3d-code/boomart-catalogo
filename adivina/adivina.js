@@ -100,12 +100,24 @@
   // la cabecera de la web: en celular se va al bajar; en computadora queda fija y hay que descontarla siempre
   const cabecera = () => { const h = document.querySelector(".site-header"); if (!h) return { alto: 0, fija: false };
     const p = getComputedStyle(h).position; return { alto: h.offsetHeight, fija: p === "sticky" || p === "fixed" }; };
+  // alto visible real (en celular descuenta las barras del navegador, por ejemplo la de abajo de Samsung Internet)
+  const altoVisible = () => Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight);
   function alto() {
-    const c = cabecera(), hh = pantallaCompleta && !c.fija ? 0 : c.alto;
-    $("stage").style.height = Math.max(560, Math.min(window.innerHeight - hh, window.innerWidth >= 900 ? 900 : 980)) + "px";
+    const s = $("stage");
+    if (pantallaCompleta) { s.style.height = altoVisible() + "px"; return; }
+    s.style.height = Math.max(560, Math.min(altoVisible() - cabecera().alto, window.innerWidth >= 900 ? 900 : 980)) + "px";
+  }
+  // durante la partida el juego ocupa toda la pantalla, fijo, como una aplicación: no depende de que la página baje
+  function modoJuego(on) {
+    pantallaCompleta = on;
+    document.documentElement.classList.toggle("ad-jugando", on);
+    $("stage").classList.toggle("jugando", on);
+    if (on) window.scrollTo(0, 0);
+    ajusta();
   }
   function ajusta() { alto(); const r = $("stage").getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); }
   window.addEventListener("resize", ajusta);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", ajusta);
   function posEn(el, fy = 0.5) { const s = $("stage").getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height * fy }; }
   function chispa(o) { parts.push(Object.assign({ t: 0, vida: 60, tam: 3, color: "#ffe7a3", vx: 0, vy: 0, g: 0.05 }, o)); if (!anim) anim = requestAnimationFrame(dibuja); }
   function estallido(x, y, n = 26, colores = ["#ffe7a3", "#f2c96b", "#ffffff", "#c9a7ff"]) {
@@ -283,9 +295,7 @@
     reinicia();
     inicioMs = Date.now();
     $("portada").classList.add("ad-oculto");
-    pantallaCompleta = true; alto();
-    const c = cabecera();
-    window.scrollTo({ top: $("stage").getBoundingClientRect().top + window.scrollY - (c.fija ? c.alto : 0), behavior: reducido ? "auto" : "smooth" });
+    modoJuego(true);
     $("top").classList.remove("ad-oculto");
     $("panel").classList.remove("ad-oculto");
     ajusta();
@@ -368,6 +378,19 @@
   });
   $("reiniciar").addEventListener("click", () => { if (!ocupado) { reinicia(); medidor(); gesto("base"); $("reac").textContent = "Empecemos de nuevo. Piensa en otro… o en el mismo."; preguntar(); } });
 
+  $("salir").addEventListener("click", () => {
+    escribiendo++;
+    modoJuego(false);
+    ["top", "panel", "carta", "perdi", "final"].forEach((id) => $(id).classList.add("ad-oculto"));
+    $("globo").classList.remove("ad-oculto");
+    $("portada").classList.remove("ad-oculto");
+    gesto("base");
+    if (D) { reinicia(); medidor(); }
+    ocupado = false;
+    decir("", "¡Vuelve cuando quieras, joven mago!");
+    ga("adivina_salir", { n: hechas.length });
+  });
+
   // ---------- adivinar ----------
   let candidato = -1;
   const s0 = () => posEn($("merlinImg"), 0.3);
@@ -381,6 +404,7 @@
     suena("redoble", 0.6);
     const s = posEn($("merlinImg"), 0.3);
     for (let i = 0; i < 4; i++) { estallido(s.x, s.y, 14, ["#ffffff", "#d9c2ff", "#b0c8ff"]); await espera(reducido ? 50 : 420); }
+    if (!pantallaCompleta) return;                 // salió del juego mientras Merlín leía la mente
     gesto("senala");
     destello(); aura();
     suena("hechizo", 0.7);
@@ -469,11 +493,11 @@
     $("fSub").textContent = g ? "Y solo necesitó " + n + " preguntas. ¿Crees que tus amigos le pueden ganar?" : "Pocos magos lo logran. Presume tu victoria y reta a tus amigos.";
     $("final").classList.remove("ad-oculto");
     productos(g ? P.id : "");
-    setTimeout(() => $("final").scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" }), 1200);
+    setTimeout(() => { modoJuego(false); $("final").scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" }); }, 1200);
   }
   $("bOtra").addEventListener("click", () => {
     $("final").classList.add("ad-oculto");
-    $("stage").scrollIntoView({ behavior: "smooth" });
+    modoJuego(true);
     reinicia(); medidor();
     gesto("base");
     $("panel").classList.remove("ad-oculto");
