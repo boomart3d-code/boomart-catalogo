@@ -43,6 +43,11 @@ test('portada publicada incluye los helpers antes de app y fotos adaptables desd
   assert.ok(at('image-sources.js')>=0 && at('image-sources.js')<at('responsive-images.js'));
   assert.ok(at('responsive-images.js')<at('app.js'));
   assert.match(html, /id="v2HeroImage"[^>]+srcset=/);
-  assert.match(html, /id="v2HeroProduct"[^>]+data-open="busto-de-atena-saint-seiya"/);
+  // La pieza destacada cambia con la temporada (28-dic-2026: Fawkes, Harry Potter primero); basta con que exista.
+  const heroId = html.match(/id="v2HeroProduct"[^>]+data-open="([a-z0-9-]+)"/)?.[1];
+  assert.ok(heroId, 'la portada debe enlazar su pieza destacada');
+  const datos = JSON.parse(await readFile(new URL('../data/products.json', import.meta.url), 'utf8'));
+  const lista = Array.isArray(datos) ? datos : (datos.products || datos.productos || []);
+  assert.ok(lista.some((p) => p.id === heroId), `la pieza destacada ${heroId} debe existir en el catálogo`);
   assert.equal(responsiveHtml(html),html);
 });
