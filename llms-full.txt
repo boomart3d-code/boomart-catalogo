@@ -12861,6 +12861,13 @@ Herramientas web gratuitas, sin registro, pensadas para usarse desde el celular 
 - Base: los estudios de psicologia sobre fans de Harry Potter (Crysel y otros, 2015; Jakob y otros, 2019) relacionan Gryffindor con la extroversion, Hufflepuff con la amabilidad y la honestidad, Ravenclaw con la necesidad de pensar y aprender, y Slytherin con la ambicion y la astucia; tambien hallaron que la casa que uno desea suele coincidir con la que le toca.
 - Resultado: porcentajes por casa, segunda casa, imagen vertical para el estado de WhatsApp o historias de Instagram, enlace para retar a los amigos y piezas de Harry Potter del catalogo de BoomArt (ajedrez de Hogwarts de las 4 casas, figuras chibi, lampara del sombrero seleccionador).
 
+#### Merlin adivina tu personaje de Harry Potter
+
+- Pagina: https://boomart.pe/adivina/
+- Para que sirve: juego gratuito de adivinanzas. La persona piensa en un personaje de Harry Potter y Merlin, el mago legendario, lo adivina en el despacho del director de Hogwarts.
+- Como funciona: mas de 100 personajes (protagonistas, familia Weasley, profesores, mortifagos, Orden del Fenix, Dursley, elfos, criaturas, mascotas, fantasmas y el Sombrero Seleccionador) marcados en unas 80 preguntas. Cada respuesta (si, no, probablemente si, probablemente no, no se) cambia la probabilidad de cada personaje y la siguiente pregunta es la que mas informacion da. Unas 12 preguntas en promedio; acierta al primer intento casi 9 de cada 10 veces en simulaciones con jugadores que se equivocan a veces.
+- Resultado: imagen vertical para historias, enlace para retar a los amigos y la figura del personaje si BoomArt la tiene en el catalogo.
+
 
 ## BoomArt Polos
 
