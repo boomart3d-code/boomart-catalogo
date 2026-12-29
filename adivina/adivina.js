@@ -1,11 +1,11 @@
 /*
- * Merlín adivina tu personaje (boomart.pe/adivina) — 29-dic-2026.
+ * Dumbledore adivina tu personaje (boomart.pe/adivina) — 29-dic-2026.
  * Motor: igual que adivina/personajes.py (que también lo simula). Cada personaje tiene un valor por pregunta
  * (1 sí, 0,5 dudoso, 0 no); cada respuesta multiplica la probabilidad de cada personaje por la verosimilitud de esa
  * respuesta, y la siguiente pregunta es la que más reduce la incertidumbre (ganancia de información).
  * Nada se descarta por una respuesta equivocada: solo baja su probabilidad.
  * Medición: GA4 (adivina_*) y BoomartTrack (compartir / ver_producto, origen adivina). Las respuestas no salen del
- * navegador; solo si Merlín pierde se manda el nombre del personaje que escribió el jugador (anónimo).
+ * navegador; solo si el director pierde se manda el nombre del personaje que escribió el jugador (anónimo).
  */
 (function () {
   "use strict";
@@ -21,28 +21,28 @@
   const UMBRAL = 0.85, MIN_PREG = 5, MAX_PRIMERA = 25, MAS_TRAS_FALLO = 6, MAX_INTENTOS = 3, MAX_TOTAL = 40;
   const RESP = { si: 0, psi: 1, nose: 2, pno: 3, no: 4 };
 
-  // ---------- gestos de Merlín ----------
-  const GESTOS = ["base", "pensando", "intrigado", "sorprendido", "picaro", "leyendo", "senala", "triunfo", "riendo", "confundido", "derrotado", "guino", "escucha", "dudoso", "emocionado"];
+  // ---------- gestos del director ----------
+  const GESTOS = ["base", "pensando", "intrigado", "sorprendido", "picaro", "leyendo", "senala", "triunfo", "riendo", "confundido", "derrotado", "guino", "escucha", "dudoso", "emocionado", "legeremens"];
   const imgs = {};
-  function precargaGestos() { GESTOS.forEach((g) => { const i = new Image(); i.src = AA + "merlin-" + g + ".webp"; imgs[g] = i; }); }
+  function precargaGestos() { GESTOS.forEach((g) => { const i = new Image(); i.src = AA + "director-" + g + ".webp"; imgs[g] = i; }); }
   let gestoActual = "base";
   function gesto(g) {
     if (g === "derrotado" && imgs.derrotado && imgs.derrotado.complete && !imgs.derrotado.naturalWidth) g = "guino";
     if (g === gestoActual) return;
     gestoActual = g;
     const el = $("merlinImg");
-    el.src = AA + "merlin-" + g + ".webp";
+    el.src = AA + "director-" + g + ".webp";
     el.classList.remove("cambia"); void el.offsetWidth; el.classList.add("cambia");
   }
 
   // ---------- frases ----------
   const FR = {
-    bienvenida: ["Muy bien… piensa en tu personaje, no me digas cuál. Yo usaré Legeremancia.", "Mil años adivinando secretos en este castillo. Veamos qué escondes en esa cabeza.", "Siéntate, joven mago. El fénix no muerde… casi nunca."],
+    bienvenida: ["Muy bien… piensa en tu personaje, no me digas cuál. Yo usaré Legeremancia.", "Cien años adivinando secretos en este castillo. Veamos qué escondes en esa cabeza.", "Siéntate, joven mago. El fénix no muerde… casi nunca."],
     normal: ["Mmm…", "Interesante…", "Ajá…", "Ya veo, ya veo…", "Sigue, sigue…", "Lo anoto en mi pergamino…", "Mis barbas presienten algo…", "El pensadero se está agitando…", "Los retratos ya están murmurando…", "Esto me lo diría el Sombrero Seleccionador…", "Hmm, que no se entere Peeves…", "Fawkes, toma nota…"],
     nose: ["¿No sabes? Tranquilo: yo sí sabré.", "Hasta los magos dudan a veces…", "Bah, ni Hermione lo sabría todo.", "No importa: tengo más preguntas que libros la biblioteca."],
-    cerca: ["¡Ya casi lo tengo!", "Lo estoy viendo en tu mente…", "Uy, uy, uy… caliente, caliente.", "¡Por las barbas de Merlín! O sea… las mías.", "El pensadero ya muestra una silueta…", "Ni con un giratiempo llegarías tan rápido como yo."],
+    cerca: ["¡Ya casi lo tengo!", "Lo estoy viendo en tu mente…", "Uy, uy, uy… caliente, caliente.", "¡Por las barbas de Merlín!", "El pensadero ya muestra una silueta…", "Ni con un giratiempo llegarías tan rápido como yo."],
     sorpresa: ["¡Eso no me lo esperaba!", "¡Vaya! Me cambiaste los planes.", "¡Ajá! Eso descarta a mi favorito.", "¡Cáspita! Eso no lo vio venir ni Trelawney."],
-    fallo: ["¿¡No!? Imposible… Déjame preguntarte un poco más.", "Me despisté. Hasta los mejores magos fallan un hechizo.", "Ese era mi primer instinto… pero un mago de Slytherin no se rinde."],
+    fallo: ["¿¡No!? Imposible… Déjame preguntarte un poco más.", "Me despisté. Hasta los mejores magos fallan un hechizo.", "Ese era mi primer instinto… pero un mago de Gryffindor no se rinde."],
   };
   const usadas = {};
   function frase(tipo) {
@@ -76,6 +76,7 @@
       if (!ctxA) { const C = window.AudioContext || window.webkitAudioContext; if (C) ctxA = new C(); }
       if (ctxA && ctxA.state === "suspended") ctxA.resume();
       ["tap", "magia", "brillo", "hechizo", "pop", "redoble", "fanfarria", "ovacion", "pergamino"].forEach((n) => cargaBuf(AS + "audio/" + n + ".mp3").catch(() => {}));
+      Object.keys(FR).forEach((t) => FR[t].forEach((_, i) => cargaBuf(rutaVoz(t + "-" + (i + 1))).catch(() => {})));
       if (!musica) {
         musica = new Audio(AS + "audio/musica.mp3"); musica.loop = true; musica.crossOrigin = "anonymous";
         if (ctxA && ctxA.createMediaElementSource) {
@@ -90,8 +91,50 @@
     sonido = !sonido;
     $("sonido").textContent = sonido ? "🔊" : "🔇";
     $("sonido").setAttribute("aria-label", sonido ? "Silenciar" : "Activar sonido");
+    if (!sonido) calla();
     if (musica) { if (sonido) musica.play().catch(() => {}); else musica.pause(); }
   });
+
+  // ---------- voz del director ----------
+  // Una sola voz a la vez: di() pone la frase en la cola y calla() corta todo (al responder, salir o silenciar).
+  // Mientras habla, la música baja. Si no hay audio, nada se detiene: el juego sigue con el texto.
+  const VOZ = AA + "voz/";
+  let turnoVoz = 0, colaVoz = Promise.resolve(), fuenteVoz = null;
+  const rutaVoz = (id) => VOZ + id + ".mp3?v=1";
+  function volumenMusica(v) { if (gMus) gMus.gain.setTargetAtTime(v, ctxA.currentTime, 0.12); else if (musica) musica.volume = v; }
+  function calla() {
+    turnoVoz++; colaVoz = Promise.resolve();
+    if (fuenteVoz) { try { fuenteVoz.stop(); } catch (_) {} fuenteVoz = null; volumenMusica(0.2); }
+  }
+  function di(id) {
+    const mio = turnoVoz;
+    colaVoz = colaVoz.then(async () => {
+      if (mio !== turnoVoz || !sonido || !ctxA) return;
+      const b = await cargaBuf(rutaVoz(id));
+      if (mio !== turnoVoz || !sonido) return;
+      await new Promise((fin) => {
+        const s = ctxA.createBufferSource(); s.buffer = b; s.connect(ctxA.destination); s.onended = fin;
+        fuenteVoz = s; volumenMusica(0.07); s.start();
+      });
+      if (mio === turnoVoz) { fuenteVoz = null; volumenMusica(0.2); }
+    }).catch(() => {});
+    return colaVoz;
+  }
+  const vozDe = (tipo, f) => tipo + "-" + (FR[tipo].indexOf(f) + 1);
+  // frase de reacción: se escribe en el globo y el director la dice
+  function reacciona(tipo) { const f = frase(tipo); $("reac").textContent = f; di(vozDe(tipo, f)); }
+  // espera a que termine la bienvenida (entre 1,5 y 7 segundos); un toque en el globo o en un botón la salta
+  let saltar = null, partida = 0;
+  function oyeBienvenida(voz) {
+    return new Promise((ok) => {
+      let hecho = false;
+      const fin = () => { if (!hecho) { hecho = true; saltar = null; ok(); } };
+      saltar = () => { calla(); fin(); };
+      Promise.all([voz, espera(1500)]).then(fin);
+      setTimeout(fin, 7000);
+    });
+  }
+  $("globo").addEventListener("click", () => { if (saltar) saltar(); });
 
   // ---------- efectos (chispas) ----------
   const cv = $("fx"), cx = cv.getContext("2d");
@@ -280,7 +323,7 @@
   // ---------- flujo ----------
   const nombreReto = new URLSearchParams(location.search).get("r");
   if (nombreReto && /^\d{1,2}$/.test(nombreReto)) {
-    $("reto").textContent = "Tu amigo pensó en un personaje y Merlín lo adivinó en " + nombreReto + " preguntas. ¿Podrás ponérsela más difícil?";
+    $("reto").textContent = "Tu amigo pensó en un personaje y Dumbledore lo adivinó en " + nombreReto + " preguntas. ¿Podrás ponérsela más difícil?";
     $("reto").classList.remove("ad-oculto");
   }
   precargaGestos();
@@ -302,12 +345,15 @@
     gesto("guino");
     destello();
     ga("adivina_inicio", { reto: nombreReto ? 1 : 0 });
-    await decir(frase("bienvenida"), "");
-    await espera(1500);
-    preguntar();
+    const mia = ++partida, saludo = frase("bienvenida");
+    calla();
+    decir(saludo, "");
+    await oyeBienvenida(di(vozDe("bienvenida", saludo)));
+    if (mia === partida) preguntar();
   });
 
   function preguntar() {
+    if (!pantallaCompleta) return;                 // salió del juego mientras tanto
     const n = hechas.length;
     const p = probs(), b = mejor();
     const seguro = b >= 0 ? p[b] : 0;
@@ -318,6 +364,7 @@
     $("num").textContent = "Pregunta " + (n + 1);
     $("corregir").disabled = !historial.length;
     decir($("reac").textContent, D.preguntas[q].t);
+    di("q-" + D.preguntas[q].id);
     ocupado = false;
     $("panel").classList.remove("espera");
   }
@@ -331,15 +378,17 @@
   }
 
   async function responder(r, boton) {
+    if (saltar) return saltar();
     if (ocupado || preguntaActual < 0) return;
     ocupado = true;
+    calla();
     $("panel").classList.add("espera");
     const antes = medidor().pct;
     const q = preguntaActual;
     historial.push({ q, r: RESP[r] });
     hechas.push(q);
     aplica(q, RESP[r]);
-    // efectos: el botón brilla, las chispas vuelan hasta Merlín, Merlín reacciona
+    // efectos: el botón brilla, las chispas vuelan hasta el director y él reacciona
     boton.classList.remove("toca"); void boton.offsetWidth; boton.classList.add("toca");
     suena(r === "no" || r === "pno" ? "pop" : "tap", 0.8);
     const de = posEn(boton), a = posEn($("merlinImg"), 0.32);
@@ -347,6 +396,7 @@
     hechizo(azar(HECHIZOS[r]), de.x, de.y - 30);
     // las chispas marcan el ritmo, pero si el navegador pausa las animaciones (pestaña oculta) el juego sigue igual
     await Promise.race([new Promise((ok) => vuela(de, a, 16, ok)), espera(1000)]);
+    if (!pantallaCompleta) return;
     const { pct, b } = medidor();
     aura(); aviva();
     suena(pct - antes >= 18 ? "hechizo" : "magia", 0.45);
@@ -359,7 +409,7 @@
     else if (pct >= 25) g = azar(["picaro", "intrigado", "pensando", "dudoso"]);
     mejorAntes = b;
     gesto(g);
-    $("reac").textContent = frase(tipo);
+    reacciona(tipo);
     ga("adivina_respuesta", { n: hechas.length });
     await espera(reducido ? 100 : 650);
     preguntar();
@@ -373,13 +423,22 @@
     medidor();
     gesto("guino");
     $("reac").textContent = "Corregido. Los magos también se equivocan.";
+    calla(); di("corregido");
     suena("pergamino", 0.5);
     preguntar();
   });
-  $("reiniciar").addEventListener("click", () => { if (!ocupado) { reinicia(); medidor(); gesto("base"); $("reac").textContent = "Empecemos de nuevo. Piensa en otro… o en el mismo."; preguntar(); } });
+  $("reiniciar").addEventListener("click", () => {
+    if (saltar) return saltar();
+    if (ocupado) return;
+    reinicia(); medidor(); gesto("base");
+    $("reac").textContent = "Empecemos de nuevo. Piensa en otro… o en el mismo.";
+    calla(); di("reinicio");
+    preguntar();
+  });
 
   $("salir").addEventListener("click", () => {
     escribiendo++;
+    partida++; saltar = null; calla();
     modoJuego(false);
     ["top", "panel", "carta", "perdi", "final"].forEach((id) => $(id).classList.add("ad-oculto"));
     $("globo").classList.remove("ad-oculto");
@@ -398,13 +457,14 @@
     ocupado = true;
     candidato = c;
     $("panel").classList.add("ad-oculto");
-    gesto("leyendo");
+    gesto("legeremens");
     decir("¡Legeremens!", "Estoy leyendo tu mente…");
+    calla(); di("legeremens");
     hechizo("¡Legeremens!", s0().x, s0().y - 60);
     suena("redoble", 0.6);
     const s = posEn($("merlinImg"), 0.3);
     for (let i = 0; i < 4; i++) { estallido(s.x, s.y, 14, ["#ffffff", "#d9c2ff", "#b0c8ff"]); await espera(reducido ? 50 : 420); }
-    if (!pantallaCompleta) return;                 // salió del juego mientras Merlín leía la mente
+    if (!pantallaCompleta) return;                 // salió del juego mientras el director leía la mente
     gesto("senala");
     destello(); aura();
     suena("hechizo", 0.7);
@@ -414,6 +474,7 @@
     $("cIcono").innerHTML = icono(P);
     $("carta").classList.remove("ad-oculto");
     $("globo").classList.add("ad-oculto");
+    di("n-" + P.id);
     intentos++;
   }
   // el objeto que cualquier fan reconoce de cada personaje (junto al escudo de su casa, si tiene)
@@ -438,7 +499,8 @@
     confeti(); destello();
     suena("fanfarria", 0.7); setTimeout(() => suena("ovacion", 0.5), 400);
     const P = D.personajes[candidato], n = hechas.length;
-    decir("¡Lo sabía!", "Adiviné a " + P.n + " en " + n + " preguntas. ¡Nadie le gana a Merlín!");
+    decir("¡Lo sabía!", "Adiviné a " + P.n + " en " + n + " preguntas. ¡Nadie le gana a este viejo director!");
+    calla(); di("losabia");
     ga("adivina_acierto", { personaje: P.id, preguntas: n, intento: intentos, segundos: Math.round((Date.now() - inicioMs) / 1000) });
     await espera(2600);
     gesto("riendo");
@@ -450,19 +512,20 @@
     const P = D.personajes[candidato];
     descartados.add(candidato);
     post[candidato] = 0;
+    calla();
     ga("adivina_fallo", { personaje: P.id, preguntas: hechas.length, intento: intentos });
     if (intentos >= MAX_INTENTOS || hechas.length >= MAX_TOTAL) return pierde();
     gesto("sorprendido");
     suena("pop", 0.7);
     limite = hechas.length + MAS_TRAS_FALLO;
     $("panel").classList.remove("ad-oculto");
-    $("reac").textContent = frase("fallo");
+    reacciona("fallo");
     await espera(900);
     gesto("confundido");
     preguntar();
   });
 
-  // ---------- Merlín pierde ----------
+  // ---------- el director pierde ----------
   let personajePerdido = "";
   function pierde() {
     gesto("derrotado");
@@ -470,6 +533,7 @@
     $("panel").classList.add("ad-oculto");
     $("globo").classList.add("ad-oculto");
     $("perdi").classList.remove("ad-oculto");
+    calla(); di("meganaste"); di("enquien");
     setTimeout(() => $("pNombre").focus(), 300);
   }
   $("pEnviar").addEventListener("click", () => {
@@ -480,6 +544,7 @@
     $("perdi").classList.add("ad-oculto");
     $("globo").classList.remove("ad-oculto");
     gesto("guino");
+    calla(); di("aprendido");
     decir("¡Aprendido!", t ? "La próxima vez que alguien piense en " + t + ", no se me escapa." : "La próxima vez no se me escapa.");
     termina(false);
   });
@@ -489,7 +554,7 @@
   function termina(g) {
     gano = g;
     const P = D.personajes[candidato], n = hechas.length;
-    $("fTitulo").textContent = g ? "Merlín adivinó a " + P.n : "¡Le ganaste a Merlín!";
+    $("fTitulo").textContent = g ? (P.id === "dumbledore" ? "Dumbledore se adivinó a sí mismo" : "Dumbledore adivinó a " + P.n) : "¡Le ganaste a Dumbledore!";
     $("fSub").textContent = g ? "Y solo necesitó " + n + " preguntas. ¿Crees que tus amigos le pueden ganar?" : "Pocos magos lo logran. Presume tu victoria y reta a tus amigos.";
     $("final").classList.remove("ad-oculto");
     productos(g ? P.id : "");
@@ -501,7 +566,8 @@
     reinicia(); medidor();
     gesto("base");
     $("panel").classList.remove("ad-oculto");
-    $("reac").textContent = "¡Otra partida! Piensa en otro personaje…";
+    $("reac").textContent = "Empecemos de nuevo. Piensa en otro… o en el mismo.";
+    partida++; calla(); di("reinicio");
     inicioMs = Date.now();
     ga("adivina_otra", {});
     setTimeout(preguntar, 900);
@@ -524,7 +590,7 @@
     $("fProductos").innerHTML = ids.map((id, n) => {
       const p = porId[id], nom = String(p.name || "").replace(/\s*[–-]\s*Harry Potter\s*$/i, "");
       return '<a class="ad-prod' + (prop && n === 0 ? " destacado" : "") + '" data-id="' + esc(id) + '" href="../producto/' + encodeURIComponent(id) + '/?src=adivina">' +
-        '<img loading="lazy" src="../' + esc(p.image) + '" alt="' + esc(nom) + '"><span>' + esc(nom) + (prop && n === 0 ? "<em>Merlín lo adivinó… y nosotros lo imprimimos.</em>" : "") + "</span></a>";
+        '<img loading="lazy" src="../' + esc(p.image) + '" alt="' + esc(nom) + '"><span>' + esc(nom) + (prop && n === 0 ? "<em>Dumbledore lo adivinó… y nosotros lo imprimimos.</em>" : "") + "</span></a>";
     }).join("");
     $("fProductos").querySelectorAll(".ad-prod").forEach((a) => a.addEventListener("click", () => {
       bt("ver_producto", { p: a.dataset.id, o: "adivina" });
@@ -535,8 +601,8 @@
   // ---------- compartir ----------
   const enlace = (src) => "https://boomart.pe/adivina/?" + (gano ? "r=" + hechas.length + "&" : "") + "src=" + src;
   const textoCompartir = () => gano
-    ? "Pensé en un personaje de Harry Potter y Merlín lo adivinó en " + hechas.length + " preguntas 🧙‍♂️✨ ¿Podrás ganarle? 👉 "
-    : "¡Le gané a Merlín! 🧙‍♂️ Pensé en un personaje de Harry Potter y no lo pudo adivinar. ¿Y tú? 👉 ";
+    ? "Pensé en un personaje de Harry Potter y Dumbledore lo adivinó en " + hechas.length + " preguntas 🧙‍♂️✨ ¿Podrás ganarle? 👉 "
+    : "¡Le gané a Dumbledore! 🧙‍♂️ Pensé en un personaje de Harry Potter y no lo pudo adivinar. ¿Y tú? 👉 ";
   function cargaImg(src) { return new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }); }
   function envuelve(x, t, cxm, y, ancho, alto) {
     const pal = t.split(" "); let linea = "", lineas = [];
@@ -549,13 +615,13 @@
     const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d");
     try { await Promise.all([document.fonts.load('900 100px "Cinzel"'), document.fonts.load('900 80px "Barlow Condensed"'), document.fonts.load('italic 60px "IM Fell English"')]); } catch (_) {}
-    const [fondo, mago, logo] = await Promise.all([cargaImg(AA + "fondo-vertical.webp"), cargaImg(AA + "merlin-" + (gano ? "triunfo" : "derrotado") + ".webp"), cargaImg("../assets/boomart-logo.svg")]);
+    const [fondo, mago, logo] = await Promise.all([cargaImg(AA + "fondo-vertical.webp"), cargaImg(AA + "director-" + (gano ? "triunfo" : "derrotado") + ".webp"), cargaImg("../assets/boomart-logo.svg")]);
     if (fondo) { const k = Math.max(W / fondo.width, H / fondo.height); x.drawImage(fondo, (W - fondo.width * k) / 2, (H - fondo.height * k) / 2, fondo.width * k, fondo.height * k); }
     const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(8,6,18,.75)"); g.addColorStop(.4, "rgba(8,6,18,.35)"); g.addColorStop(1, "rgba(8,6,18,.95)");
     x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.textAlign = "center"; x.fillStyle = "#cfc4ee"; x.font = '700 44px "Cinzel", serif'; x.fillText("MERLÍN ADIVINA TU PERSONAJE", W / 2, 150);
+    x.textAlign = "center"; x.fillStyle = "#cfc4ee"; x.font = '700 40px "Cinzel", serif'; x.fillText("DUMBLEDORE ADIVINA TU PERSONAJE", W / 2, 150);
     x.fillStyle = "#f2c96b"; x.font = '900 104px "Cinzel", serif';
-    let y = envuelve(x, gano ? "¡ME LEYÓ LA MENTE!" : "¡LE GANÉ A MERLÍN!", W / 2, 290, 960, 112);
+    let y = envuelve(x, gano ? "¡ME LEYÓ LA MENTE!" : "¡LE GANÉ A DUMBLEDORE!", W / 2, 290, 960, 112);
     x.fillStyle = "#ffffff"; x.font = 'italic 58px "IM Fell English", serif';
     const P = D.personajes[candidato];
     y = envuelve(x, gano ? "Pensé en " + P.n + " y lo adivinó en " + hechas.length + " preguntas." : "Pensé en " + (personajePerdido || "un personaje") + " y no lo adivinó.", W / 2, y + 30, 900, 70);
@@ -568,12 +634,12 @@
   }
   $("bImagen").addEventListener("click", async () => {
     const b = await tarjeta();
-    const f = new File([b], "merlin-adivina.jpg", { type: "image/jpeg" });
+    const f = new File([b], "dumbledore-adivina.jpg", { type: "image/jpeg" });
     const texto = textoCompartir() + enlace("tarjeta");
     ga("adivina_compartir", { tipo: "imagen", gano: gano ? 1 : 0 });
     bt("compartir", { o: "adivina", t: "imagen" });
     if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: texto }); return; } catch (_) { return; } }
-    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "merlin-adivina.jpg"; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "dumbledore-adivina.jpg"; a.click();
   });
   $("bReto").addEventListener("click", async () => {
     const texto = textoCompartir() + enlace("reto");
