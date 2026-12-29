@@ -12,14 +12,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
     <title>Sala de juegos de Hogwarts: tests y juegos gratis de Harry Potter | BoomArt</title>
-    <meta name="description" content="Juegos gratis de Harry Potter: el examen TIMO para saber qué tan fan eres (con cromos de bronce, plata y oro para coleccionar), Merlín que adivina tu personaje y el test del Sombrero para saber tu casa de Hogwarts.">
+    <meta name="description" content="Juegos gratis de Harry Potter: ajedrez contra Ron, el examen TIMO (con cromos de bronce, plata y oro), Merlín que adivina tu personaje y el test del Sombrero para saber tu casa.">
     <link rel="canonical" href="https://boomart.pe/juegos/">
     <link rel="icon" type="image/svg+xml" href="../assets/boomart-mark.svg?v=8">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/app-icon-180.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="BoomArt">
     <meta property="og:title" content="Sala de juegos de Hogwarts · Juegos gratis de Harry Potter">
-    <meta property="og:description" content="¿Qué tan fan eres? ¿Puedes ganarle a Merlín? ¿A qué casa perteneces? Juega gratis y colecciona cromos mágicos.">
+    <meta property="og:description" content="¿Puedes ganarle a Ron al ajedrez? ¿Qué tan fan eres? ¿A qué casa perteneces? Juega gratis y colecciona cromos mágicos.">
     <meta property="og:url" content="https://boomart.pe/juegos/">
     <meta property="og:image" content="https://boomart.pe/assets/juegos/og-juegos.jpg">
     <meta property="og:image:width" content="1200">
@@ -36,10 +36,11 @@
           "@id": "https://boomart.pe/juegos/#sala",
           "name": "Sala de juegos de Hogwarts",
           "url": "https://boomart.pe/juegos/",
-          "description": "Juegos y tests gratis de Harry Potter hechos por fans: trivia TIMO con cromos coleccionables, Merlín adivina tu personaje y el test del Sombrero Seleccionador.",
+          "description": "Juegos y tests gratis de Harry Potter hechos por fans: ajedrez contra Ron, trivia TIMO con cromos coleccionables, Merlín adivina tu personaje y el test del Sombrero Seleccionador.",
           "inLanguage": "es-PE",
           "publisher": { "@type": "Organization", "name": "BoomArt", "url": "https://boomart.pe/" },
           "hasPart": [
+            { "@type": "WebApplication", "name": "El ajedrez de las cuatro casas", "url": "https://boomart.pe/juegos/ajedrez/", "applicationCategory": "GameApplication", "isAccessibleForFree": true },
             { "@type": "WebApplication", "name": "El TIMO de Harry Potter: ¿qué tan fan eres?", "url": "https://boomart.pe/juegos/timo/", "applicationCategory": "GameApplication", "isAccessibleForFree": true },
             { "@type": "WebApplication", "name": "Merlín adivina tu personaje de Harry Potter", "url": "https://boomart.pe/adivina/", "applicationCategory": "GameApplication", "isAccessibleForFree": true },
             { "@type": "WebApplication", "name": "Test del Sombrero de Bum: ¿a qué casa de Hogwarts perteneces?", "url": "https://boomart.pe/sombrero/", "applicationCategory": "EntertainmentApplication", "isAccessibleForFree": true }
@@ -49,7 +50,7 @@
           "@type": "FAQPage",
           "mainEntity": [
             { "@type": "Question", "name": "¿Qué es el TIMO de Harry Potter?", "acceptedAnswer": { "@type": "Answer", "text": "Una trivia de 10 preguntas, de fáciles a legendarias, que te pone nota con la escala de los exámenes de Hogwarts: Troll, Aceptable, Supera las expectativas o Extraordinario." } },
-            { "@type": "Question", "name": "¿Cómo se consiguen los cromos?", "acceptedAnswer": { "@type": "Answer", "text": "Cada vez que apruebas el TIMO ganas un cromo al azar: de bronce si sacas Aceptable, de plata si sacas Supera las expectativas y de oro si sacas Extraordinario. Son 24 para coleccionar." } },
+            { "@type": "Question", "name": "¿Cómo se consiguen los cromos?", "acceptedAnswer": { "@type": "Answer", "text": "Aprobando el TIMO o ganándole a Ron al ajedrez ganas un cromo al azar. En el TIMO es de bronce si sacas Aceptable, de plata si sacas Supera las expectativas y de oro si sacas Extraordinario; en el ajedrez, el nivel de Ron decide si es de bronce, plata u oro. Son 24 para coleccionar." } },
             { "@type": "Question", "name": "¿Se guarda mi álbum?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, en tu propio teléfono o computadora, sin registrarte. Si borras los datos del navegador, el álbum se borra." } }
           ]
         }
@@ -60,7 +61,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700;900&family=Cinzel+Decorative:wght@700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../src/styles.css?v=78">
-    <link rel="stylesheet" href="juegos.css?v=1">
+    <link rel="stylesheet" href="juegos.css?v=2">
   </head>
   <body>
     <header class="site-header">
@@ -80,11 +81,15 @@
         <div class="j-cabeza">
           <p class="j-pre">Hogwarts · Gran Comedor</p>
           <h1>Sala de juegos de <span>Hogwarts</span></h1>
-          <p>Demuestra qué tan fan eres, reta a Merlín, descubre tu casa… y colecciona cromos mágicos.</p>
+          <p>Juégale al ajedrez a Ron, demuestra qué tan fan eres, reta a Merlín, descubre tu casa… y colecciona cromos mágicos.</p>
         </div>
         <div class="j-juegos">
-          <a class="j-juego" href="timo/?src=sala" data-juego="timo">
+          <a class="j-juego" href="ajedrez/?src=sala" data-juego="ajedrez">
             <span class="j-nuevo">NUEVO</span>
+            <img src="../assets/juegos/ajedrez/ron-tarjeta.webp" alt="Ron saluda antes de la partida de ajedrez" width="120" height="120">
+            <span><h2>El ajedrez de las cuatro casas</h2><p>Reta a Ron en tres niveles o juega con un amigo en el mismo celular. Gánale y llévate un cromo.</p><span class="j-cta">Jugar la partida ↗</span></span>
+          </a>
+          <a class="j-juego" href="timo/?src=sala" data-juego="timo">
             <img src="../assets/juegos/timo/mcgonagall-tarjeta.webp" alt="La profesora McGonagall tomando el examen TIMO" width="120" height="120">
             <span><h2>El TIMO de Harry Potter</h2><p>¿Qué tan fan eres? 10 preguntas, de fáciles a legendarias, y un cromo de bronce, plata u oro según tu nota.</p><span class="j-cta">Rendir el examen ↗</span></span>
           </a>
@@ -106,6 +111,8 @@
       <section class="j-info">
         <h2>Juegos gratis de Harry Potter</h2>
         <p>La sala de juegos de Hogwarts reúne los juegos para fans de BoomArt. Todos son gratis, funcionan en el celular y no piden registro.</p>
+        <h3>El ajedrez de las cuatro casas</h3>
+        <p>Elige Gryffindor, Hufflepuff, Ravenclaw o Slytherin y juega contra Ron, en tres niveles, o con un amigo en el mismo celular. Si le ganas a Ron, te llevas un cromo de bronce, plata u oro según el nivel.</p>
         <h3>El TIMO de Harry Potter: ¿qué tan fan eres?</h3>
         <p>Diez preguntas de los libros y las películas, de fáciles a legendarias, con reloj de arena. La nota usa la escala de los exámenes de Hogwarts: Troll, Aceptable, Supera las expectativas y Extraordinario. Si apruebas, ganas un cromo mágico.</p>
         <h3>¿Puedes ganarle a Merlín?</h3>

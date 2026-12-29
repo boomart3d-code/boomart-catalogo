@@ -38,7 +38,7 @@ body { background: #0c0918; }
 .j-mini-cromos .cromo:nth-child(1) { left: 2px; transform: rotate(-12deg); }
 .j-mini-cromos .cromo:nth-child(2) { left: 28px; top: 6px; z-index: 2; }
 .j-mini-cromos .cromo:nth-child(3) { left: 54px; transform: rotate(12deg); }
-@media (min-width: 760px) { .j-juegos { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) { .j-juegos { grid-template-columns: 1fr 1fr; } .j-juego[data-juego="album"] { grid-column: 1 / -1; } }
 
 /* ---------- cromos ---------- */
 .cromo { --c1: #8a5a2b; --c2: #e3a96b; --c3: #5c3a16; width: 100%; aspect-ratio: 5 / 7; position: relative; border-radius: 14px; }
