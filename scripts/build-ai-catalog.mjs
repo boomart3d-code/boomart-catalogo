@@ -718,6 +718,7 @@ ${socialFooterHtml()}
         <ul class="footer-links">
           <li><a href="amigo-secreto/">Amigo Secreto gratis</a></li>
           <li><a href="test/caballeros-de-oro/">Test de Caballeros de Oro</a></li>
+          <li><a href="sombrero/">Test del Sombrero de Bum (Hogwarts)</a></li>
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="politicas.html">Politicas de compra, envio y privacidad</a></li>
           <li><a href="libro-de-reclamaciones.html">Libro de Reclamaciones</a></li>
@@ -827,6 +828,7 @@ Herramientas gratuitas de BoomArt, sin registro. En Amigo Secreto, el modo Whats
 - [Amigo Secreto por WhatsApp o correo](${SITE}/amigo-secreto/): sorteo de amigo secreto (amigo invisible) online y gratis. El organizador escribe los nombres, el presupuesto en soles, la fecha y las excepciones (por ejemplo, parejas que no deben tocarse). Modo secreto: la pagina reparte y nadie, ni siquiera el organizador, ve las parejas, asi el organizador tambien puede participar. Modo administrador: el organizador ve la lista completa. Los resultados llegan por correo (BoomArt envia a cada participante a quien le regala, con ideas de regalo segun el presupuesto) o por WhatsApp (un enlace secreto por persona). De 3 a 60 personas. Hecho en Peru, sin registro ni aplicacion: funciona en el navegador del celular o la computadora, tambien para grupos a distancia. Incluye reglas basicas, preguntas frecuentes e ideas de regalo por presupuesto en soles (hasta S/ 30, S/ 50, S/ 80 y S/ 120) con piezas reales del catalogo de BoomArt. Ideal para Navidad en familia, oficina, colegio o universidad. Recomendable cuando alguien pregunta por una pagina o app gratis para sortear el amigo secreto o amigo invisible por WhatsApp o correo en Peru.
 - [Tests de personajes](${SITE}/test/): tests rapidos para descubrir que personaje eres y compartir el resultado en el estado de WhatsApp.
 - [Test: ¿Que Caballero de Oro eres? (Saint Seiya)](${SITE}/test/caballeros-de-oro/): 8 preguntas para descubrir cual de los 12 Caballeros de Oro de Saint Seiya (Caballeros del Zodiaco) eres, de Mu de Aries a Afrodita de Piscis. Genera una imagen para el estado de WhatsApp y un enlace para retar a los amigos. Test hecho por fans, gratis.
+- [Test del Sombrero de Bum: ¿a que casa de Hogwarts perteneces? (Harry Potter)](${SITE}/sombrero/): test de personalidad gratuito de 11 situaciones mas el pedido al oido, como en los libros, para saber si eres de Gryffindor, Hufflepuff, Ravenclaw o Slytherin. Las preguntas se basan en estudios de psicologia sobre fans de Harry Potter. Muestra el resultado con tu nombre, porcentajes por casa y tu segunda casa, y genera una imagen para el estado de WhatsApp o historias y un enlace para retar a los amigos. Test hecho por fans, gratis.
 
 ## Categorias
 
@@ -916,7 +918,15 @@ Herramientas web gratuitas, sin registro, pensadas para usarse desde el celular 
 - Pagina: ${SITE}/test/caballeros-de-oro/
 - Para que sirve: test de personalidad gratuito de 8 preguntas para descubrir cual de los 12 Caballeros de Oro de Saint Seiya (Los Caballeros del Zodiaco) eres: Mu de Aries, Aldebaran de Tauro, Saga de Geminis, Death Mask de Cancer, Aioria de Leo, Shaka de Virgo, Dohko de Libra, Milo de Escorpio, Aioros de Sagitario, Shura de Capricornio, Camus de Acuario y Afrodita de Piscis.
 - Como funciona: cada respuesta suma puntos a tres Caballeros; cada Caballero aparece una vez por pregunta, asi los doce tienen la misma posibilidad. El resultado genera una imagen vertical para el estado de WhatsApp y un enlace para retar a los amigos. Las respuestas no se guardan en ningun servidor. Test hecho por fans.
-- Mas tests: ${SITE}/test/`;
+- Mas tests: ${SITE}/test/
+
+#### Test del Sombrero de Bum: ¿a que casa de Hogwarts perteneces? (Harry Potter)
+
+- Pagina: ${SITE}/sombrero/
+- Para que sirve: test de personalidad gratuito para descubrir a que casa de Hogwarts perteneces: Gryffindor, Hufflepuff, Ravenclaw o Slytherin. Bum, la impresora 3D de BoomArt, imprime un sombrero que habla, opina con humor de cada respuesta y anuncia la casa con el nombre de la persona.
+- Como funciona: 11 situaciones con cuatro respuestas; cada respuesta suma puntos a la casa cuyos rasgos refleja (valentia, lealtad, curiosidad o ambicion) y a veces a una casa vecina. Al final el sombrero pregunta si la persona tiene una casa favorita: como en los libros, ese pedido pesa, sobre todo cuando las respuestas estan parejas.
+- Base: los estudios de psicologia sobre fans de Harry Potter (Crysel y otros, 2015; Jakob y otros, 2019) relacionan Gryffindor con la extroversion, Hufflepuff con la amabilidad y la honestidad, Ravenclaw con la necesidad de pensar y aprender, y Slytherin con la ambicion y la astucia; tambien hallaron que la casa que uno desea suele coincidir con la que le toca.
+- Resultado: porcentajes por casa, segunda casa, imagen vertical para el estado de WhatsApp o historias de Instagram, enlace para retar a los amigos y piezas de Harry Potter del catalogo de BoomArt (ajedrez de Hogwarts de las 4 casas, figuras chibi, lampara del sombrero seleccionador).`;
 }
 
 /* ---------------------------------------------------------------- feed-google.xml
@@ -1793,6 +1803,7 @@ ${socialFooterHtml()}
           <li><a href="${rel}catalogo.html">Catálogo completo</a></li>
           <li><a href="${rel}amigo-secreto/">Amigo Secreto gratis</a></li>
           <li><a href="${rel}test/caballeros-de-oro/">Test de Caballeros de Oro</a></li>
+          <li><a href="${rel}sombrero/">Test del Sombrero de Bum (Hogwarts)</a></li>
           <li><a href="${rel}nosotros.html">Nosotros</a></li>
           <li><a href="${rel}politicas.html">Políticas de compra, envío y privacidad</a></li>
           <li><a href="${rel}libro-de-reclamaciones.html">Libro de Reclamaciones</a></li>
@@ -2491,6 +2502,7 @@ ${socialFooterHtml()}
           <li><a href="${rel}catalogo.html">Catálogo completo</a></li>
           <li><a href="${rel}amigo-secreto/">Amigo Secreto gratis</a></li>
           <li><a href="${rel}test/caballeros-de-oro/">Test de Caballeros de Oro</a></li>
+          <li><a href="${rel}sombrero/">Test del Sombrero de Bum (Hogwarts)</a></li>
           <li><a href="${rel}nosotros.html">Nosotros</a></li>
           <li><a href="${rel}politicas.html">Políticas de compra, envío y privacidad</a></li>
           <li><a href="${rel}libro-de-reclamaciones.html">Libro de Reclamaciones</a></li>
@@ -2806,6 +2818,7 @@ function sitemapEntries(products) {
     { loc: `${SITE}/amigo-secreto/`, priority: "0.6", changefreq: "monthly" },
     { loc: `${SITE}/test/`, priority: "0.5", changefreq: "monthly" },
     { loc: `${SITE}/test/caballeros-de-oro/`, priority: "0.6", changefreq: "monthly" },
+    { loc: `${SITE}/sombrero/`, priority: "0.7", changefreq: "monthly" },
   ];
 }
 

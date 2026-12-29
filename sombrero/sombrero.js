@@ -11,6 +11,9 @@
   const A = "../assets/sombrero/";
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   const azar = (l) => l[Math.floor(Math.random() * l.length)];
+  const barajar = (l) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  const mazos = {}; // las bromas salen como cartas: no se repite ninguna hasta usarlas todas
+  const sinRepetir = (clave, l) => { if (!mazos[clave] || !mazos[clave].length) mazos[clave] = barajar(l.slice()); return mazos[clave].pop(); };
   const ga = (n, p) => { try { if (window.gtag) gtag("event", n, p || {}); } catch (_) {} };
   const bt = (n, p) => { try { if (window.BoomartTrack) window.BoomartTrack.event(n, p); } catch (_) {} };
   const reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -146,6 +149,8 @@
     prepararSonido(); suena("tap");
     ga("test_inicio", { test: "sombrero" });
     $("portada").classList.add("sb-hide");
+    // el escenario arriba del todo: en celulares bajos el botón queda más abajo y se cortaría el sombrero
+    window.scrollTo({ top: $("stage").getBoundingClientRect().top + window.scrollY, behavior: reducido ? "auto" : "smooth" });
     await imprimir();
   });
 
@@ -211,7 +216,7 @@
     poseBum("curioso");
     cara(k % 3 === 2 ? "piensa" : "base");
     await decir(p.texto);
-    const orden = p.opciones.map((o, i) => i).sort(() => Math.random() - .5);
+    const orden = barajar(p.opciones.map((o, i) => i));
     panel.innerHTML = "";
     orden.forEach((i, n) => {
       const b = document.createElement("button");
@@ -230,7 +235,7 @@
     const casa = datos.preguntas[k].opciones[i].c;
     cara(CARA[casa], true); poseBum(BUM[casa], true);
     await espera(250);
-    await decir(azar(REACCION[casa]), { pausa: 800 });
+    await decir(sinRepetir("r" + casa, REACCION[casa]), { pausa: 800 });
     delete panel.dataset.ocupado;
     preguntar(k + 1);
   }
@@ -374,6 +379,9 @@
   }
 
   // productos de la casa («Tu casa en tu repisa»)
+  // foto del ajedrez donde se ve mejor cada casa (galería real del producto)
+  const FOTO_AJEDREZ = { G: "assets/products/ajedrez-de-hogwarts-4-casas-2.jpg", H: "assets/products/ajedrez-de-hogwarts-4-casas-hero-v2.webp",
+    R: "assets/products/ajedrez-de-hogwarts-4-casas-6.jpg", S: "assets/products/ajedrez-de-hogwarts-4-casas-4.jpg" };
   async function productos() {
     const C = CASAS[resultado], cont = $("rProductos");
     let todos = [];
@@ -385,7 +393,7 @@
       const nom = String(p.name || "").replace(/\s*[–-]\s*Harry Potter\s*$/i, "");
       const extra = n === 0 ? "<em>Las piezas de " + C.nombre + " están en el tablero. ¿Las armamos?</em>" : "";
       return '<a class="sb-prod' + (n === 0 ? " destacado" : "") + '" data-id="' + esc(id) + '" href="../producto/' + encodeURIComponent(id) + '/?src=sombrero-' + C.nombre.toLowerCase() + '">' +
-        '<img loading="lazy" src="../' + esc(p.image) + '" alt="' + esc(nom) + '"><span>' + esc(nom) + "</span>" + extra + "</a>";
+        '<img loading="lazy" src="../' + esc(n === 0 && FOTO_AJEDREZ[resultado] && (p.gallery || []).includes(FOTO_AJEDREZ[resultado]) ? FOTO_AJEDREZ[resultado] : p.image) + '" alt="' + esc(nom) + '"><span>' + esc(nom) + "</span>" + extra + "</a>";
     }).join("");
     cont.querySelectorAll(".sb-prod").forEach((a) => a.addEventListener("click", () => {
       bt("ver_producto", { p: a.dataset.id, o: "sombrero", d: { casa: C.nombre } });
@@ -413,27 +421,29 @@
       if (borde) { x.lineWidth = borde; x.strokeStyle = "#0c0906"; x.lineJoin = "round"; x.strokeText(t, W / 2, y); }
       x.fillStyle = color; x.fillText(t, W / 2, y);
     };
-    txt("EL SOMBRERO DE BUM DICE:", 150, 70, "#ffffff", 900, 10);
-    if (sombrero) { const w = 520, h = sombrero.height * w / sombrero.width; x.drawImage(sombrero, (W - w) / 2, 190, w, h); }
-    txt(nombre.toUpperCase(), 820, 120, "#ffffff", 900, 14);
-    txt("ES DE", 900, 60, "#e8e1d3", 800, 8);
-    txt(C.nombre.toUpperCase() + "!", 1080, 200, C.c2, 900, 18);
+    // todo entre y 220 y 1780: arriba y abajo las historias de IG/WhatsApp ponen su barra y la caja de respuesta
+    txt("EL SOMBRERO DE BUM DICE:", 250, 70, "#ffffff", 900, 10);
+    if (sombrero) { const w = 470, h = sombrero.height * w / sombrero.width; x.drawImage(sombrero, (W - w) / 2, 280, w, h); }
+    txt(nombre.toUpperCase(), 850, 120, "#ffffff", 900, 14);
+    txt("ES DE", 925, 60, "#e8e1d3", 800, 8);
+    txt("¡" + C.nombre.toUpperCase() + "!", 1095, 200, C.c2, 900, 18);
     x.font = '800 54px "Barlow Condensed", sans-serif'; x.fillStyle = "#ffffff"; x.textAlign = "center";
-    x.fillText(C.rasgos.join("  ·  "), W / 2, 1170);
-    if (mascota) { const k = Math.min(500 / mascota.width, 440 / mascota.height); const w = mascota.width * k, h = mascota.height * k; x.drawImage(mascota, (W - w) / 2, 1210, w, h); }
+    x.fillText(C.rasgos.join("  ·  "), W / 2, 1172);
+    if (mascota) { const k = Math.min(460 / mascota.width, 345 / mascota.height); const w = mascota.width * k, h = mascota.height * k; x.drawImage(mascota, (W - w) / 2, 1200, w, h); }
     // porcentajes en una línea
     const orden = "GHRS".split("").sort((a, b) => pct[b] - pct[a]);
     x.font = '700 44px "Barlow Condensed", sans-serif'; x.fillStyle = "#e8e1d3";
-    x.fillText(orden.map((c) => CASAS[c].emoji + " " + pct[c] + "%").join("    "), W / 2, 1712);
-    txt("¿Y TÚ? DESCÚBRELO EN BOOMART.PE/SOMBRERO", 1800, 58, "#ffd27a", 900, 8);
-    if (logo) { const h = 70, w = logo.width * h / logo.height; x.drawImage(logo, (W - w) / 2, 1830, w, h); }
-    return new Promise((ok) => cv.toBlob((b) => ok(b), "image/png"));
+    x.fillText(orden.map((c) => CASAS[c].emoji + " " + pct[c] + "%").join("    "), W / 2, 1590);
+    txt("¿Y TÚ? DESCÚBRELO EN BOOMART.PE/SOMBRERO", 1662, 58, "#ffd27a", 900, 8);
+    // el SVG del logo es un cuadrado de 500 px con el logo al centro: se recorta solo la parte con letras
+    if (logo) { const h = 92, w = h * 335 / 172; x.drawImage(logo, 82, 160, 335, 172, (W - w) / 2, 1690, w, h); }
+    return new Promise((ok) => cv.toBlob((b) => ok(b), "image/jpeg", .9));  // JPG: ~10 veces más liviano que PNG para WhatsApp
   }
   async function compartirImagen(btn) {
     const orig = btn.textContent; btn.disabled = true; btn.textContent = "Preparando tu imagen…";
     try {
       const blob = await tarjeta();
-      const file = new File([blob], "sombrero-de-bum-" + CASAS[resultado].nombre.toLowerCase() + ".png", { type: "image/png" });
+      const file = new File([blob], "sombrero-de-bum-" + CASAS[resultado].nombre.toLowerCase() + ".jpg", { type: "image/jpeg" });
       const url = enlace("wa-sombrero");
       let ok = false;
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
