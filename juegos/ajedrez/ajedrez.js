@@ -415,7 +415,7 @@
     const v = window.visualViewport;
     if (!jugando) {                                        // portada: que quepa bajo la cabecera del sitio
       const cab = document.querySelector(".site-header"), alto = window.innerHeight - (cab ? cab.offsetHeight : 64);
-      stage().style.height = Math.max(520, alto) + "px"; stage().style.top = "";
+      stage().style.height = Math.max(440, alto) + "px"; stage().style.top = "";
       return;
     }
     stage().style.height = (v ? v.height : window.innerHeight) + "px";
@@ -466,6 +466,7 @@
   }
   function elige() {
     const ron = modo === "ron";
+    $("portadaRon").classList.toggle("aj-oculto", !ron);
     if (ron) casas.b = casaDeRon();
     else if (casas.b === casas.w) casas.b = casas.w === "slytherin" ? "gryffindor" : "slytherin";
     $("tituloW").textContent = ron ? "Tu casa" : "Jugador 1 · piezas claras";
@@ -493,6 +494,66 @@
     marca("aj-cuadro pista", r[0], 0.98, 0.98); marca("aj-cuadro pista", r[1], 0.98, 0.98);
     Rival.dice("pista", "explica");
   });
+
+  // ---------- preludio: Ron presenta el duelo antes de que aparezca el tablero ----------
+  const PRELUDIO = [
+    { t: "¡Al fin llegas! Te estaba esperando. ¿Te crees bueno en el ajedrez?", g: "confiado", dur: 4.8 },
+    { t: "Elige tu casa y enfréntate a mí. Tengo tres niveles, y el último es mi mejor día.", g: "explica", dur: 6.4, ver: "casas" },
+    { t: "Si me ganas, te llevas un cromo para tu álbum: bronce, plata u oro. ¿Aceptas el reto?", g: "picaro", dur: 6.5, ver: "premio" },
+  ];
+  let paso = -1, reloj = 0, vozIntro = null;
+  function callaIntro() {
+    clearTimeout(reloj);
+    if (vozIntro) { vozIntro.onended = null; try { vozIntro.stop(); } catch (_) {} vozIntro = null; }
+  }
+  function dicePaso(n) {
+    callaIntro(); paso = n;
+    const f = PRELUDIO[n], ultimo = n === PRELUDIO.length - 1, ron = $("introRon");
+    ron.src = RUTA + "ron/ron-" + f.g + ".webp";
+    ron.classList.remove("cambia"); void ron.offsetWidth; ron.classList.add("cambia");
+    $("introTitulo").classList.add("aj-oculto");
+    $("introDice").textContent = f.t;
+    $("introCasas").classList.toggle("aj-oculto", f.ver !== "casas");
+    $("introPremio").classList.toggle("aj-oculto", f.ver !== "premio");
+    document.querySelectorAll("#introPuntos i").forEach((p, i) => p.classList.toggle("ya", i <= n));
+    $("introBoton").textContent = ultimo ? "¡Acepto el reto!" : "Siguiente ›";
+    const sigue = (ms) => { if (ultimo) return; clearTimeout(reloj); reloj = setTimeout(() => dicePaso(n + 1), ms); };
+    if (!sonido || !ctx) { sigue(f.dur * 1000 + 600); return; }
+    sigue(f.dur * 1000 + 3500);                              // por si la voz no llega a sonar
+    carga(RUTA + "voz/intro-" + (n + 1) + ".mp3?v=1").then((b) => {
+      if (paso !== n || !sonido) return;
+      vozIntro = ctx.createBufferSource(); vozIntro.buffer = b; vozIntro.connect(ctx.destination);
+      vozIntro.onended = () => { vozIntro = null; sigue(700); };
+      sigue(b.duration * 1000 + 3500);
+      vozIntro.start();
+    }).catch(() => {});
+  }
+  function cierraIntro(accion) {
+    callaIntro(); paso = -2;
+    const el = $("intro");
+    el.classList.add("sale");
+    document.documentElement.classList.remove("aj-intro-on");
+    setTimeout(() => el.classList.add("aj-oculto"), 360);
+    ajusta();
+    ga("ajedrez_preludio", { accion });
+  }
+  function preparaIntro() {
+    $("introCasas").innerHTML = Object.keys(CASAS).map((id) => escudo(id)).join("");
+    Cromos.datos().then((l) => {
+      $("introPremio").innerHTML = [["Bronce", "Aprendiz", l[18]], ["Plata", "Prefecto", l[1]], ["Oro", "Su mejor día", l[10]]]
+        .map(([metal, nivelRon, c], i) => "<div>" + Cromos.html(c, i + 1) + "<b>" + metal + "<small>" + nivelRon + "</small></b></div>").join("");
+    }).catch(() => {});
+    Rival.precarga();
+  }
+  $("introBoton").addEventListener("click", () => {
+    iniciaAudio();
+    if (paso === -1) { suena("magia", 0.45); dicePaso(0); }
+    else if (paso >= 0 && paso < PRELUDIO.length - 1) { suena("tap", 0.4); dicePaso(paso + 1); }
+    else if (paso >= 0) { suena("pop", 0.6); cierraIntro("reto"); }
+  });
+  $("saltar").addEventListener("click", () => { iniciaAudio(); suena("tap", 0.4); cierraIntro("saltar"); });
+  document.documentElement.classList.add("aj-intro-on");
+  preparaIntro();
 
   $("empezar").addEventListener("click", empieza);
   $("continuar").addEventListener("click", () => { const x = guardado(); if (!x) return; casas = x.casas; girar = x.girar; modo = x.modo || "amigo"; nivel = x.nivel || 2; $("girar").setAttribute("aria-pressed", girar); arranca(x.jugadas); });
