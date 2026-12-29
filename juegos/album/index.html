@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HM5C8Q1394"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HM5C8Q1394');
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <title>Mi álbum de cromos mágicos de Harry Potter | Sala de juegos BoomArt</title>
+    <meta name="description" content="Colecciona los 24 cromos mágicos de Hogwarts en bronce, plata y oro. Se ganan aprobando el TIMO de Harry Potter, la trivia para fans.">
+    <link rel="canonical" href="https://boomart.pe/juegos/album/">
+    <link rel="icon" type="image/svg+xml" href="../../assets/boomart-mark.svg?v=8">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BoomArt">
+    <meta property="og:title" content="Mi álbum de cromos mágicos · Sala de juegos de Hogwarts">
+    <meta property="og:description" content="24 cromos de criaturas y objetos mágicos en bronce, plata y oro. ¿Cuántos tienes?">
+    <meta property="og:url" content="https://boomart.pe/juegos/album/">
+    <meta property="og:image" content="https://boomart.pe/assets/juegos/og-juegos.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700;900&family=Cinzel+Decorative:wght@700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../src/styles.css?v=78">
+    <link rel="stylesheet" href="../juegos.css?v=1">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="BoomArt inicio">
+        <img class="brand-logo" src="../../assets/boomart-logo.svg" alt="BoomArt">
+        <span><strong>BOOM ART</strong><small>Catálogo 3D</small></span>
+      </a>
+      <nav aria-label="Secciones del sitio">
+        <a href="../">Sala de juegos</a>
+        <a href="../../categoria/harry-potter/">Harry Potter</a>
+        <a href="https://wa.me/51925666542" target="_blank" rel="noreferrer">WhatsApp</a>
+      </nav>
+    </header>
+    <main>
+      <section class="j-sala">
+        <div class="j-cabeza">
+          <p class="j-pre">Sala de juegos de Hogwarts</p>
+          <h1>Mi álbum de <span>cromos</span></h1>
+          <p>Gana cromos aprobando el TIMO: bronce con «Aceptable», plata con «Supera las expectativas» y oro con «Extraordinario».</p>
+        </div>
+        <div class="j-album">
+          <div class="j-progreso">
+            <b id="cuenta">0 de 24</b>
+            <div class="j-barra"><i id="barra" style="width:0%"></i></div>
+            <small id="detalle">Todavía no tienes cromos. ¡Rinde tu primer TIMO!</small>
+          </div>
+          <div class="j-rejilla" id="rejilla"></div>
+          <p style="text-align:center;margin:26px 0 0"><a class="j-boton" href="../timo/?src=album">Ganar más cromos ↗</a></p>
+        </div>
+      </section>
+      <div class="j-ver j-oculto" id="ver" role="dialog" aria-label="Cromo">
+        <div id="verCromo"></div>
+        <button type="button" class="j-boton wa" id="verCompartir">Compartir este cromo 📲</button>
+        <button type="button" class="j-boton sec" id="verCerrar">Cerrar</button>
+      </div>
+    </main>
+    <script src="../cromos.js?v=1"></script>
+    <script>
+      (async function () {
+        "use strict";
+        const $ = (id) => document.getElementById(id);
+        Cromos.inicia({ datos: "../datos/cromos-hp.json", arte: "../../assets/juegos/cromos/" });
+        const l = await Cromos.datos(), p = await Cromos.progreso();
+        $("cuenta").textContent = p.tiene + " de " + p.de;
+        $("barra").style.width = Math.round((p.tiene / p.de) * 100) + "%";
+        if (p.tiene) $("detalle").textContent = (p.tiene === p.de ? "¡Álbum completo! Eres un gran coleccionista. " : "") + (p.oro ? p.oro + " de oro · " : "") + "TIMO rendidos: " + p.d.jugadas + " · mejor puntaje: " + p.d.mejor;
+        $("rejilla").innerHTML = l.map((c, i) => {
+          const m = p.d.cromos[c.id];
+          return m ? Cromos.html(c, m.t) : '<div class="cromo vacio"><div class="cromo-borde"><div class="cromo-cara"><span>' + (i + 1) + "</span></div></div></div>";
+        }).join("");
+        let actual = null;
+        $("rejilla").addEventListener("click", (e) => {
+          const el = e.target.closest(".cromo:not(.vacio)");
+          if (!el) return;
+          actual = l.find((c) => c.id === el.dataset.id);
+          $("verCromo").innerHTML = Cromos.html(actual, p.d.cromos[actual.id].t);
+          $("ver").classList.remove("j-oculto");
+          try { gtag("event", "album_ver", { cromo: actual.id }); } catch (_) {}
+        });
+        $("verCerrar").addEventListener("click", () => $("ver").classList.add("j-oculto"));
+        $("ver").addEventListener("click", (e) => { if (e.target === $("ver")) $("ver").classList.add("j-oculto"); });
+        $("verCompartir").addEventListener("click", async () => {
+          if (!actual) return;
+          const texto = "¡Tengo el cromo «" + actual.n + "» de " + Cromos.MARCO[p.d.cromos[actual.id].t].toLowerCase() + " en mi álbum de Hogwarts! 🃏✨ ¿Cuántos tienes tú? 👉 https://boomart.pe/juegos/timo/?src=cromo";
+          try { gtag("event", "album_compartir", { cromo: actual.id }); } catch (_) {}
+          if (navigator.share) { try { await navigator.share({ text: texto }); } catch (_) {} return; }
+          location.href = "https://wa.me/?text=" + encodeURIComponent(texto);
+        });
+      })();
+    </script>
+    <script src="../../src/track.js?v=8" defer></script>
+  </body>
+</html>

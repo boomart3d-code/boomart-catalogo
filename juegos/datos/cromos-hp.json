@@ -1,0 +1,31 @@
+{
+  "tema": "harry-potter",
+  "titulo": "Cromos mágicos de Hogwarts",
+  "nota": "rareza: 1 común, 2 rara, 3 legendaria (sale menos). El marco (bronce, plata u oro) depende de la nota del TIMO.",
+  "cromos": [
+    { "id": "lechuza", "n": "Lechuza mensajera", "r": 1, "dato": "En el mundo mágico, el correo llega volando… y a veces por la chimenea." },
+    { "id": "snitch", "n": "Snitch dorada", "r": 1, "dato": "Atraparla vale 150 puntos y termina el partido." },
+    { "id": "escoba", "n": "Escoba de carreras", "r": 1, "dato": "Las mejores vuelan tan rápido que el viento silba." },
+    { "id": "mandragora", "n": "Mandrágora", "r": 1, "dato": "Su grito puede ser mortal: en Herbología se usan orejeras." },
+    { "id": "kneazle", "n": "Kneazle", "r": 1, "dato": "Gato mágico que sabe en quién confiar. Crookshanks es medio kneazle." },
+    { "id": "grajeas", "n": "Grajeas de todos los sabores", "r": 1, "dato": "Hay de fresa… y de cera de oído." },
+    { "id": "vociferador", "n": "Vociferador", "r": 1, "dato": "Si no lo abres a tiempo, explota… y grita igual." },
+    { "id": "caldero", "n": "Caldero de peltre", "r": 1, "dato": "Tamaño 2, de peltre: así lo pide la lista de útiles de primer año." },
+    { "id": "libro", "n": "Libro monstruoso", "r": 1, "dato": "Para calmarlo hay que acariciarle el lomo." },
+    { "id": "bola", "n": "Bola de cristal", "r": 1, "dato": "La profesora Trelawney ve el futuro en ella… o eso dice." },
+    { "id": "hipogrifo", "n": "Hipogrifo", "r": 2, "dato": "Antes de acercarte, haz una reverencia y espera a que te la devuelva." },
+    { "id": "dragon", "n": "Dragón", "r": 2, "dato": "Criar dragones está prohibido desde 1709. Hagrid lo intentó igual." },
+    { "id": "unicornio", "n": "Unicornio", "r": 2, "dato": "Su sangre te mantiene con vida… a un precio terrible." },
+    { "id": "pensadero", "n": "Pensadero", "r": 2, "dato": "Guarda recuerdos para volver a vivirlos." },
+    { "id": "mapa", "n": "Mapa del Merodeador", "r": 2, "dato": "Muestra a cualquiera que camine por Hogwarts." },
+    { "id": "huevo", "n": "Huevo de oro", "r": 2, "dato": "Fuera del agua chilla; bajo el agua canta una pista." },
+    { "id": "acromantula", "n": "Acromántula", "r": 2, "dato": "Araña gigante que habla. Hagrid crió a Aragog desde un huevo." },
+    { "id": "sombrero", "n": "Sombrero Seleccionador", "r": 2, "dato": "Lleva mil años eligiendo la casa de cada alumno." },
+    { "id": "fenix", "n": "Fénix", "r": 3, "dato": "Sus lágrimas curan y renace de sus cenizas." },
+    { "id": "giratiempo", "n": "Giratiempo", "r": 3, "dato": "Cada vuelta te regresa una hora en el tiempo." },
+    { "id": "espejo", "n": "Espejo de Oesed", "r": 3, "dato": "Muestra el deseo más profundo de tu corazón." },
+    { "id": "piedra", "n": "Piedra filosofal", "r": 3, "dato": "Convierte el metal en oro y da el elixir de la vida." },
+    { "id": "varita", "n": "Varita de saúco", "r": 3, "dato": "La más poderosa de las tres Reliquias de la Muerte." },
+    { "id": "capa", "n": "Capa de invisibilidad", "r": 3, "dato": "Otra de las Reliquias: no se gasta jamás." }
+  ]
+}

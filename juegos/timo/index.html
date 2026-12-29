@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HM5C8Q1394"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HM5C8Q1394');
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <title>El TIMO de Harry Potter: trivia para saber qué tan fan eres | BoomArt</title>
+    <meta name="description" content="Trivia gratis de Harry Potter: 10 preguntas de los libros y las películas, de fáciles a legendarias, con nota de Hogwarts (Troll, Aceptable, Supera las expectativas o Extraordinario) y cromos de bronce, plata y oro para coleccionar.">
+    <link rel="canonical" href="https://boomart.pe/juegos/timo/">
+    <link rel="icon" type="image/svg+xml" href="../../assets/boomart-mark.svg?v=8">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/app-icon-180.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BoomArt">
+    <meta property="og:title" content="¿Qué tan fan eres de Harry Potter? · El TIMO de Hogwarts">
+    <meta property="og:description" content="10 preguntas, de fáciles a legendarias. ¿Sacarás Extraordinario o Troll? Gana cromos de bronce, plata y oro.">
+    <meta property="og:url" content="https://boomart.pe/juegos/timo/">
+    <meta property="og:image" content="https://boomart.pe/assets/juegos/og-timo.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="es_PE">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://boomart.pe/assets/juegos/og-timo.jpg">
+    <link rel="preload" as="image" href="../../assets/adivina/merlin-base.webp">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://boomart.pe/juegos/timo/#app",
+          "name": "El TIMO de Harry Potter: ¿qué tan fan eres?",
+          "alternateName": ["Trivia de Harry Potter", "Quiz de Harry Potter", "¿Qué tan fan eres de Harry Potter?"],
+          "url": "https://boomart.pe/juegos/timo/",
+          "image": "https://boomart.pe/assets/juegos/og-timo.jpg",
+          "description": "Trivia gratuita de 10 preguntas de Harry Potter, de fáciles a legendarias, con nota al estilo de los exámenes de Hogwarts y cromos coleccionables.",
+          "applicationCategory": "GameApplication",
+          "genre": "Trivia",
+          "operatingSystem": "Web (Android, iPhone y computadora)",
+          "inLanguage": "es-PE",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PEN" },
+          "isPartOf": { "@id": "https://boomart.pe/juegos/#sala" },
+          "publisher": { "@type": "Organization", "name": "BoomArt", "url": "https://boomart.pe/" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "¿Cómo se pone la nota del TIMO?", "acceptedAnswer": { "@type": "Answer", "text": "Con la escala de los exámenes de Hogwarts según tus aciertos: 0 a 3 Troll, 4 o 5 Aceptable, 6 a 8 Supera las expectativas y 9 o 10 Extraordinario." } },
+            { "@type": "Question", "name": "¿Cuántas preguntas hay?", "acceptedAnswer": { "@type": "Answer", "text": "Cada examen tiene 10 preguntas (3 fáciles, 3 medias, 3 difíciles y 1 legendaria) sacadas de un banco de casi 150, así cada partida es distinta." } },
+            { "@type": "Question", "name": "¿Qué gano si apruebo?", "acceptedAnswer": { "@type": "Answer", "text": "Un cromo mágico al azar para tu álbum: de bronce con Aceptable, de plata con Supera las expectativas y de oro con Extraordinario. Hay 24 para coleccionar." } }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700;900&family=Cinzel+Decorative:wght@700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../src/styles.css?v=78">
+    <link rel="stylesheet" href="../juegos.css?v=1">
+    <link rel="stylesheet" href="timo.css?v=1">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="BoomArt inicio">
+        <img class="brand-logo" src="../../assets/boomart-logo.svg" alt="BoomArt">
+        <span><strong>BOOM ART</strong><small>Catálogo 3D</small></span>
+      </a>
+      <nav aria-label="Secciones del sitio">
+        <a href="../">Sala de juegos</a>
+        <a href="../../categoria/harry-potter/">Harry Potter</a>
+        <a href="https://wa.me/51925666542" target="_blank" rel="noreferrer">WhatsApp</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="t-stage" id="stage">
+        <canvas class="t-fx" id="fx" aria-hidden="true"></canvas>
+        <div class="t-flash" id="flash" aria-hidden="true"></div>
+
+        <div class="t-top t-oculto" id="top">
+          <span class="t-chip" id="num">1/10</span>
+          <span class="t-chip d1" id="dif">Fácil</span>
+          <span class="t-puntos" id="puntos">0</span>
+          <button type="button" class="t-btn-redondo" id="sonido" aria-label="Silenciar">🔊</button>
+          <button type="button" class="t-btn-redondo" id="salir" aria-label="Salir del examen">✕</button>
+        </div>
+        <div class="t-reloj t-oculto" id="reloj" aria-hidden="true"><span>⏳</span><div class="t-reloj-barra"><i id="arena"></i></div></div>
+
+        <div class="t-globo" id="globo" aria-live="polite">
+          <p class="t-reac" id="reac"></p>
+          <p class="t-preg" id="preg">¡Bienvenido al examen, joven mago!</p>
+          <p class="t-dato" id="dato"></p>
+        </div>
+
+        <div class="t-merlin" id="merlin"><img id="merlinImg" src="../../assets/adivina/merlin-base.webp" alt="Merlín, el examinador"></div>
+
+        <div class="t-portada" id="portada">
+          <p class="t-pre">Gran Comedor · Exámenes TIMO</p>
+          <h1>¿Qué tan <span>fan</span> eres?</h1>
+          <p class="t-texto">Soy Merlín y hoy te tomo el TIMO de Harry Potter: 10 preguntas, de fáciles a legendarias. Según tu nota, ganas un cromo.</p>
+          <ul class="t-escala" aria-label="Notas del TIMO">
+            <li><i>🧌</i>Troll<br>0-3</li>
+            <li class="b"><i>🥉</i>Aceptable<br>4-5</li>
+            <li class="p"><i>🥈</i>Supera las expectativas</li>
+            <li class="o"><i>🥇</i>Extra&shy;ordinario</li>
+          </ul>
+          <button type="button" class="t-boton" id="empezar">¡Empezar el examen!</button>
+          <a class="t-album" href="../album/?src=timo" id="linkAlbum">🃏 Mi álbum de cromos</a>
+        </div>
+
+        <div class="t-panel t-oculto" id="panel">
+          <div id="opciones" style="display:flex;flex-direction:column;gap:8px"></div>
+          <button type="button" class="t-boton t-siguiente t-oculto" id="siguiente">Siguiente ▶</button>
+        </div>
+
+        <div class="t-nota t-oculto" id="nota" role="dialog" aria-labelledby="notaTitulo">
+          <p class="t-nota-pre">Tu nota en el TIMO de Harry Potter es…</p>
+          <span class="t-nota-letra" id="notaLetra">E</span>
+          <h2 id="notaTitulo">Extraordinario</h2>
+          <p id="notaDatos"></p>
+          <p class="t-nota-frase" id="notaFrase"></p>
+          <div class="t-cromo-zona t-oculto" id="cromoZona"><div class="t-giro" id="giro"></div></div>
+          <p class="t-cromo-txt t-oculto" id="cromoTxt"></p>
+          <button type="button" class="t-boton" id="notaSeguir">Continuar</button>
+        </div>
+      </section>
+
+      <section class="t-final t-oculto" id="final">
+        <h2 id="fTitulo"></h2>
+        <p class="t-final-sub" id="fSub"></p>
+        <div class="t-acciones">
+          <button type="button" class="t-boton wa" id="bImagen">Compartir mi nota 📲</button>
+          <button type="button" class="t-boton sec" id="bReto">Reta a un amigo</button>
+          <a class="t-boton sec" href="../album/?src=timo-final" id="bAlbum">Ver mi álbum</a>
+          <button type="button" class="t-boton sec" id="bOtra">Otro examen</button>
+        </div>
+        <h2 class="t-sec-titulo">La magia, en tu repisa</h2>
+        <p class="t-sec-sub">Lo hacemos en BoomArt, impreso en 3D y pintado a mano.</p>
+        <div class="t-productos" id="fProductos"></div>
+        <a class="t-cruce" href="../?src=timo">🏰 Más juegos en la Sala de juegos de Hogwarts →</a>
+      </section>
+
+      <section class="t-info">
+        <h2>El TIMO de Harry Potter: ¿qué tan fan eres?</h2>
+        <p>En Hogwarts, los TIMO son los exámenes que los alumnos rinden en quinto año. Aquí Merlín te toma uno de Harry Potter: 10 preguntas de los libros y las películas, de fáciles a legendarias, con 20 segundos para responder cada una.</p>
+        <h3>¿Cómo se pone la nota?</h3>
+        <p>Según tus aciertos: de 0 a 3, Troll; 4 o 5, Aceptable; de 6 a 8, Supera las expectativas; 9 o 10, Extraordinario. Los puntos suben si respondes rápido y si encadenas rachas.</p>
+        <h3>¿Qué gano?</h3>
+        <p>Si apruebas, un cromo mágico al azar para tu álbum: de bronce, plata u oro según tu nota. Son 24 cromos de criaturas y objetos mágicos, y se guardan en tu propio teléfono.</p>
+        <p class="j-fuente">Juego de fans hecho por BoomArt. Harry Potter y sus nombres pertenecen a sus dueños.</p>
+      </section>
+    </main>
+    <script src="../cromos.js?v=1"></script>
+    <script src="timo.js?v=1" defer></script>
+    <script src="../../src/track.js?v=8" defer></script>
+  </body>
+</html>
