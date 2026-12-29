@@ -54,7 +54,7 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
 @keyframes ajAviso { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 15%, 70% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -80%) scale(1); } }
 
 .aj-acciones { flex: none; width: 100%; max-width: 620px; padding: 0 6px; display: flex; gap: 10px; }
-.aj-boton2 { flex: 1; border: 2px solid rgba(170, 148, 232, .7); border-radius: 40px; padding: 12px 10px; background: #382a66; color: #fff; font: 800 16px/1 Inter, sans-serif; cursor: pointer; }
+.aj-boton2 { flex: 1; white-space: nowrap; border: 2px solid rgba(170, 148, 232, .7); border-radius: 40px; padding: 12px 4px; background: #382a66; color: #fff; font: 800 14px/1 Inter, sans-serif; cursor: pointer; }
 .aj-boton2:disabled { opacity: .4; cursor: default; }
 
 /* portada */
@@ -89,6 +89,29 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
 .aj-corona img { height: 86px; width: auto; max-width: 100%; object-fit: contain; }
 .aj-producto { display: block; margin-top: 4px; padding: 12px; border-radius: 16px; background: rgba(242, 193, 78, .12); border: 1px solid rgba(242, 193, 78, .5); color: #ffe7a3; font: 700 14px/1.35 Inter, sans-serif; text-decoration: none; }
 
+/* contra Ron */
+.aj-modos, .aj-niveles { display: grid; gap: 7px; }
+.aj-modos { grid-template-columns: 1fr 1fr; margin: 0 0 10px; }
+.aj-modo, .aj-nivel { border-radius: 14px; border: 2px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .05); color: #fff; font: 800 14px/1.15 Inter, sans-serif; cursor: pointer; padding: 9px 4px; }
+.aj-niveles { grid-template-columns: repeat(3, 1fr); }
+.aj-nivel { font: 800 14px/1.05 "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; padding: 7px 2px 6px; }
+.aj-nivel small { display: block; margin-top: 2px; font: 600 10px/1.1 Inter, sans-serif; letter-spacing: 0; text-transform: none; color: #cfc4ee; }
+.aj-modo[aria-pressed="true"], .aj-nivel[aria-pressed="true"] { border-color: #f2c96b; background: rgba(242, 193, 78, .2); box-shadow: 0 0 14px rgba(242, 193, 78, .45); }
+.aj-rival { flex: none; position: relative; z-index: 1; width: 100%; max-width: 620px; height: clamp(100px, 20vh, 220px); margin-bottom: -34px; display: flex; align-items: flex-end; gap: 6px; padding: 0 8px; }
+.aj-rival img { flex: none; height: 100%; width: auto; transform-origin: 50% 100%; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .55)); }
+.aj-rival img.cambia { animation: ajCambia .45s cubic-bezier(.3, 1.7, .5, 1); }
+@keyframes ajCambia { 0% { transform: scale(.94) translateY(5px); } 60% { transform: scale(1.05) translateY(-3px); } 100% { transform: none; } }
+.aj-habla { flex: 1; min-width: 0; align-self: flex-start; display: flex; flex-direction: column; gap: 3px; padding-top: 6px; }
+.aj-globo { position: relative; margin: 0; padding: 8px 12px 9px; border-radius: 16px; border: 2px solid #b08a4e; background: radial-gradient(140% 130% at 50% 0%, #fffaf0, #f2e2bd); color: #2a1a0c; font: 700 14px/1.3 Inter, sans-serif; }
+.aj-globo::before { content: ""; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%) rotate(45deg); background: #f8edd0; border-left: 2px solid #b08a4e; border-bottom: 2px solid #b08a4e; }
+.aj-globo.pop { animation: ajEntra .35s cubic-bezier(.3, 1.6, .5, 1); }
+#capRon { height: 24px; }
+#capRon img { height: 24px; }
+.aj-zona { z-index: 2; }
+.aj-cuadro.pista { background: rgba(110, 230, 160, .45); box-shadow: inset 0 0 0 3px #7dffb0; animation: ajLate .9s ease-in-out infinite; }
+.aj-dialogo .cromo { width: 140px; margin: 0 auto 8px; }
+.aj-dialogo .aj-gana { margin: 0 0 8px; color: #ffe7a3; font-weight: 800; }
+
 @media (max-height: 760px) {
   .aj-stage { min-height: 520px; }
   .aj-portada { bottom: 8px; max-height: calc(100% - 16px); padding: 11px 12px 12px; }
@@ -104,6 +127,11 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
   .aj-capturas, .aj-capturas img { height: 28px; }
 }
 @media (min-width: 900px) {
+  .aj-stage.jugando .aj-rival { position: absolute; left: 2vw; bottom: 0; width: 27vw; max-width: 400px; height: 78vh; margin: 0; padding: 0; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .aj-stage.jugando .aj-rival img { height: 68%; }
+  .aj-stage.jugando .aj-habla { order: -1; flex: none; align-self: stretch; margin-bottom: 14px; }
+  .aj-stage.jugando .aj-globo { font-size: 17px; }
+  .aj-stage.jugando .aj-globo::before { left: 50%; top: auto; bottom: -9px; transform: translateX(-50%) rotate(-45deg); }
   .aj-portada { left: auto; right: 4vw; top: 50%; bottom: auto; transform: translateY(-50%); width: 420px; }
   .aj-stage:not(.jugando) .aj-zona { max-width: none; padding-right: calc(420px + 6vw); }
   .aj-zona { max-width: 900px; }

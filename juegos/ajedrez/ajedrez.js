@@ -33,8 +33,9 @@
   // ---------- estado ----------
   let D = null, g = null, jugadas = [], casas = { w: "brasa", b: "marea" }, girar = true, volteado = false, elegida = null, posibles = [];
   let jugando = false, ocupado = false, s = 1, aum = 1, piezas = new Map(), partida = 0;
+  let modo = "ron", nivel = 2, motor = null, pedido = 0, ocio = 0;
   const CLAVE = "bm_ajedrez_v1";
-  const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ casas, girar, jugadas })); } catch (_) {} };
+  const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ casas, girar, jugadas, modo, nivel })); } catch (_) {} };
   const guardado = () => { try { const x = JSON.parse(localStorage.getItem(CLAVE)); return x && x.jugadas && x.jugadas.length && CASAS[x.casas.w] ? x : null; } catch (_) { return null; } };
   const olvida = () => { try { localStorage.removeItem(CLAVE); } catch (_) {} };
 
@@ -83,6 +84,64 @@
     }).catch(() => { musica = null; });
   }
   function quitaMusica() { if (musica && musica.stop) { try { musica.stop(); } catch (_) {} } musica = null; }
+
+  // ---------- contra Ron ----------
+  const bajaMusica = () => { if (gMus && ctx) gMus.gain.setTargetAtTime(0.06, ctx.currentTime, 0.12); };
+  const subeMusica = () => { if (gMus && ctx) gMus.gain.setTargetAtTime(0.2, ctx.currentTime, 0.4); };
+  Rival.inicia({ ctx: () => ctx, sonido: () => sonido, alHablar: bajaMusica, alCallar: subeMusica });
+  Cromos.inicia({ datos: "../datos/cromos-hp.json", arte: "../../assets/juegos/cromos/" });
+  const casaDeRon = () => (casas.w === "brasa" ? "marea" : "brasa");
+
+  // la jugada se piensa aparte para que la pantalla no se trabe
+  function piensa(n) {
+    const id = ++pedido, lista = jugadas.slice();
+    return new Promise((ok) => {
+      const aqui = () => setTimeout(() => { const mv = IA.elige(g, n); ok(mv ? [mv.desde, mv.hasta, mv.corona || ""] : null); }, 40);
+      try {
+        if (!motor) motor = new Worker("ron-motor.js?v=1");
+        motor.onmessage = (e) => { if (e.data.id === id) ok(e.data.mv); };
+        motor.onerror = () => { motor = null; aqui(); };
+        motor.postMessage({ id, jugadas: lista, nivel: n });
+      } catch (_) { aqui(); }
+    });
+  }
+  async function turnoRon() {
+    const mia = partida, t0 = Date.now();
+    ocupado = true; chip();
+    if (Rival.hace() > 9000 && Math.random() < 0.35) Rival.dice("pensando", "pensando");
+    else if (Rival.hace() > 2500) Rival.gesto("pensando");
+    const r = await piensa(nivel);
+    await espera(Math.max(0, 1000 - (Date.now() - t0)));
+    if (mia !== partida || !jugando || !r) return;
+    const mv = g.legales(r[0]).find((m) => m.hasta === r[1] && (m.corona || "") === r[2]);
+    if (mv) mueve(mv);
+  }
+  // sin nada que celebrar, el gesto sigue el estado de la partida
+  function animo() {
+    const v = IA.evalua(g) * (g.turno === "b" ? 1 : -1);
+    Rival.gesto(v > 180 ? "confiado" : v < -180 ? "nervioso" : "base");
+  }
+  function reacciona(mv) {
+    const deRon = Ajedrez.color(mv.pieza) === "b", cap = (mv.captura || "").toLowerCase(), jaque = g.enJaque();
+    if (deRon) {
+      if (jaque) Rival.dice("jaque", "jaque");
+      else if (cap === "q") Rival.dice("reina_suya", "celebra");
+      else if (cap && cap !== "p") Rival.dice("como", "celebra");
+      else if (cap && Math.random() < 0.6) Rival.dice("como", "picaro");
+      else if (mv.enroque) Rival.dice("enroque", "confiado");
+      else animo();
+    } else {
+      if (jaque) Rival.dice("en_jaque", "asustado");
+      else if (cap === "q") Rival.dice("reina_mia", "frustrado");
+      else if (mv.corona) Rival.dice("corona", "sorprendido");
+      else if (cap && cap !== "p") Rival.dice("pierdo", "frustrado");
+      else if (cap && Math.random() < 0.6) Rival.dice("pierdo", "sorprendido");
+    }
+  }
+  function esperaAlgo() {
+    clearTimeout(ocio);
+    if (modo === "ron" && jugando) ocio = setTimeout(() => { if (jugando && !ocupado && g.turno === "w") Rival.dice("espera", "explica"); }, 30000);
+  }
 
   // ---------- geometría ----------
   const elev = () => (D.elev * Math.PI) / 180;
@@ -152,7 +211,8 @@
     const pinta = (id, bando) => {
       $(id).innerHTML = comidas[bando].sort((a, b) => orden.indexOf(a.toLowerCase()) - orden.indexOf(b.toLowerCase())).map((p) => '<img src="' + RUTA + "p-" + clave(p) + '.webp" alt="">').join("");
     };
-    pinta("capAbajo", bajo); pinta("capArriba", bajo === "w" ? "b" : "w");
+    pinta("capAbajo", bajo);
+    if (modo === "ron") { pinta("capRon", "b"); $("capArriba").textContent = ""; } else pinta("capArriba", bajo === "w" ? "b" : "w");
   }
   function marca(cls, sq, ancho, alto, capa) {
     const p = centro(sq), d = document.createElement("div");
@@ -174,7 +234,7 @@
   }
   function chip() {
     const id = casas[g.turno];
-    $("turno").innerHTML = escudo(id) + "Turno de " + CASAS[id].n;
+    $("turno").innerHTML = escudo(id) + (modo === "ron" ? (g.turno === "w" ? "Te toca" : "Turno de Ron") : "Turno de " + CASAS[id].n);
     $("deshacer").disabled = !jugadas.length;
   }
   function tableroDeCasa() {
@@ -183,7 +243,7 @@
   }
   function todo() { if (!mide()) return; tableroDeCasa(); dibujaFichas(); marcas(); capturas(); if (jugando) chip(); }
   async function acomoda() {
-    const quiere = girar ? g.turno === "b" : false;
+    const quiere = modo === "amigo" && girar ? g.turno === "b" : false;
     if (quiere === volteado) return;
     const t = $("tablero");
     t.classList.add("girando"); await espera(240);
@@ -256,6 +316,12 @@
     if (e.fin) { await termina(e); return; }
     if (e.jaque) { avisa("¡Jaque!"); suena("redoble", 0.35); }
     chip();
+    if (modo === "ron") {
+      reacciona(mv);
+      if (g.turno === "b") { await espera(victima ? 700 : 250); if (mia === partida) turnoRon(); }
+      else { await espera(150); ocupado = false; esperaAlgo(); }
+      return;
+    }
     await espera(victima ? 800 : 420);
     if (mia !== partida) return;
     await acomoda();
@@ -264,28 +330,44 @@
 
   async function termina(e) {
     const mia = partida;
-    olvida();
-    ga("ajedrez_fin", { motivo: e.fin, jugadas: jugadas.length });
+    ocupado = true; elegida = null; posibles = []; marcas();
+    olvida(); clearTimeout(ocio);
+    $("turno").textContent = e.fin === "mate" ? "Jaque mate" : e.fin === "rendicion" ? "Fin" : "Tablas";
+    ga("ajedrez_fin", { motivo: e.fin, jugadas: jugadas.length, modo, nivel: modo === "ron" ? nivel : 0, ganador: e.ganador || "" });
+    const contra = modo === "ron";
     let titulo, texto, id = null;
     if (e.fin === "mate" || e.fin === "rendicion") {
       id = casas[e.ganador];
-      titulo = e.fin === "mate" ? "¡Jaque mate!" : "Partida terminada";
-      texto = "Gana la casa " + CASAS[id].n + " (" + (e.ganador === "w" ? "Jugador 1" : "Jugador 2") + ").";
+      titulo = contra ? (e.ganador === "w" ? "¡Le ganaste a Ron!" : "Gana Ron") : (e.fin === "mate" ? "¡Jaque mate!" : "Partida terminada");
+      texto = contra ? (e.fin === "mate" ? "Jaque mate en " + Math.ceil(jugadas.length / 2) + " jugadas." : "Entregaste la partida.")
+        : "Gana la casa " + CASAS[id].n + " (" + (e.ganador === "w" ? "Jugador 1" : "Jugador 2") + ").";
       if (e.fin === "mate") {
         avisa("¡Jaque mate!"); suena("redoble", 0.5);
+        if (contra) { if (e.ganador === "w") Rival.dice("perdi", "derrotado"); else Rival.dice("gano", "triunfo"); }
         await espera(900);
         const rey = piezas.get(g.rey(e.ganador === "w" ? "b" : "w"));
         if (rey) { rey.classList.add("cae"); setTimeout(() => piedra(0.6, 0, 0.3), 850); }
-        await espera(1300);
-      }
+        await espera(1600);
+      } else if (contra) { Rival.dice("rendicion", "confiado"); await espera(1200); }
     } else {
       titulo = "Tablas";
       texto = { ahogado: "Rey ahogado: no queda ninguna jugada.", material: "No queda material para dar mate.", cincuenta: "Cincuenta jugadas sin capturas ni peones.", repeticion: "La misma posición se repitió tres veces." }[e.fin];
+      if (contra) Rival.dice("tablas", "base");
     }
     if (mia !== partida) return;
-    if (id) suena("fanfarria", 0.6); else suena("pop", 0.6);
-    dialogo((id ? escudo(id, "aj-escudo") : "") + "<h2>" + titulo + "</h2><p>" + texto + "</p>" +
+    let premio = "";
+    if (contra && e.ganador === "w") {
+      try {
+        const p = await Cromos.otorga(nivel);
+        premio = Cromos.html(p.cromo, p.marco) + '<p class="aj-gana">' + (p.nuevo ? "¡Cromo nuevo!" : p.mejora ? "¡Tu cromo subió de nivel!" : "Cromo repetido") + " (" + p.total + " de " + p.de + ")</p>";
+        Rival.gesto("felicita");
+      } catch (_) {}
+    }
+    if (mia !== partida) return;
+    if (id && !(contra && e.ganador === "b")) suena("fanfarria", 0.6); else suena("pop", 0.6);
+    dialogo((premio || (id ? escudo(id, "aj-escudo") : "")) + "<h2>" + titulo + "</h2><p>" + texto + "</p>" +
       '<button type="button" class="j-boton" data-a="revancha">Revancha</button><button type="button" class="aj-enlace" data-a="salir">Volver al inicio</button>' +
+      (premio ? '<a class="aj-enlace" href="../album/?src=ajedrez">Ver mi álbum de cromos</a>' : "") +
       '<a class="aj-producto" href="../../producto/ajedrez-de-hogwarts-4-casas/?src=ajedrez">♟ ¿Quieres un ajedrez de verdad? Lo fabricamos en BoomArt →</a>',
       { revancha: () => empieza(), salir: () => portada() });
   }
@@ -305,6 +387,7 @@
 
   function tocaEn(ev) {
     if (!jugando || ocupado) return;
+    esperaAlgo();
     const r = $("tablero").getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, sq = casillaEn(px, py);
     // ¿se tocó el dibujo de alguna ficha? (las altas tapan la casilla de atrás)
     let tocada = null, delante = 99;
@@ -351,49 +434,81 @@
     document.documentElement.classList.toggle("aj-jugando", si);
     stage().classList.toggle("jugando", si);
     ["top", "acciones"].forEach((id) => $(id).classList.toggle("aj-oculto", !si));
+    const ron = modo === "ron";
+    $("rival").classList.toggle("aj-oculto", !(si && ron));
+    $("capArriba").classList.toggle("aj-oculto", si && ron);
+    $("girar").classList.toggle("aj-oculto", ron);
+    $("pista").classList.toggle("aj-oculto", !ron);
     $("portada").classList.toggle("aj-oculto", si);
     if (!si) quitaMusica();
     window.scrollTo(0, 0); ajusta();
   }
   function arranca(lista) {
-    partida++; ocupado = false; elegida = null; posibles = []; volteado = false;
+    partida++; pedido++; ocupado = false; elegida = null; posibles = []; volteado = false;
+    clearTimeout(ocio); Rival.calla();
     g = Ajedrez.nuevo(); jugadas = [];
     (lista || []).forEach(([d, h, c]) => { const mv = g.legales(d).find((m) => m.hasta === h && (m.corona || "") === c); if (mv) { g.mover(mv); jugadas.push([d, h, c]); } });
-    volteado = girar && g.turno === "b";
+    if (modo === "ron") { casas.b = casaDeRon(); Rival.precarga(); Rival.gesto("base"); }
+    volteado = modo === "amigo" && girar && g.turno === "b";
     $("velo").classList.add("aj-oculto");
     modoJuego(true); iniciaAudio(); todo(); ajusta(); todo();
     requestAnimationFrame(() => { todo(); ponMusica(); });
+    if (modo === "ron") { if (g.turno === "b") turnoRon(); else esperaAlgo(); }
   }
   function empieza() {
     arranca([]); guarda();
     suena("magia", 0.5); avisa("¡A jugar!");
-    ga("ajedrez_inicio", { casa1: casas.w, casa2: casas.b });
+    if (modo === "ron") Rival.dice("saludo", "explica");
+    ga("ajedrez_inicio", { casa1: casas.w, casa2: casas.b, modo, nivel: modo === "ron" ? nivel : 0 });
   }
   function portada() {
-    partida++; ocupado = false; elegida = null; posibles = [];
+    partida++; pedido++; ocupado = false; elegida = null; posibles = [];
+    clearTimeout(ocio); Rival.calla();
     $("velo").classList.add("aj-oculto");
     modoJuego(false);
     g = Ajedrez.nuevo(); volteado = false;
-    $("capArriba").textContent = ""; $("capAbajo").textContent = "";
+    $("capArriba").textContent = ""; $("capAbajo").textContent = ""; $("capRon").textContent = "";
     $("continuar").classList.toggle("aj-oculto", !guardado());
     elige();
     todo();
   }
   function elige() {
+    const ron = modo === "ron";
+    if (ron) casas.b = casaDeRon();
+    else if (casas.b === casas.w) casas.b = casas.w === "marea" ? "brasa" : "marea";
+    $("tituloW").textContent = ron ? "Tu casa" : "Jugador 1 · piezas claras";
+    $("filaB").classList.toggle("aj-oculto", ron);
+    $("filaNivel").classList.toggle("aj-oculto", !ron);
+    document.querySelectorAll(".aj-modo").forEach((b) => b.setAttribute("aria-pressed", b.dataset.modo === modo));
+    document.querySelectorAll(".aj-nivel").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.nivel === nivel));
     ["w", "b"].forEach((bando) => {
       const cont = $(bando === "w" ? "casasW" : "casasB"), otro = casas[bando === "w" ? "b" : "w"];
-      cont.innerHTML = Object.keys(CASAS).map((id) => '<button type="button" class="aj-casa" data-id="' + id + '" aria-pressed="' + (casas[bando] === id) + '"' + (otro === id ? " disabled" : "") + ">" + escudo(id) + CASAS[id].n + "</button>").join("");
+      cont.innerHTML = Object.keys(CASAS).map((id) => '<button type="button" class="aj-casa" data-id="' + id + '" aria-pressed="' + (casas[bando] === id) + '"' + (!ron && otro === id ? " disabled" : "") + ">" + escudo(id) + CASAS[id].n + "</button>").join("");
       cont.querySelectorAll(".aj-casa").forEach((b) => b.addEventListener("click", () => { casas[bando] = b.dataset.id; iniciaAudio(); suena("tap", 0.4); elige(); if (D) tableroDeCasa(); }));
     });
   }
+  document.querySelectorAll(".aj-modo").forEach((b) => b.addEventListener("click", () => { modo = b.dataset.modo; iniciaAudio(); suena("tap", 0.4); elige(); if (D) tableroDeCasa(); }));
+  document.querySelectorAll(".aj-nivel").forEach((b) => b.addEventListener("click", () => { nivel = +b.dataset.nivel; iniciaAudio(); suena("tap", 0.4); elige(); }));
+  $("pista").addEventListener("click", async () => {
+    if (ocupado || !jugando || g.turno !== "w") return;
+    const mia = partida;
+    ocupado = true; elegida = null; posibles = []; marcas(); esperaAlgo();
+    Rival.gesto("pensando");
+    const r = await piensa(2);
+    if (mia !== partida) return;
+    ocupado = false;
+    if (!r) return;
+    marca("aj-cuadro pista", r[0], 0.98, 0.98); marca("aj-cuadro pista", r[1], 0.98, 0.98);
+    Rival.dice("pista", "explica");
+  });
 
   $("empezar").addEventListener("click", empieza);
-  $("continuar").addEventListener("click", () => { const x = guardado(); if (!x) return; casas = x.casas; girar = x.girar; $("girar").setAttribute("aria-pressed", girar); arranca(x.jugadas); });
+  $("continuar").addEventListener("click", () => { const x = guardado(); if (!x) return; casas = x.casas; girar = x.girar; modo = x.modo || "amigo"; nivel = x.nivel || 2; $("girar").setAttribute("aria-pressed", girar); arranca(x.jugadas); });
   $("tablero").addEventListener("click", tocaEn);
   $("salir").addEventListener("click", () => { suena("tap", 0.5); portada(); });
   $("sonido").addEventListener("click", () => {
     sonido = !sonido; $("sonido").textContent = sonido ? "🔊" : "🔇";
-    if (sonido) ponMusica(); else quitaMusica();
+    if (sonido) ponMusica(); else { quitaMusica(); Rival.calla(); }
   });
   $("girar").addEventListener("click", async () => {
     if (ocupado) return;
@@ -403,14 +518,17 @@
   $("deshacer").addEventListener("click", async () => {
     if (ocupado || !jugadas.length) return;
     ocupado = true; elegida = null; posibles = [];
-    g.deshacer(); jugadas.pop(); guarda(); suena("pop", 0.5);
+    // contra Ron se deshacen su jugada y la tuya
+    for (let k = modo === "ron" && g.turno === "w" && jugadas.length > 1 ? 2 : 1; k > 0; k--) { g.deshacer(); jugadas.pop(); }
+    guarda(); suena("pop", 0.5);
     todo(); await acomoda(); ocupado = false;
+    if (modo === "ron") { Rival.dice("deshacer", "sorprendido"); esperaAlgo(); }
   });
   $("rendirse").addEventListener("click", () => {
     if (ocupado) return;
     dialogo("<h2>¿Te rindes?</h2><p>La casa " + CASAS[casas[g.turno]].n + " entrega la partida.</p>" +
       '<button type="button" class="j-boton" data-a="si">Sí, me rindo</button><button type="button" class="aj-enlace" data-a="no">Seguir jugando</button>',
-      { si: () => termina({ fin: "rendicion", ganador: g.turno === "w" ? "b" : "w" }) });
+      { si: () => termina({ fin: "rendicion", ganador: modo === "ron" ? "b" : g.turno === "w" ? "b" : "w" }) });
   });
   let tAjuste = 0;
   const alCambiar = () => { clearTimeout(tAjuste); tAjuste = setTimeout(() => { ajusta(); if (g) todo(); }, 120); };

@@ -22,7 +22,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../src/styles.css?v=78">
     <link rel="stylesheet" href="../juegos.css?v=1">
-    <link rel="stylesheet" href="ajedrez.css?v=6">
+    <link rel="stylesheet" href="ajedrez.css?v=8">
   </head>
   <body>
     <header class="site-header">
@@ -44,6 +44,13 @@
           <button type="button" class="aj-redondo" id="sonido" aria-label="Silenciar">🔊</button>
           <button type="button" class="aj-redondo" id="salir" aria-label="Salir de la partida">✕</button>
         </div>
+        <div class="aj-rival aj-oculto" id="rival">
+          <img id="ronImg" src="../../assets/juegos/ajedrez/ron/ron-base.webp" alt="Ron, tu rival">
+          <div class="aj-habla">
+            <p class="aj-globo" id="ronGlobo" aria-live="polite">¿Una partida?</p>
+            <div class="aj-capturas" id="capRon"></div>
+          </div>
+        </div>
         <div class="aj-capturas" id="capArriba"></div>
         <div class="aj-zona" id="zona">
           <div class="aj-tablero" id="tablero">
@@ -58,15 +65,26 @@
         <div class="aj-capturas" id="capAbajo"></div>
         <div class="aj-acciones aj-oculto" id="acciones">
           <button type="button" class="aj-boton2" id="deshacer">↶ Deshacer</button>
+          <button type="button" class="aj-boton2" id="pista">✦ Pista</button>
           <button type="button" class="aj-boton2" id="rendirse">⚑ Rendirse</button>
         </div>
 
         <div class="aj-portada" id="portada">
-          <p class="aj-pre">Sala de juegos · dos jugadores</p>
+          <p class="aj-pre">Sala de juegos de Hogwarts</p>
           <h1>El ajedrez de las <span>cuatro casas</span></h1>
-          <p class="aj-texto">Cada uno elige su casa y juegan por turnos en este celular. El tablero gira solo.</p>
-          <div class="aj-jugador"><b>Jugador 1 · piezas claras</b><div class="aj-casas" id="casasW"></div></div>
-          <div class="aj-jugador"><b>Jugador 2 · piezas oscuras</b><div class="aj-casas" id="casasB"></div></div>
+          <div class="aj-modos" role="group" aria-label="Contra quién juegas">
+            <button type="button" class="aj-modo" data-modo="ron">Contra Ron</button>
+            <button type="button" class="aj-modo" data-modo="amigo">Con un amigo</button>
+          </div>
+          <div class="aj-jugador"><b id="tituloW">Tu casa</b><div class="aj-casas" id="casasW"></div></div>
+          <div class="aj-jugador" id="filaB"><b>Jugador 2 · piezas oscuras</b><div class="aj-casas" id="casasB"></div></div>
+          <div class="aj-jugador" id="filaNivel"><b>Nivel de Ron · gánale y llévate un cromo</b>
+            <div class="aj-niveles">
+              <button type="button" class="aj-nivel" data-nivel="1">Aprendiz<small>cromo de bronce</small></button>
+              <button type="button" class="aj-nivel" data-nivel="2">Prefecto<small>cromo de plata</small></button>
+              <button type="button" class="aj-nivel" data-nivel="3">Su mejor día<small>cromo de oro</small></button>
+            </div>
+          </div>
           <button type="button" class="j-boton" id="empezar">¡Empezar la partida!</button>
           <button type="button" class="aj-enlace aj-oculto" id="continuar">Continuar la partida anterior</button>
         </div>
@@ -74,8 +92,11 @@
         <div class="aj-velo aj-oculto" id="velo"><div class="aj-dialogo" id="dialogo" role="dialog" aria-modal="true"></div></div>
       </section>
     </main>
-    <script src="reglas.js?v=1" defer></script>
-    <script src="ajedrez.js?v=8" defer></script>
+    <script src="../cromos.js?v=1"></script>
+    <script src="reglas.js?v=2" defer></script>
+    <script src="ia.js?v=1" defer></script>
+    <script src="ron.js?v=2" defer></script>
+    <script src="ajedrez.js?v=12" defer></script>
     <script src="../../src/track.js?v=8" defer></script>
   </body>
 </html>

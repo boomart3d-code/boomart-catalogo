@@ -170,6 +170,7 @@
 
     g.claves.push(clave());
     g.legales = legales;
+    g.prueba = aplica; g.vuelve = quita;      // probar y volver sin anotar la posición (lo usa la búsqueda)
     g.enJaque = enJaque;
     g.rey = rey;
     g.mover = (mv) => { aplica(mv); g.claves.push(clave()); return mv; };
@@ -194,4 +195,4 @@
 
   const API = { nuevo, color };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else raiz.Ajedrez = API;
-})(typeof window !== "undefined" ? window : globalThis);
+})(typeof window !== "undefined" ? window : typeof self !== "undefined" ? self : globalThis);

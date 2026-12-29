@@ -56,3 +56,30 @@ test("deshacer deja todo como estaba", () => {
   while (g.deshacer());
   assert.equal(JSON.stringify([g.tablero, g.turno, g.enroques, g.paso, g.medias, g.jugada, g.claves]), antes);
 });
+
+const IA = createRequire(import.meta.url)("../juegos/ajedrez/ia.js");
+
+test("el rival ve el mate en una", () => {
+  const g = Ajedrez.nuevo("6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1");
+  for (const nivel of [1, 2, 3]) assert.equal(IA.elige(g, nivel).hasta, sq("d8"), `nivel ${nivel}`);
+});
+
+test("el nivel medio no regala la reina", () => {
+  const g = Ajedrez.nuevo("rnb1kbnr/pppp1ppp/8/4p1q1/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1");
+  assert.equal(IA.elige(g, 2).hasta, sq("g5"), "debe comerse la reina suelta");
+});
+
+test("el mejor nivel gana a quien juega al azar", () => {
+  let semilla = 7;
+  const azar = () => ((semilla = (semilla * 16807) % 2147483647) / 2147483647);
+  const g = Ajedrez.nuevo();
+  const rapido = { ...IA.NIVELES[3], ms: 120 };
+  let e = g.estado();
+  for (let i = 0; i < 160 && !e.fin; i++) {
+    const ms = g.legales();
+    g.mover(g.turno === "w" ? IA.busca(g, rapido)[0].mv : ms[Math.floor(azar() * ms.length)]);
+    e = g.estado();
+  }
+  assert.equal(e.fin, "mate");
+  assert.equal(e.ganador, "w");
+});
