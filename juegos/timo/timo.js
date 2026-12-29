@@ -10,17 +10,17 @@
   "use strict";
   const TEMA = {
     preguntas: "preguntas-hp.json?v=1", cromos: "../datos/cromos-hp.json", arte: "../../assets/juegos/cromos/",
-    mago: "../../assets/adivina/merlin-", audio: "../../assets/sombrero/audio/", fondoTarjeta: "../../assets/sombrero/gran-salon.webp",
+    mago: "../../assets/juegos/timo/mcgonagall-", voz: "../../assets/juegos/timo/voz/", audio: "../../assets/sombrero/audio/", fondoTarjeta: "../../assets/sombrero/gran-salon.webp",
     claveVistas: "bm_timo_hp_vistas", enlace: "https://boomart.pe/juegos/timo/",
   };
   const PLAN = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4];
   const SEG = 20, MULT = { 1: 1, 2: 1.2, 3: 1.5, 4: 2 };
   const NOMBRE_DIF = { 1: "Fácil", 2: "Media", 3: "Difícil", 4: "Legendaria" };
   const NOTAS = [
-    { min: 9, letra: "E", n: "Extraordinario", marco: 3, mago: "triunfo", frase: "¡Fan legendario! Hasta Hermione te pediría los apuntes." },
-    { min: 6, letra: "S", n: "Supera las expectativas", marco: 2, mago: "emocionado", frase: "¡Muy bien! Te faltó poquito para lo extraordinario." },
-    { min: 4, letra: "A", n: "Aceptable", marco: 1, mago: "guino", frase: "Aprobaste… pero te convendría repasar los libros." },
-    { min: 0, letra: "T", n: "Troll", marco: 0, mago: "riendo", frase: "¡Troll! ¿Seguro que no eres muggle? Inténtalo otra vez." },
+    { min: 9, letra: "E", n: "Extraordinario", marco: 3, mago: "triunfo", frase: "¡Diez puntos para tu casa! Hasta yo estoy impresionada." },
+    { min: 6, letra: "S", n: "Supera las expectativas", marco: 2, mago: "emocionado", frase: "Muy bien… aunque sé que puedes dar más." },
+    { min: 4, letra: "A", n: "Aceptable", marco: 1, mago: "guino", frase: "Aprobaste… pero te convendría abrir más los libros." },
+    { min: 0, letra: "T", n: "Troll", marco: 0, mago: "riendo", frase: "¿Estuviste durmiendo en mis clases? Inténtalo otra vez." },
   ];
   const BIEN = ["¡Correcto!", "¡Brillante!", "¡Diez puntos para tu casa!", "¡Exacto!", "¡Así se hace!", "¡Impecable!"];
   const MAL = ["¡Uy! No era esa…", "¡Casi!", "Mmm, no…", "¡Error de principiante!"];
@@ -36,9 +36,9 @@
   const reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   Cromos.inicia({ datos: TEMA.cromos, arte: TEMA.arte });
 
-  // ---------- Merlín ----------
+  // ---------- la examinadora (McGonagall) ----------
   let gestoActual = "base";
-  ["base", "pensando", "intrigado", "sorprendido", "picaro", "leyendo", "senala", "triunfo", "riendo", "confundido", "derrotado", "guino", "escucha", "dudoso", "emocionado"]
+  ["base", "pensando", "intrigado", "sorprendido", "picaro", "leyendo", "senala", "triunfo", "riendo", "confundido", "derrotado", "guino", "escucha", "dudoso", "emocionado", "saluda"]
     .forEach((g) => { const i = new Image(); i.src = TEMA.mago + g + ".webp"; });
   function gesto(g) {
     if (g === gestoActual) return;
@@ -74,10 +74,58 @@
   }
   $("sonido").addEventListener("click", () => {
     sonido = !sonido; $("sonido").textContent = sonido ? "🔊" : "🔇";
+    if (!sonido) callaVoz();
     if (musica) { if (sonido) musica.play().catch(() => {}); else musica.pause(); }
   });
 
-  // ---------- pantalla completa al jugar (como el juego de Merlín: no depende de que la página baje) ----------
+  // ---------- voz de la profesora (ElevenLabs; los subtítulos y gestos siguen los tiempos de cada palabra) ----------
+  const VOZ = {
+    intro: [[0, "¡Silencio, por favor!", "senala"], [1.84, "Soy la profesora McGonagall.", "saluda"], [4.0, "Diez preguntas, veinte segundos para cada una…", "leyendo"],
+      [7.36, "…y nada de copiar con la varita.", "picaro"], [9.6, "¡Que comience el examen!", "triunfo"]],
+    otra: [[0, "¿Otra vez por aquí?", "dudoso"], [1.84, "Muy bien. Veamos si esta vez estudiaste.", "guino"]],
+  };
+  const CRUDO = {}, DEC = {};
+  ["intro", "otra", "revisa", "nota-e", "nota-s", "nota-a", "nota-t"].forEach((n) => {
+    CRUDO[n] = fetch(TEMA.voz + n + ".mp3").then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+  });
+  function bufVoz(n) {
+    if (!ctxA || !CRUDO[n]) return Promise.resolve(null);
+    if (!DEC[n]) DEC[n] = CRUDO[n].then((b) => (b ? new Promise((ok) => ctxA.decodeAudioData(b.slice(0), ok, () => ok(null))) : null));
+    return DEC[n];
+  }
+  let vozActual = null;
+  function bajaMusica() { if (gMus && ctxA) gMus.gain.setTargetAtTime(0.045, ctxA.currentTime, 0.12); else if (musica) musica.volume = 0.05; }
+  function subeMusica() { if (gMus && ctxA) gMus.gain.setTargetAtTime(0.16, ctxA.currentTime, 0.4); else if (musica) musica.volume = 0.16; }
+  function callaVoz() { const s = vozActual; vozActual = null; if (s) { try { s.stop(); } catch (_) {} } subeMusica(); }
+  // dice una frase; resuelve true al terminar, false si no hay sonido o no cargó a tiempo
+  function habla(n, alEmpezar) {
+    return new Promise(async (fin) => {
+      if (!sonido || !ctxA) return fin(false);
+      const b = await Promise.race([bufVoz(n), espera(2500).then(() => null)]);
+      if (!b || !sonido) return fin(false);
+      callaVoz();
+      const s = ctxA.createBufferSource(); s.buffer = b; s.connect(ctxA.destination);
+      vozActual = s; bajaMusica();
+      s.onended = () => { if (vozActual === s) { vozActual = null; subeMusica(); } fin(true); };
+      if (alEmpezar) alEmpezar();
+      s.start();
+    });
+  }
+  // frase larga con subtítulos y gestos al ritmo de la voz; se puede saltar
+  async function presenta(n) {
+    const timers = [], btn = $("saltar");
+    let corta;
+    const saltado = new Promise((ok) => (corta = ok));
+    btn.onclick = () => { timers.forEach(clearTimeout); callaVoz(); corta("saltado"); };
+    const r = await Promise.race([habla(n, () => {
+      btn.classList.remove("t-oculto");
+      VOZ[n].forEach(([t, txt, g]) => timers.push(setTimeout(() => { gesto(g); decir("", txt); }, t * 1000)));
+    }), saltado]);
+    btn.classList.add("t-oculto"); timers.forEach(clearTimeout);
+    return r;
+  }
+
+  // ---------- pantalla completa al jugar (como en el juego de Merlín: no depende de que la página baje) ----------
   let jugando = false;
   const altoVisible = () => Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight);
   function alto() {
@@ -161,6 +209,7 @@
   // ---------- examen ----------
   let examen = [], i = 0, aciertos = 0, puntos = 0, racha = 0, mejorRacha = 0, reloj = 0, inicioQ = 0, respondida = false, inicioMs = 0;
 
+  let sesion = 0, primeraVez = true;
   $("empezar").addEventListener("click", async () => {
     iniciaAudio(); suena("pergamino", 0.6);
     const b = posEn($("empezar")); estallido(b.x, b.y, 40);
@@ -172,8 +221,12 @@
     modoJuego(true);
     gesto("guino"); destello();
     ga("timo_inicio", {});
-    await decir("Silencio en el Gran Comedor…", "¡Que empiece el examen! Pluma en mano.");
-    await espera(1300);
+    const mia = ++sesion, cual = primeraVez ? "intro" : "otra"; primeraVez = false;
+    const dijo = await presenta(cual);
+    if (mia !== sesion) return;
+    if (dijo === false) { await decir("Silencio en el Gran Comedor…", "¡Que empiece el examen! Pluma en mano."); await espera(1300); }
+    else await espera(350);
+    if (mia !== sesion) return;
     pregunta();
   });
 
@@ -253,11 +306,12 @@
     resultado = N;
     $("panel").classList.add("t-oculto");
     gesto("leyendo");
-    decir("Merlín revisa tu examen…", "");
-    suena("redoble", 0.6);
+    decir("Veamos tu examen…", "");
+    suena("redoble", 0.6); habla("revisa");
     await espera(reducido ? 100 : 1800);
     gesto(N.mago);
     destello();
+    setTimeout(() => habla("nota-" + N.letra.toLowerCase()), N.marco === 3 ? 700 : 150);
     if (N.marco === 3) { confeti(); suena("fanfarria", 0.7); setTimeout(() => suena("ovacion", 0.5), 400); }
     else if (N.marco) { suena("hechizo", 0.6); estallido(posEn($("merlinImg"), 0.3).x, posEn($("merlinImg"), 0.3).y, 40); }
     else suena("pop", 0.7);
@@ -297,7 +351,7 @@
     setTimeout(() => $("final").scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" }), 300);
   });
   $("salir").addEventListener("click", () => {
-    clearInterval(reloj); escribiendo++;
+    clearInterval(reloj); escribiendo++; sesion++; callaVoz(); $("saltar").classList.add("t-oculto");
     modoJuego(false);
     ["top", "reloj", "panel", "nota", "final"].forEach((id) => $(id).classList.add("t-oculto"));
     $("globo").classList.remove("t-oculto");

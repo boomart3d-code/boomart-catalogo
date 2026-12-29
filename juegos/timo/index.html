@@ -27,7 +27,7 @@
     <meta property="og:locale" content="es_PE">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://boomart.pe/assets/juegos/og-timo.jpg">
-    <link rel="preload" as="image" href="../../assets/adivina/merlin-base.webp">
+    <link rel="preload" as="image" href="../../assets/juegos/timo/mcgonagall-base.webp">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -65,7 +65,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700;900&family=Cinzel+Decorative:wght@700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../src/styles.css?v=78">
     <link rel="stylesheet" href="../juegos.css?v=1">
-    <link rel="stylesheet" href="timo.css?v=1">
+    <link rel="stylesheet" href="timo.css?v=2">
   </head>
   <body>
     <header class="site-header">
@@ -98,14 +98,15 @@
           <p class="t-reac" id="reac"></p>
           <p class="t-preg" id="preg">¡Bienvenido al examen, joven mago!</p>
           <p class="t-dato" id="dato"></p>
+          <button type="button" class="t-saltar t-oculto" id="saltar">Saltar ▸</button>
         </div>
 
-        <div class="t-merlin" id="merlin"><img id="merlinImg" src="../../assets/adivina/merlin-base.webp" alt="Merlín, el examinador"></div>
+        <div class="t-merlin" id="merlin"><img id="merlinImg" src="../../assets/juegos/timo/mcgonagall-base.webp" alt="La profesora McGonagall, la examinadora del TIMO"></div>
 
         <div class="t-portada" id="portada">
           <p class="t-pre">Gran Comedor · Exámenes TIMO</p>
           <h1>¿Qué tan <span>fan</span> eres?</h1>
-          <p class="t-texto">Soy Merlín y hoy te tomo el TIMO de Harry Potter: 10 preguntas, de fáciles a legendarias. Según tu nota, ganas un cromo.</p>
+          <p class="t-texto">Soy la profesora McGonagall y hoy te tomo el TIMO de Harry Potter: 10 preguntas, de fáciles a legendarias. Según tu nota, ganas un cromo.</p>
           <ul class="t-escala" aria-label="Notas del TIMO">
             <li><i>🧌</i>Troll<br>0-3</li>
             <li class="b"><i>🥉</i>Aceptable<br>4-5</li>
@@ -150,7 +151,7 @@
 
       <section class="t-info">
         <h2>El TIMO de Harry Potter: ¿qué tan fan eres?</h2>
-        <p>En Hogwarts, los TIMO son los exámenes que los alumnos rinden en quinto año. Aquí Merlín te toma uno de Harry Potter: 10 preguntas de los libros y las películas, de fáciles a legendarias, con 20 segundos para responder cada una.</p>
+        <p>En Hogwarts, los TIMO son los exámenes que los alumnos rinden en quinto año. Aquí la profesora McGonagall te toma uno de Harry Potter: 10 preguntas de los libros y las películas, de fáciles a legendarias, con 20 segundos para responder cada una.</p>
         <h3>¿Cómo se pone la nota?</h3>
         <p>Según tus aciertos: de 0 a 3, Troll; 4 o 5, Aceptable; de 6 a 8, Supera las expectativas; 9 o 10, Extraordinario. Los puntos suben si respondes rápido y si encadenas rachas.</p>
         <h3>¿Qué gano?</h3>
@@ -159,7 +160,7 @@
       </section>
     </main>
     <script src="../cromos.js?v=1"></script>
-    <script src="timo.js?v=1" defer></script>
+    <script src="timo.js?v=2" defer></script>
     <script src="../../src/track.js?v=8" defer></script>
   </body>
 </html>
