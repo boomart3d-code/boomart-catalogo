@@ -35,7 +35,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../src/styles.css?v=78">
     <link rel="stylesheet" href="../juegos.css?v=1">
-    <link rel="stylesheet" href="ajedrez.css?v=11">
+    <link rel="stylesheet" href="ajedrez.css?v=12">
   </head>
   <body>
     <header class="site-header">
@@ -85,7 +85,8 @@
         <div class="aj-capturas" id="capArriba"></div>
         <div class="aj-zona" id="zona">
           <div class="aj-tablero" id="tablero">
-            <img class="aj-base" id="base" alt="Tablero de ajedrez de piedra" draggable="false">
+            <div class="aj-fondo" id="fondoTab" aria-hidden="true"></div>
+            <img class="aj-base" id="base" alt="" draggable="false">
             <div id="marcas"></div>
             <div id="piezas"></div>
             <div id="puntos"></div>
@@ -128,7 +129,7 @@
     <script src="reglas.js?v=2" defer></script>
     <script src="ia.js?v=1" defer></script>
     <script src="ron.js?v=3" defer></script>
-    <script src="ajedrez.js?v=14" defer></script>
+    <script src="ajedrez.js?v=15" defer></script>
     <script src="../../src/track.js?v=8" defer></script>
   </body>
 </html>

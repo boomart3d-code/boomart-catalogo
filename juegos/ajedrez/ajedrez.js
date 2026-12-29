@@ -147,6 +147,10 @@
     const t = $("tablero"), base = $("base");
     t.style.width = anchoU * s + "px"; t.style.height = altoU * s + "px";
     base.style.top = MARGEN * s + "px"; base.style.width = anchoU * s + "px"; base.style.height = altoBase() * s + "px";
+    const fondo = $("fondoTab"), alto = s * Math.sin(elev());        // casillas de respaldo, con la misma geometría
+    fondo.style.left = (D.w / D.ppu / 2 - 4) * s + "px"; fondo.style.width = 8 * s + "px"; fondo.style.height = 8 * alto + "px";
+    fondo.style.top = (MARGEN + altoBase() / 2 - 4 * Math.sin(elev()) + D.z0 * Math.cos(elev())) * s + "px";
+    fondo.style.backgroundSize = 2 * s + "px " + 2 * alto + "px";
     return true;
   }
   const vista = (sq) => { const c = sq % 8, f = sq >> 3; return volteado ? [7 - c, 7 - f] : [c, f]; };
@@ -161,6 +165,9 @@
     if (volteado) { c = 7 - c; f = 7 - f; }
     return f * 8 + c;
   }
+
+  // si la imagen del tablero no carga, se pide otra vez; si vuelve a fallar, quedan las casillas de respaldo
+  $("base").addEventListener("error", () => { const b = $("base"); if (b.getAttribute("src") === b.dataset.url) b.src = b.dataset.url + "&r=1"; else b.hidden = true; });
 
   // ---------- fichas ----------
   const SPR = {};                                          // para saber si se tocó el dibujo de una ficha
@@ -231,7 +238,8 @@
   }
   function tableroDeCasa() {
     const url = RUTA + "tablero-" + casas[volteado ? "b" : "w"] + ".webp?v=3";
-    if ($("base").getAttribute("src") !== url) $("base").src = url;
+    const base = $("base");
+    if (base.dataset.url !== url) { base.dataset.url = url; base.hidden = false; base.src = url; }
   }
   function todo() { if (!mide()) return; tableroDeCasa(); dibujaFichas(); marcas(); capturas(); if (jugando) chip(); }
   async function acomoda() {

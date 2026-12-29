@@ -153,7 +153,7 @@
   // durante la partida el juego ocupa toda la pantalla, fijo, como una aplicación: no depende de que la página baje
   function modoJuego(on) {
     pantallaCompleta = on;
-    document.documentElement.classList.toggle("ad-jugando", on);
+    document.documentElement.classList.toggle("mago-jugando", on);
     $("stage").classList.toggle("jugando", on);
     if (on) window.scrollTo(0, 0);
     ajusta();
@@ -220,7 +220,7 @@
   const HECHIZOS = { si: ["¡Accio!", "¡Lumos!", "¡Revelio!", "¡Expecto pistas!"], psi: ["¡Lumos!", "¡Revelio!"], no: ["¡Finite!", "¡Evanesco!", "¡Expelliarmus!"], pno: ["¡Finite!", "¡Nox!"], nose: ["¡Confundus!", "¿Lumos?"] };
   function hechizo(texto, x, y) {
     if (reducido) return;
-    const d = document.createElement("span"); d.className = "ad-hechizo"; d.textContent = texto;
+    const d = document.createElement("span"); d.className = "mago-hechizo"; d.textContent = texto;
     d.style.left = x + "px"; d.style.top = y + "px";
     $("stage").appendChild(d);
     setTimeout(() => d.remove(), 1500);
@@ -228,7 +228,7 @@
   // la snitch dorada cruza el despacho de vez en cuando
   function snitch() {
     if (reducido || document.hidden) return;
-    const s = document.createElement("img"); s.className = "ad-snitch"; s.src = AS + "snitch.webp"; s.alt = "";
+    const s = document.createElement("img"); s.className = "mago-snitch"; s.src = AS + "snitch.webp"; s.alt = "";
     const r = $("stage").getBoundingClientRect(), izq = Math.random() < 0.5;
     s.style.setProperty("--y0", (r.height * (0.12 + Math.random() * 0.3)) + "px");
     s.style.setProperty("--y1", (r.height * (0.1 + Math.random() * 0.45)) + "px");
@@ -246,7 +246,7 @@
   (function velas() {
     const v = $("velas"), n = window.innerWidth > 900 ? 18 : 11;
     for (let i = 0; i < n; i++) {
-      const d = document.createElement("span"); d.className = "ad-vela";
+      const d = document.createElement("span"); d.className = "mago-vela";
       d.style.left = (4 + Math.random() * 92) + "%"; d.style.top = (3 + Math.random() * 34) + "%";
       d.style.animationDelay = (-Math.random() * 6) + "s"; d.style.transform = "scale(" + (0.6 + Math.random() * 0.6) + ")";
       v.appendChild(d);
@@ -324,7 +324,7 @@
   const nombreReto = new URLSearchParams(location.search).get("r");
   if (nombreReto && /^\d{1,2}$/.test(nombreReto)) {
     $("reto").textContent = "Tu amigo pensó en un personaje y Dumbledore lo adivinó en " + nombreReto + " preguntas. ¿Podrás ponérsela más difícil?";
-    $("reto").classList.remove("ad-oculto");
+    $("reto").classList.remove("mago-oculto");
   }
   precargaGestos();
   ajusta();
@@ -337,10 +337,10 @@
     await cargar;
     reinicia();
     inicioMs = Date.now();
-    $("portada").classList.add("ad-oculto");
+    $("portada").classList.add("mago-oculto");
     modoJuego(true);
-    $("top").classList.remove("ad-oculto");
-    $("panel").classList.remove("ad-oculto");
+    $("top").classList.remove("mago-oculto");
+    $("panel").classList.remove("mago-oculto");
     ajusta();
     gesto("guino");
     destello();
@@ -414,7 +414,7 @@
     await espera(reducido ? 100 : 650);
     preguntar();
   }
-  document.querySelectorAll(".ad-r").forEach((b) => b.addEventListener("click", () => responder(b.dataset.r, b)));
+  document.querySelectorAll(".mago-r").forEach((b) => b.addEventListener("click", () => responder(b.dataset.r, b)));
 
   $("corregir").addEventListener("click", () => {
     if (ocupado || !historial.length) return;
@@ -440,9 +440,9 @@
     escribiendo++;
     partida++; saltar = null; calla();
     modoJuego(false);
-    ["top", "panel", "carta", "perdi", "final"].forEach((id) => $(id).classList.add("ad-oculto"));
-    $("globo").classList.remove("ad-oculto");
-    $("portada").classList.remove("ad-oculto");
+    ["top", "panel", "carta", "perdi", "final"].forEach((id) => $(id).classList.add("mago-oculto"));
+    $("globo").classList.remove("mago-oculto");
+    $("portada").classList.remove("mago-oculto");
     gesto("base");
     if (D) { reinicia(); medidor(); }
     ocupado = false;
@@ -456,7 +456,7 @@
   async function adivinar(c) {
     ocupado = true;
     candidato = c;
-    $("panel").classList.add("ad-oculto");
+    $("panel").classList.add("mago-oculto");
     gesto("legeremens");
     decir("¡Legeremens!", "Estoy leyendo tu mente…");
     calla(); di("legeremens");
@@ -472,8 +472,8 @@
     $("cNombre").textContent = P.n;
     $("cFrase").textContent = P.frase;
     $("cIcono").innerHTML = icono(P);
-    $("carta").classList.remove("ad-oculto");
-    $("globo").classList.add("ad-oculto");
+    $("carta").classList.remove("mago-oculto");
+    $("globo").classList.add("mago-oculto");
     di("n-" + P.id);
     intentos++;
   }
@@ -490,11 +490,11 @@
     grawp: "🗿", fang: "🐕", norris: "🐈", trevor: "🐸", dementor: "🌫️", nick: "👻", myrtle: "🚽", peeves: "🤡", baron: "👻", dama_gris: "👻", sombrero: "🎩" };
   function icono(P) {
     const e = OBJETO[P.id] || "🪄";
-    return (P.casa ? '<img src="' + AS + "escudo-" + P.casa + '.webp" alt="">' : "") + '<span class="ad-objeto' + (P.casa ? " con-escudo" : "") + '">' + e + "</span>";
+    return (P.casa ? '<img src="' + AS + "escudo-" + P.casa + '.webp" alt="">' : "") + '<span class="mago-objeto' + (P.casa ? " con-escudo" : "") + '">' + e + "</span>";
   }
   $("acierto").addEventListener("click", async () => {
-    $("carta").classList.add("ad-oculto");
-    $("globo").classList.remove("ad-oculto");
+    $("carta").classList.add("mago-oculto");
+    $("globo").classList.remove("mago-oculto");
     gesto("triunfo");
     confeti(); destello();
     suena("fanfarria", 0.7); setTimeout(() => suena("ovacion", 0.5), 400);
@@ -507,8 +507,8 @@
     termina(true);
   });
   $("fallo").addEventListener("click", async () => {
-    $("carta").classList.add("ad-oculto");
-    $("globo").classList.remove("ad-oculto");
+    $("carta").classList.add("mago-oculto");
+    $("globo").classList.remove("mago-oculto");
     const P = D.personajes[candidato];
     descartados.add(candidato);
     post[candidato] = 0;
@@ -518,7 +518,7 @@
     gesto("sorprendido");
     suena("pop", 0.7);
     limite = hechas.length + MAS_TRAS_FALLO;
-    $("panel").classList.remove("ad-oculto");
+    $("panel").classList.remove("mago-oculto");
     reacciona("fallo");
     await espera(900);
     gesto("confundido");
@@ -530,9 +530,9 @@
   function pierde() {
     gesto("derrotado");
     suena("pergamino", 0.6);
-    $("panel").classList.add("ad-oculto");
-    $("globo").classList.add("ad-oculto");
-    $("perdi").classList.remove("ad-oculto");
+    $("panel").classList.add("mago-oculto");
+    $("globo").classList.add("mago-oculto");
+    $("perdi").classList.remove("mago-oculto");
     calla(); di("meganaste"); di("enquien");
     setTimeout(() => $("pNombre").focus(), 300);
   }
@@ -541,8 +541,8 @@
     personajePerdido = t;
     const conocido = D.personajes.find((c) => c.n.toLowerCase() === t.toLowerCase());
     ga("adivina_derrota", { personaje: conocido ? conocido.id : "otro", nombre: t.toLowerCase(), preguntas: hechas.length });
-    $("perdi").classList.add("ad-oculto");
-    $("globo").classList.remove("ad-oculto");
+    $("perdi").classList.add("mago-oculto");
+    $("globo").classList.remove("mago-oculto");
     gesto("guino");
     calla(); di("aprendido");
     decir("¡Aprendido!", t ? "La próxima vez que alguien piense en " + t + ", no se me escapa." : "La próxima vez no se me escapa.");
@@ -556,16 +556,16 @@
     const P = D.personajes[candidato], n = hechas.length;
     $("fTitulo").textContent = g ? (P.id === "dumbledore" ? "Dumbledore se adivinó a sí mismo" : "Dumbledore adivinó a " + P.n) : "¡Le ganaste a Dumbledore!";
     $("fSub").textContent = g ? "Y solo necesitó " + n + " preguntas. ¿Crees que tus amigos le pueden ganar?" : "Pocos magos lo logran. Presume tu victoria y reta a tus amigos.";
-    $("final").classList.remove("ad-oculto");
+    $("final").classList.remove("mago-oculto");
     productos(g ? P.id : "");
     setTimeout(() => { modoJuego(false); $("final").scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" }); }, 1200);
   }
   $("bOtra").addEventListener("click", () => {
-    $("final").classList.add("ad-oculto");
+    $("final").classList.add("mago-oculto");
     modoJuego(true);
     reinicia(); medidor();
     gesto("base");
-    $("panel").classList.remove("ad-oculto");
+    $("panel").classList.remove("mago-oculto");
     $("reac").textContent = "Empecemos de nuevo. Piensa en otro… o en el mismo.";
     partida++; calla(); di("reinicio");
     inicioMs = Date.now();
@@ -589,10 +589,10 @@
     $("fProdTitulo").textContent = prop && P ? "¿Te gusta " + P.n.split(" (")[0] + "? Tenlo en tu repisa" : "La magia, en tu repisa";
     $("fProductos").innerHTML = ids.map((id, n) => {
       const p = porId[id], nom = String(p.name || "").replace(/\s*[–-]\s*Harry Potter\s*$/i, "");
-      return '<a class="ad-prod' + (prop && n === 0 ? " destacado" : "") + '" data-id="' + esc(id) + '" href="../producto/' + encodeURIComponent(id) + '/?src=adivina">' +
+      return '<a class="mago-prod' + (prop && n === 0 ? " destacado" : "") + '" data-id="' + esc(id) + '" href="../producto/' + encodeURIComponent(id) + '/?src=adivina">' +
         '<img loading="lazy" src="../' + esc(p.image) + '" alt="' + esc(nom) + '"><span>' + esc(nom) + (prop && n === 0 ? "<em>Dumbledore lo adivinó… y nosotros lo imprimimos.</em>" : "") + "</span></a>";
     }).join("");
-    $("fProductos").querySelectorAll(".ad-prod").forEach((a) => a.addEventListener("click", () => {
+    $("fProductos").querySelectorAll(".mago-prod").forEach((a) => a.addEventListener("click", () => {
       bt("ver_producto", { p: a.dataset.id, o: "adivina" });
       ga("adivina_producto", { producto: a.dataset.id });
     }));

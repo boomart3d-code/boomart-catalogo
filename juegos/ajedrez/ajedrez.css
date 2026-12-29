@@ -20,6 +20,9 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
 .aj-zona { flex: 1 1 0; min-height: 0; width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: center; position: relative; }
 .aj-tablero { position: relative; flex: none; cursor: pointer; transition: opacity .22s, transform .22s; }
 .aj-tablero.girando { opacity: 0; transform: scale(.94); }
+/* casillas de respaldo: si el celular no carga la imagen del tablero, igual se ve dónde está cada casilla */
+.aj-fondo { position: absolute; pointer-events: none; background: repeating-conic-gradient(#453d68 0 25%, #aaa1cb 0 50%); box-shadow: 0 0 0 6px #241f3a; }
+.aj-base[hidden] { display: none; }
 .aj-base { position: absolute; left: 0; display: block; max-width: none; pointer-events: none; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .55)); }
 #marcas, #piezas, #puntos, #efectos { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
 #marcas { z-index: 2; } #piezas { z-index: 3; } #puntos { z-index: 50; } #efectos { z-index: 60; }
