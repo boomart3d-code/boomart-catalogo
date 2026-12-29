@@ -6,7 +6,7 @@
 body.tema-hp {
   --hp-oro: #e9c77b; --hp-oro2: #c99a43; --hp-tinta: #3a2414; --hp-papel: #f3e3bd; --hp-noche: #0f0b18;
   background: var(--hp-noche) url("../assets/sombrero/gran-salon.webp") center top / 100% auto no-repeat;
-  color: #ece3cf;
+  /* sin color de texto general: los cuadros, el carrito y los avisos se diseñaron para fondo claro */
 }
 body.tema-hp::after { /* oscurece el Gran Comedor hacia abajo para leer bien */
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -14,6 +14,11 @@ body.tema-hp::after { /* oscurece el Gran Comedor hacia abajo para leer bien */
 }
 body.tema-hp .footer { background: rgba(10, 7, 16, .92); color: #e6dcc6; border-top: 1px solid rgba(233, 199, 123, .35); }
 body.tema-hp .footer a { color: var(--hp-oro); }
+body.tema-hp .footer strong, body.tema-hp .footer .social-follow-title { color: #f4ead2; }
+body.tema-hp .footer p { color: #cdbf9f; }
+body.tema-hp .footer .ba-wordmark { color: #f4ead2; }
+body.tema-hp .footer .social-link { background: transparent; border-color: rgba(233, 199, 123, .55); color: var(--hp-oro); }
+body.tema-hp .footer .social-link:hover, body.tema-hp .footer .social-link:focus-visible { background: rgba(233, 199, 123, .16); color: #f4ead2; }
 
 /* ---------- decoración del Gran Comedor: estandartes, velas, lechuza y snitch ---------- */
 .hp-deco { position: absolute; left: 0; right: 0; top: 0; height: 100vh; pointer-events: none; overflow: hidden; z-index: 0; }
@@ -102,7 +107,14 @@ body.tema-hp .cat--hp h1 { font: 900 clamp(1.75rem, 6.2vw, 3.1rem) / 1.08 "Cinze
 body.tema-hp main.pp { position: relative; z-index: 1; }
 body.tema-hp main.pp .pp-crumbs, body.tema-hp main.pp .pp-crumbs a { color: #cdbf9f; }
 body.tema-hp main.pp > :not(.hp-deco) { position: relative; z-index: 1; }
-body.tema-hp main.pp .pp-info h1 { font-family: "Cinzel", Georgia, serif; font-weight: 900; text-transform: none; color: var(--hp-oro); }
+/* el contenido va sobre «papel» claro (29-dic): sobre el Gran Comedor no se leían precio, envío, pagos ni descripción */
+body.tema-hp main.pp > .pp-top, body.tema-hp main.pp > .pp-more, body.tema-hp main.pp > .pp-cats, body.tema-hp main.pp > .pp-body {
+  background: #fbf7ee; color: #1f1a16; border: 1px solid #c99a43; border-radius: 18px; padding: clamp(12px, 2.6vw, 24px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .55), inset 0 0 36px rgba(150, 110, 50, .14);
+}
+body.tema-hp main.pp > .pp-body { max-width: none; }
+body.tema-hp main.pp > .pp-body > * { max-width: 70ch; }
+body.tema-hp main.pp .pp-info h1 { font-family: "Cinzel", Georgia, serif; font-weight: 900; text-transform: none; color: #5c1116; }
 
 @media (prefers-reduced-motion: reduce) {
   .hp-estandartes i, .hp-velas b, .hp-velas b::before, .hp-lechuza, .hp-snitch, .hp-test img { animation: none !important; }

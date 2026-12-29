@@ -43,7 +43,7 @@ const temaBody = (rel) => (NAVIDAD_ACTIVA ? `\n    <script src="${rel}src/navida
 const esHarryPotter = (cat) => cat === "Harry Potter";
 const temaHeadHP = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=8">` +
   `\n    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cinzel+Decorative:wght@900&family=IM+Fell+English&display=swap" rel="stylesheet">` +
-  `\n    <link rel="stylesheet" href="${rel}src/tema-hp.css?v=1">`;
+  `\n    <link rel="stylesheet" href="${rel}src/tema-hp.css?v=2">`;
 const hpDeco = (rel) => {
   const est = (c, l) => `<i class="${l}"><img src="${rel}assets/sombrero/escudo-${c}.webp" alt="" width="64" height="64"></i>`;
   const velas = [[6, 22], [17, 34], [29, 18], [41, 30], [55, 20], [66, 36], [78, 24], [90, 32], [12, 48], [36, 52], [62, 50], [84, 46]]
