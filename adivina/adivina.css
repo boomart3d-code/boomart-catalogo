@@ -1,0 +1,222 @@
+/* Merlín adivina tu personaje (boomart.pe/adivina) — despacho del director, de noche, con velas y magia. */
+:root {
+  --ad-oro: #f2c96b;
+  --ad-oro2: #c9973f;
+  --ad-noche: #120d24;
+  --ad-tinta: #2a1a0c;
+  --ad-perg: #f6ead0;
+}
+body { background: #0c0918; }
+.ad-oculto { display: none !important; }
+
+/* ---------- escenario ---------- */
+.ad-stage {
+  position: relative; overflow: hidden; isolation: isolate;
+  height: calc(100svh - 64px); min-height: 560px;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 12px 14px 14px; gap: 8px;
+  background: #120d24 url("../assets/adivina/fondo-vertical.webp") center 30% / cover no-repeat;
+  color: #fff;
+}
+.ad-stage::before { /* viñeta para que se lean los textos */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 45%, rgba(12, 8, 26, 0) 0%, rgba(12, 8, 26, .35) 55%, rgba(8, 5, 18, .85) 100%),
+              linear-gradient(180deg, rgba(8, 5, 18, .55) 0%, rgba(8, 5, 18, 0) 22%, rgba(8, 5, 18, 0) 60%, rgba(8, 5, 18, .8) 100%);
+}
+.ad-stage.respira { animation: adRespira 1.2s ease; }
+@keyframes adRespira { 0% { background-size: 100%; } 40% { filter: brightness(1.12) saturate(1.1); } 100% { filter: none; } }
+
+.ad-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+.ad-flash { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 55%, rgba(255, 244, 200, .95), rgba(255, 220, 140, .35) 40%, rgba(255, 220, 140, 0) 70%); }
+.ad-flash.on { animation: adFlash .9s ease-out; }
+@keyframes adFlash { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+
+/* velas flotantes */
+.ad-velas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.ad-vela { position: absolute; width: 8px; height: 26px; border-radius: 3px; background: linear-gradient(180deg, #fff6dc, #d9c590);
+  animation: adFlota 6s ease-in-out infinite; opacity: .85; }
+.ad-vela::before { content: ""; position: absolute; left: -4px; top: -15px; width: 16px; height: 18px; border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 50% 70%, #fff3b0, #ffb43a 60%, rgba(255, 140, 40, 0) 72%);
+  box-shadow: 0 0 18px 8px rgba(255, 190, 90, .4); animation: adLlama 1.6s ease-in-out infinite alternate; }
+.ad-stage.aviva .ad-vela::before { box-shadow: 0 0 34px 16px rgba(255, 200, 110, .7); }
+@keyframes adFlota { 50% { transform: translateY(-10px); } }
+@keyframes adLlama { to { transform: scale(.85, 1.1); opacity: .8; } }
+
+/* hechizos que flotan al responder y la snitch que cruza */
+.ad-hechizo { position: absolute; z-index: 8; transform: translate(-50%, 0); pointer-events: none; white-space: nowrap;
+  font: 900 26px/1 Cinzel, serif; color: #ffe7a3; text-shadow: 0 0 12px rgba(242, 201, 107, .9), 0 3px 0 rgba(0, 0, 0, .55);
+  animation: adHechizo 1.5s ease-out forwards; }
+@keyframes adHechizo { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.7); } 20% { opacity: 1; transform: translate(-50%, -10px) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -90px) scale(1); } }
+.ad-snitch { position: absolute; z-index: 1; width: 64px; pointer-events: none; left: 0; top: 0; filter: drop-shadow(0 0 10px rgba(255, 215, 110, .8));
+  animation: adSnitch 4.2s cubic-bezier(.45, .05, .55, .95) forwards; }
+@keyframes adSnitch { 0% { transform: translate(var(--x0), var(--y0)) scale(.8); } 35% { transform: translate(calc((var(--x0) + var(--x1)) * .35), calc(var(--y1) - 40px)) scale(1); }
+  55% { transform: translate(calc((var(--x0) + var(--x1)) * .5), var(--y0)) scale(.9); } 100% { transform: translate(var(--x1), var(--y1)) scale(.8); } }
+
+/* ---------- barra superior ---------- */
+.ad-top { width: 100%; max-width: 560px; display: flex; align-items: center; gap: 10px; z-index: 3; }
+.ad-num { font: 800 15px/1 "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ad-oro);
+  background: rgba(14, 9, 30, .78); border: 2px solid var(--ad-oro2); border-radius: 30px; padding: 8px 14px; white-space: nowrap; }
+.ad-orbe { flex: 1; display: flex; align-items: center; gap: 8px; background: rgba(14, 9, 30, .72); border: 2px solid rgba(201, 151, 63, .6);
+  border-radius: 30px; padding: 5px 14px 5px 6px; min-width: 0; }
+.ad-orbe-bola { position: relative; width: 34px; height: 34px; flex: none; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, #4b3d7a, #1b1236 70%); box-shadow: inset 0 0 8px rgba(0, 0, 0, .6), 0 0 0 2px #8c78c8; }
+.ad-orbe-luz { position: absolute; left: 0; right: 0; bottom: 0; height: 0%; transition: height .9s cubic-bezier(.2, .9, .3, 1.2), filter .4s;
+  background: radial-gradient(circle at 50% 100%, #fff7cf, #f2c96b 45%, #b67cff 100%); filter: blur(.4px); }
+.ad-orbe.brilla .ad-orbe-bola { animation: adOrbe .9s ease; }
+@keyframes adOrbe { 30% { box-shadow: 0 0 22px 8px rgba(242, 201, 107, .8), 0 0 0 2px #fff; transform: scale(1.18); } }
+.ad-orbe-txt { display: flex; flex-direction: column; line-height: 1.05; min-width: 0; }
+.ad-orbe-txt small { font: 600 11px/1.1 Inter, sans-serif; color: #cfc4ee; letter-spacing: .04em; }
+.ad-orbe-txt b { font: 900 20px/1 "Barlow Condensed", sans-serif; color: #fff; }
+.ad-sonido { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid rgba(201, 151, 63, .6); background: rgba(14, 9, 30, .72);
+  font-size: 18px; cursor: pointer; }
+
+/* ---------- globo de Merlín ---------- */
+.ad-globo { position: relative; z-index: 3; width: 100%; max-width: 560px; min-height: 92px;
+  background: radial-gradient(140% 120% at 50% 0%, #fffaf0 0%, var(--ad-perg) 55%, #e6d0a4 100%); color: var(--ad-tinta);
+  border: 2px solid #b08a4e; border-radius: 22px; padding: 12px 18px 14px; box-shadow: 0 14px 34px rgba(0, 0, 0, .45), inset 0 0 26px rgba(150, 105, 40, .22);
+  text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.ad-globo::after { content: ""; position: absolute; left: 50%; bottom: -13px; width: 24px; height: 24px; transform: translateX(-50%) rotate(45deg);
+  background: #ead7ae; border-right: 2px solid #b08a4e; border-bottom: 2px solid #b08a4e; }
+.ad-reac { margin: 0; min-height: 0; font: italic 400 17px/1.25 "IM Fell English", Georgia, serif; color: #6b4520; }
+.ad-reac:empty { display: none; }
+.ad-preg { margin: 0; font: 800 clamp(20px, 5.6vw, 27px)/1.22 Inter, sans-serif; color: #24160a; text-wrap: balance; }
+.ad-preg:empty { display: none; }
+.ad-globo.pop { animation: adPop .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes adPop { 0% { transform: scale(.94); } 100% { transform: scale(1); } }
+
+/* ---------- Merlín ---------- */
+.ad-merlin { position: relative; z-index: 2; flex: 1 1 auto; min-height: 150px; width: 100%; max-width: 520px;
+  display: flex; justify-content: center; align-items: flex-end; margin-bottom: -26px; }
+.ad-merlin img { position: relative; height: 100%; max-height: 470px; width: auto; max-width: 100%; object-fit: contain; object-position: bottom;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, .55)); transform-origin: 50% 100%; animation: adMago 4.5s ease-in-out infinite; }
+@keyframes adMago { 50% { transform: translateY(-4px) scale(1.008); } }
+.ad-merlin img.cambia { animation: adCambia .5s cubic-bezier(.3, 1.7, .5, 1); }
+@keyframes adCambia { 0% { transform: scale(.95) translateY(6px); } 60% { transform: scale(1.04) translateY(-4px); } 100% { transform: none; } }
+.ad-aura { position: absolute; left: 50%; bottom: 18%; width: 92%; aspect-ratio: 1; transform: translateX(-50%) scale(.6); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 150, .55), rgba(180, 124, 255, .25) 45%, rgba(180, 124, 255, 0) 70%); opacity: 0; pointer-events: none; }
+.ad-aura.on { animation: adAura 1s ease-out; }
+@keyframes adAura { 0% { opacity: 0; transform: translateX(-50%) scale(.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(-50%) scale(1.15); } }
+
+/* ---------- portada ---------- */
+.ad-portada { position: relative; z-index: 4; width: 100%; max-width: 560px; text-align: center; margin-top: -40px;
+  background: linear-gradient(180deg, rgba(14, 9, 30, .55), rgba(14, 9, 30, .92)); border: 2px solid rgba(201, 151, 63, .7); border-radius: 24px;
+  padding: 18px 18px 16px; box-shadow: 0 20px 44px rgba(0, 0, 0, .55); backdrop-filter: blur(3px); }
+.ad-pre { margin: 0; font: 700 13px/1.2 Cinzel, serif; letter-spacing: .16em; text-transform: uppercase; color: #cfc4ee; }
+.ad-portada h1 { margin: 6px 0 6px; font: 900 clamp(30px, 8.6vw, 44px)/1.04 "Cinzel Decorative", Cinzel, serif; color: #fff;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, .45); }
+.ad-portada h1 span { color: var(--ad-oro); }
+.ad-texto { margin: 0 auto 10px; max-width: 30em; font: italic 400 18px/1.3 "IM Fell English", Georgia, serif; color: #f4ead6; }
+.ad-reto { margin: 0 auto 10px; font: 700 15px/1.3 Inter, sans-serif; color: var(--ad-oro); }
+.ad-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.ad-chips li { font: 700 13px/1 Inter, sans-serif; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2); border-radius: 30px; padding: 7px 11px; }
+.ad-meta { margin: 10px 0 0; font: 600 12.5px/1.3 Inter, sans-serif; color: #cfc4ee; }
+
+/* ---------- botones ---------- */
+.ad-boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 28px; border-radius: 40px; cursor: pointer;
+  font: 900 21px/1 "Barlow Condensed", sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #2a1806;
+  background: linear-gradient(180deg, #ffe7a3, #f2c14e 55%, #c98d2a); border: 2px solid #fff1c4;
+  box-shadow: 0 8px 0 #7d5514, 0 14px 30px rgba(242, 193, 78, .35); transition: transform .12s, box-shadow .12s; }
+.ad-boton:active { transform: translateY(5px); box-shadow: 0 3px 0 #7d5514, 0 8px 18px rgba(242, 193, 78, .3); }
+.ad-boton.sec { color: #fff; background: linear-gradient(180deg, #4a3a7e, #2b1f52); border-color: #8c78c8; box-shadow: 0 7px 0 #17102e, 0 12px 24px rgba(0, 0, 0, .35); }
+.ad-boton.wa { color: #fff; background: linear-gradient(180deg, #3fd47a, #1d9a4f); border-color: #b9f5cf; box-shadow: 0 7px 0 #0f5a2c, 0 12px 26px rgba(29, 154, 79, .35); }
+#empezar { width: 100%; max-width: 380px; font-size: 24px; animation: adLlamado 2.2s ease-in-out infinite; }
+@keyframes adLlamado { 50% { box-shadow: 0 8px 0 #7d5514, 0 0 0 8px rgba(242, 201, 107, .25), 0 14px 36px rgba(242, 193, 78, .5); } }
+
+/* ---------- panel de respuestas ---------- */
+.ad-panel { position: relative; z-index: 4; width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 8px;
+  background: linear-gradient(180deg, rgba(18, 12, 38, .8), rgba(12, 8, 26, .95)); border: 2px solid rgba(201, 151, 63, .55); border-radius: 22px;
+  padding: 10px; box-shadow: 0 -10px 30px rgba(0, 0, 0, .35); backdrop-filter: blur(4px); }
+.ad-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ad-fila.tres { grid-template-columns: 1fr .8fr 1fr; }
+.ad-r { position: relative; min-height: 58px; border-radius: 16px; cursor: pointer; font: 900 26px/1 "Barlow Condensed", sans-serif;
+  letter-spacing: .04em; text-transform: uppercase; border: 2px solid transparent; transition: transform .1s, filter .15s; overflow: hidden; }
+.ad-fila.tres .ad-r { min-height: 50px; font: 800 15.5px/1.05 "Barlow Condensed", sans-serif; letter-spacing: .02em; padding: 4px 6px; }
+.ad-r.si { color: #2a1806; background: linear-gradient(180deg, #ffe7a3, #f2c14e); border-color: #fff1c4; box-shadow: 0 5px 0 #7d5514; }
+.ad-r.no { color: #fff; background: linear-gradient(180deg, #d0464f, #8e1c25); border-color: #ffb3b8; box-shadow: 0 5px 0 #4e0d12; }
+.ad-r.psi { color: #fff3d0; background: rgba(242, 193, 78, .16); border-color: rgba(242, 193, 78, .7); box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
+.ad-r.pno { color: #ffd9dc; background: rgba(208, 70, 79, .16); border-color: rgba(208, 70, 79, .75); box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
+.ad-r.nose { color: #e8e2f8; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .3); box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
+.ad-r:active { transform: translateY(3px); box-shadow: none; }
+.ad-r.toca { animation: adToca .4s ease; }
+@keyframes adToca { 40% { transform: scale(1.08); filter: brightness(1.4); } }
+.ad-r:disabled { cursor: default; }
+.ad-panel.espera .ad-r { filter: saturate(.6) brightness(.8); }
+.ad-extra { display: flex; justify-content: space-between; gap: 8px; }
+.ad-link { background: none; border: 0; padding: 4px 6px; cursor: pointer; font: 600 13px/1.2 Inter, sans-serif; color: #cfc4ee; text-decoration: underline; text-underline-offset: 3px; }
+.ad-link:disabled { opacity: .35; cursor: default; }
+
+/* ---------- cartas (adivinanza y derrota) ---------- */
+.ad-carta { position: absolute; z-index: 7; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92%, 440px);
+  background: radial-gradient(140% 120% at 50% 0%, #fffaf0 0%, var(--ad-perg) 55%, #e2c891 100%); color: var(--ad-tinta);
+  border: 3px solid #b08a4e; border-radius: 26px; padding: 20px 18px 18px; text-align: center;
+  box-shadow: 0 0 0 6px rgba(242, 201, 107, .25), 0 30px 80px rgba(0, 0, 0, .7); animation: adCarta .6s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes adCarta { 0% { transform: translate(-50%, -40%) scale(.6) rotate(-6deg); opacity: 0; } 100% { transform: translate(-50%, -50%); opacity: 1; } }
+.ad-carta-pre { margin: 0; font: italic 400 20px/1.2 "IM Fell English", Georgia, serif; color: #6b4520; }
+.ad-carta-icono { margin: 10px auto 4px; height: 110px; display: grid; place-items: center; font-size: 84px; line-height: 1; }
+.ad-carta-icono { position: relative; width: 130px; }
+.ad-carta-icono img { height: 110px; width: auto; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .35)); }
+.ad-objeto { font-size: 84px; line-height: 1; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .3)); }
+.ad-objeto.con-escudo { position: absolute; right: -16px; bottom: -8px; font-size: 52px; background: #fffaf0; border-radius: 50%; width: 70px; height: 70px;
+  display: grid; place-items: center; box-shadow: 0 0 0 3px #b08a4e, 0 6px 14px rgba(0, 0, 0, .3); }
+.ad-carta h2 { margin: 4px 0 6px; font: 900 clamp(28px, 8vw, 40px)/1.05 Cinzel, serif; color: #5a1010; }
+.ad-carta-frase { margin: 0 0 14px; font: italic 400 18px/1.3 "IM Fell English", Georgia, serif; color: #3b2612; }
+.ad-carta-botones { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.ad-carta input { width: 100%; min-height: 52px; margin: 0 0 14px; padding: 0 14px; border-radius: 14px; border: 2px solid #b08a4e; background: #fffdf6;
+  font: 700 18px/1 Inter, sans-serif; color: #24160a; }
+
+/* ---------- final ---------- */
+.ad-final { max-width: 760px; margin: 0 auto; padding: 26px 16px 10px; text-align: center; color: #fff; }
+.ad-final h2 { margin: 0 0 6px; font: 900 clamp(26px, 7vw, 40px)/1.08 Cinzel, serif; color: var(--ad-oro); }
+.ad-final-sub { margin: 0 0 18px; font: italic 400 19px/1.35 "IM Fell English", Georgia, serif; color: #f1e6cf; }
+.ad-acciones { display: flex; flex-direction: column; gap: 14px; align-items: center; margin-bottom: 30px; }
+.ad-acciones .ad-boton { width: 100%; max-width: 400px; }
+.ad-sec-titulo { margin: 8px 0 4px !important; font-size: clamp(22px, 6vw, 30px) !important; }
+.ad-sec-sub { margin: 0 0 14px; font: 500 15px/1.4 Inter, sans-serif; color: #cfc4ee; }
+.ad-productos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; text-align: left; }
+.ad-prod { display: flex; flex-direction: column; background: #1b1434; border: 1px solid rgba(201, 151, 63, .45); border-radius: 18px; overflow: hidden;
+  color: #fff; text-decoration: none; }
+.ad-prod img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #fff; }
+.ad-prod span { padding: 10px 12px 12px; font: 800 15px/1.2 Inter, sans-serif; }
+.ad-prod em { display: block; padding: 0 12px 12px; font: italic 400 14px/1.3 "IM Fell English", Georgia, serif; color: var(--ad-oro); }
+.ad-prod.destacado { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+.ad-prod.destacado img { width: 44%; }
+.ad-cruce { display: block; margin: 22px auto 0; max-width: 520px; padding: 14px 16px; border-radius: 16px; background: rgba(242, 193, 78, .12);
+  border: 1px solid rgba(242, 193, 78, .5); color: #ffe7a3; font: 700 15px/1.35 Inter, sans-serif; text-decoration: none; }
+
+/* ---------- texto informativo ---------- */
+.ad-info { max-width: 760px; margin: 0 auto; padding: 28px 18px 48px; color: #e6def5; font: 400 16px/1.6 Inter, sans-serif; }
+.ad-info h2 { font: 900 24px/1.2 Cinzel, serif; color: var(--ad-oro); margin: 10px 0 10px; }
+.ad-info h3 { font: 800 18px/1.3 Inter, sans-serif; color: #fff; margin: 20px 0 6px; }
+.ad-info p { margin: 0 0 8px; }
+.ad-fuente { margin-top: 18px !important; font-size: 13px; color: #a99fc8; }
+
+/* ---------- pantallas bajas ---------- */
+@media (max-height: 700px) {
+  .ad-globo { min-height: 78px; padding: 9px 14px 11px; }
+  .ad-preg { font-size: clamp(18px, 5vw, 22px); }
+  .ad-r { min-height: 50px; }
+  .ad-fila.tres .ad-r { min-height: 44px; }
+  .ad-portada { padding: 14px 14px 12px; }
+  .ad-portada h1 { font-size: clamp(26px, 7.6vw, 36px); }
+  .ad-texto { font-size: 16px; }
+  .ad-chips { display: none; }
+}
+
+/* ---------- computadora: Merlín a la izquierda, juego a la derecha ---------- */
+@media (min-width: 900px) {
+  .ad-stage { background-image: url("../assets/adivina/fondo-horizontal.webp"); display: grid; height: calc(100vh - 72px); max-height: 900px;
+    grid-template-columns: minmax(0, 1fr) minmax(420px, 520px); grid-template-rows: auto auto 1fr auto; column-gap: 34px; padding: 22px 5vw 26px; align-items: start; }
+  .ad-top { grid-column: 2; grid-row: 1; }
+  .ad-globo { grid-column: 2; grid-row: 2; }
+  .ad-merlin { grid-column: 1; grid-row: 1 / span 4; height: 100%; max-width: none; margin-bottom: 0; align-self: end; }
+  .ad-merlin img { max-height: 760px; }
+  .ad-portada, .ad-panel { grid-column: 2; grid-row: 4; align-self: end; }
+  .ad-portada { margin-top: 0; }
+  .ad-globo::after { left: -12px; bottom: auto; top: 50%; transform: translateY(-50%) rotate(135deg); }
+  .ad-productos { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ad-vela, .ad-vela::before, .ad-merlin img, #empezar { animation: none !important; }
+}
