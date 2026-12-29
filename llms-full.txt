@@ -5,7 +5,7 @@ Envios a todo el pais. Precios en soles peruanos (S/). Fabricacion bajo pedido: 
 (cada pieza indica el suyo), desde la confirmacion del pago (pago completo, o adelanto del 50 % con Yape, Plin o transferencia y el resto al envio). Pedidos por WhatsApp: https://wa.me/51925666542
 
 Total de piezas: 463
-Actualizado: 2026-12-24
+Actualizado: 2026-12-29
 Fuente estructurada: https://boomart.pe/catalogo.json
 
 ---
@@ -12852,6 +12852,14 @@ Herramientas web gratuitas, sin registro, pensadas para usarse desde el celular 
 - Para que sirve: test de personalidad gratuito de 8 preguntas para descubrir cual de los 12 Caballeros de Oro de Saint Seiya (Los Caballeros del Zodiaco) eres: Mu de Aries, Aldebaran de Tauro, Saga de Geminis, Death Mask de Cancer, Aioria de Leo, Shaka de Virgo, Dohko de Libra, Milo de Escorpio, Aioros de Sagitario, Shura de Capricornio, Camus de Acuario y Afrodita de Piscis.
 - Como funciona: cada respuesta suma puntos a tres Caballeros; cada Caballero aparece una vez por pregunta, asi los doce tienen la misma posibilidad. El resultado genera una imagen vertical para el estado de WhatsApp y un enlace para retar a los amigos. Las respuestas no se guardan en ningun servidor. Test hecho por fans.
 - Mas tests: https://boomart.pe/test/
+
+#### Test del Sombrero de Bum: ¿a que casa de Hogwarts perteneces? (Harry Potter)
+
+- Pagina: https://boomart.pe/sombrero/
+- Para que sirve: test de personalidad gratuito para descubrir a que casa de Hogwarts perteneces: Gryffindor, Hufflepuff, Ravenclaw o Slytherin. Bum, la impresora 3D de BoomArt, imprime un sombrero que habla, opina con humor de cada respuesta y anuncia la casa con el nombre de la persona.
+- Como funciona: 11 situaciones con cuatro respuestas; cada respuesta suma puntos a la casa cuyos rasgos refleja (valentia, lealtad, curiosidad o ambicion) y a veces a una casa vecina. Al final el sombrero pregunta si la persona tiene una casa favorita: como en los libros, ese pedido pesa, sobre todo cuando las respuestas estan parejas.
+- Base: los estudios de psicologia sobre fans de Harry Potter (Crysel y otros, 2015; Jakob y otros, 2019) relacionan Gryffindor con la extroversion, Hufflepuff con la amabilidad y la honestidad, Ravenclaw con la necesidad de pensar y aprender, y Slytherin con la ambicion y la astucia; tambien hallaron que la casa que uno desea suele coincidir con la que le toca.
+- Resultado: porcentajes por casa, segunda casa, imagen vertical para el estado de WhatsApp o historias de Instagram, enlace para retar a los amigos y piezas de Harry Potter del catalogo de BoomArt (ajedrez de Hogwarts de las 4 casas, figuras chibi, lampara del sombrero seleccionador).
 
 
 ## BoomArt Polos
