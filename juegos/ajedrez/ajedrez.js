@@ -11,27 +11,19 @@
   const clave = (p) => NOMBRE[p.toLowerCase()] + "_" + (p === p.toUpperCase() ? "b" : "n");
 
   // ---------- las cuatro casas (nombres y escudos propios) ----------
-  const ola = (y) => { const a = []; for (let i = 0; i <= 24; i++) a.push([-0.78 + (1.56 * i) / 24, y + 0.16 * Math.sin((i / 24) * Math.PI * 3) + 0.12]); return a.concat(a.map(([x, v]) => [x, v - 0.24]).reverse()); };
-  const sol = () => {
-    const f = [Array.from({ length: 28 }, (_, i) => [0.42 * Math.cos((i * Math.PI) / 14), 0.42 * Math.sin((i * Math.PI) / 14)])];
-    for (let k = 0; k < 8; k++) { const a = (Math.PI * k) / 4; f.push([[0.55 * Math.cos(a - 0.2), 0.55 * Math.sin(a - 0.2)], [0.98 * Math.cos(a), 0.98 * Math.sin(a)], [0.55 * Math.cos(a + 0.2), 0.55 * Math.sin(a + 0.2)]]); }
-    return f;
-  };
+  // las cuatro casas, con los escudos del test del Sombrero
   const CASAS = {
-    brasa: { n: "Brasa", c: "#ce5c1a", f: [[[0.06, 1.02], [0.3, 0.66], [0.33, 0.36], [0.24, 0.12], [0.42, 0.22], [0.62, 0.56], [0.74, 0.14], [0.72, -0.3], [0.52, -0.66], [0.2, -0.88], [-0.2, -0.9], [-0.54, -0.7], [-0.74, -0.32], [-0.72, 0.1], [-0.54, 0.48], [-0.5, 0.14], [-0.34, -0.02], [-0.3, 0.3], [-0.38, 0.52], [-0.18, 0.7]]] },
-    marea: { n: "Marea", c: "#12808e", f: [ola(0.45), ola(-0.05), ola(-0.55)] },
-    bosque: { n: "Bosque", c: "#567a28", f: [[[-0.13, -0.9], [0.13, -0.9], [0.11, -0.42], [0.66, -0.42], [0.3, -0.02], [0.5, -0.02], [0.22, 0.38], [0.36, 0.38], [0, 0.94], [-0.36, 0.38], [-0.22, 0.38], [-0.5, -0.02], [-0.3, -0.02], [-0.66, -0.42], [-0.11, -0.42]]] },
-    sol: { n: "Sol", c: "#e2aa28", f: sol() },
+    gryffindor: { n: "Gryffindor", e: "G" },
+    hufflepuff: { n: "Hufflepuff", e: "H" },
+    ravenclaw: { n: "Ravenclaw", e: "R" },
+    slytherin: { n: "Slytherin", e: "S" },
   };
   function escudo(id, cls) {
-    const c = CASAS[id];
-    const forma = "M-50 -50 H50 V3 L30 36 L0 56 L-30 36 L-50 3 Z";
-    const emblema = c.f.map((p) => "M" + p.map(([x, y]) => (x * 34).toFixed(1) + " " + (-y * 34 - 3).toFixed(1)).join(" L") + " Z").join(" ");
-    return '<svg class="' + (cls || "") + '" viewBox="-55 -55 110 116" aria-hidden="true"><path d="' + forma + '" fill="' + c.c + '" stroke="#e2b256" stroke-width="7" stroke-linejoin="round"/><path d="' + emblema + '" fill="#f4ecd6"/></svg>';
+    return '<img class="aj-esc ' + (cls || "") + '" src="../../assets/sombrero/escudo-' + CASAS[id].e + '.webp" alt="">';
   }
 
   // ---------- estado ----------
-  let D = null, g = null, jugadas = [], casas = { w: "brasa", b: "marea" }, girar = true, volteado = false, elegida = null, posibles = [];
+  let D = null, g = null, jugadas = [], casas = { w: "gryffindor", b: "slytherin" }, girar = true, volteado = false, elegida = null, posibles = [];
   let jugando = false, ocupado = false, s = 1, aum = 1, piezas = new Map(), partida = 0;
   let modo = "ron", nivel = 2, motor = null, pedido = 0, ocio = 0;
   const CLAVE = "bm_ajedrez_v1";
@@ -90,7 +82,7 @@
   const subeMusica = () => { if (gMus && ctx) gMus.gain.setTargetAtTime(0.2, ctx.currentTime, 0.4); };
   Rival.inicia({ ctx: () => ctx, sonido: () => sonido, alHablar: bajaMusica, alCallar: subeMusica });
   Cromos.inicia({ datos: "../datos/cromos-hp.json", arte: "../../assets/juegos/cromos/" });
-  const casaDeRon = () => (casas.w === "brasa" ? "marea" : "brasa");
+  const casaDeRon = () => "gryffindor"; // Ron es de Gryffindor
 
   // la jugada se piensa aparte para que la pantalla no se trabe
   function piensa(n) {
@@ -475,7 +467,7 @@
   function elige() {
     const ron = modo === "ron";
     if (ron) casas.b = casaDeRon();
-    else if (casas.b === casas.w) casas.b = casas.w === "marea" ? "brasa" : "marea";
+    else if (casas.b === casas.w) casas.b = casas.w === "slytherin" ? "gryffindor" : "slytherin";
     $("tituloW").textContent = ron ? "Tu casa" : "Jugador 1 · piezas claras";
     $("filaB").classList.toggle("aj-oculto", ron);
     $("filaNivel").classList.toggle("aj-oculto", !ron);

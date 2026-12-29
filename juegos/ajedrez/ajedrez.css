@@ -10,7 +10,7 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
 .aj-top { flex: none; width: 100%; max-width: 620px; padding: 0 6px; display: flex; align-items: center; gap: 8px; }
 .aj-chip { display: flex; align-items: center; gap: 8px; margin-right: auto; font: 800 17px/1 "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase;
   border-radius: 30px; padding: 8px 14px 8px 8px; background: rgba(14, 9, 30, .85); border: 2px solid #c9973f; color: #f2c96b; }
-.aj-chip svg { width: 24px; height: 27px; }
+.aj-chip img { width: 24px; height: 28px; object-fit: contain; }
 .aj-redondo { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(201, 151, 63, .6); background: rgba(14, 9, 30, .8); color: #fff; font-size: 18px; cursor: pointer; }
 .aj-redondo[aria-pressed="false"] { opacity: .45; }
 
@@ -69,7 +69,7 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
 .aj-casas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
 .aj-casa { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px 5px; border-radius: 14px; border: 2px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .05);
   color: #fff; font: 800 14px/1 "Barlow Condensed", sans-serif; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
-.aj-casa svg { width: 34px; height: 38px; }
+.aj-casa img { width: 38px; height: 44px; object-fit: contain; }
 .aj-casa[aria-pressed="true"] { border-color: #f2c96b; background: rgba(242, 193, 78, .18); box-shadow: 0 0 14px rgba(242, 193, 78, .45); }
 .aj-casa:disabled { opacity: .28; cursor: default; }
 .aj-portada .j-boton { width: 100%; margin-top: 4px; }
@@ -81,7 +81,7 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
 @keyframes ajEntra { from { transform: scale(.85); opacity: 0; } }
 .aj-dialogo h2 { margin: 0 0 6px; font: 900 clamp(24px, 7vw, 34px)/1.1 Cinzel, serif; color: #f2c96b; }
 .aj-dialogo p { margin: 0 0 14px; font: 500 15px/1.4 Inter, sans-serif; color: #e6def5; }
-.aj-dialogo svg.aj-escudo { width: 70px; height: 78px; margin-bottom: 6px; }
+.aj-dialogo img.aj-escudo { width: 78px; height: 90px; object-fit: contain; margin-bottom: 6px; }
 .aj-dialogo .fila { display: flex; gap: 10px; }
 .aj-dialogo .j-boton { width: 100%; margin-bottom: 10px; }
 .aj-corona { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -121,7 +121,7 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
   .aj-jugador { margin-bottom: 6px; }
   .aj-jugador b { font-size: 11px; margin-bottom: 3px; }
   .aj-casa { padding: 4px 2px; font-size: 12px; gap: 1px; }
-  .aj-casa svg { width: 24px; height: 26px; }
+  .aj-casa img { width: 30px; height: 34px; }
   .aj-portada .j-boton { padding-top: 11px; padding-bottom: 11px; margin-top: 2px; }
   .aj-enlace { margin-top: 6px; font-size: 14px; }
   .aj-capturas, .aj-capturas img { height: 28px; }
