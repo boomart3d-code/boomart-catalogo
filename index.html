@@ -45,8 +45,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="src/styles.css?v=75">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles.css?v=78">
     <link rel="stylesheet" href="src/navidad-image-harmony.css?v=1">
     <link rel="stylesheet" href="src/propuesta-colecciones.css?v=1">
     <link rel="stylesheet" href="src/boomart-v2.css?v=27">
@@ -91,7 +91,12 @@
       "name": "BoomArt",
       "url": "https://boomart.pe/",
       "inLanguage": "es-PE",
-      "publisher": { "@id": "https://boomart.pe/#store" }
+      "publisher": { "@id": "https://boomart.pe/#store" },
+      "hasPart": [
+        { "@type": "WebPage", "name": "Test del Sombrero de Bum: ¿a qué casa de Hogwarts perteneces?", "url": "https://boomart.pe/sombrero/",
+          "description": "Test gratuito de Harry Potter: el Sombrero de Bum dice si eres de Gryffindor, Hufflepuff, Ravenclaw o Slytherin, con tu nombre. Eliges 4, 7 u 11 preguntas." },
+        { "@type": "WebPage", "name": "Amigo Secreto gratis por WhatsApp o correo", "url": "https://boomart.pe/amigo-secreto/" }
+      ]
     }
     </script>
     <!-- BOOMART:RATING:START (lo rellena scripts/build-ai-catalog.mjs con las opiniones aprobadas) -->
@@ -230,13 +235,31 @@
     </div>
 
     <main id="inicio">
+      <!-- Entra al mundo mágico (28-dic-2026, pedido de Adrián): la puerta de la portada al test del Sombrero de Bum.
+           Texto real (h2 + párrafo) para que buscadores e IA lo lean y lo recomienden. -->
+      <section class="hp-mundo" aria-labelledby="hpMundoTitulo">
+        <a class="hp-mundo-link" href="sombrero/?src=portada">
+          <span class="hp-mundo-velas" aria-hidden="true"></span>
+          <img class="hp-mundo-sombrero" src="assets/sombrero/sombrero-picaro.webp" alt="El Sombrero de Bum, un sombrero seleccionador que habla" width="640" height="580" decoding="async">
+          <span class="hp-mundo-texto">
+            <span class="hp-mundo-tag">Nuevo · Test de Harry Potter</span>
+            <h2 id="hpMundoTitulo">Entra al mundo mágico</h2>
+            <span class="hp-mundo-sub">¿A qué casa de Hogwarts perteneces? El Sombrero de Bum te lo dice con tu nombre: Gryffindor, Hufflepuff, Ravenclaw o Slytherin. Tú eliges 4, 7 u 11 preguntas.</span>
+            <span class="hp-mundo-pie">
+              <span class="hp-mundo-escudos" aria-hidden="true"><img src="assets/sombrero/escudo-G.webp" alt="" width="320" height="320"><img src="assets/sombrero/escudo-H.webp" alt="" width="320" height="320"><img src="assets/sombrero/escudo-R.webp" alt="" width="320" height="320"><img src="assets/sombrero/escudo-S.webp" alt="" width="320" height="320"></span>
+              <span class="hp-mundo-cta">Descubrir mi casa <span aria-hidden="true">↗</span></span>
+            </span>
+          </span>
+        </a>
+      </section>
+
       <!-- Portada (mejora de diseño, Tanda 2, 2026-10-14). El título principal (H1)
            ahora es visible. Las cifras de reseñas (.js-review-*) se sincronizan con
            la sección #opiniones desde src/app.js, así no quedan desactualizadas. -->
-      <section class="v2-hero" id="portada" aria-label="Colecciones destacadas de BoomArt">
-        <div class="v2-hero-copy"><p class="v2-kicker" id="v2HeroKicker">COLECCIÓN SAINT SEIYA</p><h1 id="v2HeroTitle">El cosmos<br><em>cobra forma.</em></h1><p id="v2HeroText">Piezas que hacen espacio a lo que te apasiona.</p><a class="v2-cta" href="categoria/saint-seiya/" data-filter="Saint Seiya" data-scroll id="v2HeroLink">Explorar Saint Seiya <span aria-hidden="true">↗</span></a></div>
-        <div class="v2-hero-art"><span class="v2-orbit" aria-hidden="true"></span><a class="v2-hero-product" id="v2HeroProduct" href="producto/busto-de-atena-saint-seiya/" data-open="busto-de-atena-saint-seiya" aria-label="Ver producto: Busto de Atena · Saint Seiya" title="Ver ficha del Busto de Atena"><img id="v2HeroImage" alt="Busto de Atena de Saint Seiya fabricado por BoomArt" fetchpriority="high" decoding="async" src="assets/responsive/hero/busto-de-atena-4977c1fa4aa1-360w.webp" srcset="assets/responsive/hero/busto-de-atena-4977c1fa4aa1-120w.webp 120w, assets/responsive/hero/busto-de-atena-4977c1fa4aa1-360w.webp 360w, assets/hero/busto-de-atena.webp 494w" sizes="(max-width: 600px) 50vw, 400px" width="494" height="1000" data-image-source="assets/hero/busto-de-atena.webp" data-image-kind="hero"></a><span class="v2-art-caption" id="v2HeroCaption">Busto de Atena · Saint Seiya</span></div>
-        <div class="v2-hero-controls" aria-label="Elegir colección destacada"><span id="v2HeroCount">01 / 03</span><div><button type="button" data-v2-slide="0" aria-label="Ver Saint Seiya" aria-pressed="true"></button><button type="button" data-v2-slide="1" aria-label="Ver Navidad" aria-pressed="false"></button><button type="button" data-v2-slide="2" aria-label="Ver Zelda" aria-pressed="false"></button></div><div class="v2-hero-modo" role="group" aria-label="Carrusel automático"><button type="button" id="v2HeroPlay" aria-label="Reproducir carrusel" aria-pressed="true"></button><button type="button" id="v2HeroPause" aria-label="Pausar carrusel" aria-pressed="false"></button></div></div>
+      <section class="v2-hero" id="portada" data-tone="magic" aria-label="Colecciones destacadas de BoomArt">
+        <div class="v2-hero-copy"><p class="v2-kicker" id="v2HeroKicker">COLECCIÓN HARRY POTTER</p><h1 id="v2HeroTitle">La magia<br><em>toma vuelo.</em></h1><p id="v2HeroText">Fawkes, un poco de Hogwarts en tu propio espacio.</p><a class="v2-cta" href="categoria/harry-potter/" data-filter="Harry Potter" data-scroll id="v2HeroLink">Explorar Harry Potter <span aria-hidden="true">↗</span></a></div>
+        <div class="v2-hero-art"><span class="v2-orbit" aria-hidden="true"></span><a class="v2-hero-product" id="v2HeroProduct" href="producto/fawkes-fenix-de-dumbledore/" data-open="fawkes-fenix-de-dumbledore" aria-label="Ver producto: Fawkes · Harry Potter" title="Ver ficha de Fawkes"><img id="v2HeroImage" alt="Fawkes, el fénix de Dumbledore, fabricado por BoomArt" fetchpriority="high" decoding="async" src="assets/responsive/hero/fawkes-2f503127337e-360w.webp" srcset="assets/responsive/hero/fawkes-2f503127337e-120w.webp 120w, assets/responsive/hero/fawkes-2f503127337e-360w.webp 360w, assets/hero/fawkes.webp 418w" sizes="(max-width: 600px) 50vw, 400px" width="418" height="1000" data-image-source="assets/hero/fawkes.webp" data-image-kind="hero"></a><span class="v2-art-caption" id="v2HeroCaption">Fawkes · Harry Potter</span></div>
+        <div class="v2-hero-controls" aria-label="Elegir colección destacada"><span id="v2HeroCount">01 / 06</span><div><button type="button" data-v2-slide="0" aria-label="Ver Harry Potter" aria-pressed="true"></button><button type="button" data-v2-slide="1" aria-label="Ver Saint Seiya" aria-pressed="false"></button><button type="button" data-v2-slide="2" aria-label="Ver Navidad" aria-pressed="false"></button></div><div class="v2-hero-modo" role="group" aria-label="Carrusel automático"><button type="button" id="v2HeroPlay" aria-label="Reproducir carrusel" aria-pressed="true"></button><button type="button" id="v2HeroPause" aria-label="Pausar carrusel" aria-pressed="false"></button></div></div>
       </section>
 
       <section class="trust-strip" aria-label="Por qué comprar en BoomArt">
@@ -559,6 +582,7 @@
         </ul>
         <ul class="footer-links">
           <li><a href="amigo-secreto/">Amigo Secreto gratis</a></li>
+          <li><a href="sombrero/">Test del Sombrero de Bum (Hogwarts)</a></li>
           <li><a href="test/caballeros-de-oro/">Test de Caballeros de Oro</a></li>
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="historias/">Historias del taller</a></li>
@@ -748,7 +772,7 @@
     <script src="src/cart.js?v=19"></script>
     <script src="src/products.js?v=5"></script>
     <script src="src/category-ambience.js?v=8"></script>
-    <script src="src/boomart-v2.js?v=26"></script>
+    <script src="src/boomart-v2.js?v=27"></script>
     <script src="src/product-skins.js?v=2"></script>
     <script src="src/app.js?v=82"></script>
     <script src="src/category-sharing.js?v=1" defer></script>

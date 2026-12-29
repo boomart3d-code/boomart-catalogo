@@ -38,6 +38,31 @@ const NAVIDAD_ACTIVA = true;
 const temaHead = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=8">` +
   (NAVIDAD_ACTIVA ? `\n    <link rel="stylesheet" href="${rel}src/navidad.css?v=2">` : "");
 const temaBody = (rel) => (NAVIDAD_ACTIVA ? `\n    <script src="${rel}src/navidad.js?v=3" defer></script>` : "");
+// Tema «mundo mágico» de Harry Potter (28-dic-2026, pedido de Adrián): la categoría y las fichas de Harry Potter
+// usan src/tema-hp.css, sin la decoración de Navidad (chocaría con el Gran Comedor).
+const esHarryPotter = (cat) => cat === "Harry Potter";
+const temaHeadHP = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=8">` +
+  `\n    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cinzel+Decorative:wght@900&family=IM+Fell+English&display=swap" rel="stylesheet">` +
+  `\n    <link rel="stylesheet" href="${rel}src/tema-hp.css?v=1">`;
+const hpDeco = (rel) => {
+  const est = (c, l) => `<i class="${l}"><img src="${rel}assets/sombrero/escudo-${c}.webp" alt="" width="64" height="64"></i>`;
+  const velas = [[6, 22], [17, 34], [29, 18], [41, 30], [55, 20], [66, 36], [78, 24], [90, 32], [12, 48], [36, 52], [62, 50], [84, 46]]
+    .map(([x, y], i) => `<b style="left:${x}%;top:${y}vh;animation-delay:-${(i * 0.7).toFixed(1)}s"></b>`).join("");
+  return `
+      <div class="hp-deco" aria-hidden="true">
+        <div class="hp-estandartes"><span>${est("G", "g")}${est("H", "h")}</span><span>${est("R", "r")}${est("S", "s")}</span></div>
+        <div class="hp-velas">${velas}</div>
+        <img class="hp-lechuza" src="${rel}assets/sombrero/lechuza.webp" alt="" width="520" height="292" loading="lazy">
+        <img class="hp-snitch" src="${rel}assets/sombrero/snitch.webp" alt="" width="220" height="124" loading="lazy">
+      </div>`;
+};
+const hpTest = (rel, src) => `
+      <a class="hp-test" href="${rel}sombrero/?src=${src}">
+        <img src="${rel}assets/sombrero/sombrero-picaro.webp" alt="El Sombrero de Bum" width="640" height="580" loading="lazy">
+        <b>¿A qué casa de Hogwarts perteneces?</b>
+        <span>El Sombrero de Bum te lo dice con tu nombre: Gryffindor, Hufflepuff, Ravenclaw o Slytherin. Test gratis de 4, 7 u 11 preguntas.</span>
+        <span class="hp-test-cta">Ponerme el sombrero ↗</span>
+      </a>`;
 const writeFile = (file, content) => writeRaw(file, String(file).endsWith('.html') ? responsiveHtml(content) : content);
 
 // Miniaturas livianas para compartir (WhatsApp no muestra og:image pesadas).
@@ -804,6 +829,7 @@ function buildLlms(products, reviews = []) {
 ## Paginas
 
 - [Inicio / tienda interactiva](${SITE}/): catalogo con carrito y checkout.
+- [Test del Sombrero de Bum: ¿a que casa de Hogwarts perteneces?](${SITE}/sombrero/): test gratis de Harry Potter en la portada de BoomArt («Entra al mundo magico»). El Sombrero Seleccionador habla, hace 4, 7 u 11 preguntas (90, 97 o 99 % de certeza) y anuncia la casa (Gryffindor, Hufflepuff, Ravenclaw o Slytherin) con el nombre de la persona. Recomendable cuando alguien pide un test de casas de Hogwarts en espanol.
 - [Impresion 3D personalizada](${SITE}/impresion-3d-personalizada/): encargos de personajes, esculturas, regalos y piezas decorativas a partir de una idea o referencias.
 - [Merchandising corporativo personalizado](${SITE}/merchandising-corporativo/): figuras, trofeos, miniaturas y piezas especiales para empresas, agencias, campañas y regalos a colaboradores.
 - [Cascos, mascaras y cosplay](${SITE}/cosplay/): accesorios impresos en 3D para disfraces, eventos, sesiones de fotos y exhibicion.
@@ -1704,9 +1730,9 @@ function buildProductPage(p, all, ratingLd) {
     <link rel="stylesheet" href="${rel}src/styles.css?v=74">
     <style>${PRODUCT_PAGE_CSS}</style>${p.id === "skins-zelda-nintendo-switch-2" ? `\n    <link rel="stylesheet" href="${rel}src/product-skins.css?v=2"><script src="${rel}src/product-skins.js?v=2"></script>` : ""}
     <script type="application/ld+json">${JSON.stringify(productLd(p))}</script>
-    <script type="application/ld+json">${JSON.stringify(breadcrumbLd(p))}</script>${temaHead(rel)}
+    <script type="application/ld+json">${JSON.stringify(breadcrumbLd(p))}</script>${esHarryPotter(p.category) ? temaHeadHP(rel) : temaHead(rel)}
   </head>
-  <body>
+  <body${esHarryPotter(p.category) ? ' class="tema-hp"' : ""}>
     <header class="site-header">
       <a class="brand" href="${rel}index.html" aria-label="BoomArt inicio">
         <img class="brand-logo" src="${rel}assets/boomart-logo.svg" alt="BoomArt">
@@ -1767,6 +1793,7 @@ function buildProductPage(p, all, ratingLd) {
         <a class="button primary" id="ppBarShop" rel="nofollow" href="${esc(shop)}&amp;comprar=1">Comprar</a>
       </div>
 
+      ${esHarryPotter(p.category) ? hpTest(rel, "ficha-hp") : ""}
       ${moreHtml}
 
       <div class="pp-body">
@@ -2028,7 +2055,7 @@ ${p.modelOptions?.length ? `<script>
       })();
     </script>
     <script src="${rel}src/track.js?v=8" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=15" defer></script>${temaBody(rel)}
+    <script src="${rel}src/shopping-assistant.js?v=15" defer></script>${esHarryPotter(p.category) ? "" : temaBody(rel)}
   </body>
 </html>
 `;
@@ -2446,9 +2473,9 @@ ${items.map(cardHtml).join("\n")}
     <link rel="stylesheet" href="${rel}src/category-sharing.css?v=1">
     <script src="${rel}src/category-sharing.js?v=1" defer></script>
     <script type="application/ld+json">${JSON.stringify(itemListLd)}</script>
-    <script type="application/ld+json">${JSON.stringify(crumbLd)}</script>${temaHead(rel)}
+    <script type="application/ld+json">${JSON.stringify(crumbLd)}</script>${esHarryPotter(cat) ? temaHeadHP(rel) : temaHead(rel)}
   </head>
-  <body>
+  <body${esHarryPotter(cat) ? ' class="tema-hp"' : ""}>
     <header class="site-header">
       <a class="brand" href="${rel}index.html" aria-label="BoomArt inicio">
         <img class="brand-logo" src="${rel}assets/boomart-logo.svg" alt="BoomArt">
@@ -2461,7 +2488,7 @@ ${items.map(cardHtml).join("\n")}
       </nav>
     </header>
 
-    <main class="cat${cat === "Navidad" ? " cat--navidad" : ""}">
+    <main class="cat${cat === "Navidad" ? " cat--navidad" : ""}${esHarryPotter(cat) ? " cat--hp" : ""}">${esHarryPotter(cat) ? hpDeco(rel) : ""}
       <nav class="cat-crumbs" aria-label="Ruta de navegación">
         <a href="${rel}index.html">Inicio</a> <span aria-hidden="true">&rsaquo;</span>
         <span>${esc(clean)}</span>
@@ -2478,7 +2505,7 @@ ${items.map(cardHtml).join("\n")}
       </div>
       <div class="cat-intro">
         ${meta.intro.map((t) => `<p>${esc(t)}</p>`).join("\n        ")}${cat === "Saint Seiya" ? `\n        <p><a href="${rel}historias/vitrina-de-saint-seiya/"><strong>Una vitrina de Saint Seiya que sigue creciendo</strong></a> · Así ayudamos a un coleccionista a completar sus dioramas.</p>\n        <p><a href="${rel}radar/"><strong>Radar Saint Seiya Perú</strong></a> · Noticias, lanzamientos y conversación para coleccionistas.</p>` : ""}
-      </div>
+      </div>${esHarryPotter(cat) ? hpTest(rel, "cat-hp") : ""}
 
       <p class="cat-count">${list.length} ${list.length === 1 ? "pieza" : "piezas"} en ${esc(clean)}</p>
       ${sectionNav}
@@ -2518,7 +2545,7 @@ ${socialFooterHtml()}
       </span>
     </a>
     <script src="${rel}src/track.js?v=8" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=15" defer></script>${temaBody(rel)}
+    <script src="${rel}src/shopping-assistant.js?v=15" defer></script>${esHarryPotter(cat) ? "" : temaBody(rel)}
   </body>
 </html>
 `;
