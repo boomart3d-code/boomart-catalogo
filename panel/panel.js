@@ -70,6 +70,7 @@
     cerrar: '<path d="M6 6l12 12M18 6 6 18"/>',
     externo: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     baja: '<path d="M12 4v14M6 12l6 6 6-6"/>',
+    juego: '<path d="M7 8h10a5 5 0 0 1 5 5v1a4 4 0 0 1-7 2.6L14 16h-4l-1 .6A4 4 0 0 1 2 14v-1a5 5 0 0 1 5-5z"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/>',
   };
   const ic = (n, cls) => `<svg class="ic${cls ? ` ${cls}` : ""}" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[n] || ""}</svg>`;
 
@@ -97,7 +98,7 @@
     ? `<img class="flag" src="https://flagcdn.com/w40/${pais.toLowerCase()}.png" alt="" width="22" height="16" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
     : `<span class="flag vacia">${ic("mundo")}</span>`);
 
-  const TAB_IC = { resumen: "trofeo", origen: "mundo", productos: "bolsa", comportamiento: "mano", audiencia: "personas", recorridos: "carrito", ayuda: "alerta" };
+  const TAB_IC = { resumen: "trofeo", juegos: "juego", origen: "mundo", productos: "bolsa", comportamiento: "mano", audiencia: "personas", recorridos: "carrito", ayuda: "alerta" };
   $$(".tab").forEach((b) => b.insertAdjacentHTML("afterbegin", ic(TAB_IC[b.dataset.tab])));
 
   // ---------- Vistas de acceso ----------
@@ -168,6 +169,12 @@
     if (land.startsWith("/catalogo")) return { t: "Catálogo simple", s: land };
     if (land.startsWith("/libro-de-reclamaciones")) return { t: "Libro de reclamaciones", s: land };
     if (land.startsWith("/historias")) return { t: "Historias", s: land };
+    if (land.startsWith("/adivina")) return { t: "Juego: Dumbledore adivina", s: land };
+    if (land.startsWith("/sombrero")) return { t: "Juego: Sombrero Seleccionador", s: land };
+    if (land.startsWith("/juegos/timo")) return { t: "Juego: Examen TIMO", s: land };
+    if (land.startsWith("/juegos/ajedrez")) return { t: "Juego: Ajedrez de las casas", s: land };
+    if (land.startsWith("/juegos/album")) return { t: "Álbum de cromos", s: land };
+    if (land.startsWith("/juegos")) return { t: "Sala de juegos", s: land };
     return { t: land, s: "" };
   };
   const BOTONES = {
@@ -183,6 +190,7 @@
     agregar_carrito: ["carrito", "Al carrito"], abrir_carrito: ["bolsa", "Abrieron carrito"], iniciar_compra: ["bolsa", "Iniciaron compra"],
     pedido_whatsapp: ["chat", "Pedidos enviados"], clic_whatsapp: ["chat", "Clics WhatsApp"], compartir: ["compartir", "Compartieron"],
     me_gusta: ["corazon", "Corazones"], quitar_me_gusta: ["corazon", "Quitaron corazón"],
+    juego_inicio: ["juego", "Partidas empezadas"], juego_fin: ["juego", "Partidas terminadas"],
   };
   const DIAS = ["", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
   const DIAS_LARGO = ["", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
@@ -392,6 +400,9 @@
 
     const top = fams.find((f) => f.familia !== "directo") || fams[0];
     if (top) out.push(`<button type="button" class="dest-card link" data-abrir-fam="${esc(top.familia)}"><span class="dc-et">${ic("trofeo")}Origen n.º 1</span><span class="dc-vis">${logo(top.familia, 52)}</span><span class="dc-v">${cnt(pctN(top.sesiones, tot), "pct")}</span><span class="dc-l">${esc(top.nombre)}</span></button>`);
+
+    const jt = datos.juegos && datos.juegos.total;
+    if (jt && num(jt.sesiones)) out.push(`<button type="button" class="dest-card link" data-ir-tab="juegos"><span class="dc-et">${ic("juego")}Por los juegos</span><span class="dc-vis">${ic("juego", "ic-xl")}</span><span class="dc-v">${cnt(jt.entraron)}</span><span class="dc-l">entraron a la web por un juego</span></button>`);
 
     const ia = fams.filter((f) => f.canal === "ia");
     const iaTot = ia.reduce((s, f) => s + f.sesiones, 0);
@@ -836,6 +847,77 @@
   };
 
   // ======================================================================
+  // JUEGOS
+  // ======================================================================
+  const JUEGOS = [
+    ["adivina", "Dumbledore adivina"], ["sombrero", "Sombrero Seleccionador"], ["timo", "Examen TIMO"],
+    ["ajedrez", "Ajedrez de las casas"], ["sala", "Sala de juegos"], ["album", "Álbum de cromos"],
+  ];
+  const SIN_PARTIDAS = new Set(["sala", "album"]); // no se juega una partida: solo se visitan
+
+  // De dónde llegaron las visitas que pasaron por un juego, agrupadas como en «Orígenes».
+  const origenesJuegos = (j) => {
+    const porFam = new Map();
+    ((j && j.fuentes) || []).forEach((r) => {
+      const fam = O.clasificar({ fuente: r.fuente, medio: r.medio }).familia;
+      const f = porFam.get(fam) || { familia: fam, sesiones: 0, entraron: 0 };
+      f.sesiones += num(r.sesiones); f.entraron += num(r.entraron); porFam.set(fam, f);
+    });
+    return [...porFam.values()].sort((a, b) => b.sesiones - a.sesiones);
+  };
+
+  const dibujarJuegos = () => {
+    const j = datos.juegos;
+    if (!j) return `<div class="card vacio-grande">${ic("juego", "ic-xl")}<p>No se pudo cargar la información de los juegos. Toca «Actualizar» para intentarlo otra vez.</p></div>`;
+    const t = j.total || {};
+    if (!num(t.sesiones)) return `<div class="card vacio-grande">${ic("juego", "ic-xl")}<p>Todavía no hay visitas a los juegos en este período.</p></div>`;
+    const pt = datos.prev && datos.prev.juegos && datos.prev.juegos.total;
+    const cambio = (k) => chip(t[k], pt ? num(pt[k]) : null);
+    const tile = (icono, label, k, pie, ayuda, extraCls) => `
+      <div class="tile fija${extraCls ? ` ${extraCls}` : ""}" data-tip="${esc(ayuda)}" tabindex="0">
+        <span class="t-top"><span class="t-ic">${ic(icono)}</span><span class="t-l">${label}</span></span>
+        <span class="t-v">${cnt(t[k])}</span>
+        <span class="t-pie">${cambio(k)}</span>
+        ${pie ? `<small class="t-nota">${pie}</small>` : ""}
+      </div>`;
+
+    let html = `<div class="tiles">
+      ${tile("puerta", "Entraron por un juego", "entraron", `${fmtPct(t.entraron, t.visitas_web)} de las ${fmt(t.visitas_web)} visitas a la web`, "Visitas cuya primera página fue un juego: llegaron a la web gracias a él.", "rojo")}
+      ${tile("personas", "Pasaron por los juegos", "sesiones", plural(t.personas, "persona distinta", "personas distintas"), "Visitas que abrieron algún juego, hayan entrado por él o desde la tienda.")}
+      ${tile("juego", "Partidas empezadas", "partidas", "", "Cada vez que alguien empieza o repite una partida.")}
+      ${tile("trofeo", "Partidas terminadas", "terminadas", num(t.partidas) ? `${fmtPct(t.terminadas, t.partidas)} de las empezadas` : "", "Llegaron hasta el resultado final.")}
+      ${tile("compartir", "Compartidas", "compartidas", "", "Veces que tocaron el botón de compartir o retar a un amigo.")}
+      ${tile("bolsa", "Pasaron a la tienda", "tienda", `${fmt(t.agregaron)} al carrito · ${fmt(t.wa)} a WhatsApp · ${plural(t.pedido, "pedido", "pedidos")}`, "Después de jugar abrieron otra página de la web o un producto.")}
+    </div>`;
+
+    const porId = new Map((j.juegos || []).map((g) => [g.juego, g]));
+    const fichas = JUEGOS.map(([id, nombre]) => ({ ...(porId.get(id) || {}), id, nombre })).sort((a, b) => num(b.sesiones) - num(a.sesiones));
+    const fila = (etiqueta, valor) => `<div><dt>${etiqueta}</dt><dd>${fmt(valor)}</dd></div>`;
+    html += `${titulo("Juego por juego", "Una visita puede pasar por varios juegos, por eso la suma puede ser mayor que el total de arriba.")}<div class="juegos">${fichas.map((g) => `
+      <article class="card juego">
+        <h3>${esc(g.nombre)}</h3>
+        <p class="j-num">${cnt(g.sesiones)} <span>${num(g.sesiones) === 1 ? "visita" : "visitas"}</span></p>
+        <dl>
+          ${fila("Entraron por aquí", g.entraron)}
+          ${SIN_PARTIDAS.has(g.id) ? "" : fila("Partidas empezadas", g.partidas) + fila("Partidas terminadas", g.terminadas)}
+          ${fila("Compartidas", g.compartidas)}
+          ${fila("Pasaron a la tienda", g.tienda)}
+          ${fila("Agregaron al carrito", g.agregaron)}
+          ${fila("Clic a WhatsApp", g.wa)}
+          ${fila("Pedido enviado", g.pedido)}
+        </dl>
+      </article>`).join("")}</div>`;
+
+    const fams = origenesJuegos(j);
+    html += `${titulo("De dónde vienen los que juegan", "El origen con el que empezó la visita.")}<div class="card">${barras(fams.slice(0, 10).map((f) => {
+      const info = O.FAMILIAS[f.familia] || O.FAMILIAS.otros;
+      return { pre: logo(f.familia, 26), lab: esc(info.t), sub: `${plural(f.entraron, "entró", "entraron")} por un juego`, n: f.sesiones, extra: fmtPct(f.sesiones, t.sesiones), color: colorCanal(info.canal) };
+    }))}</div>
+    <p class="note">Las partidas se cuentan desde el 29 de diciembre de 2026; las visitas a los juegos, desde antes. Tus visitas no suman en los dispositivos donde abriste este panel.</p>`;
+    return html;
+  };
+
+  // ======================================================================
   // CÓMO SE MIDE
   // ======================================================================
   const dibujarAyuda = () => {
@@ -849,6 +931,7 @@
       <li><strong>Intención de compra</strong>: agregó al carrito, inició la compra, envió el pedido o escribió por WhatsApp desde un producto.</li>
       <li><strong>Origen</strong>: primero la marca del enlace (?src= o utm_source); si no hay, el sitio de procedencia; si tampoco, «Directo».</li>
       <li><strong>Flechas ▲▼</strong>: comparación con el período anterior de igual duración (si incluye hoy, hasta la misma hora).</li>
+      <li><strong>Juegos</strong>: «entraron por un juego» cuenta las visitas cuya primera página fue un juego. «Pasaron a la tienda» es abrir, después de jugar, otra página o un producto.</li>
       <li><strong>Solo Perú</strong>: por el país de la IP; si no existe, por la zona horaria del equipo.</li>
       <li>No coincide exactamente con Google Analytics: cada sistema filtra robots a su manera. No se guardan nombres, correos, teléfonos ni IP.</li>
     </ul></div>
@@ -863,7 +946,7 @@
   // ======================================================================
   // Orquestación
   // ======================================================================
-  const DIBUJOS = { resumen: dibujarResumen, origen: dibujarOrigen, productos: dibujarProductos, comportamiento: dibujarComportamiento, audiencia: dibujarAudiencia, ayuda: dibujarAyuda };
+  const DIBUJOS = { resumen: dibujarResumen, juegos: dibujarJuegos, origen: dibujarOrigen, productos: dibujarProductos, comportamiento: dibujarComportamiento, audiencia: dibujarAudiencia, ayuda: dibujarAyuda };
   const sucio = new Set();
   const argsActuales = () => ({ p_desde: estado.rango.desde, p_hasta: estado.rango.hasta, p_solo_peru: $("#chkPeru").checked });
 
@@ -957,9 +1040,10 @@
       const soloPeru = $("#chkPeru").checked;
       const a = { p_desde: R.desde, p_hasta: R.hasta, p_solo_peru: soloPeru };
       const b = R.comp ? { p_desde: R.prevDesde, p_hasta: R.prevHasta, p_solo_peru: soloPeru } : null;
-      const [resumen, entradas, detalle, prevRes, prevDet] = await Promise.all([
+      const [resumen, entradas, detalle, prevRes, prevDet, juegos, prevJue] = await Promise.all([
         rpc("panel_resumen", a), rpc("panel_entradas", a), rpc("panel_detalle", a),
         b ? rpc("panel_resumen", b) : null, b ? rpc("panel_detalle", b) : null,
+        rpc("panel_juegos", a), b ? rpc("panel_juegos", b) : null,
       ]);
       if (resumen.error) {
         if (String(resumen.error.message || "").includes("No autorizado")) { mostrarSinAcceso(); return; }
@@ -969,7 +1053,8 @@
         resumen: resumen.data || {},
         entradas: entradas && !entradas.error ? entradas.data || [] : [],
         detalle: detalle && !detalle.error ? detalle.data : null,
-        prev: prevRes && !prevRes.error ? { resumen: prevRes.data || {}, detalle: prevDet && !prevDet.error ? prevDet.data : null } : null,
+        juegos: juegos && !juegos.error ? juegos.data : null,
+        prev: prevRes && !prevRes.error ? { resumen: prevRes.data || {}, detalle: prevDet && !prevDet.error ? prevDet.data : null, juegos: prevJue && !prevJue.error ? prevJue.data : null } : null,
       };
       estado.modulos.clear();
       dibujarTodo();

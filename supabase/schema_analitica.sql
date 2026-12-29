@@ -41,7 +41,7 @@ create table if not exists public.web_eventos (
     'visita', 'ver_producto', 'filtrar', 'buscar', 'agregar_carrito',
     'abrir_carrito', 'iniciar_compra', 'pedido_whatsapp', 'clic_whatsapp',
     'compartir', 'tiempo',
-    'me_gusta', 'quitar_me_gusta'
+    'me_gusta', 'quitar_me_gusta', 'juego_inicio', 'juego_fin'
   ))
 );
 

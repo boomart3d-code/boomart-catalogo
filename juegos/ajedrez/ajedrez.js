@@ -4,6 +4,7 @@
   const RUTA = "../../assets/juegos/ajedrez/", AUDIO = "../../assets/sombrero/audio/";
   const $ = (id) => document.getElementById(id);
   const ga = (n, p) => { try { window.gtag && window.gtag("event", n, p || {}); } catch (_) {} };
+  const bt = (n, p) => { try { window.BoomartTrack && window.BoomartTrack.event(n, p); } catch (_) {} };
   const NOMBRE = { p: "peon", r: "torre", n: "caballo", b: "alfil", q: "reina", k: "rey" };
   const ROTULO = { q: "Reina", r: "Torre", b: "Alfil", n: "Caballo" };
   const BASE = { peon: 0.68, torre: 0.82, caballo: 0.82, alfil: 0.76, reina: 0.8, rey: 0.86 };
@@ -334,6 +335,7 @@
     olvida(); clearTimeout(ocio);
     $("turno").textContent = e.fin === "mate" ? "Jaque mate" : e.fin === "rendicion" ? "Fin" : "Tablas";
     ga("ajedrez_fin", { motivo: e.fin, jugadas: jugadas.length, modo, nivel: modo === "ron" ? nivel : 0, ganador: e.ganador || "" });
+    bt("juego_fin", { o: "ajedrez", d: { r: e.fin, modo } });
     const contra = modo === "ron";
     let titulo, texto, id = null;
     if (e.fin === "mate" || e.fin === "rendicion") {
@@ -460,6 +462,7 @@
     suena("magia", 0.5); avisa("¡A jugar!");
     if (modo === "ron") Rival.dice("saludo", "explica");
     ga("ajedrez_inicio", { casa1: casas.w, casa2: casas.b, modo, nivel: modo === "ron" ? nivel : 0 });
+    bt("juego_inicio", { o: "ajedrez", d: { modo } });
   }
   function portada() {
     partida++; pedido++; ocupado = false; elegida = null; posibles = [];

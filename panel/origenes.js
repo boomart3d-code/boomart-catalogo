@@ -162,6 +162,8 @@
     else if (f === "tiktok" && PAGO.test(m)) fam = "tiktok_ads";
     else if (f === "directo") fam = "directo";
     else if (f === "compartir") { fam = "compartidos"; det = r ? `Abierto desde ${refLabel(r)}` : "Abierto sin dato de referencia"; }
+    // Retos, tarjetas y cromos que la gente comparte desde los juegos.
+    else if (/^(reto|tarjeta|cromo|reto-sombrero|wa-sombrero)$/.test(f)) { fam = "compartidos"; det = "Compartido desde un juego"; }
     else if (CHATGPT.test(f)) fam = "chatgpt";
     else if (f === "ia") fam = porHost(m) || porHost(r) || "otras_ia";
     else if (r === "com.google.android.gm" || r === "mail.google.com") fam = "correo";

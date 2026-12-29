@@ -402,3 +402,16 @@ details.plegable > .in { padding: 0 18px 18px; }
   .modal-in { border-radius: 0; min-height: 100%; padding: 16px; }
   .cols { height: 170px; }
 }
+
+/* ---------- Juegos ---------- */
+.tile.fija { cursor: default; padding-bottom: 16px; }
+.tile.fija:hover { transform: none; box-shadow: var(--sombra); }
+.t-nota { color: var(--muted); font-size: .8rem; line-height: 1.35; font-weight: 600; }
+.juegos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+.juego h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.j-num { margin: 0 0 8px; font-family: "Barlow Condensed", Inter, sans-serif; font-size: 2.4rem; font-weight: 800; line-height: 1; color: var(--dato); }
+.j-num span:not(.cnt) { font-family: Inter, sans-serif; font-size: .84rem; font-weight: 600; color: var(--muted); }
+.juego dl { margin: 0; }
+.juego dl div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); font-size: .88rem; }
+.juego dt { color: var(--muted); }
+.juego dd { margin: 0; font-weight: 800; }

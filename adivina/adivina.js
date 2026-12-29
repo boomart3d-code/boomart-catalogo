@@ -345,6 +345,7 @@
     gesto("guino");
     destello();
     ga("adivina_inicio", { reto: nombreReto ? 1 : 0 });
+    bt("juego_inicio", { o: "adivina" });
     const mia = ++partida, saludo = frase("bienvenida");
     calla();
     decir(saludo, "");
@@ -557,6 +558,7 @@
     $("fTitulo").textContent = g ? (P.id === "dumbledore" ? "Dumbledore se adivinó a sí mismo" : "Dumbledore adivinó a " + P.n) : "¡Le ganaste a Dumbledore!";
     $("fSub").textContent = g ? "Y solo necesitó " + n + " preguntas. ¿Crees que tus amigos le pueden ganar?" : "Pocos magos lo logran. Presume tu victoria y reta a tus amigos.";
     $("final").classList.remove("mago-oculto");
+    bt("juego_fin", { o: "adivina", d: { r: g ? "adivinado" : "no_adivinado" } });
     productos(g ? P.id : "");
     setTimeout(() => { modoJuego(false); $("final").scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" }); }, 1200);
   }
@@ -570,6 +572,7 @@
     partida++; calla(); di("reinicio");
     inicioMs = Date.now();
     ga("adivina_otra", {});
+    bt("juego_inicio", { o: "adivina" });
     setTimeout(preguntar, 900);
   });
 

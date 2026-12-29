@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="recorridos.css?v=1">
-  <link rel="stylesheet" href="panel.css?v=2">
+  <link rel="stylesheet" href="panel.css?v=3">
 </head>
 <body>
   <header class="top">
@@ -69,6 +69,7 @@
     <nav class="tabs-wrap" aria-label="Secciones del panel">
       <div class="tabs" role="tablist">
         <button class="tab" type="button" role="tab" data-tab="resumen">Resumen</button>
+        <button class="tab" type="button" role="tab" data-tab="juegos">Juegos</button>
         <button class="tab" type="button" role="tab" data-tab="origen">Orígenes</button>
         <button class="tab" type="button" role="tab" data-tab="productos">Productos</button>
         <button class="tab" type="button" role="tab" data-tab="comportamiento">Qué hacen</button>
@@ -80,6 +81,7 @@
 
     <main>
       <section class="vista" data-vista="resumen"></section>
+      <section class="vista" data-vista="juegos" hidden></section>
       <section class="vista" data-vista="origen" hidden></section>
       <section class="vista" data-vista="productos" hidden></section>
       <section class="vista" data-vista="comportamiento" hidden></section>
@@ -98,10 +100,10 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="../src/supabase-config.js?v=1"></script>
-  <script src="origenes.js?v=2"></script>
+  <script src="origenes.js?v=3"></script>
   <script src="recorridos.js?v=5"></script>
   <script src="visitas-chatgpt.js?v=1"></script>
   <script src="polos-gustan.js?v=1"></script>
-  <script src="panel.js?v=3"></script>
+  <script src="panel.js?v=4"></script>
 </body>
 </html>

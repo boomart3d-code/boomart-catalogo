@@ -230,6 +230,7 @@
     if (!datos) return;
     prepararSonido(); suena("lechuza"); suena("pergamino");
     ga("test_inicio", { test: "sombrero" });
+    bt("juego_inicio", { o: "sombrero" });
     $("portada").classList.add("sb-hide");
     // el escenario arriba del todo: en celulares bajos el botón queda más abajo y se cortaría el sombrero
     window.scrollTo({ top: $("stage").getBoundingClientRect().top + window.scrollY, behavior: reducido ? "auto" : "smooth" });
@@ -479,6 +480,7 @@
     poseBum("emocionado", true);
     confeti([C.c1, C.c2, "#ffffff"]);
     ga("test_resultado", { test: "sombrero", resultado: C.nombre, modo: modo });
+    bt("juego_fin", { o: "sombrero", d: { r: C.nombre } });
     await espera(reducido ? 600 : 2600);
     mostrarResultado();
   }
@@ -615,14 +617,14 @@
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => window.open("https://wa.me/?text=" + encodeURIComponent(textoCompartir() + url), "_blank"), 600);
       }
-      bt("compartir", { b: "sombrero_imagen", d: { casa: CASAS[resultado].nombre } });
+      bt("compartir", { o: "sombrero", b: "sombrero_imagen", d: { casa: CASAS[resultado].nombre } });
       ga("test_compartir_imagen", { test: "sombrero", resultado: CASAS[resultado].nombre });
     } finally { btn.disabled = false; btn.textContent = orig; }
   }
   $("bImagen").addEventListener("click", (e) => compartirImagen(e.currentTarget));
   $("bReto").addEventListener("click", async () => {
     const url = enlace("reto-sombrero"), t = textoCompartir();
-    bt("compartir", { b: "sombrero_reto", d: { casa: CASAS[resultado].nombre } });
+    bt("compartir", { o: "sombrero", b: "sombrero_reto", d: { casa: CASAS[resultado].nombre } });
     ga("test_reto", { test: "sombrero" });
     if (navigator.share) { try { await navigator.share({ text: t + url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
     window.open("https://wa.me/?text=" + encodeURIComponent(t + url), "_blank");
@@ -635,6 +637,7 @@
     st.scrollIntoView({ behavior: "smooth" });
     cara("base", true);
     ga("test_repetir", { test: "sombrero" });
+    bt("juego_inicio", { o: "sombrero" });
     elegirModo();
   });
 })();

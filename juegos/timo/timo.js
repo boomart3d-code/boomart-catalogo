@@ -250,6 +250,7 @@
     modoJuego(true);
     gesto("guino"); destello();
     ga("timo_inicio", {});
+    bt("juego_inicio", { o: "timo" });
     const mia = ++sesion, cual = primeraVez ? "intro" : "otra"; primeraVez = false;
     const dijo = await presenta(cual);
     if (mia !== sesion) return;
@@ -371,6 +372,7 @@
     $("nota").classList.remove("t-oculto");
     Cromos.registraPartida(puntos);
     ga("timo_nota", { nota: N.letra, aciertos, puntos, segundos: Math.round((Date.now() - inicioMs) / 1000) });
+    bt("juego_fin", { o: "timo", d: { r: N.letra } });
     premio = null;
     if (N.marco) {
       premio = await Cromos.otorga(N.marco);
