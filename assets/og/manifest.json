@@ -3239,5 +3239,40 @@
     "width": 960,
     "height": 1200,
     "bytes": 27464
+  },
+  "colgador-de-llaves-friends": {
+    "source": "assets/products/colgador-de-llaves-friends-01.webp",
+    "hash": "338fbbf222945ae1",
+    "width": 960,
+    "height": 1200,
+    "bytes": 36193
+  },
+  "duo-palomeras-iron-man-y-batman": {
+    "source": "assets/products/duo-palomeras-iron-man-y-batman-01.webp",
+    "hash": "314625113d343360",
+    "width": 960,
+    "height": 1200,
+    "bytes": 50001
+  },
+  "combo-gamer-zelda-soporte-y-cofre": {
+    "source": "assets/products/combo-gamer-zelda-soporte-y-cofre-01.webp",
+    "hash": "6e43e5017c133fef",
+    "width": 960,
+    "height": 1200,
+    "bytes": 45999
+  },
+  "combo-harry-potter-sombrero-y-sujetalibros": {
+    "source": "assets/products/combo-harry-potter-sombrero-y-sujetalibros-01.webp",
+    "hash": "995053aa61c96cd5",
+    "width": 960,
+    "height": 1200,
+    "bytes": 87071
+  },
+  "lampara-anden-9-3-4-y-porta-varita": {
+    "source": "assets/products/lampara-anden-9-3-4-y-porta-varita-01.webp",
+    "hash": "46b5bed2fe77082d",
+    "width": 960,
+    "height": 1200,
+    "bytes": 58743
   }
 }

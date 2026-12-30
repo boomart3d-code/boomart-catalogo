@@ -6,7 +6,7 @@
   "temas": [
     {
       "tema": "gaming",
-      "productos": 165,
+      "productos": 166,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
@@ -28,7 +28,7 @@
     },
     {
       "tema": "cine-y-series",
-      "productos": 76,
+      "productos": 80,
       "filtroEtiqueta": {
         "field": "ads_metadata.custom_label_0",
         "operator": "in",
@@ -310,7 +310,7 @@
     },
     {
       "product_category": "Cine y series > Harry Potter",
-      "productos": 14,
+      "productos": 15,
       "item_ids": [
         "fawkes-fenix-de-dumbledore",
         "castillo-de-hogwarts",
@@ -325,7 +325,8 @@
         "figura-chibi-ron-weasley",
         "figura-chibi-voldemort",
         "figura-chibi-dobby",
-        "figura-chibi-sirius-black"
+        "figura-chibi-sirius-black",
+        "combo-harry-potter-sombrero-y-sujetalibros"
       ]
     },
     {
@@ -338,19 +339,28 @@
     },
     {
       "product_category": "Cine y series > Harry Potter > Lamparas",
-      "productos": 2,
+      "productos": 3,
       "item_ids": [
         "lampara-sombrero-seleccionador",
-        "lampara-lunar-hogwarts"
+        "lampara-lunar-hogwarts",
+        "lampara-anden-9-3-4-y-porta-varita"
       ]
     },
     {
       "product_category": "Cine y series > Marvel y DC > Palomeras",
-      "productos": 3,
+      "productos": 4,
       "item_ids": [
         "palomera-cara-de-spiderman",
         "palomera-spiderman",
-        "palomera-dr-doom"
+        "palomera-dr-doom",
+        "duo-palomeras-iron-man-y-batman"
+      ]
+    },
+    {
+      "product_category": "Cine y series > Series",
+      "productos": 1,
+      "item_ids": [
+        "colgador-de-llaves-friends"
       ]
     },
     {
@@ -742,7 +752,7 @@
     },
     {
       "product_category": "Gaming > Zelda",
-      "productos": 18,
+      "productos": 19,
       "item_ids": [
         "skins-zelda-nintendo-switch-2",
         "skins-zelda-nintendo-switch-2-coleccion-completa",
@@ -762,7 +772,8 @@
         "zelda-lynel-plateado",
         "zelda-mascara-bokoblin",
         "zelda-ezlo-gorro-encogedor",
-        "zelda-poni-suenos"
+        "zelda-poni-suenos",
+        "combo-gamer-zelda-soporte-y-cofre"
       ]
     }
   ],
@@ -1090,8 +1101,8 @@
       "nombre": "Gaming",
       "descripcion": "Videojuegos: Super Mario, God of War y Zelda, soportes de mando y skins para Nintendo Switch 2.",
       "sugerenciaContexto": "Jugadores que organizan su setup o buscan accesorios y piezas de videojuegos como Zelda, GTA o The Last of Us.",
-      "productos": 169,
-      "filas": 170,
+      "productos": 170,
+      "filas": 171,
       "precioMinPEN": 25,
       "precioMaxPEN": 880,
       "filtroItemId": {
@@ -1267,7 +1278,8 @@
           "videojuegos-crash-bandicoot",
           "videojuegos-gta-trevor-philips",
           "videojuegos-gta-michael-de-santa",
-          "videojuegos-gta-franklin"
+          "videojuegos-gta-franklin",
+          "combo-gamer-zelda-soporte-y-cofre"
         ]
       },
       "productIds": [
@@ -1439,7 +1451,8 @@
         "videojuegos-crash-bandicoot",
         "videojuegos-gta-trevor-philips",
         "videojuegos-gta-michael-de-santa",
-        "videojuegos-gta-franklin"
+        "videojuegos-gta-franklin",
+        "combo-gamer-zelda-soporte-y-cofre"
       ]
     },
     {
@@ -1447,8 +1460,8 @@
       "nombre": "Decoracion",
       "descripcion": "Macetas, decoracion navidena, lamparas y piezas de exhibicion para el hogar.",
       "sugerenciaContexto": "Personas que decoran su casa, escritorio o mesa con piezas tematicas, macetas o decoracion navidena.",
-      "productos": 90,
-      "filas": 138,
+      "productos": 93,
+      "filas": 141,
       "precioMinPEN": 25,
       "precioMaxPEN": 1500,
       "filtroItemId": {
@@ -1592,7 +1605,10 @@
           "navidad-capo-noel",
           "star-wars-craneo-de-mythosaurio",
           "star-wars-esfera-estrella-de-la-muerte",
-          "star-wars-esfera-caza-tie"
+          "star-wars-esfera-caza-tie",
+          "colgador-de-llaves-friends",
+          "duo-palomeras-iron-man-y-batman",
+          "lampara-anden-9-3-4-y-porta-varita"
         ]
       },
       "productIds": [
@@ -1685,7 +1701,10 @@
         "navidad-capo-noel",
         "star-wars-craneo-de-mythosaurio",
         "star-wars-esfera-estrella-de-la-muerte",
-        "star-wars-esfera-caza-tie"
+        "star-wars-esfera-caza-tie",
+        "colgador-de-llaves-friends",
+        "duo-palomeras-iron-man-y-batman",
+        "lampara-anden-9-3-4-y-porta-varita"
       ]
     },
     {
@@ -2530,8 +2549,8 @@
       "nombre": "Ideas de regalo",
       "descripcion": "Piezas hasta S/100, toda la categoria Navidad y productos marcados como regalo.",
       "sugerenciaContexto": "Personas que buscan un regalo original para fans de anime, videojuegos, cine o decoracion.",
-      "productos": 233,
-      "filas": 242,
+      "productos": 238,
+      "filas": 247,
       "precioMinPEN": 10,
       "precioMaxPEN": 220,
       "filtroItemId": {
@@ -2779,7 +2798,12 @@
           "star-wars-llavero-mini-vader",
           "star-wars-kit-caza-tie",
           "star-wars-mini-vader-poses-de-accion",
-          "star-wars-sable-de-luz-antiestres"
+          "star-wars-sable-de-luz-antiestres",
+          "colgador-de-llaves-friends",
+          "duo-palomeras-iron-man-y-batman",
+          "combo-gamer-zelda-soporte-y-cofre",
+          "combo-harry-potter-sombrero-y-sujetalibros",
+          "lampara-anden-9-3-4-y-porta-varita"
         ]
       },
       "productIds": [
@@ -3015,7 +3039,12 @@
         "star-wars-llavero-mini-vader",
         "star-wars-kit-caza-tie",
         "star-wars-mini-vader-poses-de-accion",
-        "star-wars-sable-de-luz-antiestres"
+        "star-wars-sable-de-luz-antiestres",
+        "colgador-de-llaves-friends",
+        "duo-palomeras-iron-man-y-batman",
+        "combo-gamer-zelda-soporte-y-cofre",
+        "combo-harry-potter-sombrero-y-sujetalibros",
+        "lampara-anden-9-3-4-y-porta-varita"
       ]
     },
     {
@@ -3103,8 +3132,8 @@
       "nombre": "Cine y series",
       "descripcion": "Harry Potter, Marvel, DC, superheroes, Tortugas Ninja, Star Wars y otras piezas de cine y series.",
       "sugerenciaContexto": "Fans de Harry Potter, Marvel, DC o Star Wars que buscan piezas de coleccion o decoracion.",
-      "productos": 105,
-      "filas": 106,
+      "productos": 109,
+      "filas": 110,
       "precioMinPEN": 10,
       "precioMaxPEN": 550,
       "filtroItemId": {
@@ -3216,7 +3245,11 @@
           "star-wars-llavero-mini-vader",
           "star-wars-kit-caza-tie",
           "star-wars-mini-vader-poses-de-accion",
-          "star-wars-sable-de-luz-antiestres"
+          "star-wars-sable-de-luz-antiestres",
+          "colgador-de-llaves-friends",
+          "duo-palomeras-iron-man-y-batman",
+          "combo-harry-potter-sombrero-y-sujetalibros",
+          "lampara-anden-9-3-4-y-porta-varita"
         ]
       },
       "productIds": [
@@ -3324,7 +3357,11 @@
         "star-wars-llavero-mini-vader",
         "star-wars-kit-caza-tie",
         "star-wars-mini-vader-poses-de-accion",
-        "star-wars-sable-de-luz-antiestres"
+        "star-wars-sable-de-luz-antiestres",
+        "colgador-de-llaves-friends",
+        "duo-palomeras-iron-man-y-batman",
+        "combo-harry-potter-sombrero-y-sujetalibros",
+        "lampara-anden-9-3-4-y-porta-varita"
       ]
     },
     {

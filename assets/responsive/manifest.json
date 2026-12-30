@@ -2940,6 +2940,215 @@
       ]
     ]
   },
+  "assets/products/colgador-de-llaves-friends-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/colgador-de-llaves-friends-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/colgador-de-llaves-friends-01-6018faff1e5c-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/colgador-de-llaves-friends-01-6018faff1e5c-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/colgador-de-llaves-friends-01-6018faff1e5c-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/colgador-de-llaves-friends-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/colgador-de-llaves-friends-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/colgador-de-llaves-friends-02-dc6d00bc189d-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/colgador-de-llaves-friends-02-dc6d00bc189d-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/colgador-de-llaves-friends-02-dc6d00bc189d-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/combo-gamer-zelda-soporte-y-cofre-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/combo-gamer-zelda-soporte-y-cofre-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-01-70ce902219f3-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-01-70ce902219f3-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-01-70ce902219f3-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/combo-gamer-zelda-soporte-y-cofre-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/combo-gamer-zelda-soporte-y-cofre-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-02-b71ef1b5b20a-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-02-b71ef1b5b20a-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-02-b71ef1b5b20a-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/combo-gamer-zelda-soporte-y-cofre-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/combo-gamer-zelda-soporte-y-cofre-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-03-bf92a840db56-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-03-bf92a840db56-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-03-bf92a840db56-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/combo-gamer-zelda-soporte-y-cofre-04.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/combo-gamer-zelda-soporte-y-cofre-04.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-04-961c8290e8a3-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-04-961c8290e8a3-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-04-961c8290e8a3-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/combo-gamer-zelda-soporte-y-cofre-05.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/combo-gamer-zelda-soporte-y-cofre-05.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-05-61309b96a924-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-05-61309b96a924-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/combo-gamer-zelda-soporte-y-cofre-05-61309b96a924-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/combo-harry-potter-sombrero-y-sujetalibros-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/combo-harry-potter-sombrero-y-sujetalibros-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/combo-harry-potter-sombrero-y-sujetalibros-01-9c4081e37ef1-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/combo-harry-potter-sombrero-y-sujetalibros-01-9c4081e37ef1-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/combo-harry-potter-sombrero-y-sujetalibros-01-9c4081e37ef1-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/combo-harry-potter-sombrero-y-sujetalibros-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/combo-harry-potter-sombrero-y-sujetalibros-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/combo-harry-potter-sombrero-y-sujetalibros-02-3c75d372e60f-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/combo-harry-potter-sombrero-y-sujetalibros-02-3c75d372e60f-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/combo-harry-potter-sombrero-y-sujetalibros-02-3c75d372e60f-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/combo-harry-potter-sombrero-y-sujetalibros-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/combo-harry-potter-sombrero-y-sujetalibros-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/combo-harry-potter-sombrero-y-sujetalibros-03-f572e0fa672e-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/combo-harry-potter-sombrero-y-sujetalibros-03-f572e0fa672e-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/combo-harry-potter-sombrero-y-sujetalibros-03-f572e0fa672e-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/combo-harry-potter-sombrero-y-sujetalibros-04.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/combo-harry-potter-sombrero-y-sujetalibros-04.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/combo-harry-potter-sombrero-y-sujetalibros-04-e8dd64639467-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/combo-harry-potter-sombrero-y-sujetalibros-04-e8dd64639467-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/combo-harry-potter-sombrero-y-sujetalibros-04-e8dd64639467-720w.webp"
+      ]
+    ]
+  },
   "assets/products/corona-de-elfo-1.webp": {
     "w": 1254,
     "h": 1254,
@@ -7576,6 +7785,101 @@
       ]
     ]
   },
+  "assets/products/duo-palomeras-iron-man-y-batman-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/duo-palomeras-iron-man-y-batman-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-01-c6e5428077bd-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-01-c6e5428077bd-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-01-c6e5428077bd-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/duo-palomeras-iron-man-y-batman-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/duo-palomeras-iron-man-y-batman-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-02-b46d09a3a2a9-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-02-b46d09a3a2a9-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-02-b46d09a3a2a9-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/duo-palomeras-iron-man-y-batman-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/duo-palomeras-iron-man-y-batman-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-03-d3d3d5926fe2-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-03-d3d3d5926fe2-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-03-d3d3d5926fe2-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/duo-palomeras-iron-man-y-batman-04.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/duo-palomeras-iron-man-y-batman-04.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-04-c29ff63cf380-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-04-c29ff63cf380-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-04-c29ff63cf380-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/duo-palomeras-iron-man-y-batman-05.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/duo-palomeras-iron-man-y-batman-05.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-05-53a1ddb4fef4-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-05-53a1ddb4fef4-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/duo-palomeras-iron-man-y-batman-05-53a1ddb4fef4-720w.webp"
+      ]
+    ]
+  },
   "assets/products/escudo-zelda-hero.webp": {
     "w": 1122,
     "h": 1402,
@@ -9965,6 +10269,82 @@
       [
         720,
         "assets/responsive/products/figuras-michael-jackson-thriller-03-853745da5a69-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/lampara-anden-9-3-4-y-porta-varita-01.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/lampara-anden-9-3-4-y-porta-varita-01.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/lampara-anden-9-3-4-y-porta-varita-01-25e6ac47fe3a-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/lampara-anden-9-3-4-y-porta-varita-01-25e6ac47fe3a-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/lampara-anden-9-3-4-y-porta-varita-01-25e6ac47fe3a-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/lampara-anden-9-3-4-y-porta-varita-02.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/lampara-anden-9-3-4-y-porta-varita-02.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/lampara-anden-9-3-4-y-porta-varita-02-3689b4a80340-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/lampara-anden-9-3-4-y-porta-varita-02-3689b4a80340-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/lampara-anden-9-3-4-y-porta-varita-02-3689b4a80340-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/lampara-anden-9-3-4-y-porta-varita-03.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/lampara-anden-9-3-4-y-porta-varita-03.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/lampara-anden-9-3-4-y-porta-varita-03-6d4a6c5c28ca-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/lampara-anden-9-3-4-y-porta-varita-03-6d4a6c5c28ca-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/lampara-anden-9-3-4-y-porta-varita-03-6d4a6c5c28ca-720w.webp"
+      ]
+    ]
+  },
+  "assets/products/lampara-anden-9-3-4-y-porta-varita-04.webp": {
+    "w": 1200,
+    "h": 1500,
+    "src": "assets/products/lampara-anden-9-3-4-y-porta-varita-04.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/lampara-anden-9-3-4-y-porta-varita-04-ef7a45c6c964-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/lampara-anden-9-3-4-y-porta-varita-04-ef7a45c6c964-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/lampara-anden-9-3-4-y-porta-varita-04-ef7a45c6c964-720w.webp"
       ]
     ]
   },
