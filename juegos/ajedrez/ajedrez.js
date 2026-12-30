@@ -7,9 +7,24 @@
   const bt = (n, p) => { try { window.BoomartTrack && window.BoomartTrack.event(n, p); } catch (_) {} };
   const NOMBRE = { p: "peon", r: "torre", n: "caballo", b: "alfil", q: "reina", k: "rey" };
   const ROTULO = { q: "Reina", r: "Torre", b: "Alfil", n: "Caballo" };
-  const BASE = { peon: 0.68, torre: 0.82, caballo: 0.82, alfil: 0.76, reina: 0.8, rey: 0.86 };
-  const MARGEN = 1.25;                                    // sitio por encima del tablero para las fichas del fondo
-  const clave = (p) => NOMBRE[p.toLowerCase()] + "_" + (p === p.toUpperCase() ? "b" : "n");
+  const LETRA = { p: "", r: "T", n: "C", b: "A", q: "D", k: "R" };     // notación en español
+  const VALOR = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+  // cada ficha tiene dos dibujos: f = de frente (el rival te mira) y e = de espaldas (las tuyas miran al rival)
+  // medidas en casillas: ficha-lado = [x, y, ancho, alto] desde el centro de su base
+  const FICHA = {"peon-f":[-0.4735,-0.7293,0.9149,1.0141],"peon-e":[-0.4758,-0.8483,0.9149,1.185],"torre-f":[-0.5049,-1.0734,0.9921,1.3834],"torre-e":[-0.5046,-1.1519,0.9866,1.4826],"caballo-f":[-0.4731,-1.4726,1.0086,1.681],"caballo-e":[-0.4535,-1.1378,1.1023,1.5157],"alfil-f":[-0.4588,-1.0819,1.0747,1.3944],"alfil-e":[-0.6146,-1.1962,1.0692,1.5046],"reina-f":[-0.4939,-1.0978,0.9866,1.433],"reina-e":[-0.4905,-1.1643,0.981,1.4936],"rey-f":[-0.496,-1.2461,0.9921,1.5763],"rey-e":[-0.4944,-1.1075,0.9866,1.4385]};
+  const TALLA = { peon: 1.02, torre: 0.97, caballo: 0.94, alfil: 0.94, reina: 0.96, rey: 0.99 };
+  const TAB = { q: 0.017045, ay: 1.01136, w: 9.1591, h: 8.5758, oy: 7.5564 };   // proyección del tablero (ligera perspectiva)
+  const MESA = { w: 19.4773, h: 11.3295, top: 8.0887 };
+  const quieto = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const nombre = (p) => NOMBRE[p.toLowerCase()];
+  const bandoDe = (p) => (p === p.toUpperCase() ? "w" : "b");
+  const dibujo = (p, lado) => RUTA + "fichas/" + casas[bandoDe(p)] + "-" + nombre(p) + "-" + (bandoDe(p) === "w" ? "b" : "n") + "-" + (lado || "f") + ".webp?v=1";
+  const ladoDe = (p) => (bandoDe(p) === (volteado ? "b" : "w") ? "e" : "f");
+  // lo que se cuenta de cada personaje al tocarlo
+  const PERSONAJE = {
+    p: ["Peón", "Avanza de frente y captura en diagonal."], r: ["Torre", "Avanza recto: de frente o de lado."], n: ["Caballo", "Salta en forma de L sobre las demás."],
+    b: ["Alfil", "Se desliza en diagonal."], q: ["Reina", "La más poderosa: va en cualquier dirección."], k: ["Rey", "Un paso a cualquier lado. ¡Protégelo!"],
+  };
 
   // ---------- las cuatro casas (nombres y escudos propios) ----------
   // las cuatro casas, con los escudos del test del Sombrero
@@ -24,8 +39,8 @@
   }
 
   // ---------- estado ----------
-  let D = null, g = null, jugadas = [], casas = { w: "gryffindor", b: "slytherin" }, girar = true, volteado = false, elegida = null, posibles = [];
-  let jugando = false, ocupado = false, s = 1, aum = 1, piezas = new Map(), partida = 0;
+  let g = null, jugadas = [], notas = [], casas = { w: "gryffindor", b: "slytherin" }, girar = true, volteado = false, elegida = null, posibles = [];
+  let jugando = false, ocupado = false, s = 1, ancha = false, piezas = new Map(), partida = 0;
   let modo = "ron", nivel = 2, motor = null, pedido = 0, ocio = 0;
   const CLAVE = "bm_ajedrez_v1";
   const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ casas, girar, jugadas, modo, nivel })); } catch (_) {} };
@@ -87,14 +102,14 @@
 
   // la jugada se piensa aparte para que la pantalla no se trabe
   function piensa(n) {
-    const id = ++pedido, lista = jugadas.slice();
+    const id = ++pedido, hechas = jugadas.slice();
     return new Promise((ok) => {
       const aqui = () => setTimeout(() => { const mv = IA.elige(g, n); ok(mv ? [mv.desde, mv.hasta, mv.corona || ""] : null); }, 40);
       try {
-        if (!motor) motor = new Worker("ron-motor.js?v=1");
+        if (!motor) motor = new Worker("ron-motor.js?v=2");
         motor.onmessage = (e) => { if (e.data.id === id) ok(e.data.mv); };
         motor.onerror = () => { motor = null; aqui(); };
-        motor.postMessage({ id, jugadas: lista, nivel: n });
+        motor.postMessage({ id, jugadas: hechas, nivel: n });
       } catch (_) { aqui(); }
     });
   }
@@ -137,59 +152,102 @@
   }
 
   // ---------- geometría ----------
-  const elev = () => (D.elev * Math.PI) / 180;
-  const altoBase = () => D.h / D.ppu;
+  // proy: (columna, fila) del tablero, de 0 a 8, a la posición en el dibujo; k = tamaño según la distancia
+  function proy(u, v) {
+    const k = 1 / (1 + TAB.q * v);
+    return { x: ((u - 4) * k + TAB.w / 2) * s, y: (TAB.oy - TAB.ay * v * k) * s, k };
+  }
+  const pon = (el, x, y, w, h) => { el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = w + "px"; el.style.height = h + "px"; };
+  const limita = (x, a, b) => Math.max(a, Math.min(b, x));
   function mide() {
-    const z = $("zona"), W = z.clientWidth, H = z.clientHeight;
-    if (!W || !H || !D) return false;
-    const anchoU = D.w / D.ppu, altoU = altoBase() + MARGEN;
-    s = Math.min(W / (anchoU - 0.22), H / altoU);
-    aum = s < 50 ? 1.22 : 1.06;                             // en pantallas chicas las fichas van un poco más grandes
-    const t = $("tablero"), base = $("base");
-    t.style.width = anchoU * s + "px"; t.style.height = altoU * s + "px";
-    base.style.top = MARGEN * s + "px"; base.style.width = anchoU * s + "px"; base.style.height = altoBase() * s + "px";
-    const fondo = $("fondoTab"), alto = s * Math.sin(elev());        // casillas de respaldo, con la misma geometría
-    fondo.style.left = (D.w / D.ppu / 2 - 4) * s + "px"; fondo.style.width = 8 * s + "px"; fondo.style.height = 8 * alto + "px";
-    fondo.style.top = (MARGEN + altoBase() / 2 - 4 * Math.sin(elev()) + D.z0 * Math.cos(elev())) * s + "px";
-    fondo.style.backgroundSize = 2 * s + "px " + 2 * alto + "px";
+    const st = $("stage"), W = st.clientWidth, H = st.clientHeight, ron = modo === "ron";
+    if (!W || !H) return false;
+    ancha = W >= 900 && W > H * 1.15;
+    st.classList.toggle("ancha", ancha);
+    st.style.setProperty("--u", limita(H / 660, 1, 1.45).toFixed(3));   // en pantallas grandes, letras y botones crecen
+    if (!jugando) { Sala.encuadra({ W, H, partida: false }); return true; }
+    ["capRon", "capArriba", "capAbajo", "acciones", "lista", "ficha"].forEach((id) => { $(id).style.cssText = ""; });
+    const seguro = parseFloat(getComputedStyle($("acciones")).bottom) || 10;
+    const barra = $("top").offsetHeight || 50, abajo = ancha ? 14 : $("acciones").offsetHeight + seguro + 40;
+    const borde = MESA.top - TAB.oy;                        // lo que la mesa asoma por detrás del tablero
+    const aire = ancha ? limita(H * (ron ? 0.215 : 0.16), 84, 250) : barra + (ron ? limita(H * 0.12, 66, 150) : 40);
+    s = Math.min((W + (ancha ? -40 : 8)) / TAB.w, (H - abajo - aire) / (TAB.h + borde));
+    const anchoT = TAB.w * s, altoT = TAB.h * s, x0 = (W - anchoT) / 2;
+    let y0 = H - abajo - altoT;
+    if (!ancha && !ron) y0 = Math.min(y0, Math.max(aire + borde * s, (barra + H - abajo - altoT) / 2 + 20));
+    pon($("zona"), x0, y0, anchoT, altoT);
+    const e = ancha ? s : s * 1.42, orilla = y0 - borde * s;
+    pon($("mesa"), W / 2 - (MESA.w * e) / 2, orilla, MESA.w * e, MESA.h * e);
+    Sala.encuadra({ W, H, partida: true, ancha, solo: ron, mesa: orilla });
+    if (ron) {
+      // Ron está de pie detrás de la mesa: su cintura queda tapada por el borde
+      const libre = orilla - (ancha ? 4 : barra - 6), alto = Math.min(libre / 0.6, ancha ? 460 : W * 0.86, 470), an = (alto * 460) / 609;
+      const x = ancha ? W / 2 - an * 0.47 : W * 0.255 - an * 0.45, ve = Math.min(libre, alto * 0.9);
+      pon($("ronCaja"), x, orilla - ve - alto * 0.035, an, alto);
+      const h = $("habla"), hx = ancha ? W / 2 + an * 0.47 : W * 0.5;
+      h.style.left = hx + "px"; h.style.top = (ancha ? 16 : barra + 4) + "px"; h.style.width = (ancha ? Math.min(limita(W * 0.25, 320, 480), W - hx - 170) : W - hx - 8) + "px";
+    }
+    acomodaLados(W, H, x0, y0, anchoT, altoT, ron, barra);
+    const f = $("fondoTab");                                // casillas de respaldo, por si la imagen no carga
+    f.innerHTML = '<rect x="0" y="0" width="100%" height="100%" rx="6" fill="#26222c"/>' + Array.from({ length: 64 }, (_, i) => '<polygon points="' + esquinas(i % 8, i >> 3, 0) + '" fill="' + ((i % 8 + (i >> 3)) % 2 ? "#d9dcdf" : "#4d4a55") + '"/>').join("");
     return true;
   }
+  // lo que va alrededor del tablero: fichas capturadas, jugadas y botones
+  function acomodaLados(W, H, x0, y0, anchoT, altoT, ron, barra) {
+    const arriba = $(ron ? "capRon" : "capArriba"), ab = $("capAbajo"), ac = $("acciones"), li = $("lista"), fi = $("ficha");
+    if (ancha) {
+      const an = Math.min(limita(W * 0.15, 200, 300), x0 - 34), izq = x0 - an - 14, der = x0 + anchoT + 14, y = y0 + altoT * 0.1, alto = altoT * 0.42;
+      if (an < 90) { li.style.display = "none"; } else li.style.display = "";
+      arriba.style.left = izq + an * 0.27 + "px"; arriba.style.top = y + "px"; arriba.style.width = an * 0.73 + "px";
+      ab.style.left = der + "px"; ab.style.top = y + "px"; ab.style.width = an + "px";
+      li.style.left = izq - 6 + "px"; li.style.width = an + "px"; li.style.height = altoT * 0.42 + "px"; li.style.top = H - 22 - altoT * 0.42 + "px";
+      ac.style.left = der + 4 + "px"; ac.style.width = Math.min(an, limita(W * 0.125, 170, 240)) + "px"; ac.style.top = H - 22 - ac.offsetHeight + "px"; ac.style.bottom = "auto";
+      fi.style.left = der + "px"; fi.style.width = Math.min(an, limita(W * 0.125, 170, 240) + 8) + "px"; fi.style.bottom = 22 + ac.offsetHeight + 12 + "px";
+      return;
+    }
+    if (ron) { arriba.style.left = W * 0.5 - 2 + "px"; arriba.style.width = W * 0.5 + "px"; arriba.style.top = y0 - (MESA.top - TAB.oy) * s - 32 + "px"; }
+    else { arriba.style.left = "0"; arriba.style.width = "100%"; arriba.style.top = Math.max(barra + 2, y0 - (MESA.top - TAB.oy) * s - 38) + "px"; }
+    ab.style.left = "0"; ab.style.width = "100%"; ab.style.top = y0 + altoT + 2 + "px";
+    fi.style.left = fi.style.right = "8px"; fi.style.top = y0 + altoT + 1 + "px";
+  }
   const vista = (sq) => { const c = sq % 8, f = sq >> 3; return volteado ? [7 - c, 7 - f] : [c, f]; };
-  function centro(sq) {
-    const [c, f] = vista(sq);
-    return { x: (D.w / D.ppu / 2 + (-3.5 + c)) * s, y: (MARGEN + altoBase() / 2 - ((-3.5 + f) * Math.sin(elev()) - D.z0 * Math.cos(elev()))) * s, fila: f };
+  function centro(sq) { const [c, f] = vista(sq), p = proy(c + 0.5, f + 0.5); return { x: p.x, y: p.y + 0.06 * s, k: p.k, fila: f }; }
+  function esquinas(c, f, m) {
+    return [[c + m, f + m], [c + 1 - m, f + m], [c + 1 - m, f + 1 - m], [c + m, f + 1 - m]].map(([a, b]) => { const p = proy(a, b); return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
   }
   function casillaEn(px, py) {
-    const x = px / s - D.w / D.ppu / 2, y = ((MARGEN + altoBase() / 2 - py / s) + D.z0 * Math.cos(elev())) / Math.sin(elev());
-    let c = Math.floor(x + 4), f = Math.floor(y + 4);
+    const t = (TAB.oy - py / s) / TAB.ay, v = t / (1 - TAB.q * t), u = (px / s - TAB.w / 2) * (1 + TAB.q * v) + 4;
+    let c = Math.floor(u), f = Math.floor(v);
     if (c < 0 || c > 7 || f < 0 || f > 7) return -1;
     if (volteado) { c = 7 - c; f = 7 - f; }
     return f * 8 + c;
   }
 
   // si la imagen del tablero no carga, se pide otra vez; si vuelve a fallar, quedan las casillas de respaldo
-  $("base").addEventListener("error", () => { const b = $("base"); if (b.getAttribute("src") === b.dataset.url) b.src = b.dataset.url + "&r=1"; else b.hidden = true; });
+  $("base").addEventListener("load", () => { $("fondoTab").style.display = "none"; });
+  $("base").addEventListener("error", () => { const b = $("base"); if (b.getAttribute("src") === b.dataset.url) b.src = b.dataset.url + "&r=1"; else { b.hidden = true; $("fondoTab").style.display = ""; } });
 
   // ---------- fichas ----------
   const SPR = {};                                          // para saber si se tocó el dibujo de una ficha
   function cargaSprites() {
-    Object.keys(D.piezas).forEach((k) => {
+    const dos = modo === "amigo";                          // con un amigo el tablero gira: hacen falta los dos lados
+    "PRNBQKprnbqk".split("").flatMap((p) => (dos ? [dibujo(p, "f"), dibujo(p, "e")] : [dibujo(p, ladoDe(p))])).forEach((url) => {
+      if (SPR[url]) return;
+      SPR[url] = { c: null };
       const im = new Image();
-      im.onload = () => { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d"); x.drawImage(im, 0, 0); SPR[k] = { c: x, w: im.width, h: im.height }; };
-      im.src = RUTA + "p-" + k + ".webp?v=3";
+      im.onload = () => { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); SPR[url] = { c: x, w: im.width, h: im.height }; };
+      im.src = url;
     });
   }
-  function coloca(el, sq) {
-    const p = centro(sq);
-    el.style.left = p.x + "px"; el.style.top = p.y + "px"; el.style.zIndex = 20 - p.fila;
-  }
+  function situa(el, x, y, k) { el._x = x; el._y = y; el._k = k; el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + k.toFixed(4) + ")"; }
+  function coloca(el, sq) { const p = centro(sq); situa(el, p.x, p.y, p.k); el.style.zIndex = 20 - p.fila; }
   function viste(el, pieza) {
-    const k = clave(pieza), m = D.piezas[k], img = el.querySelector("img"), sombra = el.querySelector(".aj-sombra");
-    el.dataset.p = pieza;
-    img.src = RUTA + "p-" + k + ".webp?v=3";
-    img.style.left = m.x * s * aum + "px"; img.style.top = m.y * s * aum + "px"; img.style.width = m.w * s * aum + "px"; img.style.height = m.h * s * aum + "px";
-    const w = BASE[k.slice(0, -2)] * 1.12 * D.escala * s * aum * 1.08, h = w * Math.sin(elev());
-    sombra.style.width = w + "px"; sombra.style.height = h + "px"; sombra.style.left = -w / 2 + 0.09 * s + "px"; sombra.style.top = -h / 2 - 0.06 * s + "px";
+    const n = nombre(pieza), lado = ladoDe(pieza), e = TALLA[n] * s, m = FICHA[n + "-" + lado], img = el.querySelector("img"), sombra = el.querySelector(".aj-sombra");
+    el.dataset.p = pieza; el._url = dibujo(pieza, lado); img.src = el._url;
+    el._m = [m[0] * e, m[1] * e, m[2] * e, m[3] * e];
+    pon(img, el._m[0], el._m[1], el._m[2], el._m[3]);
+    const w = 0.96 * e, h = w * 0.5;
+    pon(sombra, -w / 2 + 0.07 * s, -h / 2 + 0.02 * s, w, h);
   }
   function crea(pieza, sq) {
     const el = document.createElement("div");
@@ -206,31 +264,59 @@
   }
   function capturas() {
     const orden = "qrbnp", bajo = volteado ? "b" : "w";
-    const comidas = { w: [], b: [] };                      // fichas que capturó cada bando
+    const comidas = { w: [], b: [] }, suma = { w: 0, b: 0 };   // fichas que capturó cada bando y material en el tablero
     g.historia.forEach(({ mv }) => { if (mv.captura) comidas[Ajedrez.color(mv.pieza)].push(mv.captura); });
+    g.tablero.forEach((p) => { if (p) suma[bandoDe(p)] += VALOR[p.toLowerCase()]; });
     const pinta = (id, bando) => {
-      $(id).innerHTML = comidas[bando].sort((a, b) => orden.indexOf(a.toLowerCase()) - orden.indexOf(b.toLowerCase())).map((p) => '<img src="' + RUTA + "p-" + clave(p) + '.webp" alt="">').join("");
+      const de = suma[bando] - suma[bando === "w" ? "b" : "w"];
+      $(id).innerHTML = comidas[bando].sort((a, b) => orden.indexOf(a.toLowerCase()) - orden.indexOf(b.toLowerCase())).map((p) => '<img src="' + dibujo(p) + '" alt="">').join("") + (de > 0 ? "<b>+" + de + "</b>" : "");
     };
     pinta("capAbajo", bajo);
-    if (modo === "ron") { pinta("capRon", "b"); $("capArriba").textContent = ""; } else pinta("capArriba", bajo === "w" ? "b" : "w");
+    if (modo === "ron") { pinta("capRon", "b"); $("capArriba").textContent = ""; } else { pinta("capArriba", bajo === "w" ? "b" : "w"); $("capRon").textContent = ""; }
   }
-  function marca(cls, sq, ancho, alto, capa) {
-    const p = centro(sq), d = document.createElement("div");
-    d.className = cls;
-    const w = ancho * s, h = alto * s * Math.sin(elev());
-    d.style.width = w + "px"; d.style.height = h + "px"; d.style.left = p.x - w / 2 + "px"; d.style.top = p.y - h / 2 + "px";
-    $(capa || "marcas").appendChild(d);
+  // jugadas escritas como en un torneo (en español): se anota antes de mover y se completa con jaque o mate
+  function anota(mv) {
+    const casilla = (x) => "abcdefgh"[x % 8] + ((x >> 3) + 1), t = mv.pieza.toLowerCase();
+    if (mv.enroque) return mv.enroque === "corto" ? "O-O" : "O-O-O";
+    let de = "";
+    if (t === "p") de = mv.captura ? "abcdefgh"[mv.desde % 8] : "";
+    else {
+      const otras = g.legales().filter((m) => m.pieza === mv.pieza && m.hasta === mv.hasta && m.desde !== mv.desde);
+      if (otras.length) de = otras.every((m) => m.desde % 8 !== mv.desde % 8) ? "abcdefgh"[mv.desde % 8] : otras.every((m) => m.desde >> 3 !== mv.desde >> 3) ? String((mv.desde >> 3) + 1) : casilla(mv.desde);
+    }
+    return LETRA[t] + de + (mv.captura ? "x" : "") + casilla(mv.hasta) + (mv.corona ? "=" + LETRA[mv.corona.toLowerCase()] : "");
   }
-  function marcas() {
-    $("marcas").textContent = ""; $("puntos").textContent = "";
-    piezas.forEach((el) => el.classList.remove("elegida"));
+  function juega(mv) { const n = anota(mv); g.mover(mv); notas.push(n + (g.enJaque() ? (g.legales().length ? "+" : "#") : "")); }
+  function lista() {
+    const ol = $("listaJugadas"); let h = "";
+    for (let i = 0; i < notas.length; i += 2) h += "<li><i>" + (i / 2 + 1) + ".</i><span" + (i === notas.length - 1 ? ' class="ya"' : "") + ">" + notas[i] + "</span><span" + (i + 1 === notas.length - 1 ? ' class="ya"' : "") + ">" + (notas[i + 1] || "") + "</span></li>";
+    ol.innerHTML = h || '<li class="nada">Aquí se anota cada jugada.</li>';
+    ol.scrollTop = ol.scrollHeight;
+  }
+  function coords() {
+    const c = $("coords"), px = Math.max(10, Math.min(19, s * 0.25)); let h = "";
+    for (let i = 0; i < 8; i++) {
+      const a = proy(i + 0.5, -0.27), b = proy(-0.27, i + 0.5), n = volteado ? 7 - i : i;
+      h += '<span style="left:' + a.x.toFixed(1) + "px;top:" + a.y.toFixed(1) + "px;font-size:" + px + 'px">' + "abcdefgh"[n] + '</span><span style="left:' + b.x.toFixed(1) + "px;top:" + b.y.toFixed(1) + "px;font-size:" + px + 'px">' + (n + 1) + "</span>";
+    }
+    c.innerHTML = h;
+  }
+  const cuadro = (cls, sq, m) => { const [c, f] = vista(sq); return '<polygon class="' + cls + '" points="' + esquinas(c, f, m) + '"/>'; };
+  const redondo = (cls, sq, r) => { const [c, f] = vista(sq), p = proy(c + 0.5, f + 0.5); return '<ellipse class="' + cls + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" rx="' + (r * s * p.k).toFixed(1) + '" ry="' + (r * s * p.k * 0.86).toFixed(1) + '"/>'; };
+  function marcas(meta) {
     const ult = g.historia.length && g.historia[g.historia.length - 1].mv;
-    if (ult) { marca("aj-cuadro ultima", ult.desde, 0.98, 0.98); marca("aj-cuadro ultima", ult.hasta, 0.98, 0.98); }
-    if (g.enJaque()) marca("aj-jaque", g.rey(g.turno), 1.25, 1.25);
-    if (elegida === null) return;
-    marca("aj-cuadro", elegida, 0.98, 0.98);
-    piezas.get(elegida).classList.add("elegida");
-    posibles.forEach((mv) => { if (mv.captura) marca("aj-punto come", mv.hasta, 0.82, 0.82, "puntos"); else marca("aj-punto", mv.hasta, 0.28, 0.28, "puntos"); });
+    let a = '<defs><radialGradient id="ajRojo"><stop offset="0" stop-color="#ff3b30"/><stop offset=".55" stop-color="#ff3b30" stop-opacity=".75"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient></defs>', b = "";
+    piezas.forEach((el, sq) => el.classList.toggle("elegida", sq === elegida));
+    if (elegida === null) stage().classList.remove("presenta");
+    if (ult) a += cuadro("aj-ultima", ult.desde, 0.01) + cuadro("aj-ultima", ult.hasta, 0.01);
+    if (g.enJaque()) a += redondo("aj-jaque", g.rey(g.turno), 0.72);
+    if (elegida !== null) {
+      a += cuadro("aj-cuadroA", elegida, 0.03);
+      if (meta !== undefined && meta !== null) a += cuadro("aj-meta", meta, 0.03);
+      const ya = {};
+      posibles.forEach((mv) => { if (ya[mv.hasta]) return; ya[mv.hasta] = 1; b += mv.captura ? redondo("aj-come", mv.hasta, 0.43) : redondo("aj-punto", mv.hasta, 0.14); });
+    }
+    $("marcas").innerHTML = a; $("puntos").innerHTML = b;
   }
   function chip() {
     const id = casas[g.turno];
@@ -238,11 +324,10 @@
     $("deshacer").disabled = !jugadas.length;
   }
   function tableroDeCasa() {
-    const url = RUTA + "tablero-" + casas[volteado ? "b" : "w"] + ".webp?v=3";
-    const base = $("base");
+    const url = RUTA + "escena/tablero-" + casas[volteado ? "b" : "w"] + ".webp?v=1", base = $("base");
     if (base.dataset.url !== url) { base.dataset.url = url; base.hidden = false; base.src = url; }
   }
-  function todo() { if (!mide()) return; tableroDeCasa(); dibujaFichas(); marcas(); capturas(); if (jugando) chip(); }
+  function todo() { if (!mide() || !jugando) return; tableroDeCasa(); coords(); dibujaFichas(); marcas(); capturas(); lista(); chip(); }
   async function acomoda() {
     const quiere = modo === "amigo" && girar ? g.turno === "b" : false;
     if (quiere === volteado) return;
@@ -256,8 +341,7 @@
 
   // la ficha capturada se parte en trozos
   function rompe(el) {
-    const img = el.querySelector("img"), x0 = parseFloat(el.style.left) + parseFloat(img.style.left), y0 = parseFloat(el.style.top) + parseFloat(img.style.top);
-    const w = parseFloat(img.style.width), h = parseFloat(img.style.height), fx = $("efectos");
+    const img = el.querySelector("img"), k = el._k, x0 = el._x + el._m[0] * k, y0 = el._y + el._m[1] * k, w = el._m[2] * k, h = el._m[3] * k, fx = $("efectos");
     const cortes = [[0, 0, 50, 0, 46, 34, 0, 28], [50, 0, 100, 0, 100, 32, 46, 34], [0, 28, 46, 34, 38, 62, 0, 66], [46, 34, 100, 32, 100, 58, 62, 66], [46, 34, 62, 66, 38, 62], [0, 66, 38, 62, 46, 100, 0, 100], [38, 62, 62, 66, 66, 100, 46, 100], [62, 66, 100, 58, 100, 100, 66, 100]];
     cortes.forEach((c) => {
       const t = document.createElement("div"), pts = [];
@@ -271,7 +355,7 @@
       t.style.setProperty("--r", (Math.random() - 0.5) * 160 + "deg");
       fx.appendChild(t); setTimeout(() => t.remove(), 950);
     });
-    const bx = parseFloat(el.style.left), by = parseFloat(el.style.top);
+    const bx = el._x, by = el._y;
     for (let i = 0; i < 14; i++) {
       const d = document.createElement("span"), r = s * (0.05 + Math.random() * 0.09);
       d.className = "aj-polvo";
@@ -280,47 +364,69 @@
       d.style.setProperty("--y", (-Math.random() * s * 0.6 + s * 0.1) + "px");
       fx.appendChild(d); setTimeout(() => d.remove(), 850);
     }
-    el.remove();
+    // el filo del arma: un tajo de luz sobre la ficha
+    const tajo = document.createElement("div"), d = s * 1.25 * k;
+    tajo.className = "aj-tajo"; tajo.style.cssText = "left:" + (bx - d / 2) + "px;top:" + (by - d * 0.95) + "px;width:" + d + "px;height:" + d + "px;border-width:" + Math.max(3, s * 0.09) + "px";
+    fx.appendChild(tajo); setTimeout(() => tajo.remove(), 320);
+    el.remove(); Sala.aviva(1);
+    const t = $("tablero"); t.classList.remove("golpe"); void t.offsetWidth; t.classList.add("golpe");
     piedra(0.55, 0, 0.22); piedra(0.3, 0.12); piedra(0.2, 0.22); suena("magia", 0.25);
   }
 
   // ---------- jugar ----------
-  async function mueve(mv) {
+  // la ficha se levanta, se inclina hacia donde va y deja una estela dorada
+  function vuela(el, a, ataca) {
+    const x0 = el._x, y0 = el._y, dx = a.x - x0, dy = a.y - y0, lejos = Math.hypot(dx, dy) / s, ms = quieto ? 0 : Math.round(limita(300 + lejos * 42, 330, 560) + (ataca ? 90 : 0));
+    el.style.transitionDuration = ms + "ms"; el.style.zIndex = 60; situa(el, a.x, a.y, a.k);
+    const img = el.querySelector("img"), giro = limita(dx / s, -1, 1) * 9, alza = ataca ? -44 : -24;
+    if (ms && img.animate) {
+      img.animate([{ transform: "translateY(0) rotate(0)" }, { transform: "translateY(" + alza + "%) rotate(" + giro + "deg) scale(1.08)", offset: 0.45 }, { transform: "translateY(" + alza * 0.8 + "%) rotate(" + (ataca ? -giro * 1.6 : giro * 0.4) + "deg) scale(1.08)", offset: ataca ? 0.78 : 0.7 }, { transform: "translateY(0) rotate(0)" }], { duration: ms, easing: "ease-in-out" });
+      const fx = $("efectos"), n = Math.round(limita(lejos * 3, 4, 14));
+      for (let i = 0; i < n; i++) setTimeout(() => {
+        const t = i / n, q = t * t * (3 - 2 * t), r = s * (0.16 + Math.random() * 0.16), d = document.createElement("span");
+        d.className = "aj-estela"; d.style.cssText = "left:" + (x0 + dx * q - r / 2 + (Math.random() - 0.5) * s * 0.25) + "px;top:" + (y0 + dy * q - s * 0.3 * Math.sin(Math.PI * q) - r) + "px;width:" + r + "px;height:" + r + "px";
+        fx.appendChild(d); setTimeout(() => d.remove(), 560);
+      }, (ms * i) / n);
+    }
+    return ms;
+  }
+  async function mueve(mv, suelta) {
     ocupado = true;
     const mia = partida;
     elegida = null; posibles = [];
-    g.mover(mv);
-    jugadas.push([mv.desde, mv.hasta, mv.corona || ""]); guarda();
-    marcas();
     const el = piezas.get(mv.desde);
+    juega(mv);
+    jugadas.push([mv.desde, mv.hasta, mv.corona || ""]); guarda();
+    marcas(); lista();
     piezas.delete(mv.desde);
     const comida = mv.alPaso ? mv.hasta + (Ajedrez.color(mv.pieza) === "w" ? -8 : 8) : mv.hasta;
     const victima = mv.captura ? piezas.get(comida) : null;
     if (victima) piezas.delete(comida);
-    el.classList.remove("vuela"); void el.offsetWidth; el.classList.add("vuela");
-    coloca(el, mv.hasta); el.style.zIndex = 40;
     suena("tap", 0.5);
+    let ms = 90;
+    if (suelta) { el.style.transitionDuration = "90ms"; coloca(el, mv.hasta); el.style.zIndex = 60; } else ms = vuela(el, centro(mv.hasta), !!victima);
     if (mv.enroque) {
       const base = mv.desde - 4, de = mv.enroque === "corto" ? base + 7 : base, a = mv.enroque === "corto" ? base + 5 : base + 3;
-      const torre = piezas.get(de); piezas.delete(de); piezas.set(a, torre); coloca(torre, a);
+      const torre = piezas.get(de); piezas.delete(de); piezas.set(a, torre); vuela(torre, centro(a), false); setTimeout(() => { if (mia === partida) coloca(torre, a); }, 600);
     }
-    await espera(340);
+    await espera(Math.max(60, ms - 40));
     if (mia !== partida) return;
     if (victima) rompe(victima);
-    await espera(100);
     piedra(0.4, 0, 0.14);
-    piezas.set(mv.hasta, el); coloca(el, mv.hasta);
-    if (mv.corona) { viste(el, mv.corona); el.classList.add("nueva"); suena("brillo", 0.6); setTimeout(() => el.classList.remove("nueva"), 520); }
+    await espera(60);
+    if (mia !== partida) return;
+    piezas.set(mv.hasta, el); coloca(el, mv.hasta); el.style.transitionDuration = "";
+    if (mv.corona) { viste(el, mv.corona); el.classList.add("nueva"); suena("brillo", 0.6); Sala.aviva(1); setTimeout(() => el.classList.remove("nueva"), 520); }
     capturas();
     const e = g.estado();
     marcas();
     if (e.fin) { await termina(e); return; }
-    if (e.jaque) { avisa("¡Jaque!"); suena("redoble", 0.35); }
+    if (e.jaque) { avisa("¡Jaque!"); suena("redoble", 0.35); Sala.aviva(1); }
     chip();
     if (modo === "ron") {
       reacciona(mv);
-      if (g.turno === "b") { await espera(victima ? 700 : 250); if (mia === partida) turnoRon(); }
-      else { await espera(150); ocupado = false; esperaAlgo(); }
+      if (g.turno === "b") { await espera(victima ? 500 : 180); if (mia === partida) turnoRon(); }
+      else { await espera(120); if (mia === partida) { ocupado = false; esperaAlgo(); } }
       return;
     }
     await espera(victima ? 800 : 420);
@@ -379,44 +485,100 @@
     d.innerHTML = html; $("velo").classList.remove("aj-oculto");
     d.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => { $("velo").classList.add("aj-oculto"); acciones[b.dataset.a] && acciones[b.dataset.a](b.dataset.v); }));
   }
-  function pideCorona(opciones) {
+  function pideCorona(opciones, suelta) {
     const bando = Ajedrez.color(opciones[0].pieza);
     dialogo('<h2>¡Coronación!</h2><p>Elige en qué se convierte tu peón.</p><div class="aj-corona">' + "QRBN".split("").map((x) => {
       const p = bando === "w" ? x : x.toLowerCase();
-      return '<button type="button" data-a="elige" data-v="' + p + '"><img src="' + RUTA + "p-" + clave(p) + '.webp" alt="">' + ROTULO[x.toLowerCase()] + "</button>";
-    }).join("") + "</div>", { elige: (p) => mueve(opciones.find((m) => m.corona === p)) });
+      return '<button type="button" data-a="elige" data-v="' + p + '"><img src="' + dibujo(p) + '" alt="">' + ROTULO[x.toLowerCase()] + "</button>";
+    }).join("") + "</div>", { elige: (p) => mueve(opciones.find((m) => m.corona === p), suelta) });
   }
 
-  function tocaEn(ev) {
-    if (!jugando || ocupado) return;
-    esperaAlgo();
-    const r = $("tablero").getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top, sq = casillaEn(px, py);
-    // ¿se tocó el dibujo de alguna ficha? (las altas tapan la casilla de atrás)
+  // ---------- tocar y arrastrar ----------
+  // manda la casilla tocada; el dibujo de una ficha alta solo cuenta si esa casilla no sirve
+  function buscaFicha(px, py) {
     let tocada = null, delante = 99;
     piezas.forEach((el, x) => {
-      const m = D.piezas[clave(el.dataset.p)], spr = SPR[clave(el.dataset.p)];
-      if (!spr) return;
-      const u = (px - (parseFloat(el.style.left) + m.x * s * aum)) / (m.w * s * aum), v = (py - (parseFloat(el.style.top) + m.y * s * aum)) / (m.h * s * aum);
+      const spr = SPR[el._url];
+      if (!spr || !spr.c) return;
+      const u = (px - (el._x + el._m[0] * el._k)) / (el._m[2] * el._k), v = (py - (el._y + el._m[1] * el._k)) / (el._m[3] * el._k);
       if (u < 0 || u >= 1 || v < 0 || v >= 1) return;
       const fila = vista(x)[1];
       if (fila < delante && spr.c.getImageData(Math.floor(u * spr.w), Math.floor(v * spr.h), 1, 1).data[3] > 90) { tocada = x; delante = fila; }
     });
-    // manda la casilla tocada; el dibujo de una ficha alta solo cuenta si esa casilla no sirve
-    const mia = (x) => x !== null && x >= 0 && Ajedrez.color(g.tablero[x]) === g.turno;
-    if (elegida !== null) {
-      const vale = (x) => posibles.some((m) => m.hasta === x);
-      const meta = vale(sq) ? sq : !mia(sq) && vale(tocada) ? tocada : null;
-      if (meta !== null) {
-        const ops = posibles.filter((m) => m.hasta === meta);
-        if (ops.length > 1) pideCorona(ops); else mueve(ops[0]);
-        return;
+    return tocada;
+  }
+  const esMia = (x) => x !== null && x >= 0 && Ajedrez.color(g.tablero[x]) === g.turno;
+  const punto = (ev) => { const r = $("tablero").getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+  let dedo = null;                                         // { id, x, y, sq, el, antes, lleva, meta }
+  function elegir(sq) {
+    elegida = sq; posibles = sq === null ? [] : g.legales(sq);
+    if (sq !== null) suena("tap", 0.35);
+    marcas(); presenta(sq);
+  }
+  // al tocar una ficha aparece quién es: placa dorada en su base y tarjeta con su figura y cómo se mueve
+  let seVa = 0;
+  function sigue(el) { $("placa").style.transform = "translate3d(" + el._x.toFixed(1) + "px," + (el._y + 0.3 * s * el._k).toFixed(1) + "px,0)"; }
+  function presenta(sq, rato) {
+    clearTimeout(seVa);
+    const el = sq === null ? null : piezas.get(sq), pl = $("placa"), t = $("ficha");
+    stage().classList.toggle("presenta", !!el);
+    if (!el) return;
+    const p = el.dataset.p, [quien, como] = PERSONAJE[p.toLowerCase()], c = casas[bandoDe(p)];
+    pl.innerHTML = "<b>" + quien + "</b>"; pl.style.fontSize = limita(s * 0.21, 10, 22) + "px"; sigue(el);
+    t.innerHTML = '<span class="aj-figura"><img src="' + dibujo(p) + '" alt=""></span><p><b>' + quien + "</b><small>de " + c[0].toUpperCase() + c.slice(1) + "</small><span>" + como + "</span></p>";
+    if (!quieto) {
+      const fx = $("efectos");
+      for (let i = 0; i < 9; i++) {
+        const d = document.createElement("span"), a = (i / 9) * Math.PI * 2, r = s * 0.46, z = s * (0.07 + Math.random() * 0.07);
+        d.className = "aj-brillo"; d.style.cssText = "left:" + (el._x + Math.cos(a) * r) + "px;top:" + (el._y + Math.sin(a) * r * 0.5) + "px;width:" + z + "px;height:" + z + "px;--s:" + -(s * (0.7 + Math.random() * 0.7)) + "px;animation-delay:" + (Math.random() * 160).toFixed(0) + "ms";
+        fx.appendChild(d); setTimeout(() => d.remove(), 1000);
       }
     }
-    const nueva = mia(sq) ? sq : mia(tocada) ? tocada : null;
-    elegida = nueva === elegida ? null : nueva;
-    posibles = elegida === null ? [] : g.legales(elegida);
-    if (elegida !== null) suena("tap", 0.35);
-    marcas();
+    if (rato) seVa = setTimeout(() => presenta(null), rato);
+  }
+  function hazJugada(meta, suelta) {
+    const ops = posibles.filter((m) => m.hasta === meta);
+    if (ops.length > 1) pideCorona(ops, suelta); else mueve(ops[0], suelta);
+  }
+  function baja(ev) {
+    if (!jugando || ocupado || dedo || (ev.button && ev.button !== 0)) return;
+    esperaAlgo();
+    const [px, py] = punto(ev), sq = casillaEn(px, py), tocada = buscaFicha(px, py);
+    if (elegida !== null) {
+      const vale = (x) => x !== null && posibles.some((m) => m.hasta === x);
+      const meta = vale(sq) ? sq : !esMia(sq) && vale(tocada) ? tocada : null;
+      if (meta !== null) { hazJugada(meta); return; }
+    }
+    const nueva = esMia(sq) ? sq : esMia(tocada) ? tocada : null, antes = elegida;
+    if (nueva === null) {                                  // una ficha del rival también se presenta, sin elegirla
+      const otra = sq >= 0 && g.tablero[sq] ? sq : tocada;
+      elegir(null); if (otra !== null && otra >= 0) presenta(otra, 2600);
+      return;
+    }
+    if (nueva !== antes) elegir(nueva);
+    dedo = { id: ev.pointerId, x: px, y: py, ux: px, sq: nueva, el: piezas.get(nueva), antes, lleva: false, meta: null, tactil: ev.pointerType !== "mouse" };
+    try { $("tablero").setPointerCapture(ev.pointerId); } catch (_) {}
+  }
+  function arrastra(ev) {
+    if (!dedo || ev.pointerId !== dedo.id) return;
+    const [px, py] = punto(ev);
+    if (!dedo.lleva) {
+      if (Math.hypot(px - dedo.x, py - dedo.y) < (dedo.tactil ? 9 : 5)) return;
+      dedo.lleva = true; dedo.el.classList.add("lleva");
+    }
+    const sq = casillaEn(px, py), meta = posibles.some((m) => m.hasta === sq) ? sq : null, k = proy(4, limita((TAB.oy - py / s) / TAB.ay, 0, 8)).k;
+    dedo.giro = limita((dedo.giro || 0) * 0.7 + (px - dedo.ux) * 0.9, -14, 14); dedo.ux = px;
+    dedo.el.style.setProperty("--gira", dedo.giro.toFixed(1) + "deg");
+    situa(dedo.el, px, py + (dedo.tactil ? -0.12 : 0.34) * s, k); sigue(dedo.el);   // con el dedo, la ficha va un poco más arriba para que se vea
+    if (meta !== dedo.meta) { dedo.meta = meta; marcas(meta); }
+  }
+  function suelta(ev) {
+    if (!dedo || ev.pointerId !== dedo.id) return;
+    const d = dedo; dedo = null;
+    if (!d.lleva) { if (d.antes === d.sq) elegir(null); return; }   // tocar otra vez la misma ficha la suelta
+    d.el.classList.remove("lleva"); d.el.style.removeProperty("--gira");
+    if (ev.type !== "pointercancel" && d.meta !== null && !ocupado) { hazJugada(d.meta, true); if (elegida !== null) coloca(d.el, d.sq); return; }
+    coloca(d.el, d.sq); marcas(); sigue(d.el);
   }
 
   // ---------- pantalla completa al jugar ----------
@@ -445,11 +607,12 @@
     if (!si) quitaMusica();
     window.scrollTo(0, 0); ajusta();
   }
-  function arranca(lista) {
+  function arranca(previas) {
     partida++; pedido++; ocupado = false; elegida = null; posibles = []; volteado = false;
     clearTimeout(ocio); Rival.calla();
-    g = Ajedrez.nuevo(); jugadas = [];
-    (lista || []).forEach(([d, h, c]) => { const mv = g.legales(d).find((m) => m.hasta === h && (m.corona || "") === c); if (mv) { g.mover(mv); jugadas.push([d, h, c]); } });
+    g = Ajedrez.nuevo(); jugadas = []; notas = []; dedo = null;
+    (previas || []).forEach(([d, h, c]) => { const mv = g.legales(d).find((m) => m.hasta === h && (m.corona || "") === c); if (mv) { juega(mv); jugadas.push([d, h, c]); } });
+    cargaSprites();
     if (modo === "ron") { casas.b = casaDeRon(); Rival.precarga(); Rival.gesto("base"); }
     volteado = modo === "amigo" && girar && g.turno === "b";
     $("velo").classList.add("aj-oculto");
@@ -470,7 +633,7 @@
     $("velo").classList.add("aj-oculto");
     modoJuego(false);
     g = Ajedrez.nuevo(); volteado = false;
-    $("capArriba").textContent = ""; $("capAbajo").textContent = ""; $("capRon").textContent = "";
+    ["capArriba", "capAbajo", "capRon"].forEach((id) => { $(id).textContent = ""; });
     $("continuar").classList.toggle("aj-oculto", !guardado());
     elige();
     todo();
@@ -488,10 +651,10 @@
     ["w", "b"].forEach((bando) => {
       const cont = $(bando === "w" ? "casasW" : "casasB"), otro = casas[bando === "w" ? "b" : "w"];
       cont.innerHTML = Object.keys(CASAS).map((id) => '<button type="button" class="aj-casa" data-id="' + id + '" aria-pressed="' + (casas[bando] === id) + '"' + (!ron && otro === id ? " disabled" : "") + ">" + escudo(id) + CASAS[id].n + "</button>").join("");
-      cont.querySelectorAll(".aj-casa").forEach((b) => b.addEventListener("click", () => { casas[bando] = b.dataset.id; iniciaAudio(); suena("tap", 0.4); elige(); if (D) tableroDeCasa(); }));
+      cont.querySelectorAll(".aj-casa").forEach((b) => b.addEventListener("click", () => { casas[bando] = b.dataset.id; iniciaAudio(); suena("tap", 0.4); elige(); }));
     });
   }
-  document.querySelectorAll(".aj-modo").forEach((b) => b.addEventListener("click", () => { modo = b.dataset.modo; iniciaAudio(); suena("tap", 0.4); elige(); if (D) tableroDeCasa(); }));
+  document.querySelectorAll(".aj-modo").forEach((b) => b.addEventListener("click", () => { modo = b.dataset.modo; iniciaAudio(); suena("tap", 0.4); elige(); }));
   document.querySelectorAll(".aj-nivel").forEach((b) => b.addEventListener("click", () => { nivel = +b.dataset.nivel; iniciaAudio(); suena("tap", 0.4); elige(); }));
   $("pista").addEventListener("click", async () => {
     if (ocupado || !jugando || g.turno !== "w") return;
@@ -502,7 +665,7 @@
     if (mia !== partida) return;
     ocupado = false;
     if (!r) return;
-    marca("aj-cuadro pista", r[0], 0.98, 0.98); marca("aj-cuadro pista", r[1], 0.98, 0.98);
+    $("marcas").insertAdjacentHTML("beforeend", cuadro("aj-pista", r[0], 0.03) + cuadro("aj-pista", r[1], 0.03));
     Rival.dice("pista", "explica");
   });
 
@@ -568,7 +731,9 @@
 
   $("empezar").addEventListener("click", empieza);
   $("continuar").addEventListener("click", () => { const x = guardado(); if (!x) return; casas = x.casas; girar = x.girar; modo = x.modo || "amigo"; nivel = x.nivel || 2; $("girar").setAttribute("aria-pressed", girar); arranca(x.jugadas); });
-  $("tablero").addEventListener("click", tocaEn);
+  const tb = $("tablero");
+  if (window.PointerEvent) { tb.addEventListener("pointerdown", baja); tb.addEventListener("pointermove", arrastra); tb.addEventListener("pointerup", suelta); tb.addEventListener("pointercancel", suelta); }
+  else tb.addEventListener("click", baja);
   $("salir").addEventListener("click", () => { suena("tap", 0.5); portada(); });
   $("sonido").addEventListener("click", () => {
     sonido = !sonido; $("sonido").textContent = sonido ? "🔊" : "🔇";
@@ -583,7 +748,7 @@
     if (ocupado || !jugadas.length) return;
     ocupado = true; elegida = null; posibles = [];
     // contra Ron se deshacen su jugada y la tuya
-    for (let k = modo === "ron" && g.turno === "w" && jugadas.length > 1 ? 2 : 1; k > 0; k--) { g.deshacer(); jugadas.pop(); }
+    for (let k = modo === "ron" && g.turno === "w" && jugadas.length > 1 ? 2 : 1; k > 0; k--) { g.deshacer(); jugadas.pop(); notas.pop(); }
     guarda(); suena("pop", 0.5);
     todo(); await acomoda(); ocupado = false;
     if (modo === "ron") { Rival.dice("deshacer", "sorprendido"); esperaAlgo(); }
@@ -599,5 +764,13 @@
   window.addEventListener("resize", alCambiar);
   if (window.visualViewport) window.visualViewport.addEventListener("resize", alCambiar);
 
-  fetch(RUTA + "datos.json?v=3").then((r) => r.json()).then((d) => { D = d; cargaSprites(); portada(); });
+  // con mala señal, una imagen que falla se vuelve a pedir una vez
+  stage().addEventListener("error", (ev) => {
+    const im = ev.target;
+    if (im.tagName !== "IMG" || im.id === "base" || im.dataset.otra) return;
+    im.dataset.otra = "1"; const url = im.src;
+    setTimeout(() => { if (im.src === url) im.src = url + (url.includes("?") ? "&" : "?") + "r=1"; }, 900);
+  }, true);
+  Sala.inicia($("sala"));
+  portada();
 })();

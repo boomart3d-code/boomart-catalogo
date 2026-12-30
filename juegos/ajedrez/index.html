@@ -38,7 +38,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../src/styles.css?v=78">
     <link rel="stylesheet" href="../juegos.css?v=1">
-    <link rel="stylesheet" href="ajedrez.css?v=12">
+    <link rel="stylesheet" href="ajedrez.css?v=13">
   </head>
   <body>
     <header class="site-header">
@@ -72,6 +72,8 @@
         </div>
       </div>
       <section class="aj-stage" id="stage">
+        <div class="aj-sala" id="sala" aria-hidden="true"></div>
+        <img class="aj-mesa" id="mesa" src="../../assets/juegos/ajedrez/escena/mesa.webp?v=1" alt="" aria-hidden="true" draggable="false">
         <div class="aj-top aj-oculto" id="top">
           <span class="aj-chip" id="turno"></span>
           <button type="button" class="aj-redondo" id="girar" aria-label="Girar el tablero en cada turno" aria-pressed="true">⟲</button>
@@ -79,25 +81,27 @@
           <button type="button" class="aj-redondo" id="salir" aria-label="Salir de la partida">✕</button>
         </div>
         <div class="aj-rival aj-oculto" id="rival">
-          <img id="ronImg" src="../../assets/juegos/ajedrez/ron/ron-base.webp" alt="Ron, tu rival">
-          <div class="aj-habla">
-            <p class="aj-globo" id="ronGlobo" aria-live="polite">¿Una partida?</p>
-            <div class="aj-capturas" id="capRon"></div>
-          </div>
+          <div class="aj-ron" id="ronCaja"><img id="ronImg" src="../../assets/juegos/ajedrez/ron/ron-base.webp" alt="Ron, tu rival" draggable="false"></div>
+          <div class="aj-habla" id="habla"><p class="aj-globo" id="ronGlobo" aria-live="polite">¿Una partida?</p></div>
+          <div class="aj-capturas" id="capRon"></div>
         </div>
         <div class="aj-capturas" id="capArriba"></div>
         <div class="aj-zona" id="zona">
           <div class="aj-tablero" id="tablero">
-            <div class="aj-fondo" id="fondoTab" aria-hidden="true"></div>
+            <svg id="fondoTab" aria-hidden="true"></svg>
             <img class="aj-base" id="base" alt="" draggable="false">
-            <div id="marcas"></div>
+            <div id="coords" aria-hidden="true"></div>
+            <svg id="marcas" aria-hidden="true"></svg>
             <div id="piezas"></div>
-            <div id="puntos"></div>
+            <svg id="puntos" aria-hidden="true"></svg>
+            <div class="aj-placa" id="placa" aria-hidden="true"></div>
             <div id="efectos"></div>
           </div>
           <p class="aj-aviso" id="aviso" aria-live="polite"></p>
         </div>
         <div class="aj-capturas" id="capAbajo"></div>
+        <div class="aj-ficha" id="ficha" aria-live="polite"></div>
+        <div class="aj-lista" id="lista"><b>Jugadas</b><ol id="listaJugadas"></ol></div>
         <div class="aj-acciones aj-oculto" id="acciones">
           <button type="button" class="aj-boton2" id="deshacer">↶ Deshacer</button>
           <button type="button" class="aj-boton2" id="pista">✦ Pista</button>
@@ -146,9 +150,10 @@
     </main>
     <script src="../cromos.js?v=1"></script>
     <script src="reglas.js?v=2" defer></script>
-    <script src="ia.js?v=1" defer></script>
+    <script src="ia.js?v=2" defer></script>
     <script src="ron.js?v=3" defer></script>
-    <script src="ajedrez.js?v=16" defer></script>
+    <script src="sala.js?v=1" defer></script>
+    <script src="ajedrez.js?v=17" defer></script>
     <script src="../../src/track.js?v=8" defer></script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 /* Piensa la jugada del rival fuera de la pantalla, para que el juego no se trabe. */
-importScripts("reglas.js?v=2", "ia.js?v=1");
+importScripts("reglas.js?v=2", "ia.js?v=2");
 self.onmessage = (e) => {
   const { jugadas, nivel, id } = e.data;
   const g = self.Ajedrez.nuevo();

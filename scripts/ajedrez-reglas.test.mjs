@@ -83,3 +83,12 @@ test("el mejor nivel gana a quien juega al azar", () => {
   assert.equal(e.fin, "mate");
   assert.equal(e.ganador, "w");
 });
+
+test("las aperturas del libro son jugadas permitidas y Ron las usa", () => {
+  for (const linea of IA.LIBRO) juega(Ajedrez.nuevo(), linea.join(" "));
+  const g = Ajedrez.nuevo();
+  juega(g, "e2e4 e7e5 g1f3");
+  assert.equal(IA.elige(g, 2, () => 0).hasta, sq("c6"));
+  juega(g, "b8c6 f1c4");
+  assert.ok(["c5", "f6"].map(sq).includes(IA.elige(g, 3).hasta));
+});

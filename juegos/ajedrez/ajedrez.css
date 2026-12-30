@@ -3,47 +3,92 @@
 html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: none; }
 
 .aj-stage { position: relative; overflow: hidden; isolation: isolate; height: calc(100svh - 64px); min-height: 600px; display: flex; flex-direction: column;
-  align-items: center; gap: 6px; padding: 10px 4px 12px; color: #fff; -webkit-tap-highlight-color: transparent; user-select: none;
-  background: radial-gradient(90% 60% at 50% 42%, rgba(132, 98, 196, .34), rgba(132, 98, 196, 0) 70%), linear-gradient(180deg, #1d2540, #0b101a); }
-.aj-stage.jugando { position: fixed; top: 0; left: 0; right: 0; z-index: 100; min-height: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  align-items: center; gap: 6px; padding: 10px 4px 12px; color: #fff; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; background: #120d17; }
+.aj-stage.jugando { position: fixed; top: 0; left: 0; right: 0; z-index: 100; min-height: 0; padding: 0; display: block; }
 
-.aj-top { flex: none; width: 100%; max-width: 620px; padding: 0 6px; display: flex; align-items: center; gap: 8px; }
+/* la sala: fondo, velas, fuego y chispas */
+.aj-sala { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.aj-cuadro { position: absolute; }
+.aj-pared { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+.aj-sala.partida .aj-cuadro::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 34%; background: linear-gradient(180deg, rgba(18, 13, 23, 0), #120d17 88%); }
+.aj-stage:not(.jugando) .aj-sala::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(180deg, rgba(10, 8, 20, 0) 45%, rgba(10, 8, 20, .78) 100%); }
+.aj-resplandor { position: absolute; width: 62%; padding-bottom: 46%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 150, 50, .42), rgba(255, 120, 30, .16) 45%, rgba(255, 120, 30, 0)); animation: ajResplandor 2.6s ease-in-out infinite; }
+@keyframes ajResplandor { 0%, 100% { opacity: .7; } 22% { opacity: 1; } 41% { opacity: .78; } 63% { opacity: .96; } 80% { opacity: .66; } }
+.aj-fuego { position: absolute; }
+.aj-fuego img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; transform-origin: 50% 96%; animation: ajFuego .92s ease-in-out infinite alternate; }
+.aj-fuego img:nth-child(2) { animation: ajFuego2 .67s ease-in-out infinite alternate; }
+.aj-fuego img:nth-child(3) { animation: ajFuego3 1.21s ease-in-out infinite alternate; }
+@keyframes ajFuego { from { transform: scale(1, .94) skewX(-3deg); } to { transform: scale(.96, 1.16) skewX(4deg); } }
+@keyframes ajFuego2 { from { transform: scale(-.9, 1.08) skewX(5deg); } to { transform: scale(-1, .86) skewX(-4deg); } }
+@keyframes ajFuego3 { from { transform: scale(.7, 1.02) skewX(6deg); opacity: .9; } to { transform: scale(.78, 1.34) skewX(-7deg); opacity: .5; } }
+.aj-vela { position: absolute; aspect-ratio: 48 / 206; transform: translateX(-50%); animation: ajFlota var(--t) ease-in-out var(--d) infinite; }
+@keyframes ajFlota { 0%, 100% { transform: translate(-50%, -5%) rotate(-1.2deg); } 50% { transform: translate(-50%, 6%) rotate(1.2deg); } }
+.aj-vela b { position: absolute; left: 50%; top: 12%; width: 620%; padding-bottom: 620%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 196, 92, .4), rgba(255, 160, 50, .13) 42%, rgba(255, 150, 40, 0)); }
+.aj-cera { position: absolute; left: 0; bottom: 0; width: 100%; height: 75.2%; }
+.aj-llamita { position: absolute; left: 24%; top: 0; width: 52%; height: 29%; transform-origin: 50% 100%; animation: ajLlamita calc(var(--t) / 7) ease-in-out var(--d) infinite alternate; }
+@keyframes ajLlamita { 0% { transform: scale(1, 1) skewX(-3deg); } 40% { transform: scale(.92, 1.14) skewX(3deg); } 100% { transform: scale(1.06, .9) skewX(6deg); } }
+.aj-chispas { position: absolute; left: 0; right: 0; bottom: 0; top: 0; }
+.aj-chispa { position: absolute; bottom: 30%; width: var(--m); height: var(--m); border-radius: 50%; background: #ffd27a; box-shadow: 0 0 7px 2px rgba(255, 150, 40, .7); opacity: 0; animation: ajChispa var(--t) linear var(--d) infinite; }
+@keyframes ajChispa { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .95; } 55% { transform: translate(var(--x), -34vh); opacity: .7; } 100% { transform: translate(calc(var(--x) * -.6), -72vh); opacity: 0; } }
+.aj-snitch { position: absolute; left: 0; top: 0; width: clamp(38px, 5vw, 64px); opacity: 0; filter: drop-shadow(0 0 8px rgba(255, 210, 90, .9)); animation: ajSnitch 27s ease-in-out 9s infinite; }
+@keyframes ajSnitch { 0% { transform: translate(-12vw, 15vh); opacity: 1; } 5% { transform: translate(22vw, 5vh); } 8% { transform: translate(40vw, 16vh); } 11% { transform: translate(58vw, 4vh); } 14% { transform: translate(80vw, 12vh); } 18% { transform: translate(112vw, 2vh); opacity: 1; } 18.1%, 100% { transform: translate(112vw, 2vh); opacity: 0; } }
+.aj-sala.viva .aj-fuego { transform: scale(1.12, 1.4); transform-origin: 50% 100%; transition: transform .16s; }
+.aj-fuego { transition: transform .8s; }
+.aj-sala.viva .aj-resplandor { opacity: 1; animation: none; transform: translate(-50%, -50%) scale(1.35); }
+.aj-sala.viva .aj-chispa { animation-duration: 1.9s; }
+
+/* la mesa tapa a Ron de la cintura para abajo */
+.aj-mesa { position: absolute; z-index: 2; display: none; max-width: none; pointer-events: none; }
+.aj-stage.jugando > .aj-mesa { display: block; }
+
+.aj-top { position: absolute; z-index: 6; top: 0; left: 0; right: 0; padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 0; display: flex; align-items: center; gap: 8px; }
 .aj-chip { display: flex; align-items: center; gap: 8px; margin-right: auto; font: 800 17px/1 "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase;
   border-radius: 30px; padding: 8px 14px 8px 8px; background: rgba(14, 9, 30, .85); border: 2px solid #c9973f; color: #f2c96b; }
 .aj-chip img { width: 24px; height: 28px; object-fit: contain; }
 .aj-redondo { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(201, 151, 63, .6); background: rgba(14, 9, 30, .8); color: #fff; font-size: 18px; cursor: pointer; }
 .aj-redondo[aria-pressed="false"] { opacity: .45; }
 
-.aj-capturas { flex: none; width: 100%; max-width: 620px; height: 34px; display: flex; align-items: flex-end; gap: 1px; padding: 0 10px; overflow: hidden; }
-.aj-capturas img { height: 34px; width: auto; flex: none; margin-right: -3px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); }
+.aj-capturas { flex: none; width: 100%; height: 34px; display: flex; align-items: flex-end; gap: 1px; padding: 0 10px; }
+.aj-capturas img { height: 34px; width: auto; flex: none; margin-right: -5px; }
+.aj-capturas b { align-self: center; margin-left: 9px; padding: 3px 7px; border-radius: 9px; background: rgba(14, 9, 30, .82); color: #ffe08a; font: 800 13px/1 Inter, sans-serif; }
 
-.aj-zona { flex: 1 1 0; min-height: 0; width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: center; position: relative; }
-.aj-tablero { position: relative; flex: none; cursor: pointer; transition: opacity .22s, transform .22s; }
+.aj-zona { position: absolute; z-index: 3; }
+.aj-tablero { position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer; touch-action: none; transition: opacity .22s, transform .22s; }
 .aj-tablero.girando { opacity: 0; transform: scale(.94); }
-/* casillas de respaldo: si el celular no carga la imagen del tablero, igual se ve dónde está cada casilla */
-.aj-fondo { position: absolute; pointer-events: none; background: repeating-conic-gradient(#453d68 0 25%, #aaa1cb 0 50%); box-shadow: 0 0 0 6px #241f3a; }
+.aj-tablero.golpe { animation: ajGolpe .26s linear; }
+@keyframes ajGolpe { 20% { transform: translate(-3px, 3px); } 45% { transform: translate(3px, -2px); } 70% { transform: translate(-2px, 1px); } }
 .aj-base[hidden] { display: none; }
-.aj-base { position: absolute; left: 0; display: block; max-width: none; pointer-events: none; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .55)); }
-#marcas, #piezas, #puntos, #efectos { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
-#marcas { z-index: 2; } #piezas { z-index: 3; } #puntos { z-index: 50; } #efectos { z-index: 60; }
+.aj-base { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; max-width: none; pointer-events: none; filter: drop-shadow(0 7px 9px rgba(0, 0, 0, .75)); }
+#marcas, #puntos, #fondoTab { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#piezas, #efectos, #coords { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
+#fondoTab { z-index: 0; } .aj-base { z-index: 1; } #coords, #marcas { z-index: 2; } #piezas { z-index: 3; } #puntos { z-index: 50; } #efectos { z-index: 60; }
+#coords span { position: absolute; width: 1.9em; margin-left: -.95em; text-align: center; transform: translateY(-50%); padding: .28em 0; border-radius: 50%; background: radial-gradient(closest-side, #211d27 62%, rgba(33, 29, 39, 0)); font: 700 13px/1 Cinzel, Georgia, serif; color: #f7dc98; }
 
-.aj-pieza { position: absolute; width: 0; height: 0; transition: left .42s cubic-bezier(.45, .05, .3, 1), top .42s cubic-bezier(.45, .05, .3, 1); }
-.aj-pieza img { position: absolute; display: block; max-width: none; transition: transform .18s ease-out, filter .18s; }
-.aj-sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 6, 4, .66), rgba(10, 6, 4, .45) 62%, rgba(10, 6, 4, 0)); }
-.aj-pieza.elegida img { transform: translateY(-9%); filter: drop-shadow(0 0 8px rgba(255, 210, 96, .95)); }
-.aj-pieza.vuela img { animation: ajSalto .42s ease-in-out; }
-@keyframes ajSalto { 45% { transform: translateY(-20%); } 100% { transform: translateY(0); } }
+.aj-pieza { position: absolute; top: 0; left: 0; width: 0; height: 0; transition: transform .4s cubic-bezier(.4, .02, .3, 1); will-change: transform; }
+.aj-pieza img { position: absolute; display: block; max-width: none; transform-origin: 50% 88%; transition: transform .16s ease-out, filter .16s; }
+.aj-sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(6, 4, 10, .72), rgba(6, 4, 10, .5) 66%, rgba(6, 4, 10, 0)); transition: transform .16s, opacity .16s; }
+.aj-pieza.elegida img { transform: translateY(-8%) scale(1.04); filter: drop-shadow(0 0 7px rgba(255, 214, 104, 1)); }
+.aj-pieza.elegida .aj-sombra { transform: scale(.86); opacity: .75; }
+.aj-pieza.lleva { transition: none; z-index: 90 !important; }
+.aj-pieza.lleva img { transform: translateY(-14%) scale(1.16) rotate(var(--gira, 0deg)); filter: drop-shadow(0 0 9px rgba(255, 214, 104, .95)); }
+.aj-pieza.lleva .aj-sombra { transform: scale(.8); opacity: .55; }
 .aj-pieza.nueva img { animation: ajAparece .5s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes ajAparece { from { transform: scale(.2); opacity: 0; } }
-.aj-pieza.cae img { transform-origin: 50% 88%; animation: ajCae 1s cubic-bezier(.55, .1, .8, .4) forwards; }
+.aj-pieza.cae img { animation: ajCae 1s cubic-bezier(.55, .1, .8, .4) forwards; }
 @keyframes ajCae { 30% { transform: rotate(-6deg); } 100% { transform: rotate(84deg); filter: brightness(.7); } }
 
-.aj-cuadro { position: absolute; background: rgba(255, 196, 64, .42); box-shadow: inset 0 0 0 2px rgba(255, 220, 130, .95); }
-.aj-cuadro.ultima { background: rgba(120, 190, 255, .26); box-shadow: none; }
-.aj-punto { position: absolute; border-radius: 50%; background: rgba(240, 170, 32, .92); box-shadow: 0 0 0 4px rgba(255, 214, 110, .34), inset 0 -2px 0 rgba(120, 76, 10, .7); }
-.aj-punto.come { background: transparent; box-shadow: inset 0 0 0 3px rgba(232, 66, 58, .95), 0 0 12px rgba(232, 66, 58, .7); animation: ajLate .9s ease-in-out infinite; }
-.aj-jaque { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 60, 50, .95), rgba(255, 60, 50, 0)); animation: ajLate .7s ease-in-out infinite; }
-@keyframes ajLate { 50% { transform: scale(1.18); opacity: .6; } }
+.aj-cuadroA { fill: rgba(255, 200, 70, .5); stroke: #ffe08a; stroke-width: 2.5; }
+.aj-ultima { fill: rgba(255, 190, 60, .34); }
+.aj-meta { fill: rgba(110, 235, 160, .5); stroke: #a6ffc8; stroke-width: 2.5; }
+.aj-pista { fill: rgba(110, 230, 160, .5); stroke: #7dffb0; stroke-width: 3; animation: ajTitila .9s ease-in-out infinite; }
+.aj-punto { fill: #f2b233; stroke: rgba(60, 34, 4, .85); stroke-width: 2; }
+.aj-come { fill: none; stroke: #ff4d43; stroke-width: 4; animation: ajTitila .9s ease-in-out infinite; }
+.aj-jaque { fill: url(#ajRojo); animation: ajTitila .7s ease-in-out infinite; }
+@keyframes ajTitila { 50% { opacity: .5; } }
+.aj-estela { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, #fff3c4, rgba(255, 190, 60, .85) 45%, rgba(255, 160, 30, 0)); animation: ajEstela .55s ease-out forwards; }
+@keyframes ajEstela { from { opacity: .95; transform: scale(1); } to { opacity: 0; transform: translateY(6px) scale(.3); } }
+.aj-tajo { position: absolute; border-radius: 50%; border: solid transparent; border-top-color: #fffbe0; filter: drop-shadow(0 0 7px #ffb020); animation: ajTajo .3s ease-out forwards; }
+@keyframes ajTajo { from { transform: rotate(-120deg) scale(.7); opacity: 1; } 70% { opacity: 1; } to { transform: rotate(70deg) scale(1.15); opacity: 0; } }
 
 /* al capturar: la ficha se parte en trozos */
 .aj-trozo { position: absolute; background-repeat: no-repeat; animation: ajTrozo .9s cubic-bezier(.3, .1, .7, 1) forwards; }
@@ -51,13 +96,13 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
 .aj-polvo { position: absolute; border-radius: 50%; background: rgba(214, 200, 176, .8); animation: ajPolvo .8s ease-out forwards; }
 @keyframes ajPolvo { from { transform: translate(0, 0) scale(.5); opacity: .9; } to { transform: translate(var(--x), var(--y)) scale(2.2); opacity: 0; } }
 
-.aj-aviso { position: absolute; top: 34%; left: 50%; z-index: 70; margin: 0; transform: translate(-50%, -50%) scale(.6); opacity: 0; pointer-events: none; white-space: nowrap;
+.aj-aviso { position: absolute; top: 40%; left: 50%; z-index: 70; margin: 0; transform: translate(-50%, -50%) scale(.6); opacity: 0; pointer-events: none; white-space: nowrap;
   font: 900 40px/1 Cinzel, serif; color: #ffe7a3; text-shadow: 0 0 18px rgba(255, 90, 60, .95), 0 4px 0 rgba(0, 0, 0, .6); }
 .aj-aviso.ver { animation: ajAviso 1.5s ease-out; }
 @keyframes ajAviso { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 15%, 70% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -80%) scale(1); } }
 
-.aj-acciones { flex: none; width: 100%; max-width: 620px; padding: 0 6px; display: flex; gap: 10px; }
-.aj-boton2 { flex: 1; white-space: nowrap; border: 2px solid rgba(170, 148, 232, .7); border-radius: 40px; padding: 12px 4px; background: #382a66; color: #fff; font: 800 14px/1 Inter, sans-serif; cursor: pointer; }
+.aj-acciones { position: absolute; z-index: 6; left: 8px; right: 8px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 8px; }
+.aj-boton2 { flex: 1; white-space: nowrap; word-spacing: 4px; border: 2px solid rgba(170, 148, 232, .7); border-radius: 40px; padding: 12px 4px; background: linear-gradient(180deg, #4a3885, #31245c); box-shadow: 0 3px 8px rgba(0, 0, 0, .5); color: #fff; font: 800 14px/1 Inter, sans-serif; cursor: pointer; }
 .aj-boton2:disabled { opacity: .4; cursor: default; }
 
 /* portada */
@@ -111,9 +156,8 @@ html.aj-intro-on, html.aj-intro-on body { overflow: hidden; }
 .aj-intro .j-boton { width: 100%; }
 
 /* al elegir casa se sigue en la misma sala, con Ron esperando y sin tablero */
-.aj-stage:not(.jugando) { background: linear-gradient(180deg, rgba(10, 8, 20, 0) 40%, rgba(10, 8, 20, .75) 100%), #120d1c url(../../assets/juegos/ajedrez/fondo-v.webp) center top / cover no-repeat; }
-.aj-stage:not(.jugando) > .aj-zona, .aj-stage:not(.jugando) > .aj-capturas { display: none; }
-.aj-portada-ron { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; object-position: 50% 100%; margin-bottom: -18px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .6)); }
+.aj-stage:not(.jugando) > .aj-zona, .aj-stage:not(.jugando) > .aj-capturas, .aj-stage:not(.jugando) > .aj-lista, .aj-stage:not(.jugando) > .aj-ficha { display: none; }
+.aj-portada-ron { position: relative; z-index: 1; flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; object-position: 50% 100%; margin-bottom: -18px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .6)); }
 .aj-stage.jugando > .aj-portada-ron { display: none; }
 .aj-stage:not(.jugando) { min-height: 0; }
 @media (max-width: 899px) {
@@ -121,7 +165,7 @@ html.aj-intro-on, html.aj-intro-on body { overflow: hidden; }
   .aj-stage:not(.jugando) > .aj-portada { position: relative; left: auto; right: auto; bottom: auto; flex: 0 1 auto; min-height: 0; width: calc(100% - 20px); margin: 0 auto; }
 }
 @media (orientation: landscape) {
-  .aj-intro, .aj-stage:not(.jugando) { background-image: linear-gradient(180deg, rgba(10, 8, 20, 0) 45%, rgba(10, 8, 20, .8) 100%), url(../../assets/juegos/ajedrez/fondo-h.webp); }
+  .aj-intro { background-image: linear-gradient(180deg, rgba(10, 8, 20, 0) 45%, rgba(10, 8, 20, .8) 100%), url(../../assets/juegos/ajedrez/fondo-h.webp); }
 }
 @media (min-width: 900px) {
   .aj-stage:not(.jugando) > .aj-portada-ron { position: absolute; left: 12vw; bottom: 0; width: auto; height: 82%; margin: 0; }
@@ -162,18 +206,37 @@ html.aj-intro-on, html.aj-intro-on body { overflow: hidden; }
 .aj-nivel { font: 800 14px/1.05 "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; padding: 7px 2px 6px; }
 .aj-nivel small { display: block; margin-top: 2px; font: 600 10px/1.1 Inter, sans-serif; letter-spacing: 0; text-transform: none; color: #cfc4ee; }
 .aj-modo[aria-pressed="true"], .aj-nivel[aria-pressed="true"] { border-color: #f2c96b; background: rgba(242, 193, 78, .2); box-shadow: 0 0 14px rgba(242, 193, 78, .45); }
-.aj-rival { flex: none; position: relative; z-index: 1; width: 100%; max-width: 620px; height: clamp(100px, 20vh, 220px); margin-bottom: -34px; display: flex; align-items: flex-end; gap: 6px; padding: 0 8px; }
-.aj-rival img { flex: none; height: 100%; width: auto; transform-origin: 50% 100%; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .55)); }
-.aj-rival img.cambia { animation: ajCambia .45s cubic-bezier(.3, 1.7, .5, 1); }
+.aj-ron { position: absolute; z-index: 1; transform-origin: 50% 100%; animation: ajRespira 4.6s ease-in-out infinite; }
+.aj-ron img { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
+@keyframes ajRespira { 50% { transform: scale(1.006, 1.016); } }
+.aj-ron img.cambia { animation: ajCambia .45s cubic-bezier(.3, 1.7, .5, 1); }
 @keyframes ajCambia { 0% { transform: scale(.94) translateY(5px); } 60% { transform: scale(1.05) translateY(-3px); } 100% { transform: none; } }
-.aj-habla { flex: 1; min-width: 0; align-self: flex-start; display: flex; flex-direction: column; gap: 3px; padding-top: 6px; }
+.aj-habla { position: absolute; z-index: 5; }
 .aj-globo { position: relative; margin: 0; padding: 8px 12px 9px; border-radius: 16px; border: 2px solid #b08a4e; background: radial-gradient(140% 130% at 50% 0%, #fffaf0, #f2e2bd); color: #2a1a0c; font: 700 14px/1.3 Inter, sans-serif; }
-.aj-globo::before { content: ""; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%) rotate(45deg); background: #f8edd0; border-left: 2px solid #b08a4e; border-bottom: 2px solid #b08a4e; }
+.aj-globo::before { content: ""; position: absolute; left: -9px; top: 26px; width: 14px; height: 14px; transform: translateY(-50%) rotate(45deg); background: #f8edd0; border-left: 2px solid #b08a4e; border-bottom: 2px solid #b08a4e; }
 .aj-globo.pop { animation: ajEntra .35s cubic-bezier(.3, 1.6, .5, 1); }
-#capRon { height: 24px; }
-#capRon img { height: 24px; }
-.aj-zona { z-index: 2; }
-.aj-cuadro.pista { background: rgba(110, 230, 160, .45); box-shadow: inset 0 0 0 3px #7dffb0; animation: ajLate .9s ease-in-out infinite; }
+#capRon, #capArriba, #capAbajo { position: absolute; z-index: 5; }
+#capRon { z-index: 4; }
+.aj-stage:not(.ancha) #capRon, .aj-stage:not(.ancha) #capRon img { height: 28px; }
+/* quién es la ficha que se toca */
+.aj-placa { position: absolute; top: 0; left: 0; z-index: 55; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .14s; }
+.aj-stage.presenta .aj-placa { opacity: 1; }
+.aj-placa b { position: absolute; left: 0; top: 0; padding: .24em .7em .2em; border-radius: .35em; border: 1px solid #5b3a0c; color: #2b1903; font: 900 1em/1.1 Cinzel, Georgia, serif; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; transform: translate(-50%, -30%);
+  background: linear-gradient(180deg, #fff0b8, #f0c050 45%, #c68a22); box-shadow: 0 2px 5px rgba(0, 0, 0, .7), 0 0 12px rgba(255, 200, 80, .65), inset 0 1px 0 rgba(255, 255, 255, .7); }
+.aj-stage.presenta .aj-placa b { animation: ajPlaca .34s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes ajPlaca { from { transform: translate(-50%, 40%) scale(.4); } }
+.aj-brillo { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, #fffbe0, #ffc84a 55%, rgba(255, 170, 40, 0)); opacity: 0; animation: ajBrillo .8s ease-out forwards; }
+@keyframes ajBrillo { 15% { opacity: 1; } 100% { transform: translateY(var(--s)) scale(.4); opacity: 0; } }
+.aj-ficha { position: absolute; z-index: 7; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px 0 4px; border-radius: 12px; border: 1.5px solid #c9973f; color: #fff; background: linear-gradient(180deg, #33255f, #171030); box-shadow: 0 4px 12px rgba(0, 0, 0, .6); opacity: 0; transform: translateY(10px); transition: opacity .15s, transform .22s cubic-bezier(.3, 1.6, .5, 1); pointer-events: none; }
+.aj-stage.presenta .aj-ficha { opacity: 1; transform: none; }
+.aj-stage:not(.ancha).presenta #capAbajo { opacity: 0; }
+.aj-figura { flex: none; width: 40px; height: 34px; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; }
+.aj-figura img { height: 46px; width: auto; }
+.aj-ficha p { margin: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; }
+.aj-ficha b { font: 900 17px/1 Cinzel, Georgia, serif; color: #ffd778; text-transform: uppercase; letter-spacing: .04em; }
+.aj-ficha small { display: none; }
+.aj-ficha p span { font: 600 12px/1.15 Inter, sans-serif; color: #e9e1fb; }
+.aj-lista { display: none; }
 .aj-dialogo .cromo { width: 140px; margin: 0 auto 8px; }
 .aj-dialogo .aj-gana { margin: 0 0 8px; color: #ffe7a3; font-weight: 800; }
 
@@ -190,16 +253,36 @@ html.aj-intro-on, html.aj-intro-on body { overflow: hidden; }
   .aj-casa img { width: 30px; height: 34px; }
   .aj-portada .j-boton { padding-top: 11px; padding-bottom: 11px; margin-top: 2px; }
   .aj-enlace { margin-top: 6px; font-size: 14px; }
-  .aj-capturas, .aj-capturas img { height: 28px; }
 }
 @media (min-width: 900px) {
-  .aj-stage.jugando .aj-rival { position: absolute; left: 2vw; bottom: 0; width: 27vw; max-width: 400px; height: 78vh; margin: 0; padding: 0; flex-direction: column; align-items: center; justify-content: flex-end; }
-  .aj-stage.jugando .aj-rival img { height: 68%; }
-  .aj-stage.jugando .aj-habla { order: -1; flex: none; align-self: stretch; margin-bottom: 14px; }
-  .aj-stage.jugando .aj-globo { font-size: 17px; }
-  .aj-stage.jugando .aj-globo::before { left: 50%; top: auto; bottom: -9px; transform: translateX(-50%) rotate(-45deg); }
   .aj-portada { left: auto; right: 4vw; top: 50%; bottom: auto; transform: translateY(-50%); width: 420px; }
-  .aj-stage:not(.jugando) .aj-zona { max-width: none; padding-right: calc(420px + 6vw); }
-  .aj-zona { max-width: 900px; }
 }
-@media (prefers-reduced-motion: reduce) { .aj-pieza, .aj-pieza img, .aj-trozo, .aj-polvo, .aj-aviso, .aj-punto, .aj-jaque { animation: none !important; transition: none !important; } }
+/* computadora: lo capturado, las jugadas y los botones van sobre la mesa, a los lados del tablero */
+.aj-stage.ancha .aj-globo { font-size: calc(16px * var(--u, 1)); }
+.aj-stage.ancha .aj-top { padding: 12px 16px 0; }
+.aj-stage.ancha .aj-capturas { height: auto; padding: 0; flex-wrap: wrap; align-content: flex-start; align-items: flex-end; row-gap: 2px; }
+.aj-stage.ancha .aj-capturas img { height: calc(50px * var(--u, 1)); margin-right: -7px; }
+.aj-stage.ancha .aj-ficha { flex-direction: column; gap: 0; height: auto; padding: 10px 10px 12px; border-radius: 16px; text-align: center; background: radial-gradient(90% 60% at 50% 34%, rgba(255, 196, 90, .38), rgba(255, 196, 90, 0)), linear-gradient(180deg, #33255f, #150e2b); }
+.aj-stage.ancha .aj-figura { width: 100%; height: auto; overflow: visible; }
+.aj-stage.ancha .aj-figura img { height: calc(104px * var(--u, 1)); filter: drop-shadow(0 0 10px rgba(255, 200, 90, .55)); }
+.aj-stage.ancha.presenta .aj-figura img { animation: ajAparece .4s cubic-bezier(.3, 1.6, .5, 1); }
+.aj-stage.ancha .aj-ficha p { flex-direction: column; align-items: center; }
+.aj-stage.ancha .aj-ficha b { font-size: calc(22px * var(--u, 1)); }
+.aj-stage.ancha .aj-ficha small { display: block; margin: 3px 0 5px; font: 700 calc(12px * var(--u, 1))/1 Inter, sans-serif; color: #c9b8f2; }
+.aj-stage.ancha .aj-ficha p span { font-size: calc(13px * var(--u, 1)); line-height: 1.25; }
+.aj-stage.ancha .aj-capturas b { font-size: calc(14px * var(--u, 1)); }
+.aj-stage.ancha .aj-acciones { right: auto; bottom: auto; flex-direction: column; gap: 9px; }
+.aj-stage.ancha .aj-boton2 { flex: none; padding: calc(13px * var(--u, 1)) 10px; font-size: calc(14px * var(--u, 1)); }
+.aj-stage.ancha .aj-lista b { font-size: calc(13px * var(--u, 1)); }
+.aj-stage.ancha .aj-lista ol, .aj-stage.ancha .aj-lista .nada { font-size: calc(15px * var(--u, 1)); }
+.aj-stage.jugando.ancha .aj-lista { position: absolute; z-index: 4; display: flex; flex-direction: column; padding: 9px 6px 8px 12px; border-radius: 6px 8px 7px 9px; color: #3b250e; background: radial-gradient(130% 120% at 50% 0%, #fbf0d2, #e6cf9c 78%, #cfae72); box-shadow: 0 5px 12px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(110, 72, 24, .55); }
+.aj-lista b { margin: 0 0 5px; font: 900 13px/1 Cinzel, serif; letter-spacing: .06em; }
+.aj-lista ol { flex: 1 1 0; min-height: 0; margin: 0; padding: 0; list-style: none; overflow-y: auto; font: 700 14px/1.55 "Barlow Condensed", sans-serif; scrollbar-width: thin; scrollbar-color: #a77b3c transparent; }
+.aj-lista li { display: grid; grid-template-columns: 1.8em 1fr 1fr; padding-right: 4px; }
+.aj-lista li i { font-style: normal; opacity: .6; }
+.aj-lista li span.ya { border-radius: 4px; background: rgba(176, 108, 20, .32); }
+.aj-lista .nada { display: block; font: italic 400 14px/1.35 "IM Fell English", Georgia, serif; }
+@media (prefers-reduced-motion: reduce) {
+  .aj-pieza, .aj-pieza img, .aj-ficha, .aj-figura img, .aj-placa b, .aj-trozo, .aj-polvo, .aj-aviso, .aj-pista, .aj-come, .aj-jaque, .aj-tablero, .aj-ron, .aj-vela, .aj-llamita, .aj-fuego img, .aj-resplandor { animation: none !important; transition: none !important; }
+  .aj-chispas, .aj-snitch { display: none; }
+}
