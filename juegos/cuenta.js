@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const BASE = "https://sasqusmvysbvqiggdmuj.supabase.co", LLAVE = "sb_publishable_ie_uGbcbwp7JE3Ss04ZDhw_G-tzKLU2";   // llave pública: el acceso lo controlan las reglas de la base
-  const CLIENTE_GOOGLE = "";   // «ID de cliente» de Google (es público). Mientras esté vacío no se ofrece el registro.
+  const CLIENTE_GOOGLE = "906041264867-3u6f0lcmdgc1e8ousln94pl6bq4pqnb7.apps.googleusercontent.com";   // «ID de cliente» de Google (es público). Vacío = no se ofrece el registro.
   const SESION = "bm_cuenta", DUENO = "bm_cuenta_dueno";
   const lee = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } };
   const pon = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
