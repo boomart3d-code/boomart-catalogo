@@ -507,6 +507,7 @@
     if (mia !== partida) return;
     let premio = "";
     if (contra && e.ganador === "w") {
+      try { Nivel.gana(nivel); } catch (_) {}
       try {
         const p = await Cromos.otorga(nivel);
         premio = Cromos.html(p.cromo, p.marco) + '<p class="aj-gana">' + (p.nuevo ? "¡Cromo nuevo!" : p.mejora ? "¡Tu cromo subió de nivel!" : "Cromo repetido") + " (" + p.total + " de " + p.de + ")</p>";
@@ -518,6 +519,7 @@
     dialogo((premio || (id ? escudo(id, "aj-escudo") : "")) + "<h2>" + titulo + "</h2><p>" + texto + "</p>" +
       '<button type="button" class="j-boton" data-a="revancha">Revancha</button><button type="button" class="aj-enlace" data-a="salir">Volver al inicio</button>' +
       (premio ? '<a class="aj-enlace" href="../album/?src=ajedrez">Ver mi álbum de cromos</a>' : "") +
+      (contra && e.ganador === "w" ? '<a class="aj-enlace" href="../carnet/?src=ajedrez">♞ Mi nivel de ajedrecista</a>' : "") +
       (contra && e.ganador === "b" ? '<a class="aj-enlace" href="aprender/?src=ajedrez">Tomar clases gratis con Ron</a>' : "") +
       '<a class="aj-producto" href="../../producto/ajedrez-de-hogwarts-4-casas/?src=ajedrez">♟ ¿Quieres un ajedrez de verdad? Lo fabricamos en BoomArt →</a>',
       { revancha: () => empieza(), salir: () => portada() });

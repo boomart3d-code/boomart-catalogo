@@ -83,15 +83,19 @@
         <div class="j-cabeza">
           <p class="j-pre">Hogwarts · Gran Comedor</p>
           <h1>Sala de juegos de <span>Hogwarts</span></h1>
-          <p>Juégale al ajedrez a Ron, demuestra qué tan fan eres, reta a Dumbledore, descubre tu casa… y colecciona cromos mágicos. Todo gratis y sin registro.</p>
+          <p>Juégale al ajedrez a Ron, demuestra qué tan fan eres, reta a Dumbledore, descubre tu casa… y colecciona cromos mágicos. Todo gratis; registrarte es opcional.</p>
         </div>
         <div class="j-juegos">
+          <a class="j-juego" href="ajedrez/reto/?src=sala" data-juego="reto">
+            <span class="j-nuevo">NUEVO</span>
+            <img src="../assets/juegos/ajedrez/ron/profe-senala.webp?v=1" alt="Ron señala el reto de ajedrez del día" width="120" height="120">
+            <span><h2>Reto de ajedrez del día</h2><p id="retoTxt">Un mate nuevo cada día. Arma tu racha, gana estrellas y cromos.</p><span class="j-cta">Resolver el de hoy ↗</span></span>
+          </a>
           <a class="j-juego" href="ajedrez/?src=sala" data-juego="ajedrez">
             <img src="../assets/juegos/ajedrez/ron-tarjeta.webp" alt="Ron saluda antes de la partida de ajedrez" width="120" height="120">
             <span><h2>El ajedrez de las cuatro casas</h2><p>Reta a Ron en tres niveles o juega con un amigo en el mismo celular. Gánale y llévate un cromo.</p><span class="j-cta">Jugar la partida ↗</span></span>
           </a>
           <a class="j-juego" href="ajedrez/aprender/?src=sala" data-juego="escuela">
-            <span class="j-nuevo">NUEVO</span>
             <img src="../assets/juegos/ajedrez/ron/profe-tarjeta.webp?v=1" alt="Ron vestido de profesor de ajedrez" width="120" height="120">
             <span><h2>Aprende ajedrez con Ron</h2><p>33 clases gratis en el tablero: desde cómo se mueve un peón hasta las jugadas de los grandes maestros.</p><span class="j-cta">Entrar a clase ↗</span></span>
           </a>
@@ -110,6 +114,10 @@
           <a class="j-juego" href="album/?src=sala" data-juego="album">
             <span class="j-mini-cromos" id="miniCromos" aria-hidden="true"></span>
             <span><h2>Mi álbum de cromos</h2><p id="albumTxt">24 cromos mágicos para coleccionar en bronce, plata y oro.</p><span class="j-cta">Ver mi álbum ↗</span></span>
+          </a>
+          <a class="j-juego" href="carnet/?src=sala" data-juego="carnet">
+            <img src="../assets/juegos/ajedrez/fichas/gryffindor-rey-b-f.webp?v=1" alt="Rey de ajedrez de Gryffindor" width="120" height="120">
+            <span><h2>Mi carnet de ajedrecista</h2><p id="carnetTxt">Sube de nivel, de Peón a Rey, y guarda tu avance y tus cromos.</p><span class="j-cta">Ver mi nivel ↗</span></span>
           </a>
         </div>
       </section>
@@ -133,8 +141,15 @@
       </section>
     </main>
     <script src="cromos.js?v=1"></script>
+    <script src="nivel.js?v=1"></script>
+    <script src="cuenta.js?v=1"></script>
     <script>
       (async function () {
+        try {
+          const r = Nivel.resumen(Nivel.lee());
+          if (r.puntos) document.getElementById("carnetTxt").textContent = "Eres nivel " + r.nivel + " con " + r.puntos + " puntos. ¡Sigue subiendo!";
+          if (r.racha) document.getElementById("retoTxt").textContent = "Llevas " + r.racha + (r.racha === 1 ? " día seguido" : " días seguidos") + " 🔥. ¡Que no se corte!";
+        } catch (_) {}
         Cromos.inicia({ datos: "datos/cromos-hp.json", arte: "../assets/juegos/cromos/" });
         try {
           const p = await Cromos.progreso(), l = await Cromos.datos();

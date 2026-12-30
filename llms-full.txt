@@ -12886,6 +12886,13 @@ Herramientas web gratuitas, sin registro, pensadas para usarse desde el celular 
 - Curso «Mates famosos»: [Mate del loco: el jaque mate más rápido (2 jugadas)](https://boomart.pe/juegos/ajedrez/aprender/mate-del-loco/), [Mate del pastor: cómo hacerlo y cómo defenderse](https://boomart.pe/juegos/ajedrez/aprender/mate-del-pastor/), [Mate de Legal: la trampa que entrega la reina](https://boomart.pe/juegos/ajedrez/aprender/mate-de-legal/), [Mate de la coz: el legado de Philidor](https://boomart.pe/juegos/ajedrez/aprender/mate-de-la-coz/), [La partida de la ópera de Paul Morphy (1858)](https://boomart.pe/juegos/ajedrez/aprender/partida-de-la-opera/).
 - Curso «El estilo de los maestros»: [Ajedrez romántico: Anderssen y la partida Inmortal](https://boomart.pe/juegos/ajedrez/aprender/estilo-romantico/), [Ajedrez posicional: pequeñas ventajas, como Capablanca](https://boomart.pe/juegos/ajedrez/aprender/estilo-posicional/), [Ajedrez hipermoderno: controlar el centro desde lejos](https://boomart.pe/juegos/ajedrez/aprender/estilo-hipermoderno/), [Jugar al ataque como Tal: el regalo griego](https://boomart.pe/juegos/ajedrez/aprender/estilo-de-ataque/), [Test: ¿qué estilo de ajedrez tienes?](https://boomart.pe/juegos/ajedrez/aprender/cual-es-tu-estilo/).
 
+#### Reto de ajedrez del dia y carnet de ajedrecista
+
+- Pagina del reto: https://boomart.pe/juegos/ajedrez/reto/
+- Para que sirve: practicar mates de ajedrez con un problema nuevo cada dia, gratis, en el navegador del celular o la computadora, sin necesidad de registrarse.
+- Como funciona: juegan las blancas y hay que dar jaque mate; lunes y martes en 1 jugada, miercoles a viernes en 2, sabado en 2 (dificil) y domingo en 3. El reto cambia a la medianoche de Lima. Con 3 estrellas si no hay errores; la racha de 3, 7 y cada 7 dias mas da cromos.
+- Carnet: https://boomart.pe/juegos/carnet/ muestra el nivel (Peon, Caballo, Alfil, Torre, Reina, Rey). Registrarse con Google es opcional y sirve para conservar el avance en otros aparatos.
+
 #### Sala de juegos de Hogwarts y El TIMO de Harry Potter
 
 - Paginas: https://boomart.pe/juegos/ (sala), https://boomart.pe/juegos/timo/ (trivia) y https://boomart.pe/juegos/album/ (album de cromos).

@@ -293,3 +293,5 @@ html.aj-intro-on, html.aj-intro-on body { overflow: hidden; }
 .aj-clases { display: block; margin-top: 10px; padding: 10px 8px; border-radius: 14px; border: 1px solid rgba(242, 201, 107, .65); background: rgba(242, 193, 78, .14); color: #ffe7a3; font: 800 14px/1.25 Inter, sans-serif; text-decoration: none; }
 .aj-dialogo-ron { display: block; height: 150px; width: auto; margin: -4px auto 4px; }
 @media (max-height: 760px) { .aj-clases { margin-top: 6px; padding: 7px; font-size: 13px; } .aj-dialogo-ron { height: 112px; } }
+.aj-mas { margin: 8px 0 0; font: 700 14px/1.4 Inter, sans-serif; color: #cfc4ee; } .aj-mas a { color: #ffe7a3; }
+@media (max-height: 760px) { .aj-mas { margin-top: 5px; font-size: 13px; } }

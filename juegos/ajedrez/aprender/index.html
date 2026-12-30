@@ -67,6 +67,7 @@
             <div class="cl-total aj-oculto" id="total"><div class="cl-avance"><i></i></div><b></b></div>
             <a class="j-boton" id="seguir" href="peon/">Empezar desde cero</a>
             <button type="button" class="aj-enlace aj-oculto" id="diploma">🎓 Ver mi diploma</button>
+            <p class="cl-mas"><a href="../reto/?src=escuela">♟ Reto del día</a> · <a href="../../carnet/?src=escuela">♞ Mi nivel de ajedrecista</a></p>
           </div>
           <img class="cl-hero-ron" src="../../../assets/juegos/ajedrez/ron/profe-saluda.webp?v=1" alt="Ron vestido de profesor de ajedrez" width="460" height="599">
         </div>
@@ -155,6 +156,8 @@
       </section>
     </main>
     <script src="avance.js?v=1"></script>
+    <script src="../../../juegos/nivel.js?v=1"></script>
+    <script src="../../../juegos/cuenta.js?v=1" defer></script>
     <script>
       (function () {
         const a = Avance.lee(), l = Array.from(document.querySelectorAll(".cl-lista a")), h = l.filter((x) => a.hechas[x.dataset.s]);

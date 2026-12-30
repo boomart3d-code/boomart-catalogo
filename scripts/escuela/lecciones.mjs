@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 import { PASOS, TRUCOS } from "./basico.mjs";
 import { APERTURAS, MATES, ESTILOS, RESULTADOS, SUELTAS } from "./avanzado.mjs";
+import { RETO } from "./reto-textos.mjs";
 
 const Ajedrez = createRequire(import.meta.url)("../../juegos/ajedrez/reglas.js");
 export const CURSOS = [PASOS, TRUCOS, APERTURAS, MATES, ESTILOS];
@@ -78,5 +79,6 @@ export function frases() {
   CURSOS.forEach((c) => c.lecciones.forEach((l) => l.pasos.forEach((p) => p.d && mete(p.d))));
   Object.values(RESULTADOS).forEach((r) => mete(r.d));
   Object.values(SUELTAS).flat().forEach(mete);
+  Object.values(RETO).flat().forEach(mete);
   return v;
 }

@@ -93,3 +93,10 @@
 .cl-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; } .cl-nav a { padding: 12px; border-radius: 14px; border: 1px solid rgba(201, 151, 63, .6); text-decoration: none; font-weight: 700; } .cl-nav a:last-child { text-align: right; grid-column: 2; }
 .cl-migas { font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .aj-luz, .aj-flechas, .aj-oro img, .cl-sigue.lista { animation: none !important; } }
+
+/* reto del día y enlaces al carnet */
+.cl-mas { margin: 10px 0 0; font: 700 14px/1.5 Inter, sans-serif; color: #cfc4ee; } .cl-mas a { color: #ffe7a3; }
+.re-racha { margin: 0 0 10px; font: 800 17px/1.3 "Barlow Condensed", sans-serif; letter-spacing: .03em; color: #ffe7a3; }
+.re-cuenta { margin: 10px 0 0; font: 600 14px/1.3 Inter, sans-serif; color: #e6def5; }
+.re-estrellas { font-size: 34px !important; letter-spacing: .12em; margin: 0 0 6px !important; }
+.aj-portada #retoComparte { margin-top: 14px; }

@@ -4,10 +4,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { CURSOS, RESULTADOS, SUELTAS, voz } from "./escuela/lecciones.mjs";
+import { RETO } from "./escuela/reto-textos.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), DEST = path.join(RAIZ, "juegos/ajedrez/aprender");
 const SITE = "https://boomart.pe", URL_ESCUELA = SITE + "/juegos/ajedrez/aprender/";
-const V = { css: 14, juegos: 2, estilos: 78, reglas: 3, ron: 4, sala: 2, ajedrez: 18, cromos: 1, track: 8, escuela: 1, clases: 1, foto: 1 };
+const V = { css: 14, juegos: 2, estilos: 78, reglas: 3, ron: 4, sala: 2, ajedrez: 19, cromos: 1, track: 8, escuela: 1, clases: 1, foto: 1, nivel: 1, cuenta: 1, mate: 1, reto: 1, retos: 1 };
+const URL_RETO = SITE + "/juegos/ajedrez/reto/";
 const LISTA = CURSOS.flatMap((c, k) => c.lecciones.map((l, i) => ({ ...l, curso: c, nc: k + 1, num: i + 1 })));
 const e = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ld = (o) => `    <script type="application/ld+json">\n    ${JSON.stringify(o).replace(/</g, "\\u003c")}\n    </script>`;
@@ -166,6 +168,8 @@ ${otras}
     <script src="../clases.js?v=${V.clases}" defer></script>
     <script src="../avance.js?v=${V.escuela}" defer></script>
     <script src="../escuela.js?v=${V.escuela}" defer></script>
+    <script src="${r}juegos/nivel.js?v=${V.nivel}" defer></script>
+    <script src="${r}juegos/cuenta.js?v=${V.cuenta}" defer></script>
     <script src="${r}src/track.js?v=${V.track}" defer></script>
   </body>
 </html>
@@ -198,6 +202,7 @@ function portada() {
             <div class="cl-total aj-oculto" id="total"><div class="cl-avance"><i></i></div><b></b></div>
             <a class="j-boton" id="seguir" href="${LISTA[0].s}/">Empezar desde cero</a>
             <button type="button" class="aj-enlace aj-oculto" id="diploma">🎓 Ver mi diploma</button>
+            <p class="cl-mas"><a href="../reto/?src=escuela">♟ Reto del día</a> · <a href="../../carnet/?src=escuela">♞ Mi nivel de ajedrecista</a></p>
           </div>
           <img class="cl-hero-ron" src="${r}assets/juegos/ajedrez/ron/profe-saluda.webp?v=1" alt="Ron vestido de profesor de ajedrez" width="460" height="599">
         </div>
@@ -221,6 +226,8 @@ ${PREGUNTAS.map(([q, a]) => `        <h3>${e(q)}</h3>\n        <p>${e(a)}</p>`).
       </section>
     </main>
     <script src="avance.js?v=${V.escuela}"></script>
+    <script src="${r}juegos/nivel.js?v=${V.nivel}"></script>
+    <script src="${r}juegos/cuenta.js?v=${V.cuenta}" defer></script>
     <script>
       (function () {
         const a = Avance.lee(), l = Array.from(document.querySelectorAll(".cl-lista a")), h = l.filter((x) => a.hechas[x.dataset.s]);
@@ -240,6 +247,93 @@ ${PREGUNTAS.map(([q, a]) => `        <h3>${e(q)}</h3>\n        <p>${e(a)}</p>`).
 `;
 }
 
+// ---------- el reto del día ----------
+const AYUDA = [
+  ["¿Qué es el reto de ajedrez del día?", "Un problema de mate nuevo cada día, igual para todos. Juegan las blancas y hay que dar jaque mate en una, dos o tres jugadas. Cambia a la medianoche de Lima."],
+  ["¿Qué tan difícil es?", "Sube durante la semana: lunes y martes mate en 1; miércoles, jueves y viernes mate en 2; el sábado un mate en 2 difícil, sin jaque de entrada; y el domingo mate en 3."],
+  ["¿Cómo se ganan las estrellas y los cromos?", "Tres estrellas si lo resuelves sin errores ni pistas, dos con un tropiezo y una con más. A los 3 días seguidos ganas un cromo de bronce, a los 7 uno de plata y cada 7 más uno de oro."],
+  ["¿Hay que registrarse?", "No. Se juega gratis y sin registro. Si quieres guardar tu racha, tus cromos y tu nivel para otros aparatos, puedes crear tu carnet de ajedrecista."],
+];
+function paginaReto() {
+  const r = "../../../", desc = "Un problema de ajedrez nuevo cada día, gratis: mate en 1, 2 o 3 con Ron. Arma tu racha, gana estrellas y cromos, y sube tu nivel de ajedrecista.";
+  const juego = { "@context": "https://schema.org", "@type": "WebApplication", name: "Reto de ajedrez del día", description: desc, url: URL_RETO, image: fotoUrl("reto"), inLanguage: "es", applicationCategory: "GameApplication", operatingSystem: "Web", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "PEN" }, publisher: EDITOR };
+  const miga = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Sala de juegos", SITE + "/juegos/"], ["Ajedrez", SITE + "/juegos/ajedrez/"], ["Reto del día", URL_RETO]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) };
+  return cabeza({ titulo: "Reto de ajedrez del día: problema de mate gratis | BoomArt", desc, url: URL_RETO, foto: fotoUrl("reto"), r, datos: [juego, preguntas(AYUDA), miga], extra: ' data-escuela="reto"' }).replace(`juegos/ajedrez/aprender/escuela.css`, `juegos/ajedrez/aprender/escuela.css`) + `      <section class="aj-stage aj-aula" id="stage">
+        <div class="aj-sala" id="sala" aria-hidden="true"></div>
+        <img class="aj-mesa" id="mesa" src="${r}assets/juegos/ajedrez/escena/mesa.webp?v=1" alt="" aria-hidden="true" draggable="false">
+        <div class="aj-top aj-oculto" id="top">
+          <span class="aj-chip" id="turno"></span>
+          <button type="button" class="aj-redondo" id="sonido" aria-label="Silenciar">🔊</button>
+          <button type="button" class="aj-redondo" id="salir" aria-label="Salir del reto">✕</button>
+          <div class="cl-pasos" id="pasos" aria-hidden="true"></div>
+        </div>
+        <div class="aj-rival aj-oculto" id="rival">
+          <div class="aj-ron" id="ronCaja"><img id="ronImg" src="${r}assets/juegos/ajedrez/ron/profe-saluda.webp?v=1" alt="Ron, tu profesor de ajedrez" draggable="false"></div>
+          <div class="aj-habla" id="habla"><p class="aj-globo" id="ronGlobo" aria-live="polite">¡Hola!</p></div>
+        </div>
+        <div class="aj-capturas aj-oculto" id="capRon"></div><div class="aj-capturas aj-oculto" id="capArriba"></div><div class="aj-capturas aj-oculto" id="capAbajo"></div>
+        <div class="aj-zona" id="zona">
+          <div class="aj-tablero" id="tablero">
+            <svg id="fondoTab" aria-hidden="true"></svg>
+            <img class="aj-base" id="base" alt="" draggable="false">
+            <div id="coords" aria-hidden="true"></div>
+            <svg id="marcas" aria-hidden="true"></svg>
+            <div id="piezas"></div>
+            <svg id="puntos" aria-hidden="true"></svg>
+            <div class="aj-placa" id="placa" aria-hidden="true"></div>
+            <div id="efectos"></div>
+          </div>
+          <p class="aj-aviso" id="aviso" aria-live="polite"></p>
+        </div>
+        <div class="aj-ficha" id="ficha" aria-live="polite"></div>
+        <div class="aj-lista" id="lista"><b>Tus estrellas</b><ul class="cl-claves"><li>⭐⭐⭐ sin errores ni pistas.</li><li>⭐⭐ con un tropiezo.</li><li>⭐ si costó más.</li></ul></div>
+        <div class="aj-acciones aj-oculto re-acciones" id="acciones">
+          <button type="button" class="aj-boton2" id="clRepite">↻ Reiniciar</button>
+          <button type="button" class="aj-boton2" id="clPista">✦ Pista</button>
+        </div>
+
+        <img class="aj-portada-ron" id="portadaRon" src="${r}assets/juegos/ajedrez/ron/profe-saluda.webp?v=1" alt="Ron, tu profesor de ajedrez">
+        <div class="aj-portada" id="portada">
+          <p class="cl-pre" id="retoCuando">Reto de hoy</p>
+          <h1>Reto de ajedrez del día</h1>
+          <p class="cl-dato" id="retoDato">Un mate nuevo cada día · gratis y sin registro</p>
+          <p class="cl-ya aj-oculto" id="retoHecho"></p>
+          <p class="re-racha" id="retoRacha"></p>
+          <button type="button" class="j-boton" id="retoEmpieza">Resolver el reto de hoy</button>
+          <button type="button" class="j-boton wa aj-oculto" id="retoComparte">Compartir mi resultado</button>
+          <p class="re-cuenta aj-oculto" id="retoCuenta"></p>
+          <p class="cl-mas"><a href="../../carnet/?src=reto">♞ Mi nivel de ajedrecista</a> · <a href="../aprender/?src=reto">Clases de Ron</a></p>
+        </div>
+
+        <div class="aj-velo aj-oculto" id="velo"><div class="aj-dialogo" id="dialogo" role="dialog" aria-modal="true"></div></div>
+      </section>
+
+      <article class="j-info">
+        <p class="cl-migas"><a href="${r}juegos/">Sala de juegos</a> › <a href="${r}juegos/ajedrez/">Ajedrez</a> › Reto del día</p>
+        <h2>Un problema de ajedrez nuevo cada día</h2>
+        <p>Cada día Ron pone una posición en el tablero y tú buscas el jaque mate. Vale cualquier jugada que de verdad lo consiga, y si te trabas hay pistas. Es gratis, en el navegador del celular o la computadora.</p>
+        <p>Vuelve mañana para mantener tu racha: cada reto resuelto suma puntos a tu <a href="${r}juegos/carnet/?src=reto">carnet de ajedrecista</a>.</p>
+${AYUDA.map(([q, a]) => `        <h3>${e(q)}</h3>\n        <p>${e(a)}</p>`).join("\n")}
+        <p style="margin-top:18px">¿No sabes dar mate todavía? Aprende en la <a href="../aprender/?src=reto">escuela de ajedrez de Ron</a>. Y si quieres el tablero en tu mesa, en BoomArt fabricamos el <a href="${r}producto/ajedrez-de-hogwarts-4-casas/?src=reto">ajedrez de Hogwarts de las 4 casas</a>.</p>
+        ${FUENTE}
+      </article>
+    </main>
+    <script src="${r}juegos/cromos.js?v=${V.cromos}"></script>
+    <script src="${r}juegos/nivel.js?v=${V.nivel}" defer></script>
+    <script src="${r}juegos/ajedrez/reglas.js?v=${V.reglas}" defer></script>
+    <script src="mate.js?v=${V.mate}" defer></script>
+    <script src="${r}juegos/ajedrez/ron.js?v=${V.ron}" defer></script>
+    <script src="${r}juegos/ajedrez/sala.js?v=${V.sala}" defer></script>
+    <script src="${r}juegos/ajedrez/ajedrez.js?v=${V.ajedrez}" defer></script>
+    <script src="retos.js?v=${V.retos}" defer></script>
+    <script src="reto.js?v=${V.reto}" defer></script>
+    <script src="${r}juegos/cuenta.js?v=${V.cuenta}" defer></script>
+    <script src="${r}src/track.js?v=${V.track}" defer></script>
+  </body>
+</html>
+`;
+}
+
 // ---------- datos que usa el navegador ----------
 const par = (d) => [d, voz(d)];
 const datos = {
@@ -250,5 +344,8 @@ const datos = {
 const escribe = (f, t) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t); };
 escribe(path.join(DEST, "clases.js"), "/* Armado por scripts/build-escuela-ajedrez.mjs a partir de scripts/escuela/. No editar a mano. */\nwindow.ESCUELA = " + JSON.stringify(datos) + ";\n");
 escribe(path.join(DEST, "index.html"), portada());
+const RETOS = path.join(RAIZ, "juegos/ajedrez/reto"), banco = JSON.parse(fs.readFileSync(path.join(RAIZ, "scripts/escuela/retos.json"), "utf8"));
+escribe(path.join(RETOS, "retos.js"), "/* Armado por scripts/build-escuela-ajedrez.mjs. No editar a mano. */\nwindow.RETOS = " + JSON.stringify({ banco, FRASES: Object.fromEntries(Object.entries(RETO).map(([k, [d]]) => [k, par(d)])), SUELTAS: { mal: SUELTAS.mal.map(par), pista: SUELTAS.pista.map(par) } }) + ";\n");
+escribe(path.join(RETOS, "index.html"), paginaReto());
 LISTA.forEach((l, i) => escribe(path.join(DEST, l.s, "index.html"), pagina(l, i)));
 console.log(`${LISTA.length} clases · títulos de ${Math.min(...LISTA.map((l) => titulo(l).length))} a ${Math.max(...LISTA.map((l) => titulo(l).length))} letras · ${LISTA.reduce((s, l) => s + minutos(l), 0)} minutos en total`);
