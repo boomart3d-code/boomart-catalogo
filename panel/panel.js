@@ -172,6 +172,7 @@
     if (land.startsWith("/adivina")) return { t: "Juego: Dumbledore adivina", s: land };
     if (land.startsWith("/sombrero")) return { t: "Juego: Sombrero Seleccionador", s: land };
     if (land.startsWith("/juegos/timo")) return { t: "Juego: Examen TIMO", s: land };
+    if (land.startsWith("/juegos/ajedrez/aprender")) return { t: "Escuela de ajedrez", s: land };
     if (land.startsWith("/juegos/ajedrez")) return { t: "Juego: Ajedrez de las casas", s: land };
     if (land.startsWith("/juegos/album")) return { t: "Álbum de cromos", s: land };
     if (land.startsWith("/juegos")) return { t: "Sala de juegos", s: land };

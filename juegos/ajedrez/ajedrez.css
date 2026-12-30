@@ -238,6 +238,8 @@ html.aj-intro-on, html.aj-intro-on body { overflow: hidden; }
 .aj-ficha p span { font: 600 12px/1.15 Inter, sans-serif; color: #e9e1fb; }
 .aj-lista { display: none; }
 .aj-dialogo .cromo { width: 140px; margin: 0 auto 8px; }
+.aj-dialogo .cromo .cromo-nombre { flex: 1; display: grid; place-items: center; margin: 0; padding: 4px 6px; font: 900 13px/1.1 Cinzel, serif; color: #fff3d0; }
+.aj-dialogo .cromo .cromo-dato { display: none; }
 .aj-dialogo .aj-gana { margin: 0 0 8px; color: #ffe7a3; font-weight: 800; }
 
 @media (max-height: 760px) {
@@ -286,3 +288,8 @@ html.aj-intro-on, html.aj-intro-on body { overflow: hidden; }
   .aj-pieza, .aj-pieza img, .aj-ficha, .aj-figura img, .aj-placa b, .aj-trozo, .aj-polvo, .aj-aviso, .aj-pista, .aj-come, .aj-jaque, .aj-tablero, .aj-ron, .aj-vela, .aj-llamita, .aj-fuego img, .aj-resplandor { animation: none !important; transition: none !important; }
   .aj-chispas, .aj-snitch { display: none; }
 }
+
+/* escuela: enlace desde la portada y Ron en los cuadros */
+.aj-clases { display: block; margin-top: 10px; padding: 10px 8px; border-radius: 14px; border: 1px solid rgba(242, 201, 107, .65); background: rgba(242, 193, 78, .14); color: #ffe7a3; font: 800 14px/1.25 Inter, sans-serif; text-decoration: none; }
+.aj-dialogo-ron { display: block; height: 150px; width: auto; margin: -4px auto 4px; }
+@media (max-height: 760px) { .aj-clases { margin-top: 6px; padding: 7px; font-size: 13px; } .aj-dialogo-ron { height: 112px; } }

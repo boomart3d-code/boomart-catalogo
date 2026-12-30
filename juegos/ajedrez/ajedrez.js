@@ -1,8 +1,12 @@
-/* El ajedrez de las cuatro casas: pantalla, fichas, animaciones y sonido. Las reglas están en reglas.js. */
+/* El ajedrez de las cuatro casas: pantalla, fichas, animaciones y sonido. Las reglas están en reglas.js.
+   En las clases de la escuela (aprender/) el mismo tablero sirve de pizarra: lo dirige escuela.js con window.Mesa. */
 (function () {
   "use strict";
-  const RUTA = "../../assets/juegos/ajedrez/", AUDIO = "../../assets/sombrero/audio/";
+  const RAIZ = document.documentElement.dataset.raiz || "../../", ESCUELA = "escuela" in document.documentElement.dataset;
+  const RUTA = RAIZ + "assets/juegos/ajedrez/", AUDIO = RAIZ + "assets/sombrero/audio/";
   const $ = (id) => document.getElementById(id);
+  const al = (id, evento, fn) => { const e = $(id); if (e) e.addEventListener(evento, fn); };      // en las clases faltan algunos botones
+  const oculta = (id, si) => { const e = $(id); if (e) e.classList.toggle("aj-oculto", si); };
   const ga = (n, p) => { try { window.gtag && window.gtag("event", n, p || {}); } catch (_) {} };
   const bt = (n, p) => { try { window.BoomartTrack && window.BoomartTrack.event(n, p); } catch (_) {} };
   const NOMBRE = { p: "peon", r: "torre", n: "caballo", b: "alfil", q: "reina", k: "rey" };
@@ -35,13 +39,14 @@
     slytherin: { n: "Slytherin", e: "S" },
   };
   function escudo(id, cls) {
-    return '<img class="aj-esc ' + (cls || "") + '" src="../../assets/sombrero/escudo-' + CASAS[id].e + '.webp" alt="">';
+    return '<img class="aj-esc ' + (cls || "") + '" src="' + RAIZ + 'assets/sombrero/escudo-' + CASAS[id].e + '.webp" alt="">';
   }
 
   // ---------- estado ----------
   let g = null, jugadas = [], notas = [], casas = { w: "gryffindor", b: "slytherin" }, girar = true, volteado = false, elegida = null, posibles = [];
   let jugando = false, ocupado = false, s = 1, ancha = false, piezas = new Map(), partida = 0;
-  let modo = "ron", nivel = 2, motor = null, pedido = 0, ocio = 0;
+  let modo = ESCUELA ? "clase" : "ron", nivel = 2, motor = null, pedido = 0, ocio = 0;
+  let clase = null, extra = null, oros = new Set();         // solo en las clases: quién dirige, flechas y casillas marcadas, snitches por atrapar
   const CLAVE = "bm_ajedrez_v1";
   const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ casas, girar, jugadas, modo, nivel })); } catch (_) {} };
   const guardado = () => { try { const x = JSON.parse(localStorage.getItem(CLAVE)); return x && x.jugadas && x.jugadas.length && CASAS[x.casas.w] ? x : null; } catch (_) { return null; } };
@@ -97,7 +102,7 @@
   const bajaMusica = () => { if (gMus && ctx) gMus.gain.setTargetAtTime(0.06, ctx.currentTime, 0.12); };
   const subeMusica = () => { if (gMus && ctx) gMus.gain.setTargetAtTime(0.2, ctx.currentTime, 0.4); };
   Rival.inicia({ ctx: () => ctx, sonido: () => sonido, alHablar: bajaMusica, alCallar: subeMusica });
-  Cromos.inicia({ datos: "../datos/cromos-hp.json", arte: "../../assets/juegos/cromos/" });
+  Cromos.inicia({ datos: RAIZ + "juegos/datos/cromos-hp.json", arte: RAIZ + "assets/juegos/cromos/" });
   const casaDeRon = () => "gryffindor"; // Ron es de Gryffindor
 
   // la jugada se piensa aparte para que la pantalla no se trabe
@@ -106,7 +111,7 @@
     return new Promise((ok) => {
       const aqui = () => setTimeout(() => { const mv = IA.elige(g, n); ok(mv ? [mv.desde, mv.hasta, mv.corona || ""] : null); }, 40);
       try {
-        if (!motor) motor = new Worker("ron-motor.js?v=2");
+        if (!motor) motor = new Worker("ron-motor.js?v=3");
         motor.onmessage = (e) => { if (e.data.id === id) ok(e.data.mv); };
         motor.onerror = () => { motor = null; aqui(); };
         motor.postMessage({ id, jugadas: hechas, nivel: n });
@@ -160,7 +165,7 @@
   const pon = (el, x, y, w, h) => { el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = w + "px"; el.style.height = h + "px"; };
   const limita = (x, a, b) => Math.max(a, Math.min(b, x));
   function mide() {
-    const st = $("stage"), W = st.clientWidth, H = st.clientHeight, ron = modo === "ron";
+    const st = $("stage"), W = st.clientWidth, H = st.clientHeight, ron = modo !== "amigo", aula = modo === "clase";
     if (!W || !H) return false;
     ancha = W >= 900 && W > H * 1.15;
     st.classList.toggle("ancha", ancha);
@@ -168,9 +173,9 @@
     if (!jugando) { Sala.encuadra({ W, H, partida: false }); return true; }
     ["capRon", "capArriba", "capAbajo", "acciones", "lista", "ficha"].forEach((id) => { $(id).style.cssText = ""; });
     const seguro = parseFloat(getComputedStyle($("acciones")).bottom) || 10;
-    const barra = $("top").offsetHeight || 50, abajo = ancha ? 14 : $("acciones").offsetHeight + seguro + 40;
+    const barra = $("top").offsetHeight || 50, abajo = ancha ? 14 : $("acciones").offsetHeight + seguro + (aula ? 12 : 40);
     const borde = MESA.top - TAB.oy;                        // lo que la mesa asoma por detrás del tablero
-    const aire = ancha ? limita(H * (ron ? 0.215 : 0.16), 84, 250) : barra + (ron ? limita(H * 0.12, 66, 150) : 40);
+    const aire = ancha ? limita(H * (aula ? 0.25 : ron ? 0.215 : 0.16), 84, 290) : barra + (aula ? limita(H * 0.2, 104, 200) : ron ? limita(H * 0.12, 66, 150) : 40);
     s = Math.min((W + (ancha ? -40 : 8)) / TAB.w, (H - abajo - aire) / (TAB.h + borde));
     const anchoT = TAB.w * s, altoT = TAB.h * s, x0 = (W - anchoT) / 2;
     let y0 = H - abajo - altoT;
@@ -182,10 +187,11 @@
     if (ron) {
       // Ron está de pie detrás de la mesa: su cintura queda tapada por el borde
       const libre = orilla - (ancha ? 4 : barra - 6), alto = Math.min(libre / 0.6, ancha ? 460 : W * 0.86, 470), an = (alto * 460) / 609;
-      const x = ancha ? W / 2 - an * 0.47 : W * 0.255 - an * 0.45, ve = Math.min(libre, alto * 0.9);
+      const x = ancha ? W / 2 - an * 0.47 : W * (aula ? 0.2 : 0.255) - an * 0.45, ve = Math.min(libre, alto * 0.9);
       pon($("ronCaja"), x, orilla - ve - alto * 0.035, an, alto);
-      const h = $("habla"), hx = ancha ? W / 2 + an * 0.47 : W * 0.5;
+      const h = $("habla"), hx = ancha ? W / 2 + an * 0.47 : W * (aula ? 0.4 : 0.5);
       h.style.left = hx + "px"; h.style.top = (ancha ? 16 : barra + 4) + "px"; h.style.width = (ancha ? Math.min(limita(W * 0.25, 320, 480), W - hx - 170) : W - hx - 8) + "px";
+      if (aula) Rival.cabe(orilla - (ancha ? 16 : barra + 4) - 6);
     }
     acomodaLados(W, H, x0, y0, anchoT, altoT, ron, barra);
     const f = $("fondoTab");                                // casillas de respaldo, por si la imagen no carga
@@ -200,7 +206,9 @@
       if (an < 90) { li.style.display = "none"; } else li.style.display = "";
       arriba.style.left = izq + an * 0.27 + "px"; arriba.style.top = y + "px"; arriba.style.width = an * 0.73 + "px";
       ab.style.left = der + "px"; ab.style.top = y + "px"; ab.style.width = an + "px";
-      li.style.left = izq - 6 + "px"; li.style.width = an + "px"; li.style.height = altoT * 0.42 + "px"; li.style.top = H - 22 - altoT * 0.42 + "px";
+      li.style.left = izq - 6 + "px"; li.style.width = an + "px";
+      if (modo === "clase") { li.style.maxHeight = altoT * 0.8 + "px"; li.style.bottom = "22px"; }
+      else { li.style.height = altoT * 0.42 + "px"; li.style.top = H - 22 - altoT * 0.42 + "px"; }
       ac.style.left = der + 4 + "px"; ac.style.width = Math.min(an, limita(W * 0.125, 170, 240)) + "px"; ac.style.top = H - 22 - ac.offsetHeight + "px"; ac.style.bottom = "auto";
       fi.style.left = der + "px"; fi.style.width = Math.min(an, limita(W * 0.125, 170, 240) + 8) + "px"; fi.style.bottom = 22 + ac.offsetHeight + 12 + "px";
       return;
@@ -261,6 +269,12 @@
   function dibujaFichas() {
     $("piezas").textContent = ""; piezas = new Map();
     g.tablero.forEach((p, sq) => { if (p) piezas.set(sq, crea(p, sq)); });
+    oros.forEach((sq) => {                                 // snitches que el alumno tiene que atrapar
+      const d = document.createElement("div"), a = 1.05 * s;
+      d.className = "aj-oro"; d.dataset.sq = sq; d.innerHTML = '<span class="aj-sombra"></span><img src="' + RAIZ + 'assets/sombrero/snitch.webp" alt="">';
+      pon(d.firstChild, -a * 0.2, -a * 0.08, a * 0.4, a * 0.18); pon(d.lastChild, -a / 2, -a * 0.86, a, a);
+      coloca(d, sq); $("piezas").appendChild(d);
+    });
   }
   function capturas() {
     const orden = "qrbnp", bajo = volteado ? "b" : "w";
@@ -316,7 +330,18 @@
       const ya = {};
       posibles.forEach((mv) => { if (ya[mv.hasta]) return; ya[mv.hasta] = 1; b += mv.captura ? redondo("aj-come", mv.hasta, 0.43) : redondo("aj-punto", mv.hasta, 0.14); });
     }
+    if (extra) {
+      a += (extra.ca || []).map((sq) => cuadro("aj-luz", sq, 0.03)).join("") + (extra.pista || []).map((sq) => cuadro("aj-pista", sq, 0.03)).join("");
+      b += '<g class="aj-flechas' + (elegida === null ? "" : " tenue") + '">' + (extra.fl || []).map(flecha).join("") + "</g>";
+    }
     $("marcas").innerHTML = a; $("puntos").innerHTML = b;
+  }
+  // flecha dibujada sobre el tablero, de casilla a casilla
+  function flecha([de, a]) {
+    const p = centro(de), q = centro(a), L = Math.hypot(q.x - p.x, q.y - p.y) || 1, ux = (q.x - p.x) / L, uy = (q.y - p.y) / L, r = s * 0.075, t = s * 0.21, h = s * 0.34;
+    const x0 = p.x + ux * s * 0.3, y0 = p.y + uy * s * 0.26, x1 = q.x - ux * s * 0.08, y1 = q.y - uy * s * 0.08, mx = x1 - ux * h, my = y1 - uy * h;
+    const P = (x, y, d) => (x - uy * d).toFixed(1) + "," + (y + ux * d).toFixed(1);
+    return '<polygon class="aj-flecha" points="' + [P(x0, y0, r * 0.6), P(mx, my, r), P(mx, my, t), x1.toFixed(1) + "," + y1.toFixed(1), P(mx, my, -t), P(mx, my, -r), P(x0, y0, -r * 0.6)].join(" ") + '"/>';
   }
   function chip() {
     const id = casas[g.turno];
@@ -327,7 +352,11 @@
     const url = RUTA + "escena/tablero-" + casas[volteado ? "b" : "w"] + ".webp?v=1", base = $("base");
     if (base.dataset.url !== url) { base.dataset.url = url; base.hidden = false; base.src = url; }
   }
-  function todo() { if (!mide() || !jugando) return; tableroDeCasa(); coords(); dibujaFichas(); marcas(); capturas(); lista(); chip(); }
+  function todo() {
+    if (!mide() || !jugando) return;
+    tableroDeCasa(); coords(); dibujaFichas(); marcas();
+    if (modo !== "clase") { capturas(); lista(); chip(); }
+  }
   async function acomoda() {
     const quiere = modo === "amigo" && girar ? g.turno === "b" : false;
     if (quiere === volteado) return;
@@ -390,14 +419,15 @@
     }
     return ms;
   }
-  async function mueve(mv, suelta) {
+  async function mueve(mv, suelta, sola) {                   // sola: la hace Ron o la clase, no el alumno
     ocupado = true;
     const mia = partida;
     elegida = null; posibles = [];
     const el = piezas.get(mv.desde);
     juega(mv);
-    jugadas.push([mv.desde, mv.hasta, mv.corona || ""]); guarda();
-    marcas(); lista();
+    jugadas.push([mv.desde, mv.hasta, mv.corona || ""]);
+    if (modo === "clase") extra = null; else { guarda(); lista(); }
+    marcas();
     piezas.delete(mv.desde);
     const comida = mv.alPaso ? mv.hasta + (Ajedrez.color(mv.pieza) === "w" ? -8 : 8) : mv.hasta;
     const victima = mv.captura ? piezas.get(comida) : null;
@@ -417,9 +447,21 @@
     if (mia !== partida) return;
     piezas.set(mv.hasta, el); coloca(el, mv.hasta); el.style.transitionDuration = "";
     if (mv.corona) { viste(el, mv.corona); el.classList.add("nueva"); suena("brillo", 0.6); Sala.aviva(1); setTimeout(() => el.classList.remove("nueva"), 520); }
-    capturas();
+    if (modo !== "clase") capturas();
     const e = g.estado();
     marcas();
+    if (modo === "clase") {
+      const r = g.rey(g.turno);
+      if (e.fin === "mate") {
+        avisa("¡Jaque mate!"); suena("redoble", 0.45); Sala.aviva(1);
+        await espera(500);
+        if (mia !== partida) return;
+        piezas.get(r).classList.add("cae"); setTimeout(() => piedra(0.6, 0, 0.3), 850);
+        await espera(1100);
+      } else if (e.jaque) { avisa("¡Jaque!"); suena("redoble", 0.3); Sala.aviva(1); }
+      if (mia === partida && !sola) clase.hecha(mv);
+      return;
+    }
     if (e.fin) { await termina(e); return; }
     if (e.jaque) { avisa("¡Jaque!"); suena("redoble", 0.35); Sala.aviva(1); }
     chip();
@@ -476,6 +518,7 @@
     dialogo((premio || (id ? escudo(id, "aj-escudo") : "")) + "<h2>" + titulo + "</h2><p>" + texto + "</p>" +
       '<button type="button" class="j-boton" data-a="revancha">Revancha</button><button type="button" class="aj-enlace" data-a="salir">Volver al inicio</button>' +
       (premio ? '<a class="aj-enlace" href="../album/?src=ajedrez">Ver mi álbum de cromos</a>' : "") +
+      (contra && e.ganador === "b" ? '<a class="aj-enlace" href="aprender/?src=ajedrez">Tomar clases gratis con Ron</a>' : "") +
       '<a class="aj-producto" href="../../producto/ajedrez-de-hogwarts-4-casas/?src=ajedrez">♟ ¿Quieres un ajedrez de verdad? Lo fabricamos en BoomArt →</a>',
       { revancha: () => empieza(), salir: () => portada() });
   }
@@ -525,6 +568,7 @@
     if (!el) return;
     const p = el.dataset.p, [quien, como] = PERSONAJE[p.toLowerCase()], c = casas[bandoDe(p)];
     pl.innerHTML = "<b>" + quien + "</b>"; pl.style.fontSize = limita(s * 0.21, 10, 22) + "px"; sigue(el);
+    if (!t) return;
     t.innerHTML = '<span class="aj-figura"><img src="' + dibujo(p) + '" alt=""></span><p><b>' + quien + "</b><small>de " + c[0].toUpperCase() + c.slice(1) + "</small><span>" + como + "</span></p>";
     if (!quieto) {
       const fx = $("efectos");
@@ -536,8 +580,21 @@
     }
     if (rato) seVa = setTimeout(() => presenta(null), rato);
   }
+  // en las clases, una jugada que no era: la ficha va, no puede quedarse y vuelve a su sitio
+  async function noEra(mv, enMano) {
+    const mia = partida, el = piezas.get(mv.desde);
+    ocupado = true; elegida = null; posibles = []; marcas();
+    if (enMano) { el.style.transitionDuration = "90ms"; coloca(el, mv.hasta); el.style.zIndex = 60; await espera(110); } else await espera(vuela(el, centro(mv.hasta), false));
+    if (mia !== partida) return;
+    suena("pop", 0.5); el.classList.add("no"); await espera(330);
+    if (mia !== partida) return;
+    el.classList.remove("no"); await espera(vuela(el, centro(mv.desde), false));
+    if (mia !== partida) return;
+    coloca(el, mv.desde); el.style.transitionDuration = ""; ocupado = false; clase.mal(mv);
+  }
   function hazJugada(meta, suelta) {
     const ops = posibles.filter((m) => m.hasta === meta);
+    if (modo === "clase" && !clase.vale(ops)) { noEra(ops[0], suelta); return; }
     if (ops.length > 1) pideCorona(ops, suelta); else mueve(ops[0], suelta);
   }
   function baja(ev) {
@@ -597,13 +654,9 @@
     jugando = si;
     document.documentElement.classList.toggle("aj-jugando", si);
     stage().classList.toggle("jugando", si);
-    ["top", "acciones"].forEach((id) => $(id).classList.toggle("aj-oculto", !si));
-    const ron = modo === "ron";
-    $("rival").classList.toggle("aj-oculto", !(si && ron));
-    $("capArriba").classList.toggle("aj-oculto", si && ron);
-    $("girar").classList.toggle("aj-oculto", ron);
-    $("pista").classList.toggle("aj-oculto", !ron);
-    $("portada").classList.toggle("aj-oculto", si);
+    ["top", "acciones"].forEach((id) => oculta(id, !si));
+    const ron = modo !== "amigo";
+    oculta("rival", !(si && ron)); oculta("capArriba", si && ron); oculta("girar", ron); oculta("pista", !ron); oculta("portada", si);
     if (!si) quitaMusica();
     window.scrollTo(0, 0); ajusta();
   }
@@ -633,9 +686,11 @@
     $("velo").classList.add("aj-oculto");
     modoJuego(false);
     g = Ajedrez.nuevo(); volteado = false;
-    ["capArriba", "capAbajo", "capRon"].forEach((id) => { $(id).textContent = ""; });
-    $("continuar").classList.toggle("aj-oculto", !guardado());
-    elige();
+    if (modo !== "clase") {
+      ["capArriba", "capAbajo", "capRon"].forEach((id) => { $(id).textContent = ""; });
+      oculta("continuar", !guardado());
+      elige();
+    }
     todo();
   }
   function elige() {
@@ -656,7 +711,7 @@
   }
   document.querySelectorAll(".aj-modo").forEach((b) => b.addEventListener("click", () => { modo = b.dataset.modo; iniciaAudio(); suena("tap", 0.4); elige(); }));
   document.querySelectorAll(".aj-nivel").forEach((b) => b.addEventListener("click", () => { nivel = +b.dataset.nivel; iniciaAudio(); suena("tap", 0.4); elige(); }));
-  $("pista").addEventListener("click", async () => {
+  al("pista", "click", async () => {
     if (ocupado || !jugando || g.turno !== "w") return;
     const mia = partida;
     ocupado = true; elegida = null; posibles = []; marcas(); esperaAlgo();
@@ -719,32 +774,30 @@
     }).catch(() => {});
     Rival.precarga();
   }
-  $("introBoton").addEventListener("click", () => {
+  al("introBoton", "click", () => {
     iniciaAudio();
     if (paso === -1) { suena("magia", 0.45); dicePaso(0); }
     else if (paso >= 0 && paso < PRELUDIO.length - 1) { suena("tap", 0.4); dicePaso(paso + 1); }
     else if (paso >= 0) { suena("pop", 0.6); cierraIntro("reto"); }
   });
-  $("saltar").addEventListener("click", () => { iniciaAudio(); suena("tap", 0.4); cierraIntro("saltar"); });
-  document.documentElement.classList.add("aj-intro-on");
-  preparaIntro();
+  al("saltar", "click", () => { iniciaAudio(); suena("tap", 0.4); cierraIntro("saltar"); });
 
-  $("empezar").addEventListener("click", empieza);
-  $("continuar").addEventListener("click", () => { const x = guardado(); if (!x) return; casas = x.casas; girar = x.girar; modo = x.modo || "amigo"; nivel = x.nivel || 2; $("girar").setAttribute("aria-pressed", girar); arranca(x.jugadas); });
+  al("empezar", "click", empieza);
+  al("continuar", "click", () => { const x = guardado(); if (!x) return; casas = x.casas; girar = x.girar; modo = x.modo || "amigo"; nivel = x.nivel || 2; $("girar").setAttribute("aria-pressed", girar); arranca(x.jugadas); });
   const tb = $("tablero");
   if (window.PointerEvent) { tb.addEventListener("pointerdown", baja); tb.addEventListener("pointermove", arrastra); tb.addEventListener("pointerup", suelta); tb.addEventListener("pointercancel", suelta); }
   else tb.addEventListener("click", baja);
-  $("salir").addEventListener("click", () => { suena("tap", 0.5); portada(); });
-  $("sonido").addEventListener("click", () => {
+  al("salir", "click", () => { suena("tap", 0.5); if (clase) clase.sale(); else portada(); });
+  al("sonido", "click", () => {
     sonido = !sonido; $("sonido").textContent = sonido ? "🔊" : "🔇";
     if (sonido) ponMusica(); else { quitaMusica(); Rival.calla(); }
   });
-  $("girar").addEventListener("click", async () => {
+  al("girar", "click", async () => {
     if (ocupado) return;
     girar = !girar; $("girar").setAttribute("aria-pressed", girar); guarda();
     ocupado = true; await acomoda(); ocupado = false;
   });
-  $("deshacer").addEventListener("click", async () => {
+  al("deshacer", "click", async () => {
     if (ocupado || !jugadas.length) return;
     ocupado = true; elegida = null; posibles = [];
     // contra Ron se deshacen su jugada y la tuya
@@ -753,7 +806,7 @@
     todo(); await acomoda(); ocupado = false;
     if (modo === "ron") { Rival.dice("deshacer", "sorprendido"); esperaAlgo(); }
   });
-  $("rendirse").addEventListener("click", () => {
+  al("rendirse", "click", () => {
     if (ocupado) return;
     dialogo("<h2>¿Te rindes?</h2><p>La casa " + CASAS[casas[g.turno]].n + " entrega la partida.</p>" +
       '<button type="button" class="j-boton" data-a="si">Sí, me rindo</button><button type="button" class="aj-enlace" data-a="no">Seguir jugando</button>',
@@ -772,5 +825,69 @@
     setTimeout(() => { if (im.src === url) im.src = url + (url.includes("?") ? "&" : "?") + "r=1"; }, 900);
   }, true);
   Sala.inicia($("sala"));
+
+  // ---------- la escuela: lo que escuela.js puede hacer con el tablero ----------
+  if (ESCUELA) window.Mesa = {
+    RAIZ, dibujo: (p) => dibujo(p, "f"), dialogo, avisa, suena, aviva: Sala.aviva, espera,
+    dirige: (c) => { clase = c; },
+    abre() {
+      partida++; g = Ajedrez.nuevo("8/8/8/8/8/8/8/8 w - - 0 1"); jugadas = []; notas = []; extra = null; oros = new Set(); elegida = null; posibles = []; dedo = null; ocupado = true;
+      oculta("velo", true); modoJuego(true); iniciaAudio(); todo(); ajusta(); todo();
+      requestAnimationFrame(() => { todo(); ponMusica(); });
+    },
+    cierra: portada,
+    dialogoAbierto: () => oculta("velo", false),             // para acciones que no cierran el cuadro (compartir, diploma)
+    juego: () => g, donde: centro,
+    async pon(fen, previas, lado) {
+      partida++;
+      const mia = partida, t = $("tablero"), nuevo = Ajedrez.nuevo(fen), antes = g.tablero.join("."), giro = lado === "b";
+      ocupado = true; elegida = null; posibles = []; dedo = null; extra = null; oros = new Set(); presenta(null);
+      (previas || "").split(" ").filter(Boolean).forEach((j) => { const [d, h] = casillas(j); nuevo.mover(nuevo.legales(d).find((m) => m.hasta === h)); });
+      const igual = antes === nuevo.tablero.join(".") && giro === volteado;
+      if (!igual) { t.classList.add("girando"); await espera(230); if (mia !== partida) return; }
+      g = nuevo; jugadas = []; volteado = giro; cargaSprites(); todo();
+      if (!igual) { t.classList.remove("girando"); await espera(230); }
+    },
+    async juega(j) { const [d, h] = casillas(j), mv = g.legales(d).find((m) => m.hasta === h); if (mv) await mueve(mv, false, true); },
+    marca(o) { extra = o; oros = new Set((o && o.sn) || []); if (o && o.sn) dibujaFichas(); marcas(); },
+    apunta(o) { extra = Object.assign({}, extra, o); marcas(); },
+    atrapa(sq) {                                             // la snitch estalla en brillos
+      const el = document.querySelector('.aj-oro[data-sq="' + sq + '"]'); oros.delete(sq);
+      if (!el) return;
+      const fx = $("efectos");
+      for (let i = 0; i < 16; i++) {
+        const d = document.createElement("span"), a = (i / 16) * Math.PI * 2, r = s * (0.1 + Math.random() * 0.4), z = s * (0.08 + Math.random() * 0.1);
+        d.className = "aj-brillo"; d.style.cssText = "left:" + (el._x + Math.cos(a) * r) + "px;top:" + (el._y - s * 0.3 + Math.sin(a) * r) + "px;width:" + z + "px;height:" + z + "px;--s:" + -(s * (0.4 + Math.random())) + "px;animation-delay:" + (Math.random() * 120).toFixed(0) + "ms";
+        fx.appendChild(d); setTimeout(() => d.remove(), 1000);
+      }
+      el.remove(); suena("brillo", 0.6); Sala.aviva(1);
+    },
+    turno(lado) { g.turno = lado; g.paso = -1; marcas(); },
+    libre(si) { ocupado = !si; },
+  };
+  function casillas(j) { return [0, 2].map((i) => (+j[i + 1] - 1) * 8 + j.charCodeAt(i) - 97); }
+
+  // desde una clase se puede venir a practicar una apertura: ?linea=e2e4-e7e5…&n=Apertura%20italiana
+  function practica() {
+    const q = new URLSearchParams(location.search), previas = [], gg = Ajedrez.nuevo();
+    for (const j of (q.get("linea") || "").split("-")) {
+      if (!/^[a-h][1-8][a-h][1-8]$/.test(j)) return false;
+      const [d, h] = casillas(j), mv = gg.legales(d).find((m) => m.hasta === h);
+      if (!mv) return false;
+      gg.mover(mv); previas.push([d, h, mv.corona || ""]);
+    }
+    if (gg.turno !== "w") return false;
+    modo = "ron"; elige();
+    const n = (q.get("n") || "").replace(/[<>&"]/g, "").slice(0, 40);
+    dialogo('<img class="aj-dialogo-ron" src="' + RUTA + 'ron/ron-explica.webp" alt=""><h2>' + (n || "A practicar") + "</h2><p>El tablero ya tiene las primeras jugadas. Sigue tú, contra Ron. ¿Qué tan difícil?</p>" +
+      '<div class="aj-niveles">' + [["1", "Aprendiz"], ["2", "Prefecto"], ["3", "Su mejor día"]].map(([v, t]) => '<button type="button" class="aj-nivel" data-a="va" data-v="' + v + '">' + t + "</button>").join("") + "</div>",
+      { va: (v) => { nivel = +v; arranca(previas); guarda(); Rival.dice("saludo", "explica"); suena("magia", 0.5); avisa("¡A jugar!"); ga("ajedrez_inicio", { modo, nivel, linea: n }); bt("juego_inicio", { o: "ajedrez", d: { modo, linea: n } }); } });
+    return true;
+  }
+
   portada();
+  if (!ESCUELA) {
+    if (practica()) $("intro").classList.add("aj-oculto");
+    else { document.documentElement.classList.add("aj-intro-on"); preparaIntro(); }
+  }
 })();

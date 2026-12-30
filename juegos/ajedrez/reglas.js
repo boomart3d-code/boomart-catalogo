@@ -21,6 +21,7 @@
     if (paso && paso !== "-") g.paso = (+paso[1] - 1) * 8 + paso.charCodeAt(0) - 97;
 
     function atacada(sq, por) {
+      if (sq < 0) return false;                              // en las clases hay tableros sin rey
       const t = g.tablero, c = sq % 8, f = sq >> 3;
       const pieza = (cc, ff) => (dentro(cc, ff) ? t[ff * 8 + cc] : "");
       const peon = por === "w" ? "P" : "p", df = por === "w" ? -1 : 1;

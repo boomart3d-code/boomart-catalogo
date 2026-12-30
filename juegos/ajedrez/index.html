@@ -37,8 +37,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../src/styles.css?v=78">
-    <link rel="stylesheet" href="../juegos.css?v=1">
-    <link rel="stylesheet" href="ajedrez.css?v=13">
+    <link rel="stylesheet" href="../juegos.css?v=2">
+    <link rel="stylesheet" href="ajedrez.css?v=14">
   </head>
   <body>
     <header class="site-header">
@@ -127,6 +127,7 @@
           </div>
           <button type="button" class="j-boton" id="empezar">¡Empezar la partida!</button>
           <button type="button" class="aj-enlace aj-oculto" id="continuar">Continuar la partida anterior</button>
+          <a class="aj-clases" href="aprender/?src=ajedrez">🎓 ¿Recién empiezas? Ron te enseña, gratis</a>
         </div>
 
         <div class="aj-velo aj-oculto" id="velo"><div class="aj-dialogo" id="dialogo" role="dialog" aria-modal="true"></div></div>
@@ -143,17 +144,19 @@
         <p>Sí. Con «Con un amigo» juegan en el mismo celular, cada uno con su casa, y el tablero gira en cada turno.</p>
         <h3>¿Usa las reglas del ajedrez de siempre?</h3>
         <p>Sí: enroque, captura al paso, coronación del peón, jaque mate y tablas. Y las fichas capturadas se hacen pedazos.</p>
+        <h3>¿Y si no sé jugar ajedrez?</h3>
+        <p>Ron te enseña desde cero en su <a href="aprender/">escuela de ajedrez gratis</a>: 33 clases cortas en el tablero, con las reglas, trucos, aperturas y mates famosos.</p>
         <h3>¿Puedo seguir la partida después?</h3>
         <p>Sí. La partida se guarda en tu propio teléfono y al volver aparece «Continuar la partida anterior».</p>
         <p class="j-fuente">Juego de fans hecho por BoomArt. Harry Potter y sus nombres pertenecen a sus dueños.</p>
       </section>
     </main>
     <script src="../cromos.js?v=1"></script>
-    <script src="reglas.js?v=2" defer></script>
+    <script src="reglas.js?v=3" defer></script>
     <script src="ia.js?v=2" defer></script>
-    <script src="ron.js?v=3" defer></script>
-    <script src="sala.js?v=1" defer></script>
-    <script src="ajedrez.js?v=17" defer></script>
+    <script src="ron.js?v=4" defer></script>
+    <script src="sala.js?v=2" defer></script>
+    <script src="ajedrez.js?v=18" defer></script>
     <script src="../../src/track.js?v=8" defer></script>
   </body>
 </html>

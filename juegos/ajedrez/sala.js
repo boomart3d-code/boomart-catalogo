@@ -1,7 +1,7 @@
 /* La sala donde se juega: fondo, velas que flotan, chimenea, chispas y la snitch. Solo decoración; todo se mueve con CSS. */
 (function () {
   "use strict";
-  const RUTA = "../../assets/juegos/ajedrez/escena/", V = "?v=1";
+  const RAIZ = document.documentElement.dataset.raiz || "../../", RUTA = RAIZ + "assets/juegos/ajedrez/escena/", V = "?v=1";
   // posiciones medidas sobre cada dibujo, en porcentaje: vela = [centro x, arriba, alto]
   const FONDOS = {
     v: { w: 756, h: 1344, fuego: [44.44, 49.7, 11.64, 9.23], velas: [[80.42, 7.68, 9.7], [20.83, 8.79, 10], [67.72, 12.77, 7.4], [34.33, 13.99, 5.2], [62.83, 15.23, 7.4], [14.48, 15.85, 5.6], [84.72, 16.12, 7.2], [43.65, 16.61, 4.3], [37.7, 19.8, 5.2], [56.81, 20.84, 4.9], [74.14, 21.21, 5.4], [21.76, 21.47, 3.4], [44.51, 23.39, 3.8], [62.5, 26.89, 3.6]] },
@@ -22,7 +22,7 @@
   }
   function inicia(el) {
     caja = el;
-    caja.innerHTML = '<div class="aj-cuadro"></div><div class="aj-sueltas"></div><div class="aj-chispas">' + chispas(16, "aj-chispa") + '</div><img class="aj-snitch" src="../../assets/sombrero/snitch.webp" alt="">';
+    caja.innerHTML = '<div class="aj-cuadro"></div><div class="aj-sueltas"></div><div class="aj-chispas">' + chispas(16, "aj-chispa") + '</div><img class="aj-snitch" src="' + RAIZ + 'assets/sombrero/snitch.webp" alt="">';
     cuadro = caja.querySelector(".aj-cuadro"); sueltas = caja.querySelector(".aj-sueltas");
   }
   function pinta(tipo) {

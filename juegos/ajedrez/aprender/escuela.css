@@ -1,0 +1,95 @@
+/* Escuela de ajedrez con Ron: la pizarra (clases) y la portada con los cursos. Va después de ajedrez.css. */
+.aj-luz { fill: rgba(255, 214, 90, .55); stroke: #fff0b0; stroke-width: 2.5; animation: ajTitila 1.3s ease-in-out infinite; }
+.aj-flecha { fill: #ffb52e; stroke: rgba(58, 30, 2, .9); stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .55)); }
+.aj-flechas { opacity: .92; animation: clFlecha 1.5s ease-in-out infinite; }
+.aj-flechas.tenue { opacity: .35; animation: none; }
+@keyframes clFlecha { 50% { opacity: .6; } }
+.aj-oro { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+.aj-oro::before { content: ""; position: absolute; left: -26px; top: -46px; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 226, 120, .95), rgba(255, 196, 60, .45) 45%, rgba(255, 196, 60, 0) 70%); animation: ajTitila 1.3s ease-in-out infinite; }
+.aj-oro img { position: absolute; max-width: none; object-fit: contain; filter: brightness(1.25) saturate(1.3) drop-shadow(0 0 1px #6b3e00) drop-shadow(0 0 5px rgba(255, 214, 90, .95)); animation: clVuela 1.5s ease-in-out infinite; }
+@keyframes clVuela { 50% { transform: translateY(-13%) rotate(4deg); } }
+.aj-pieza.no img { animation: clNo .32s linear; }
+@keyframes clNo { 20%, 60% { transform: translateX(-7%) rotate(-4deg); } 40%, 80% { transform: translateX(7%) rotate(4deg); } }
+
+/* barra de arriba: nombre de la clase y pasos */
+.aj-aula .aj-top { flex-wrap: wrap; row-gap: 7px; }
+.aj-aula .aj-chip { padding: 9px 15px; min-width: 0; flex: 0 1 auto; }
+.aj-aula .aj-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-pasos { flex: 0 0 100%; display: flex; gap: 4px; }
+.cl-pasos i { flex: 1; height: 6px; border-radius: 4px; background: rgba(255, 255, 255, .22); box-shadow: 0 1px 3px rgba(0, 0, 0, .5); }
+.cl-pasos i.ya { background: #c9973f; } .cl-pasos i.va { background: #ffe08a; box-shadow: 0 0 8px rgba(255, 214, 104, .9); }
+.aj-aula:not(.ancha) .aj-ficha { display: none; }
+.aj-aula.ancha .aj-chip { margin-right: 4px; }
+.aj-aula.ancha .cl-pasos { flex: 0 0 min(260px, 20vw); order: 1; } .aj-aula.ancha .aj-redondo { order: 2; } .aj-aula.ancha #sonido { margin-left: auto; }
+.aj-aula .aj-boton2 { font-size: 15px; padding: 14px 4px; }
+.aj-aula .aj-boton2:disabled { opacity: .32; }
+.cl-sigue { flex: 1.35 !important; }
+.cl-sigue.lista { color: #2a1806; background: linear-gradient(180deg, #ffe7a3, #f2c14e 55%, #c98d2a); border-color: #fff1c4; animation: clLista 1.6s ease-in-out infinite; }
+.aj-stage.ancha .cl-sigue { flex: none !important; }
+@keyframes clLista { 50% { box-shadow: 0 0 18px rgba(255, 214, 104, .95); } }
+.cl-claves { margin: 0; padding: 0; list-style: none; min-height: 0; overflow-y: auto; font: 600 calc(14px * var(--u, 1))/1.35 Inter, sans-serif; scrollbar-width: thin; }
+.aj-aula .cl-claves li { display: block; margin: 0 0 .55em; padding: 0 4px 0 1.1em; position: relative; }
+.cl-claves li::before { content: "♟"; position: absolute; left: 0; top: 0; font-size: .8em; opacity: .75; }
+
+/* preguntas */
+.cl-opciones { position: absolute; left: 5%; right: 5%; top: 50%; z-index: 72; transform: translateY(-50%); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; border-radius: 20px; background: rgba(10, 7, 24, .8); border: 2px solid rgba(201, 151, 63, .7); }
+.cl-opciones button { min-height: 62px; padding: 8px 10px; border-radius: 14px; border: 2px solid #c9973f; color: #fff; background: linear-gradient(180deg, #4a3885, #2b1f55); font: 800 16px/1.2 Inter, sans-serif; cursor: pointer; }
+.cl-opciones button.si { background: linear-gradient(180deg, #3fae69, #1d7a41); border-color: #b9f5cf; }
+.cl-opciones button.no { background: linear-gradient(180deg, #a83a3a, #6d1d1d); border-color: #f3b0a8; opacity: .75; }
+
+/* portada de una clase */
+.cl-pre { margin: 0 0 4px; font: 800 13px/1.25 "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #cfc4ee; }
+.cl-pre a { color: #ffe7a3; }
+.aj-aula .aj-portada h1 { font-size: clamp(23px, 6.6vw, 32px); }
+.cl-dato { margin: 0 0 12px; font: 500 15px/1.4 Inter, sans-serif; color: #e6def5; }
+.cl-ya { display: inline-block; margin: 0 0 8px; padding: 5px 12px; border-radius: 20px; background: rgba(63, 174, 105, .25); border: 1px solid #6fd99a; color: #c9ffdc; font: 800 13px/1 Inter, sans-serif; }
+
+/* diálogos */
+.cl-avance { height: 12px; margin: 0 0 6px; border-radius: 8px; overflow: hidden; background: rgba(255, 255, 255, .14); }
+.cl-avance i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #c98d2a, #ffe7a3); transition: width .8s; }
+.aj-dialogo .cl-cuenta { margin: 0 0 12px; font-weight: 800; color: #ffe7a3; }
+.cl-fila { display: flex; justify-content: center; gap: 22px; margin: 0 0 12px; }
+.cl-fila .aj-enlace { margin: 4px 0 0; }
+.aj-dialogo { max-height: 100%; overflow-y: auto; }
+.aj-dialogo .j-boton { font-size: 18px; padding: 0 14px; text-align: center; line-height: 1.05; }
+.cl-velo { position: fixed; z-index: 300; }
+.cl-nombre { width: 100%; box-sizing: border-box; margin: 0 0 14px; padding: 14px; border-radius: 14px; border: 2px solid #c9973f; background: #fffaf0; color: #2a1a0c; font: 700 18px/1.2 Inter, sans-serif; text-align: center; }
+.cl-diploma { display: block; width: auto; max-width: 100%; max-height: 62vh; margin: 0 auto 14px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
+
+/* portada de la escuela */
+.cl-hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, rgba(10, 8, 20, .35), rgba(12, 9, 24, .92)), #120d1c url(../../../assets/juegos/ajedrez/fondo-h.webp) center top / cover no-repeat; }
+.cl-hero-caja { max-width: 1000px; margin: 0 auto; padding: 22px 16px 0; display: grid; grid-template-columns: 1fr; align-items: end; gap: 0 26px; text-align: center; }
+.cl-hero h1 { margin: 6px 0 8px; font: 900 clamp(30px, 8.4vw, 50px)/1.05 Cinzel, serif; text-wrap: balance; text-shadow: 0 3px 0 rgba(0, 0, 0, .5); }
+.cl-hero h1 span { color: #f2c96b; }
+.cl-hero p.cl-lema { margin: 0 auto 14px; max-width: 32em; font: 500 17px/1.45 Inter, sans-serif; color: #f1e6cf; }
+.cl-hero .j-boton { width: 100%; max-width: 380px; }
+.cl-hero-ron { display: block; height: min(40vh, 330px); width: auto; margin: 6px auto -4px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .6)); }
+.cl-total { max-width: 380px; margin: 0 auto 14px; } .cl-total b { font: 800 15px/1.2 Inter, sans-serif; color: #ffe7a3; }
+.cl-cursos { max-width: 1000px; margin: 0 auto; padding: 20px 14px 8px; display: grid; gap: 16px; }
+.cl-curso { padding: 16px 14px 14px; border-radius: 22px; color: #fff; border: 2px solid rgba(201, 151, 63, .6); background: linear-gradient(150deg, rgba(48, 34, 96, .96), rgba(18, 12, 38, .98)); box-shadow: 0 12px 28px rgba(0, 0, 0, .4); }
+.cl-curso-cab { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.cl-curso-num { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 900 21px/1 Cinzel, serif; color: #2b1903; background: linear-gradient(180deg, #fff0b8, #f0c050 45%, #c68a22); }
+.cl-curso h2 { margin: 0 0 2px; font: 900 21px/1.12 Cinzel, serif; color: #f2c96b; } .cl-curso h2 + p { margin: 0; font: 500 14px/1.35 Inter, sans-serif; color: #dcd2f3; }
+.cl-lista { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: 7px; }
+.cl-lista a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 12px 6px 8px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .13); background: rgba(255, 255, 255, .06); color: #fff; text-decoration: none; font: 700 16px/1.2 Inter, sans-serif; }
+.cl-lista a:hover { background: rgba(242, 193, 78, .18); border-color: #f2c96b; }
+.cl-lista a > i { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 2px solid rgba(201, 151, 63, .8); font: 800 14px/1 "Barlow Condensed", sans-serif; color: #ffe7a3; }
+.cl-lista a::after { content: "›"; margin-left: auto; font: 700 20px/1 Inter, sans-serif; color: #c9973f; }
+.cl-lista a.hecha > i { color: transparent; background: #2f9a59; border-color: #a9f0c4; position: relative; } .cl-lista a.hecha > i::after { content: "✓"; position: absolute; color: #fff; font-size: 16px; }
+.cl-lista a.toca { border-color: #f2c96b; box-shadow: 0 0 14px rgba(242, 193, 78, .4); }
+.cl-premio { margin: 11px 0 0; font: 600 13px/1.35 Inter, sans-serif; color: #cfc4ee; }
+@media (min-width: 640px) { .cl-lista { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 860px) {
+  .cl-hero-caja { grid-template-columns: 1fr auto; text-align: left; padding-top: 34px; }
+  .cl-hero h1, .cl-hero p.cl-lema { margin-left: 0; } .cl-total { margin-left: 0; } .cl-hero-txt { padding-bottom: 34px; }
+  .cl-hero-ron { height: 400px; }
+  .cl-lista { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* el texto de la clase */
+.cl-figura { margin: 0 0 16px; } .cl-figura img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.j-info ol.cl-guion { margin: 0 0 16px; padding-left: 1.3em; } .j-info ol.cl-guion li { margin: 0 0 8px; }
+.j-info ul.cl-puntos { margin: 0 0 16px; padding-left: 1.2em; } .j-info ul.cl-puntos li { margin: 0 0 6px; }
+.cl-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; } .cl-nav a { padding: 12px; border-radius: 14px; border: 1px solid rgba(201, 151, 63, .6); text-decoration: none; font-weight: 700; } .cl-nav a:last-child { text-align: right; grid-column: 2; }
+.cl-migas { font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .aj-luz, .aj-flechas, .aj-oro img, .cl-sigue.lista { animation: none !important; } }
