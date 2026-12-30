@@ -37,7 +37,8 @@
     { "tema": "cine-y-series", "ruta": ["Cine y series", "Star Wars"], "categorias": ["Star Wars"] },
 
     { "tema": "deportes", "ruta": ["Deportes", "Mundial de Futbol"], "categorias": ["Mundial de Fútbol"] },
-    { "tema": "coleccionables", "ruta": ["Coleccionables", "Figuras de arte"], "categorias": ["Figuras Coleccionables"] }
+    { "tema": "coleccionables", "ruta": ["Coleccionables", "Figuras de arte"], "categorias": ["Figuras Coleccionables"] },
+    { "tema": "cine-y-series", "ruta": ["Cine y series", "Series"], "categorias": ["Series y Películas"] }
   ],
 
   "_grupos": "Grupos para elegir en una campana de catalogo. Un producto puede estar en varios (p. ej. un templo es anime, coleccionable, decoracion y regalo). Se publican con sus item_id en feed-openai-grupos.json, listos para usar como filtro 'item_id in [...]'. 'sugerenciaContexto' es texto libre propuesto, no verificado con la API de OpenAI. Elegir un grupo NO garantiza que los productos reciban impresiones.",
