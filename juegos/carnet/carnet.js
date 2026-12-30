@@ -25,12 +25,16 @@
   const aviso = (t) => { $("aviso").textContent = t || ""; };
   const fallo = () => aviso("No se pudo conectar. Tu avance sigue guardado en este aparato; inténtalo de nuevo en un momento.");
 
+  // la casilla nace marcada: vale al crear el carnet; a quien ya tiene uno solo se le cambia si él la toca
+  let tocada = false;
+  $("quiero").addEventListener("change", () => { tocada = true; });
+
   function entrada() {
     if (Cuenta.sesion()) return;
     if (!Cuenta.activa) return ver("pronto", true);
     if (/Instagram|FBAN|FBAV|FB_IAB|Messenger|TikTok|musical_ly|BytedanceWebview|; wv\)/i.test(navigator.userAgent)) return ver("navegador", true);
     ver("filaQuiero", true);
-    Cuenta.boton($("google"), (fila) => { aviso(""); ga("sign_up", { method: "google" }); pinta(fila); }, fallo, () => ($("quiero").checked ? { novedades: true } : undefined)).catch(fallo);
+    Cuenta.boton($("google"), (fila) => { aviso(""); ga("sign_up", { method: "google" }); pinta(fila); }, fallo, () => { const v = { novedades: $("quiero").checked }; return tocada ? { extra: v } : { alCrear: v }; }).catch(fallo);
   }
 
   Cuenta.alCambiar(pinta);

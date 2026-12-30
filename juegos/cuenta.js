@@ -31,9 +31,9 @@
     return s.acceso;
   }
 
-  // baja lo de la cuenta, lo junta con lo del aparato y sube el resultado. `extra` cambia el apodo o las novedades
-  async function sincroniza(extra) {
-    if (ocupada) { await ocupada; if (!extra) return estado.fila; }
+  // baja lo de la cuenta, lo junta con lo del aparato y sube el resultado. `extra` cambia el apodo o las novedades; `alCrear` solo vale si el carnet es nuevo
+  async function sincroniza(extra, alCrear) {
+    if (ocupada) { await ocupada; if (!extra && !alCrear) return estado.fila; }
     return (ocupada = (async () => {
       const t = await token(), s = sesion();
       if (!t || !s) return null;
@@ -42,7 +42,7 @@
       const local = otro ? {} : Nivel.lee(), junto = Nivel.junta(local, fila && fila.datos);
       if (otro || JSON.stringify(junto) !== JSON.stringify(Nivel.lee())) Nivel.guarda(junto);
       pon(DUENO, s.id);
-      const nueva = Object.assign({ id: s.id, apodo: (s.nombre || "").split(" ")[0].slice(0, 30), novedades: false }, fila, extra, { datos: junto });
+      const nueva = Object.assign({ id: s.id, apodo: (s.nombre || "").split(" ")[0].slice(0, 30), novedades: false }, alCrear, fila, extra, { datos: junto });
       if (!fila || extra || JSON.stringify(Nivel.junta(fila.datos, {})) !== JSON.stringify(junto))
         await pide("/rest/v1/juego_perfiles?on_conflict=id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(Object.assign({}, nueva, { id: s.id })) }, t);
       enviado = JSON.stringify(Nivel.lee()); estado.fila = nueva; avisa(nueva);
@@ -51,9 +51,9 @@
   }
   const estado = { fila: null };
 
-  async function entra(idToken, nonce, extra) {
+  async function entra(idToken, nonce, eleccion) {
     abre(await pide("/auth/v1/token?grant_type=id_token", { method: "POST", body: JSON.stringify({ provider: "google", id_token: idToken, nonce }) }));
-    return sincroniza(extra);
+    return sincroniza((eleccion || {}).extra, (eleccion || {}).alCrear);
   }
   async function sale() {
     try { await sincroniza(); const t = await token(); if (t) await pide("/auth/v1/logout?scope=local", { method: "POST" }, t); } catch (_) {}
@@ -68,14 +68,14 @@
   }
 
   // botón oficial de Google, sin salir de boomart.pe
-  async function boton(donde, alEntrar, alFallar, extra) {
+  async function boton(donde, alEntrar, alFallar, elige) {
     await new Promise((ok, mal) => {
       if (window.google && google.accounts) return ok();
       const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.onload = ok; s.onerror = mal; document.head.appendChild(s);
     });
     const nonce = Array.from(crypto.getRandomValues(new Uint8Array(24)), (b) => b.toString(16).padStart(2, "0")).join("");
     const huella = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(nonce))), (b) => b.toString(16).padStart(2, "0")).join("");
-    google.accounts.id.initialize({ client_id: CLIENTE_GOOGLE, nonce: huella, callback: (r) => entra(r.credential, nonce, extra && extra()).then(alEntrar, alFallar) });
+    google.accounts.id.initialize({ client_id: CLIENTE_GOOGLE, nonce: huella, callback: (r) => entra(r.credential, nonce, elige && elige()).then(alEntrar, alFallar) });
     google.accounts.id.renderButton(donde, { theme: "filled_blue", size: "large", shape: "pill", text: "continue_with", locale: "es", width: Math.min(320, donde.clientWidth || 320) });
   }
 
