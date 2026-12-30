@@ -32,3 +32,6 @@
 .c-aviso { margin: 8px 0 0; color: #ffe7a3; font-weight: 700; }
 .c-aviso:empty { display: none; }
 .c-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; max-width: 560px; margin: 22px auto 0; }
+
+/* el botón de Google trae su propio fondo: con el tema oscuro salía un recuadro blanco */
+#google { color-scheme: light; }
