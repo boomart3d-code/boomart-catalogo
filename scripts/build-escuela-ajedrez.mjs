@@ -8,7 +8,7 @@ import { RETO } from "./escuela/reto-textos.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), DEST = path.join(RAIZ, "juegos/ajedrez/aprender");
 const SITE = "https://boomart.pe", URL_ESCUELA = SITE + "/juegos/ajedrez/aprender/";
-const V = { css: 15, juegos: 2, estilos: 78, reglas: 3, ron: 5, sala: 2, ajedrez: 20, cromos: 1, track: 8, escuela: 1, clases: 1, foto: 1, nivel: 1, cuenta: 3, mate: 1, reto: 1, retos: 1 };
+const V = { css: 16, juegos: 2, estilos: 78, reglas: 3, ron: 5, sala: 2, ajedrez: 21, aspecto: 1, cromos: 1, track: 8, escuela: 2, clases: 1, foto: 1, nivel: 1, cuenta: 3, mate: 1, reto: 1, retos: 1 };
 const URL_RETO = SITE + "/juegos/ajedrez/reto/";
 const LISTA = CURSOS.flatMap((c, k) => c.lecciones.map((l, i) => ({ ...l, curso: c, nc: k + 1, num: i + 1 })));
 const e = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -16,7 +16,7 @@ const ld = (o) => `    <script type="application/ld+json">\n    ${JSON.stringify
 const titulo = (l) => { for (const cola of [" | Clase gratis con Ron", " | Clase gratis", " | BoomArt"]) if ((l.h1 + cola).length <= 65) return l.h1 + cola; return l.h1; };
 const EDITOR = { "@type": "Organization", name: "BoomArt", url: SITE + "/" };
 const preguntas = (faq) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) });
-const migas = (l) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Sala de juegos", SITE + "/juegos/"], ["Ajedrez", SITE + "/juegos/ajedrez/"], ["Aprender ajedrez", URL_ESCUELA]].concat(l ? [[l.t, URL_ESCUELA + l.s + "/"]] : []).map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
+const migas = (l) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Sala de juegos", SITE + "/juegos/"], ["Ajedrez mágico con Ron", SITE + "/juegos/ajedrez/"], ["Aprender ajedrez", URL_ESCUELA]].concat(l ? [[l.t, URL_ESCUELA + l.s + "/"]] : []).map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 // duración aproximada: lo que habla Ron (mp3 a 48 kb/s) más un rato por ejercicio
 const segundos = (d) => { const f = path.join(RAIZ, "assets/juegos/ajedrez/voz-escuela", voz(d) + ".mp3"); return fs.existsSync(f) ? fs.statSync(f).size / 6000 : 4; };
 const minutos = (l) => Math.max(2, Math.round(l.pasos.reduce((s, p) => s + (p.d ? segundos(p.d) : 0) + (p.sn ? 20 : p.j || p.q ? 10 : 2), 0) / 60));
@@ -69,7 +69,7 @@ ${datos.map(ld).join("\n")}
       </a>
       <nav aria-label="Secciones del sitio">
         <a href="${r}juegos/">Sala de juegos</a>
-        <a href="${r}juegos/ajedrez/">Jugar ajedrez</a>
+        <a href="${r}juegos/ajedrez/">Ajedrez mágico</a>
         <a href="https://wa.me/51925666542" target="_blank" rel="noreferrer">WhatsApp</a>
       </nav>
     </header>
@@ -137,7 +137,7 @@ function pagina(l, i) {
       </section>
 
       <article class="j-info">
-        <p class="cl-migas"><a href="${r}juegos/">Sala de juegos</a> › <a href="${r}juegos/ajedrez/">Ajedrez</a> › <a href="../">Aprender ajedrez</a> › ${e(l.t)}</p>
+        <p class="cl-migas"><a href="${r}juegos/">Sala de juegos</a> › <a href="${r}juegos/ajedrez/">Ajedrez mágico con Ron</a> › <a href="../">Aprender ajedrez</a> › ${e(l.t)}</p>
         <h2>${e(l.t)}: lo que vas a aprender</h2>
         <p>${e(l.txt)}</p>
         <figure class="cl-figura"><img src="${r}assets/juegos/ajedrez/escuela/${l.s}.jpg?v=${V.foto}" alt="${e(l.h1)}: Ron lo explica en el tablero" width="1200" height="630" loading="lazy"></figure>
@@ -164,6 +164,7 @@ ${otras}
     <script src="${r}juegos/ajedrez/reglas.js?v=${V.reglas}" defer></script>
     <script src="${r}juegos/ajedrez/ron.js?v=${V.ron}" defer></script>
     <script src="${r}juegos/ajedrez/sala.js?v=${V.sala}" defer></script>
+    <script src="${r}juegos/ajedrez/aspecto.js?v=${V.aspecto}" defer></script>
     <script src="${r}juegos/ajedrez/ajedrez.js?v=${V.ajedrez}" defer></script>
     <script src="../clases.js?v=${V.clases}" defer></script>
     <script src="../avance.js?v=${V.escuela}" defer></script>
@@ -196,7 +197,8 @@ function portada() {
   return cabeza({ titulo: "Aprender ajedrez gratis online: 33 clases con Ron | BoomArt", desc, url: URL_ESCUELA, foto: fotoUrl("escuela"), r, datos: [curso, preguntas(PREGUNTAS), migas()] }) + `      <section class="cl-hero">
         <div class="cl-hero-caja">
           <div class="cl-hero-txt">
-            <p class="cl-pre">Hogwarts · escuela de ajedrez · gratis y sin registro</p>
+            <a class="aj-volver" href="${r}juegos/ajedrez/">‹ Ajedrez mágico con Ron</a>
+            <p class="cl-pre">Clases con Ron · gratis y sin registro</p>
             <h1>Aprende ajedrez gratis con <span>Ron de profesor</span></h1>
             <p class="cl-lema">33 clases cortas en el tablero: desde cómo se mueve un peón hasta las jugadas con nombre propio de los grandes maestros.</p>
             <div class="cl-total aj-oculto" id="total"><div class="cl-avance"><i></i></div><b></b></div>
@@ -221,7 +223,7 @@ ${c.lecciones.map((l, i) => `            <li><a href="${l.s}/" data-s="${l.s}"><
         <p>La escuela de Ron enseña a jugar ajedrez practicando: él explica con su voz, mueve las fichas y te pide la jugada en el tablero. Si te equivocas, te da una pista; si aciertas, sigue la clase.</p>
         <p>Los dos primeros cursos cubren las reglas y los trucos para ganar fichas. Los otros tres enseñan lo que tiene nombre propio: aperturas clásicas, mates famosos y los estilos de los maestros, de los románticos del siglo XIX a Capablanca, Réti y Tal.</p>
 ${PREGUNTAS.map(([q, a]) => `        <h3>${e(q)}</h3>\n        <p>${e(a)}</p>`).join("\n")}
-        <p style="margin-top:18px">¿Ya sabes jugar? <a href="${r}juegos/ajedrez/?src=escuela">Reta a Ron al ajedrez de las cuatro casas</a>. Y si lo quieres en tu mesa, en BoomArt fabricamos el <a href="${r}producto/ajedrez-de-hogwarts-4-casas/?src=escuela">ajedrez de Hogwarts de las 4 casas</a>.</p>
+        <p style="margin-top:18px">¿Ya sabes jugar? <a href="${r}juegos/ajedrez/?src=escuela">Reta a Ron o juega online con un amigo</a>. Y si lo quieres en tu mesa, en BoomArt fabricamos el <a href="${r}producto/ajedrez-de-hogwarts-4-casas/?src=escuela">ajedrez de Hogwarts de las 4 casas</a>.</p>
         ${FUENTE}
       </section>
     </main>
@@ -257,7 +259,7 @@ const AYUDA = [
 function paginaReto() {
   const r = "../../../", desc = "Un problema de ajedrez nuevo cada día, gratis: mate en 1, 2 o 3 con Ron. Arma tu racha, gana estrellas y cromos, y sube tu nivel de ajedrecista.";
   const juego = { "@context": "https://schema.org", "@type": "WebApplication", name: "Reto de ajedrez del día", description: desc, url: URL_RETO, image: fotoUrl("reto"), inLanguage: "es", applicationCategory: "GameApplication", operatingSystem: "Web", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "PEN" }, publisher: EDITOR };
-  const miga = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Sala de juegos", SITE + "/juegos/"], ["Ajedrez", SITE + "/juegos/ajedrez/"], ["Reto del día", URL_RETO]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) };
+  const miga = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Sala de juegos", SITE + "/juegos/"], ["Ajedrez mágico con Ron", SITE + "/juegos/ajedrez/"], ["Reto del día", URL_RETO]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) };
   return cabeza({ titulo: "Reto de ajedrez del día: problema de mate gratis | BoomArt", desc, url: URL_RETO, foto: fotoUrl("reto"), r, datos: [juego, preguntas(AYUDA), miga], extra: ' data-escuela="reto"' }).replace(`juegos/ajedrez/aprender/escuela.css`, `juegos/ajedrez/aprender/escuela.css`) + `      <section class="aj-stage aj-aula" id="stage">
         <div class="aj-sala" id="sala" aria-hidden="true"></div>
         <img class="aj-mesa" id="mesa" src="${r}assets/juegos/ajedrez/escena/mesa.webp?v=1" alt="" aria-hidden="true" draggable="false">
@@ -294,6 +296,7 @@ function paginaReto() {
 
         <img class="aj-portada-ron" id="portadaRon" src="${r}assets/juegos/ajedrez/ron/profe-saluda.webp?v=1" alt="Ron, tu profesor de ajedrez">
         <div class="aj-portada" id="portada">
+          <a class="aj-volver" href="${r}juegos/ajedrez/">‹ Ajedrez mágico con Ron</a>
           <p class="cl-pre" id="retoCuando">Reto de hoy</p>
           <h1>Reto de ajedrez del día</h1>
           <p class="cl-dato" id="retoDato">Un mate nuevo cada día · gratis y sin registro</p>
@@ -309,7 +312,7 @@ function paginaReto() {
       </section>
 
       <article class="j-info">
-        <p class="cl-migas"><a href="${r}juegos/">Sala de juegos</a> › <a href="${r}juegos/ajedrez/">Ajedrez</a> › Reto del día</p>
+        <p class="cl-migas"><a href="${r}juegos/">Sala de juegos</a> › <a href="${r}juegos/ajedrez/">Ajedrez mágico con Ron</a> › Reto del día</p>
         <h2>Un problema de ajedrez nuevo cada día</h2>
         <p>Cada día Ron pone una posición en el tablero y tú buscas el jaque mate. Vale cualquier jugada que de verdad lo consiga, y si te trabas hay pistas. Es gratis, en el navegador del celular o la computadora.</p>
         <p>Vuelve mañana para mantener tu racha: cada reto resuelto suma puntos a tu <a href="${r}juegos/carnet/?src=reto">carnet de ajedrecista</a>.</p>
@@ -324,6 +327,7 @@ ${AYUDA.map(([q, a]) => `        <h3>${e(q)}</h3>\n        <p>${e(a)}</p>`).join
     <script src="mate.js?v=${V.mate}" defer></script>
     <script src="${r}juegos/ajedrez/ron.js?v=${V.ron}" defer></script>
     <script src="${r}juegos/ajedrez/sala.js?v=${V.sala}" defer></script>
+    <script src="${r}juegos/ajedrez/aspecto.js?v=${V.aspecto}" defer></script>
     <script src="${r}juegos/ajedrez/ajedrez.js?v=${V.ajedrez}" defer></script>
     <script src="retos.js?v=${V.retos}" defer></script>
     <script src="reto.js?v=${V.reto}" defer></script>

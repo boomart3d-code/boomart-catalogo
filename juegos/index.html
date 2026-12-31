@@ -40,8 +40,7 @@
           "inLanguage": "es-PE",
           "publisher": { "@type": "Organization", "name": "BoomArt", "url": "https://boomart.pe/" },
           "hasPart": [
-            { "@type": "WebApplication", "name": "El ajedrez de las cuatro casas", "url": "https://boomart.pe/juegos/ajedrez/", "applicationCategory": "GameApplication", "isAccessibleForFree": true },
-            { "@type": "Course", "name": "Escuela de ajedrez con Ron", "description": "33 clases gratis e interactivas para aprender a jugar ajedrez.", "url": "https://boomart.pe/juegos/ajedrez/aprender/", "isAccessibleForFree": true, "provider": { "@type": "Organization", "name": "BoomArt", "url": "https://boomart.pe/" } },
+            { "@type": "WebApplication", "name": "Ajedrez mágico con Ron", "description": "Ajedrez de Harry Potter gratis: contra Ron, online con un amigo, 33 clases y un reto cada día.", "url": "https://boomart.pe/juegos/ajedrez/", "applicationCategory": "GameApplication", "isAccessibleForFree": true },
             { "@type": "WebApplication", "name": "El TIMO de Harry Potter: ¿qué tan fan eres?", "url": "https://boomart.pe/juegos/timo/", "applicationCategory": "GameApplication", "isAccessibleForFree": true },
             { "@type": "WebApplication", "name": "Dumbledore adivina tu personaje de Harry Potter", "url": "https://boomart.pe/adivina/", "applicationCategory": "GameApplication", "isAccessibleForFree": true },
             { "@type": "WebApplication", "name": "Test del Sombrero de Bum: ¿a qué casa de Hogwarts perteneces?", "url": "https://boomart.pe/sombrero/", "applicationCategory": "EntertainmentApplication", "isAccessibleForFree": true }
@@ -63,7 +62,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700;900&family=Cinzel+Decorative:wght@700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../src/styles.css?v=78">
-    <link rel="stylesheet" href="juegos.css?v=2">
+    <link rel="stylesheet" href="juegos.css?v=3">
   </head>
   <body>
     <header class="site-header">
@@ -86,19 +85,19 @@
           <p>Juégale al ajedrez a Ron, demuestra qué tan fan eres, reta a Dumbledore, descubre tu casa… y colecciona cromos mágicos. Todo gratis; registrarte es opcional.</p>
         </div>
         <div class="j-juegos">
-          <a class="j-juego" href="ajedrez/reto/?src=sala" data-juego="reto">
-            <span class="j-nuevo">NUEVO</span>
-            <img src="../assets/juegos/ajedrez/ron/profe-senala.webp?v=1" alt="Ron señala el reto de ajedrez del día" width="120" height="120">
-            <span><h2>Reto de ajedrez del día</h2><p id="retoTxt">Un mate nuevo cada día. Arma tu racha, gana estrellas y cromos.</p><span class="j-cta">Resolver el de hoy ↗</span></span>
-          </a>
-          <a class="j-juego" href="ajedrez/?src=sala" data-juego="ajedrez">
-            <img src="../assets/juegos/ajedrez/ron-tarjeta.webp" alt="Ron saluda antes de la partida de ajedrez" width="120" height="120">
-            <span><h2>El ajedrez de las cuatro casas</h2><p>Reta a Ron en tres niveles o juega con un amigo en el mismo celular. Gánale y llévate un cromo.</p><span class="j-cta">Jugar la partida ↗</span></span>
-          </a>
-          <a class="j-juego" href="ajedrez/aprender/?src=sala" data-juego="escuela">
-            <img src="../assets/juegos/ajedrez/ron/profe-tarjeta.webp?v=1" alt="Ron vestido de profesor de ajedrez" width="120" height="120">
-            <span><h2>Aprende ajedrez con Ron</h2><p>33 clases gratis en el tablero: desde cómo se mueve un peón hasta las jugadas de los grandes maestros.</p><span class="j-cta">Entrar a clase ↗</span></span>
-          </a>
+          <article class="j-juego j-ajedrez">
+            <a class="j-ajedrez-ppal" href="ajedrez/?src=sala" data-juego="ajedrez">
+              <span class="j-nuevo">AHORA ONLINE</span>
+              <img src="../assets/juegos/ajedrez/ron-tarjeta.webp" alt="Ron saluda antes de la partida de ajedrez" width="120" height="120">
+              <span><h2>Ajedrez mágico con Ron</h2><p>Un solo juego con todo: reta a Ron, juega con un amigo desde otro celular, aprende desde cero y resuelve el reto del día.</p><span class="j-cta">Entrar a jugar ↗</span></span>
+            </a>
+            <nav class="j-ajedrez-ops" aria-label="Opciones del ajedrez mágico">
+              <a href="ajedrez/?modo=ron&amp;src=sala" data-juego="ajedrez-ron"><b>Contra Ron</b><small>3 niveles y cromos</small></a>
+              <a href="ajedrez/?modo=online&amp;src=sala" data-juego="ajedrez-online"><b>Online con un amigo</b><small>Le mandas un enlace</small></a>
+              <a href="ajedrez/aprender/?src=sala" data-juego="escuela"><b>Clases con Ron</b><small>33 lecciones gratis</small></a>
+              <a href="ajedrez/reto/?src=sala" data-juego="reto"><b>Reto del día</b><small id="retoTxt">Un mate nuevo cada día</small></a>
+            </nav>
+          </article>
           <a class="j-juego" href="timo/?src=sala" data-juego="timo">
             <img src="../assets/juegos/timo/mcgonagall-tarjeta.webp" alt="La profesora McGonagall tomando el examen TIMO" width="120" height="120">
             <span><h2>El TIMO de Harry Potter</h2><p>¿Qué tan fan eres? 10 preguntas, de fáciles a legendarias, y un cromo de bronce, plata u oro según tu nota.</p><span class="j-cta">Rendir el examen ↗</span></span>
@@ -125,10 +124,8 @@
       <section class="j-info">
         <h2>Juegos de Harry Potter online gratis en español</h2>
         <p>La sala de juegos de Hogwarts reúne los juegos para fans de BoomArt. Todos son gratis, se juegan en el navegador del celular o la computadora, sin descargar nada y sin registro.</p>
-        <h3>El ajedrez de las cuatro casas</h3>
-        <p>Elige Gryffindor, Hufflepuff, Ravenclaw o Slytherin y juega contra Ron, en tres niveles, o con un amigo en el mismo celular. Si le ganas a Ron, te llevas un cromo de bronce, plata u oro según el nivel.</p>
-        <h3>Aprende ajedrez con Ron</h3>
-        <p>Una <a href="ajedrez/aprender/">escuela de ajedrez gratis</a> con 33 clases cortas: cómo se mueve cada ficha, trucos para ganar, aperturas con nombre, mates famosos y los estilos de los maestros. Al terminar, un diploma con tu nombre.</p>
+        <h3>Ajedrez mágico con Ron</h3>
+        <p>Todo el <a href="ajedrez/">ajedrez de Harry Potter</a> en un solo juego. Elige Gryffindor, Hufflepuff, Ravenclaw o Slytherin y juega contra Ron en tres niveles, o online con un amigo: le mandas un enlace y cada uno mueve desde su celular, con reloj, chat y emojis. También tienes <a href="ajedrez/aprender/">33 clases gratis</a> para aprender desde cero y un <a href="ajedrez/reto/">reto nuevo cada día</a>.</p>
         <h3>El TIMO de Harry Potter: ¿qué tan fan eres?</h3>
         <p>Diez preguntas de los libros y las películas, de fáciles a legendarias, con reloj de arena. La nota usa la escala de los exámenes de Hogwarts: Troll, Aceptable, Supera las expectativas y Extraordinario. Si apruebas, ganas un cromo mágico.</p>
         <h3>¿Puedes ganarle a Dumbledore?</h3>
@@ -148,7 +145,7 @@
         try {
           const r = Nivel.resumen(Nivel.lee());
           if (r.puntos) document.getElementById("carnetTxt").textContent = "Eres nivel " + r.nivel + " con " + r.puntos + " puntos. ¡Sigue subiendo!";
-          if (r.racha) document.getElementById("retoTxt").textContent = "Llevas " + r.racha + (r.racha === 1 ? " día seguido" : " días seguidos") + " 🔥. ¡Que no se corte!";
+          if (r.racha) document.getElementById("retoTxt").textContent = r.racha + (r.racha === 1 ? " día seguido" : " días seguidos") + " 🔥";
         } catch (_) {}
         Cromos.inicia({ datos: "datos/cromos-hp.json", arte: "../assets/juegos/cromos/" });
         try {
@@ -158,7 +155,7 @@
           document.getElementById("miniCromos").innerHTML = muestra.map((c) => Cromos.html(c, p.d.cromos[c.id] ? p.d.cromos[c.id].t : 3)).join("");
           if (p.tiene) document.getElementById("albumTxt").textContent = "Tienes " + p.tiene + " de " + p.de + " cromos" + (p.oro ? " (" + p.oro + " de oro)" : "") + ". ¡Sigue coleccionando!";
         } catch (_) {}
-        document.querySelectorAll(".j-juego").forEach((a) => a.addEventListener("click", () => { try { gtag("event", "sala_juego", { juego: a.dataset.juego }); } catch (_) {} }));
+        document.querySelectorAll("[data-juego]").forEach((a) => a.addEventListener("click", () => { try { gtag("event", "sala_juego", { juego: a.dataset.juego }); } catch (_) {} }));
       })();
     </script>
     <script src="../src/track.js?v=8" defer></script>
