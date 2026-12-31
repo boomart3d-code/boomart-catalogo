@@ -132,7 +132,7 @@
         caja.className = caja.className.replace(/ ?(grande|sobre)\b/g, "");
         if (p.ancha) {
           const alto = p.piso - p.techo - 16, an = p.ancho;
-          caja.classList.add("grande"); caja.style.cssText = "left:" + p.izq + "px;top:" + (p.techo + 8) + "px;width:" + an + "px;height:" + alto + "px;--n:" + Math.round(Math.max(58, Math.min(alto - (an < 215 ? 126 : Math.max(96, alto * 0.55)), an * 0.72, 210))) + "px";
+          caja.classList.add("grande"); caja.style.cssText = "left:" + p.izq + "px;top:" + (p.techo + 8) + "px;width:" + an + "px;height:" + alto + "px;--n:" + Math.round(Math.max(p.echado ? 44 : 58, Math.min(alto - (an < 215 ? 126 : Math.max(96, alto * 0.55)), an * 0.72, 210))) + "px";
           caja.classList.toggle("aj-oculto", alto < 120);
           return;
         }

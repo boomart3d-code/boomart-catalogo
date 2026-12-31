@@ -201,6 +201,14 @@
       const a = $("onRival"), b = $("onYo"), h = $("onHoja");
       [a, b, h, $("onVuelo"), $("onGlobo")].forEach((x) => { x.style.cssText = ""; });
       [a, b].forEach((x) => x.classList.toggle("fina", p.ancha && p.x0 < 237));
+      if (p.echado) {                                      // celular echado: rival y Ron a la izquierda; tú y los botones a la derecha
+        const [mi, md] = p.orilla, y = p.barra + 6, anI = p.x0 - mi - 10, der = p.x0 + p.anchoT + 10, anD = p.W - der - md, ac = $("acciones");
+        a.style.cssText = "left:" + mi + "px;top:" + y + "px;width:" + anI + "px"; b.style.cssText = "left:" + der + "px;top:" + y + "px;width:" + anD + "px";
+        ac.style.cssText = "left:" + der + "px;width:" + anD + "px";
+        [a, b].forEach((x) => x.classList.toggle("fina", Math.min(anI, anD) < 245));
+        ron.sitio({ ancha: true, echado: true, izq: mi, ancho: anI, techo: y + a.offsetHeight, piso: p.H - 2 });
+        h.style.cssText = "left:auto;right:" + md + "px;width:" + Math.max(320, anD) + "px";
+      } else
       if (p.ancha) {
         const an = Math.min(300, p.x0 - 22), der = p.x0 + p.anchoT + 14, y = p.y0 + p.altoT * (p.x0 < 237 ? 0.02 : 0.1), fina = an < 215;      // tableta echada: columna angosta, el reloj va debajo del nombre
         ron.sitio({ ancha: true, izq: p.x0 - an - 14, ancho: an, techo: y + (fina ? 98 : 62), piso: p.H - 22 - p.altoT * 0.42 });
@@ -258,7 +266,7 @@
     let grupo = "Cachita";
     function abreHoja(cual) {
       const h = $("onHoja"); hoja = cual; h.classList.toggle("aj-oculto", !cual);
-      if (!cual) { if (document.activeElement && h.contains(document.activeElement)) document.activeElement.blur(); h.textContent = ""; return; }
+      if (!cual) { if (document.activeElement && h.contains(document.activeElement)) document.activeElement.blur(); h.textContent = ""; M.regiro(); return; }
       M.iniciaAudio();
       const cab = (t, x) => '<div class="aj-hoja-cab"><b>' + t + "</b>" + (x || "") + '<button type="button" class="aj-redondo" id="onCierra" aria-label="Cerrar">✕</button></div>';
       if (cual === "chat") {

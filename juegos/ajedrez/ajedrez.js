@@ -51,7 +51,7 @@
 
   // ---------- estado ----------
   let g = null, jugadas = [], notas = [], casas = { w: "gryffindor", b: "slytherin" }, girar = true, volteado = false, elegida = null, posibles = [];
-  let jugando = false, ocupado = false, s = 1, ancha = false, piezas = new Map(), partida = 0;
+  let jugando = false, ocupado = false, s = 1, ancha = false, echado = false, piezas = new Map(), partida = 0;
   let modo = ESCUELA ? "clase" : "ron", online = null, menu = true, nivel = 2, motor = null, pedido = 0, ocio = 0;
   let clase = null, extra = null, oros = new Set();         // solo en las clases: quién dirige, flechas y casillas marcadas, snitches por atrapar
   const CLAVE = "bm_ajedrez_v1";
@@ -178,16 +178,17 @@
   function mide() {
     const st = $("stage"), W = st.clientWidth, H = st.clientHeight, ron = conRon(), red = modo === "online", aula = modo === "clase";
     if (!W || !H) return false;
-    ancha = W >= 900 && W > H * 1.15;
-    st.classList.toggle("ancha", ancha);
+    echado = red && jugando && H <= 520 && W > H * 1.35 && deVertical() === giro;   // celular echado: el tablero ocupa todo el alto y lo demás va a los costados
+    ancha = echado || (W >= 900 && W > H * 1.15);
+    st.classList.toggle("ancha", ancha); st.classList.toggle("echado", echado);
     st.style.setProperty("--u", limita(H / 660, 1, 1.45).toFixed(3));   // en pantallas grandes, letras y botones crecen
     if (!jugando) { Sala.encuadra({ W, H, partida: false }); return true; }
     ["capRon", "capArriba", "capAbajo", "acciones", "lista", "ficha"].forEach((id) => { $(id).style.cssText = ""; });
     const seguro = parseFloat(getComputedStyle($("acciones")).bottom) || 10;
-    const barra = $("top").offsetHeight || 50, abajo = ancha ? 14 : $("acciones").offsetHeight + seguro + (aula ? 12 : red ? 64 : 40);
+    const barra = $("top").offsetHeight || 50, abajo = echado ? 8 : ancha ? 14 : $("acciones").offsetHeight + seguro + (aula ? 12 : red ? 64 : 40);
     const borde = MESA.top - TAB.oy;                        // lo que la mesa asoma por detrás del tablero
-    const aire = ancha ? limita(H * (aula ? 0.25 : ron ? 0.215 : 0.16), 84, 290) : barra + (aula ? limita(H * 0.2, 104, 200) : ron ? limita(H * 0.12, 66, 150) : red ? 60 : 40);
-    s = Math.min((W + (ancha ? -40 : 8)) / TAB.w, (H - abajo - aire) / (TAB.h + borde));
+    const aire = echado ? limita(H * 0.07, 18, 34) : ancha ? limita(H * (aula ? 0.25 : ron ? 0.215 : 0.16), 84, 290) : barra + (aula ? limita(H * 0.2, 104, 200) : ron ? limita(H * 0.12, 66, 150) : red ? 60 : 40);
+    s = Math.min((W + (echado ? -310 : ancha ? -40 : 8)) / TAB.w, (H - abajo - aire) / (TAB.h + (echado ? 0 : borde)));
     const anchoT = TAB.w * s, altoT = TAB.h * s, x0 = (W - anchoT) / 2;
     let y0 = H - abajo - altoT;
     if (!ancha && !ron) y0 = Math.min(y0, Math.max(aire + (red ? 0 : borde * s), (barra + H - abajo - altoT) / 2 + 20));
@@ -209,7 +210,7 @@
       if (aula) Rival.cabe(orilla - (ancha ? 16 : barra + 4) - 6);
     }
     acomodaLados(W, H, x0, y0, anchoT, altoT, ron, barra);
-    if (red) online.sitio({ ancha, W, H, x0, y0, anchoT, altoT, barra });
+    if (red) online.sitio({ ancha, echado, orilla: echado ? ["Left", "Right"].map((l) => parseFloat(getComputedStyle($("top"))["padding" + l]) || 10) : null, W, H, x0, y0, anchoT, altoT, barra });
     const f = $("fondoTab"), [, claro, oscuro, orla] = tablero === "casa" ? ["", "#d9dcdf", "#4d4a55", "#26222c"] : Aspecto.TABLEROS[tablero];   // tableros lisos, y respaldo si la imagen no carga
     f.innerHTML = '<rect x="0" y="0" width="100%" height="100%" rx="6" fill="' + orla + '"/>' + Array.from({ length: 64 }, (_, i) => '<polygon points="' + esquinas(i % 8, i >> 3, 0) + '" fill="' + ((i % 8 + (i >> 3)) % 2 ? claro : oscuro) + '"/>').join("");
     return true;
@@ -217,6 +218,7 @@
   // lo que va alrededor del tablero: fichas capturadas, jugadas y botones
   function acomodaLados(W, H, x0, y0, anchoT, altoT, ron, barra) {
     const arriba = $(ron ? "capRon" : "capArriba"), ab = $("capAbajo"), ac = $("acciones"), li = $("lista"), fi = $("ficha");
+    if (echado) return;                                    // lo acomoda online.js
     if (ancha) {
       const an = Math.min(limita(W * 0.15, 200, 300), x0 - 34), izq = x0 - an - 14, der = x0 + anchoT + 14, y = y0 + altoT * 0.1, alto = altoT * 0.42;
       if (an < 90) { li.style.display = "none"; } else li.style.display = "";
@@ -632,7 +634,7 @@
     return tocada;
   }
   const esMia = (x) => x !== null && x >= 0 && Ajedrez.color(g.tablero[x]) === g.turno && (modo !== "online" || online.puedo());
-  const punto = (ev) => { const r = $("tablero").getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+  const punto = (ev) => { const r = $("tablero").getBoundingClientRect(); return giro ? [ev.clientY - r.top, r.right - ev.clientX] : [ev.clientX - r.left, ev.clientY - r.top]; };   // con la pantalla girada por el botón, los ejes van cruzados
   let dedo = null;                                         // { id, x, y, sq, el, antes, lleva, meta }
   function elegir(sq) {
     elegida = sq; posibles = sq === null ? [] : g.legales(sq);
@@ -722,14 +724,24 @@
 
   // ---------- pantalla completa al jugar ----------
   const stage = () => $("stage");
+  // Girar la pantalla (partidas online en el celular): gira sola con el teléfono; con el botón, aunque el giro esté bloqueado.
+  // Se gira la escena con CSS porque el iPhone no deja a una web cambiar la orientación.
+  let giro = false, quiere = false, erguido = null;         // giro: puesto ahora; quiere: lo pidió el jugador (al escribir se suelta un momento, por el teclado)
+  function deVertical() { const o = window.screen && screen.orientation; return o && o.type ? /portrait/.test(o.type) : window.matchMedia("(orientation: portrait)").matches; }
+  const esCelular = () => window.matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) <= 600;
+  function ponGiro(si) { giro = si; stage().classList.toggle("girado", si); if (jugando) { ajusta(); todo(); } }
+  function pintaGiro() { const b = $("pantalla"); if (b) b.setAttribute("aria-label", deVertical() === quiere ? "Poner la pantalla en vertical" : "Poner la pantalla en horizontal"); }
   function ajusta() {
-    const v = window.visualViewport;
+    const v = window.visualViewport, ahora = deVertical();
+    if (erguido !== ahora) { erguido = ahora; if (quiere || giro) { quiere = giro = false; stage().classList.remove("girado"); } pintaGiro(); }   // giraron el teléfono: manda el teléfono
+    stage().style.width = "";
     if (!jugando) {                                        // portada: que quepa bajo la cabecera del sitio
       const cab = document.querySelector(".site-header"), alto = window.innerHeight - (cab ? cab.offsetHeight : 64);
       stage().style.height = Math.max(440, alto) + "px"; stage().style.top = "";
       return;
     }
-    stage().style.height = (v ? v.height : window.innerHeight) + "px";
+    const alto = v ? v.height : window.innerHeight;
+    stage().style.height = (giro ? window.innerWidth : alto) + "px"; stage().style.width = giro ? alto + "px" : "";
     stage().style.top = (v ? v.offsetTop : 0) + "px";
   }
   function modoJuego(si) {
@@ -742,6 +754,8 @@
     ["deshacer", "rendirse"].forEach((id) => oculta(id, red));
     oculta("rival", !(si && ron)); oculta("capArriba", si && ron); oculta("girar", modo !== "amigo"); oculta("pista", !ron); oculta("portada", si);
     if (!si) quitaMusica();
+    const gira = si && red && esCelular(); oculta("pantalla", !gira); stage().classList.toggle("congiro", gira);
+    if (!gira) { quiere = giro = false; stage().classList.remove("girado"); } pintaGiro();
     window.scrollTo(0, 0); ajusta();
   }
   function arranca(previas) {
@@ -940,6 +954,11 @@
     const b = document.createElement("button");
     b.type = "button"; b.id = "fichas"; b.className = "aj-redondo aj-cambia"; b.innerHTML = "<i>♞</i><span>Fichas</span>";
     $("sonido").before(b); b.addEventListener("click", eligeAspecto); botonFichas();
+    // botón para girar la pantalla
+    b.insertAdjacentHTML("afterend", '<button type="button" class="aj-redondo aj-pantalla aj-oculto" id="pantalla"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="13" rx="2"/><path d="M14 13h5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H8"/><path d="M14.5 4.5A6 6 0 0 1 20 9.5M20.2 6v3.6h-3.6"/></svg></button>');
+    $("pantalla").addEventListener("click", () => { if (dedo) return; quiere = !quiere; ponGiro(quiere); pintaGiro(); suena("tap", 0.5); ga("ajedrez_gira", { a: deVertical() === quiere ? "horizontal" : "vertical" }); });
+    const campo = (x) => x && /^(INPUT|TEXTAREA)$/.test(x.tagName);
+    stage().addEventListener("focusin", (ev) => { if (giro && campo(ev.target)) ponGiro(false); });          // el teclado sale según el teléfono: se escribe derecho
   })();
   portada();
   if (!ESCUELA && !practica() && ["ron", "online", "amigo"].includes(CONSULTA.get("modo"))) { modo = CONSULTA.get("modo"); menu = false; elige(); }
@@ -947,11 +966,11 @@
   // ---------- partidas online (online.js): lo que puede hacer con el tablero ----------
   if (!ESCUELA) {
     const trae = (f) => new Promise((ok, no) => { const x = document.createElement("script"); x.src = f; x.onload = ok; x.onerror = no; document.head.appendChild(x); });
-    Promise.all([trae("emojis.js?v=1"), trae("narrador.js?v=1"), trae("online.js?v=2")]).then(() => {
+    Promise.all([trae("emojis.js?v=1"), trae("narrador.js?v=2"), trae("online.js?v=3")]).then(() => {
       online = Online.inicia({
         RUTA, ctx: () => ctx, carga, efecto, voz: () => voz, cambiaVoz, bajaMusica, subeMusica,
         CASAS, escudo, dialogo, avisa, suena, piedra, espera, ga, bt, iniciaAudio, portada, marcas, chip, casillas,
-        casa: () => casas.w, casaMia: (c) => { casas.w = c; }, jugadas: () => jugadas, juego: () => g, ocupado: () => ocupado, enPartida: () => jugando && modo === "online",
+        casa: () => casas.w, casaMia: (c) => { casas.w = c; }, jugadas: () => jugadas, juego: () => g, ocupado: () => ocupado, enPartida: () => jugando && modo === "online", regiro: () => { if (quiere && !giro) ponGiro(true); },
         cierraDialogo: () => oculta("velo", true),
         entra(blancas, negras, previas) { modo = "online"; casas = { w: blancas, b: negras }; arranca(previas); },
         async rival(j) { const mv = g.legales(j[0]).find((m) => m.hasta === j[1] && (m.corona || "") === j[2]); if (!mv) return false; if (dedo) { dedo.el.classList.remove("lleva"); coloca(dedo.el, dedo.sq); dedo = null; } await mueve(mv, false, true); return true; },
