@@ -47,6 +47,14 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
 .aj-chip img { width: 24px; height: 28px; object-fit: contain; }
 .aj-redondo { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(201, 151, 63, .6); background: rgba(14, 9, 30, .8); color: #fff; font-size: 18px; cursor: pointer; }
 .aj-redondo[aria-pressed="false"] { opacity: .45; }
+/* cambiar entre fichas mágicas y clásicas */
+.aj-cambia { width: auto; border-radius: 20px; padding: 0 13px 0 9px; display: flex; align-items: center; gap: 5px; }
+.aj-cambia i { font: 400 21px/1 "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif; }
+.aj-cambia span { font: 800 13px/1 Inter, sans-serif; }
+.aj-stage.clasicas .aj-figura { align-items: center; }
+.aj-stage.clasicas .aj-figura img { height: 36px; }
+.aj-stage.clasicas .aj-placa { display: none; }                /* taparía la base; el nombre ya sale en la tarjeta */
+@media (max-width: 480px) { .aj-redondo#girar:not(.aj-oculto) ~ .aj-cambia { width: 40px; padding: 0; justify-content: center; } .aj-redondo#girar:not(.aj-oculto) ~ .aj-cambia span { display: none; } }
 
 .aj-capturas { flex: none; width: 100%; height: 34px; display: flex; align-items: flex-end; gap: 1px; padding: 0 10px; }
 .aj-capturas img { height: 34px; width: auto; flex: none; margin-right: -5px; }
@@ -125,36 +133,6 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
 .aj-portada .j-boton { width: 100%; margin-top: 4px; }
 .aj-enlace { display: block; margin: 10px auto 0; border: 0; background: none; color: #ffe7a3; font: 700 15px/1.3 Inter, sans-serif; text-decoration: underline; cursor: pointer; }
 
-/* preludio: Ron presenta el duelo; el tablero recién aparece al empezar la partida */
-html.aj-intro-on, html.aj-intro-on body { overflow: hidden; }
-.aj-intro { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; overflow: hidden; color: #fff; transition: opacity .35s;
-  background: linear-gradient(180deg, rgba(10, 8, 20, 0) 45%, rgba(10, 8, 20, .8) 100%), #120d1c url(../../assets/juegos/ajedrez/fondo-v.webp) center top / cover no-repeat; }
-.aj-intro.sale { opacity: 0; pointer-events: none; }
-.aj-intro-barra { flex: none; width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 0; }
-.aj-intro-enlace { border: 2px solid rgba(201, 151, 63, .6); border-radius: 30px; padding: 8px 14px; background: rgba(14, 9, 30, .78); color: #ffe7a3; font: 800 14px/1 Inter, sans-serif; text-decoration: none; cursor: pointer; }
-.aj-intro-escena { flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; padding-top: 8px; }
-.aj-intro-escena img { display: block; height: 100%; max-height: 560px; width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; margin-bottom: -14px; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .6)); }
-.aj-intro-escena img.cambia { animation: ajCambia .45s cubic-bezier(.3, 1.7, .5, 1); }
-.aj-intro-caja { flex: none; position: relative; width: calc(100% - 20px); max-width: 560px; margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 14px 14px 16px; text-align: center;
-  border-radius: 24px; border: 2px solid rgba(201, 151, 63, .75); background: linear-gradient(180deg, rgba(24, 16, 50, .94), rgba(10, 8, 22, .98)); box-shadow: 0 18px 44px rgba(0, 0, 0, .6); }
-.aj-intro-titulo h2 { margin: 0 0 6px; font: 900 clamp(24px, 7.2vw, 36px)/1.06 Cinzel, serif; text-wrap: balance; }
-.aj-intro-titulo h2 span { color: #f2c96b; }
-.aj-intro-dice { margin: 0 0 10px; min-height: 2.7em; display: flex; align-items: center; justify-content: center; font: 700 17px/1.35 Inter, sans-serif; color: #fff6dc; }
-.aj-intro-casas { display: flex; justify-content: center; gap: 12px; margin: 0 0 10px; }
-.aj-intro-casas img { width: 54px; height: 62px; object-fit: contain; animation: ajEntra .4s cubic-bezier(.3, 1.6, .5, 1) backwards; }
-.aj-intro-casas img:nth-child(2) { animation-delay: .12s; } .aj-intro-casas img:nth-child(3) { animation-delay: .24s; } .aj-intro-casas img:nth-child(4) { animation-delay: .36s; }
-.aj-intro-premio { display: flex; justify-content: center; gap: 12px; margin: 0 0 10px; }
-.aj-intro-premio > div { width: clamp(72px, 23vw, 100px); animation: ajEntra .4s cubic-bezier(.3, 1.6, .5, 1) backwards; }
-.aj-intro-premio > div:nth-child(2) { animation-delay: .15s; } .aj-intro-premio > div:nth-child(3) { animation-delay: .3s; }
-.aj-intro-premio b { display: block; margin-top: 4px; font: 800 12px/1.15 "Barlow Condensed", sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #ffe7a3; }
-.aj-intro-premio .cromo-dato, .aj-intro-premio .cromo-sello, .aj-intro-premio .cromo-nombre { display: none; }
-.aj-intro-premio .cromo { aspect-ratio: 1; }
-.aj-intro-premio b small { display: block; margin-top: 1px; font: 600 11px/1.1 Inter, sans-serif; letter-spacing: 0; text-transform: none; color: #d9cfee; white-space: nowrap; }
-.aj-intro-puntos { display: flex; justify-content: center; gap: 7px; margin: 0 0 10px; }
-.aj-intro-puntos i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .24); }
-.aj-intro-puntos i.ya { background: #f2c96b; }
-.aj-intro .j-boton { width: 100%; }
-
 /* al elegir casa se sigue en la misma sala, con Ron esperando y sin tablero */
 .aj-stage:not(.jugando) > .aj-zona, .aj-stage:not(.jugando) > .aj-capturas, .aj-stage:not(.jugando) > .aj-lista, .aj-stage:not(.jugando) > .aj-ficha { display: none; }
 .aj-portada-ron { position: relative; z-index: 1; flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; object-position: 50% 100%; margin-bottom: -18px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .6)); }
@@ -164,9 +142,6 @@ html.aj-intro-on, html.aj-intro-on body { overflow: hidden; }
   .aj-stage:not(.jugando) { justify-content: flex-end; }
   .aj-stage:not(.jugando) > .aj-portada { position: relative; left: auto; right: auto; bottom: auto; flex: 0 1 auto; min-height: 0; width: calc(100% - 20px); margin: 0 auto; }
 }
-@media (orientation: landscape) {
-  .aj-intro { background-image: linear-gradient(180deg, rgba(10, 8, 20, 0) 45%, rgba(10, 8, 20, .8) 100%), url(../../assets/juegos/ajedrez/fondo-h.webp); }
-}
 @media (min-width: 900px) {
   .aj-stage:not(.jugando) > .aj-portada-ron { position: absolute; left: 12vw; bottom: 0; width: auto; height: 82%; margin: 0; }
 }
@@ -174,14 +149,6 @@ html.aj-intro-on, html.aj-intro-on body { overflow: hidden; }
   .aj-stage:not(.jugando) > .aj-portada { padding-top: 8px; padding-bottom: 8px; }
   .aj-stage:not(.jugando) > .aj-portada .aj-pre { display: none; }
   .aj-stage:not(.jugando) > .aj-portada h1 { font-size: 19px; margin-bottom: 4px; }
-}
-@media (max-height: 700px) {
-  .aj-intro-caja { padding: 10px 12px 12px; }
-  .aj-intro-titulo h2 { font-size: 22px; }
-  .aj-intro-dice { font-size: 15px; margin-bottom: 7px; }
-  .aj-intro-casas img { width: 40px; height: 46px; }
-  .aj-intro-premio > div { width: 66px; }
-  .aj-intro-casas, .aj-intro-premio, .aj-intro-puntos { margin-bottom: 7px; }
 }
 
 /* diálogos */

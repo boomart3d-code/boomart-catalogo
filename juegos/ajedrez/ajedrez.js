@@ -22,7 +22,36 @@
   const quieto = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const nombre = (p) => NOMBRE[p.toLowerCase()];
   const bandoDe = (p) => (p === p.toUpperCase() ? "w" : "b");
-  const dibujo = (p, lado) => RUTA + "fichas/" + casas[bandoDe(p)] + "-" + nombre(p) + "-" + (bandoDe(p) === "w" ? "b" : "n") + "-" + (lado || "f") + ".webp?v=1";
+  // ---------- fichas clásicas: siluetas planas, fáciles de reconocer en pantallas chicas ----------
+  // FORMA: dibujo sobre 100 x 100; llevan el color de la casa en la banda de la base
+  const TINTE = { gryffindor: "#cf2233", hufflepuff: "#edb51c", ravenclaw: "#2f74d8", slytherin: "#1f9150" };
+  const bola = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"/>';
+  const FORMA = {
+    p: ['<path d="M41 47h18c0 11 4 19 12 27H29c8-8 12-16 12-27z"/><rect x="34" y="42" width="32" height="8" rx="4"/>' + bola(50, 28, 14.5), ""],
+    r: ['<path d="M33 40h34l3 34H30z"/><path d="M25 15h12v9h7v-9h12v9h7v-9h12v19l-7 8H32l-7-8z"/>', '<path d="M34 42h32M32 66h36"/>'],
+    n: ['<path d="M31 74c-1-15 17-19 18-31-6 5-12 4-17 9-5 5-14 3-14-5 0-7 9-12 12-20 2-6 6-9 11-11l1-9 9 7c20 2 29 24 26 60z"/>', '<path d="M58 22c8 8 11 24 9 44"/>', bola(39, 28, 3.6)],
+    b: ['<path d="M42 56h16c1 8 5 13 10 18H32c5-5 9-10 10-18z"/><path d="M50 14c13 11 19 25 11 36H39c-8-11-2-25 11-36z"/><rect x="33" y="49" width="34" height="8" rx="4"/>' + bola(50, 10, 6), '<path d="M53 34l8-10"/>'],
+    q: ['<path d="M27 74L13 33l19 15 1-27 13 24 4-29 4 29 13-24 1 27 19-15-14 41z"/>' + bola(12, 30, 6) + bola(32, 18, 6) + bola(50, 13, 6.5) + bola(68, 18, 6) + bola(88, 30, 6), '<path d="M26 63c15-5 33-5 48 0"/>'],
+    k: ['<path d="M50 41c9-17 37-13 34 9-2 11-10 14-12 24H28c-2-10-10-13-12-24-3-22 25-26 34-9z"/><path d="M45.5 5h9v8h8v9h-8v15h-9V22h-8v-9h8z"/>', '<path d="M50 43v20M27 64c15-5 31-5 46 0"/>'],
+  };
+  const CLASICA = {};
+  function clasica(p) {
+    const w = bandoDe(p) === "w", casa = casas[w ? "w" : "b"], id = casa + p;
+    if (CLASICA[id]) return CLASICA[id];
+    const [cuerpo, trazo, ojo] = FORMA[p.toLowerCase()], tinta = w ? "#fff9e8" : "#211a30", linea = w ? "#17111f" : "#fff1cf";
+    const base = '<rect x="20" y="74" width="60" height="16" rx="6"/>';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round">' +
+      '<g fill="none" stroke="' + (w ? "#fff9e8" : "#120d1b") + '" stroke-width="10">' + cuerpo + base + "</g>" +
+      '<g fill="' + tinta + '" stroke="' + linea + '" stroke-width="5">' + cuerpo + "</g>" +
+      '<g fill="none" stroke="' + linea + '" stroke-width="4">' + trazo + "</g>" + (ojo ? '<g fill="' + linea + '">' + ojo + "</g>" : "") +
+      '<g fill="' + TINTE[casa] + '" stroke="' + linea + '" stroke-width="5">' + base + "</g></svg>";
+    // va dentro de url(...) sin comillas: también se escapan los paréntesis
+    return (CLASICA[id] = "data:image/svg+xml," + encodeURIComponent(svg).replace(/[()']/g, (c) => "%" + c.charCodeAt(0).toString(16)));
+  }
+  const CLAVE_FICHAS = "bm_ajedrez_fichas";
+  let clasicas = Math.min(window.innerWidth, window.innerHeight) < 600;     // en celular empiezan las clásicas; en computadora, las mágicas
+  try { const x = localStorage.getItem(CLAVE_FICHAS); if (x) clasicas = x === "clasicas"; } catch (_) {}
+  const dibujo = (p, lado) => clasicas ? clasica(p) : RUTA + "fichas/" + casas[bandoDe(p)] + "-" + nombre(p) + "-" + (bandoDe(p) === "w" ? "b" : "n") + "-" + (lado || "f") + ".webp?v=1";
   const ladoDe = (p) => (bandoDe(p) === (volteado ? "b" : "w") ? "e" : "f");
   // lo que se cuenta de cada personaje al tocarlo
   const PERSONAJE = {
@@ -250,12 +279,12 @@
   function situa(el, x, y, k) { el._x = x; el._y = y; el._k = k; el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + k.toFixed(4) + ")"; }
   function coloca(el, sq) { const p = centro(sq); situa(el, p.x, p.y, p.k); el.style.zIndex = 20 - p.fila; }
   function viste(el, pieza) {
-    const n = nombre(pieza), lado = ladoDe(pieza), e = TALLA[n] * s, m = FICHA[n + "-" + lado], img = el.querySelector("img"), sombra = el.querySelector(".aj-sombra");
+    const n = nombre(pieza), lado = ladoDe(pieza), e = clasicas ? s : TALLA[n] * s, m = clasicas ? [-0.5, -0.62, 1, 1] : FICHA[n + "-" + lado], img = el.querySelector("img"), sombra = el.querySelector(".aj-sombra");
     el.dataset.p = pieza; el._url = dibujo(pieza, lado); img.src = el._url;
     el._m = [m[0] * e, m[1] * e, m[2] * e, m[3] * e];
     pon(img, el._m[0], el._m[1], el._m[2], el._m[3]);
-    const w = 0.96 * e, h = w * 0.5;
-    pon(sombra, -w / 2 + 0.07 * s, -h / 2 + 0.02 * s, w, h);
+    const w = (clasicas ? 0.8 : 0.96) * e, h = w * (clasicas ? 0.26 : 0.5);
+    pon(sombra, -w / 2 + (clasicas ? 0.02 : 0.07) * s, -h / 2 + (clasicas ? 0.27 : 0.02) * s, w, h);
   }
   function crea(pieza, sq) {
     const el = document.createElement("div");
@@ -265,6 +294,25 @@
     $("piezas").appendChild(el);
     requestAnimationFrame(() => { el.style.transition = ""; });
     return el;
+  }
+  // cambia el dibujo de las fichas sin tocar la partida (también si una va en el aire)
+  function botonFichas() {
+    const b = $("fichas"), otra = clasicas ? "mágicas" : "clásicas";
+    stage().classList.toggle("clasicas", clasicas);
+    b.setAttribute("aria-label", "Cambiar a fichas " + otra); b.title = "Cambiar a fichas " + otra;
+  }
+  function cambiaFichas() {
+    clasicas = !clasicas;
+    try { localStorage.setItem(CLAVE_FICHAS, clasicas ? "clasicas" : "magicas"); } catch (_) {}
+    botonFichas(); iniciaAudio(); suena("brillo", 0.4);
+    if (g && jugando) {
+      cargaSprites();
+      document.querySelectorAll("#piezas .aj-pieza").forEach((el) => viste(el, el.dataset.p));
+      if (modo !== "clase") capturas();
+      if (elegida !== null) presenta(elegida);
+      avisa(clasicas ? "Fichas clásicas" : "Fichas mágicas");
+    }
+    ga("ajedrez_fichas", { tipo: clasicas ? "clasicas" : "magicas" });
   }
   function dibujaFichas() {
     $("piezas").textContent = ""; piezas = new Map();
@@ -675,10 +723,12 @@
     requestAnimationFrame(() => { todo(); ponMusica(); });
     if (modo === "ron") { if (g.turno === "b") turnoRon(); else esperaAlgo(); }
   }
+  // la primera vez en este teléfono, Ron da la bienvenida con el tablero ya a la vista
+  function nuevo() { try { const si = !localStorage.getItem("bm_ajedrez_visto"); localStorage.setItem("bm_ajedrez_visto", "1"); return si; } catch (_) { return false; } }
   function empieza() {
     arranca([]); guarda();
     suena("magia", 0.5); avisa("¡A jugar!");
-    if (modo === "ron") Rival.dice("saludo", "explica");
+    if (modo === "ron") { if (nuevo()) Rival.dice("bienvenida", "confiado"); else Rival.dice("saludo", "explica"); }
     ga("ajedrez_inicio", { casa1: casas.w, casa2: casas.b, modo, nivel: modo === "ron" ? nivel : 0 });
     bt("juego_inicio", { o: "ajedrez", d: { modo } });
   }
@@ -725,64 +775,6 @@
     $("marcas").insertAdjacentHTML("beforeend", cuadro("aj-pista", r[0], 0.03) + cuadro("aj-pista", r[1], 0.03));
     Rival.dice("pista", "explica");
   });
-
-  // ---------- preludio: Ron presenta el duelo antes de que aparezca el tablero ----------
-  const PRELUDIO = [
-    { t: "¡Al fin llegas! Te estaba esperando. ¿Te crees bueno en el ajedrez?", g: "confiado", dur: 4.8 },
-    { t: "Elige tu casa y enfréntate a mí. Tengo tres niveles, y el último es mi mejor día.", g: "explica", dur: 6.4, ver: "casas" },
-    { t: "Si me ganas, te llevas un cromo para tu álbum: bronce, plata u oro. ¿Aceptas el reto?", g: "picaro", dur: 6.5, ver: "premio" },
-  ];
-  let paso = -1, reloj = 0, vozIntro = null;
-  function callaIntro() {
-    clearTimeout(reloj);
-    if (vozIntro) { vozIntro.onended = null; try { vozIntro.stop(); } catch (_) {} vozIntro = null; }
-  }
-  function dicePaso(n) {
-    callaIntro(); paso = n;
-    const f = PRELUDIO[n], ultimo = n === PRELUDIO.length - 1, ron = $("introRon");
-    ron.src = RUTA + "ron/ron-" + f.g + ".webp";
-    ron.classList.remove("cambia"); void ron.offsetWidth; ron.classList.add("cambia");
-    $("introTitulo").classList.add("aj-oculto");
-    $("introDice").textContent = f.t;
-    $("introCasas").classList.toggle("aj-oculto", f.ver !== "casas");
-    $("introPremio").classList.toggle("aj-oculto", f.ver !== "premio");
-    document.querySelectorAll("#introPuntos i").forEach((p, i) => p.classList.toggle("ya", i <= n));
-    $("introBoton").textContent = ultimo ? "¡Acepto el reto!" : "Siguiente ›";
-    const sigue = (ms) => { if (ultimo) return; clearTimeout(reloj); reloj = setTimeout(() => dicePaso(n + 1), ms); };
-    if (!sonido || !ctx) { sigue(f.dur * 1000 + 600); return; }
-    sigue(f.dur * 1000 + 3500);                              // por si la voz no llega a sonar
-    carga(RUTA + "voz/intro-" + (n + 1) + ".mp3?v=1").then((b) => {
-      if (paso !== n || !sonido) return;
-      vozIntro = ctx.createBufferSource(); vozIntro.buffer = b; vozIntro.connect(ctx.destination);
-      vozIntro.onended = () => { vozIntro = null; sigue(700); };
-      sigue(b.duration * 1000 + 3500);
-      vozIntro.start();
-    }).catch(() => {});
-  }
-  function cierraIntro(accion) {
-    callaIntro(); paso = -2;
-    const el = $("intro");
-    el.classList.add("sale");
-    document.documentElement.classList.remove("aj-intro-on");
-    setTimeout(() => el.classList.add("aj-oculto"), 360);
-    ajusta();
-    ga("ajedrez_preludio", { accion });
-  }
-  function preparaIntro() {
-    $("introCasas").innerHTML = Object.keys(CASAS).map((id) => escudo(id)).join("");
-    Cromos.datos().then((l) => {
-      $("introPremio").innerHTML = [["Bronce", "Aprendiz", l[18]], ["Plata", "Prefecto", l[1]], ["Oro", "Su mejor día", l[10]]]
-        .map(([metal, nivelRon, c], i) => "<div>" + Cromos.html(c, i + 1) + "<b>" + metal + "<small>" + nivelRon + "</small></b></div>").join("");
-    }).catch(() => {});
-    Rival.precarga();
-  }
-  al("introBoton", "click", () => {
-    iniciaAudio();
-    if (paso === -1) { suena("magia", 0.45); dicePaso(0); }
-    else if (paso >= 0 && paso < PRELUDIO.length - 1) { suena("tap", 0.4); dicePaso(paso + 1); }
-    else if (paso >= 0) { suena("pop", 0.6); cierraIntro("reto"); }
-  });
-  al("saltar", "click", () => { iniciaAudio(); suena("tap", 0.4); cierraIntro("saltar"); });
 
   al("empezar", "click", empieza);
   al("continuar", "click", () => { const x = guardado(); if (!x) return; casas = x.casas; girar = x.girar; modo = x.modo || "amigo"; nivel = x.nivel || 2; $("girar").setAttribute("aria-pressed", girar); arranca(x.jugadas); });
@@ -887,9 +879,12 @@
     return true;
   }
 
+  // botón para cambiar de fichas: en la partida, las clases y el reto
+  (function () {
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "fichas"; b.className = "aj-redondo aj-cambia"; b.innerHTML = "<i>♞</i><span>Fichas</span>";
+    $("sonido").before(b); b.addEventListener("click", cambiaFichas); botonFichas();
+  })();
   portada();
-  if (!ESCUELA) {
-    if (practica()) $("intro").classList.add("aj-oculto");
-    else { document.documentElement.classList.add("aj-intro-on"); preparaIntro(); }
-  }
+  if (!ESCUELA) practica();
 })();

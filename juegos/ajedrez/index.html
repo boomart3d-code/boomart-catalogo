@@ -38,7 +38,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../src/styles.css?v=78">
     <link rel="stylesheet" href="../juegos.css?v=2">
-    <link rel="stylesheet" href="ajedrez.css?v=14">
+    <link rel="stylesheet" href="ajedrez.css?v=15">
   </head>
   <body>
     <header class="site-header">
@@ -53,24 +53,6 @@
       </nav>
     </header>
     <main>
-      <div class="aj-intro" id="intro">
-        <div class="aj-intro-barra">
-          <a class="aj-intro-enlace" href="../">‹ Sala de juegos</a>
-          <button type="button" class="aj-intro-enlace" id="saltar">Saltar ›</button>
-        </div>
-        <div class="aj-intro-escena"><img id="introRon" src="../../assets/juegos/ajedrez/ron/ron-base.webp" alt="Ron te espera para un duelo de ajedrez" width="460" height="609"></div>
-        <div class="aj-intro-caja">
-          <div class="aj-intro-titulo" id="introTitulo">
-            <p class="aj-pre">Hogwarts · gratis y sin registro</p>
-            <h2>El ajedrez de las <span>cuatro casas</span></h2>
-          </div>
-          <div class="aj-intro-casas aj-oculto" id="introCasas"></div>
-          <div class="aj-intro-premio aj-oculto" id="introPremio"></div>
-          <p class="aj-intro-dice" id="introDice" aria-live="polite">Ron te reta a un duelo de ajedrez.</p>
-          <div class="aj-intro-puntos" id="introPuntos" aria-hidden="true"><i></i><i></i><i></i></div>
-          <button type="button" class="j-boton" id="introBoton">Tocar para entrar</button>
-        </div>
-      </div>
       <section class="aj-stage" id="stage">
         <div class="aj-sala" id="sala" aria-hidden="true"></div>
         <img class="aj-mesa" id="mesa" src="../../assets/juegos/ajedrez/escena/mesa.webp?v=1" alt="" aria-hidden="true" draggable="false">
@@ -157,9 +139,9 @@
     <script src="../cuenta.js?v=3" defer></script>
     <script src="reglas.js?v=3" defer></script>
     <script src="ia.js?v=2" defer></script>
-    <script src="ron.js?v=4" defer></script>
+    <script src="ron.js?v=5" defer></script>
     <script src="sala.js?v=2" defer></script>
-    <script src="ajedrez.js?v=19" defer></script>
+    <script src="ajedrez.js?v=20" defer></script>
     <script src="../../src/track.js?v=8" defer></script>
   </body>
 </html>
