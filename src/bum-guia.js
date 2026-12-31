@@ -44,9 +44,13 @@
   @media (prefers-reduced-motion:reduce){.bum-guia-globo p{transition:none}}`;
   document.head.appendChild(estilo);
 
+  // En Año Nuevo (capa anio-nuevo.js activa) Bum sale con gorrito y lentes 2027
+  const deFiesta = () => document.documentElement.classList.contains("temporada-anio-nuevo");
+  const traje = () => (deFiesta() ? "/assets/anio-nuevo/bum/" : "/assets/bum/");
+
   // ---------- animación (se comparte entre tarjetas; solo corre mientras se ven) ----------
   let datosAnim = null, pidiendo = null;
-  const pedirAnim = () => pidiendo || (pidiendo = fetch("/assets/bum/bum-anim.json?v=1")
+  const pedirAnim = () => pidiendo || (pidiendo = fetch(traje() + "bum-anim.json?v=1")
     .then((r) => (r.ok ? r.json() : null)).then((d) => (datosAnim = d && d.tramos && d.tramos.length ? d : null)).catch(() => null));
 
   // Cada Bum animado lleva identificadores propios: con ids repetidos, si el primer Bum de la pagina
@@ -60,7 +64,7 @@
       if (!datosAnim) return;
       const NS = "http://www.w3.org/2000/svg";
       const svg = document.createElementNS(NS, "svg");
-      svg.setAttribute("viewBox", "-370 -900 740 950");
+      svg.setAttribute("viewBox", deFiesta() ? "-370 -960 740 1010" : "-370 -900 740 950");
       svg.setAttribute("aria-hidden", "true");
       const suf = "-g" + (++nSvg);
       let tramo = 0, cuadro = 0, mapa = [];
@@ -99,7 +103,7 @@
     el.className = "bum-guia";
     el.setAttribute("aria-label", "Bum, la impresora de BoomArt");
     el.innerHTML = `
-      <div class="bum-guia-personaje"><img src="/assets/bum/bum-${pose || "saluda"}.svg" alt="" width="72" height="92" loading="lazy"></div>
+      <div class="bum-guia-personaje"><img src="${traje()}bum-${pose || "saluda"}.svg" alt="" width="72" height="92" loading="lazy"></div>
       <div class="bum-guia-globo"><span class="bum-guia-nombre">Bum te cuenta</span><p></p>
         ${mensajes.length > 1 ? `<div class="bum-guia-puntos" aria-hidden="true">${mensajes.map(() => "<i></i>").join("")}</div>` : ""}</div>`;
     const p = el.querySelector("p");
@@ -166,7 +170,7 @@
     const mensajes = [
       "¡Buena elección! Cuando confirmes tu pedido <b>empiezo a imprimir</b> y te escribimos por WhatsApp para coordinar.",
       PAGO,
-      "Al pagar con <b>Yape, Plin o transferencia</b> giras la ruleta y ganas <b>hasta 25 % de descuento</b> en todo tu carrito (hasta el 31 de diciembre, no incluye polos).",
+      "Al pagar con <b>Yape, Plin o transferencia</b> giras la ruleta y ganas <b>hasta 25 % de descuento</b> en todo tu carrito (durante enero, no incluye polos).",
     ];
     const t = tarjeta(mensajes, "emocionado");
     lineas.after(t);

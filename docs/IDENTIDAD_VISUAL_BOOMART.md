@@ -461,7 +461,9 @@ Las decoraciones de temporada van en una capa aparte que se retira sin tocar
 el resto. Vigente desde el 31 de diciembre de 2026 (pedido de Adrián): «Feliz
 año 2027», en `src/anio-nuevo.css` y `src/anio-nuevo.js`, con adornos en
 `assets/anio-nuevo/`. Azul noche `#14213D` para bandas, con texto crema
-`#FFF6E0`, dorado y rojo BoomArt. Bum R1 felicita sin accesorios nuevos.
+`#FFF6E0`, dorado y rojo BoomArt. Bum R1 va de fiesta con gorrito y lentes 2027 (aprobado por Adrián el
+31/12/2026; sin collar de flores, que de lejos parecía cadena de oro). Se genera con
+`scripts/bum/vestir-anio-nuevo.py` y no reemplaza al Bum original de `assets/bum/`.
 Se retira con `node scripts/apply-tema-temporada.mjs --quitar` y
 `TEMPORADA_ACTIVA = false` en `scripts/build-ai-catalog.mjs`.
 La capa de Navidad 2026 quedó retirada (está en el historial de Git).

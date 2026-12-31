@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const quitar = process.argv.includes("--quitar");
-const V = { tema: 8, temporada: 1 };
+const V = { tema: 8, temporada: 3 };
 const WORDMARK = `<span class="ba-wordmark" aria-hidden="true" hidden>BOOM<b>ART</b></span>`;
 
 const paginas = ["index.html", "Halloween/index.html", "saintseiya/index.html", "amigo-secreto/index.html"];

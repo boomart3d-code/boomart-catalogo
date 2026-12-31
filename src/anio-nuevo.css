@@ -16,7 +16,7 @@
 
 body, body.design-v2 { background: var(--an-lino); }
 
-/* ---------- Guirnalda de foquitos (la dibuja navidad.js) ---------- */
+/* ---------- Guirnalda de foquitos (la dibuja anio-nuevo.js) ---------- */
 .quick-nav, .site-header { overflow: visible; }
 .an-guirnalda {
   position: absolute;
@@ -91,12 +91,17 @@ body, body.design-v2 { background: var(--an-lino); }
 .an-escena-bum { width: 172px; height: auto; margin-bottom: -6px; transform-origin: 50% 100%; animation: an-respira 3.6s ease-in-out infinite; }
 .an-escena svg.an-bum-vivo { width: 188px; height: auto; margin-bottom: -16px; animation: none; overflow: visible; }
 @keyframes an-respira { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.018) translateY(-1px); } }
+.an-bum-boton { display: block; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent; }
+.an-bum-boton > * { display: block; pointer-events: none; }
+.an-bum-boton:focus-visible { outline: 3px solid var(--an-rojo); outline-offset: 2px; border-radius: 14px; }
+.an-globo strong { display: block; color: var(--an-rojo-hondo); font-size: 1.16em; font-weight: 800; }
+.an-globo span { display: block; }
 .an-globo {
   position: absolute;
-  left: calc(100% - 34px);
-  top: -6px;
+  left: 34px;
+  bottom: calc(100% + 2px);
   width: max-content;
-  max-width: 210px;
+  max-width: 178px;
   margin: 0;
   padding: 10px 14px;
   border: 2.5px solid #1b1b1b;
@@ -111,13 +116,28 @@ body, body.design-v2 { background: var(--an-lino); }
 .an-globo::before {
   content: "";
   position: absolute;
-  left: 14px; bottom: -11px;
+  left: 22px; bottom: -11px;
   width: 16px; height: 16px;
   background: #fff;
   border: 2.5px solid #1b1b1b;
   border-top: 0; border-left: 0;
   transform: skewX(28deg) rotate(45deg);
 }
+
+/* ---------- Papel picado y flores amarillas ---------- */
+.an-lluvia { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.an-lluvia i { position: absolute; top: -24px; width: 8px; height: 13px; border-radius: 2px; opacity: 0.8; animation: an-cae var(--t) linear infinite; animation-delay: var(--r); }
+.an-lluvia i.an-flor { width: 19px; height: 19px; }
+.an-pausa i { animation-play-state: paused; }
+.an-flor svg { display: block; width: 100%; height: 100%; }
+@keyframes an-cae {
+  0% { transform: translate(0, 0) rotate(0); }
+  50% { transform: translate(var(--v), 370px) rotate(260deg); }
+  100% { transform: translate(0, 760px) rotate(520deg); }
+}
+.an-estallido { position: fixed; inset: 0; z-index: 9990; overflow: hidden; pointer-events: none; }
+.an-estallido i { position: absolute; width: 8px; height: 13px; border-radius: 2px; }
+.an-estallido i.an-flor { width: 20px; height: 20px; }
 
 /* ---------- Banda «Hecho a pedido»: Bum imprimiendo ---------- */
 .v2-craft, .social-section, .design-v2 .social-section { background: var(--an-noche); color: var(--an-crema); }
@@ -133,7 +153,7 @@ body, body.design-v2 { background: var(--an-lino); }
   bottom: 0;
   width: 116px;
   height: 154px;
-  background: url("../assets/bum/bum-imprime.svg") 50% 100% / contain no-repeat;
+  background: url("../assets/anio-nuevo/bum/bum-imprime.svg") 50% 100% / contain no-repeat;
   pointer-events: none;
 }
 .v2-craft > a { position: absolute; right: 38px; top: 50%; transform: translateY(-50%); }
@@ -181,7 +201,7 @@ body, body.design-v2 { background: var(--an-lino); }
 .cart-empty::before {
   content: "";
   width: 120px; height: 158px;
-  background: url("../assets/bum/bum-curioso.svg") 50% 100% / contain no-repeat;
+  background: url("../assets/anio-nuevo/bum/bum-curioso.svg") 50% 100% / contain no-repeat;
 }
 .cart-empty::after {
   content: "Bum ya calentó la cama de impresión para tu primera pieza del 2027.";
@@ -195,8 +215,10 @@ body, body.design-v2 { background: var(--an-lino); }
   .site-header { margin-bottom: 24px; }
   .an-banderines { top: 40px; left: 18px; width: min(330px, calc(100vw - 36px)); }
   .an-escena { left: auto; right: 10px; bottom: 62px; }
-  .an-globo { left: auto; right: 4px; top: auto; bottom: calc(100% + 4px); max-width: 132px; padding: 7px 10px; font-size: 0.78rem; text-align: center; }
+  .an-globo { left: auto; right: 4px; bottom: calc(100% + 2px); max-width: 142px; padding: 7px 10px; font-size: 0.78rem; text-align: center; }
   .an-globo::before { left: auto; right: 28px; }
+  .an-lluvia i { opacity: 0.6; }
+  .an-lluvia i:nth-child(even) { display: none; }
   .an-fuego-1 { width: 66px; top: 2%; }
   .an-fuego-2, .an-fuego-3 { display: none; }
   .an-escena-bum { width: 84px; }

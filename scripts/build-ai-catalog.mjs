@@ -37,8 +37,8 @@ const SITE = "https://boomart.pe";
 // `node scripts/apply-tema-temporada.mjs --quitar` para las páginas ya generadas.
 const TEMPORADA_ACTIVA = true;
 const temaHead = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=8">` +
-  (TEMPORADA_ACTIVA ? `\n    <link rel="stylesheet" href="${rel}src/anio-nuevo.css?v=1">` : "");
-const temaBody = (rel) => (TEMPORADA_ACTIVA ? `\n    <script src="${rel}src/anio-nuevo.js?v=1" defer></script>` : "");
+  (TEMPORADA_ACTIVA ? `\n    <link rel="stylesheet" href="${rel}src/anio-nuevo.css?v=3">` : "");
+const temaBody = (rel) => (TEMPORADA_ACTIVA ? `\n    <script src="${rel}src/anio-nuevo.js?v=3" defer></script>` : "");
 // Tema «mundo mágico» de Harry Potter (28-dic-2026, pedido de Adrián): la categoría y las fichas de Harry Potter
 // usan src/tema-hp.css, sin la decoración de temporada (chocaría con el Gran Comedor).
 const esHarryPotter = (cat) => cat === "Harry Potter";
@@ -754,7 +754,7 @@ ${socialFooterHtml()}
       </div>
     </footer>
     <script src="src/track.js?v=8" defer></script>
-    <script src="src/shopping-assistant.js?v=15" defer></script>
+    <script src="src/shopping-assistant.js?v=16" defer></script>
   </body>
 </html>
 `;
@@ -2107,7 +2107,7 @@ ${p.modelOptions?.length ? `<script>
       })();
     </script>
     <script src="${rel}src/track.js?v=8" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=15" defer></script>${esHarryPotter(p.category) ? "" : temaBody(rel)}
+    <script src="${rel}src/shopping-assistant.js?v=16" defer></script>${esHarryPotter(p.category) ? "" : temaBody(rel)}
   </body>
 </html>
 `;
@@ -2599,7 +2599,7 @@ ${socialFooterHtml()}
       </span>
     </a>
     <script src="${rel}src/track.js?v=8" defer></script>
-    <script src="${rel}src/shopping-assistant.js?v=15" defer></script>${esHarryPotter(cat) ? "" : temaBody(rel)}
+    <script src="${rel}src/shopping-assistant.js?v=16" defer></script>${esHarryPotter(cat) ? "" : temaBody(rel)}
   </body>
 </html>
 `;
