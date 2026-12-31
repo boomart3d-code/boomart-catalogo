@@ -83,7 +83,7 @@ body, body.design-v2 { background: var(--an-lino); }
   position: absolute;
   z-index: 1;
   bottom: 0;
-  left: 33%;
+  left: calc(33% + 94px);
   display: flex;
   align-items: flex-end;
   pointer-events: none;
