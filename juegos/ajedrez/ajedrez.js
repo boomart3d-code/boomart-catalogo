@@ -726,7 +726,7 @@
   const stage = () => $("stage");
   // Girar la pantalla (partidas online en el celular): gira sola con el teléfono; con el botón, aunque el giro esté bloqueado.
   // Se gira la escena con CSS porque el iPhone no deja a una web cambiar la orientación.
-  let giro = false, quiere = false, erguido = null;         // giro: puesto ahora; quiere: lo pidió el jugador (al escribir se suelta un momento, por el teclado)
+  let giro = false, quiere = false, erguido = null;         // giro: puesto ahora; quiere: lo pidió el jugador con el botón
   function deVertical() { const o = window.screen && screen.orientation; return o && o.type ? /portrait/.test(o.type) : window.matchMedia("(orientation: portrait)").matches; }
   const esCelular = () => window.matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) <= 600;
   function ponGiro(si) { giro = si; stage().classList.toggle("girado", si); if (jugando) { ajusta(); todo(); } }
@@ -743,6 +743,7 @@
     const alto = v ? v.height : window.innerHeight;
     stage().style.height = (giro ? window.innerWidth : alto) + "px"; stage().style.width = giro ? alto + "px" : "";
     stage().style.top = (v ? v.offsetTop : 0) + "px";
+    stage().classList.toggle("bajito", !giro && modo === "online" && alto < 250);      // celular echado con su teclado: el chat usa todo el espacio que queda
   }
   function modoJuego(si) {
     jugando = si;
@@ -879,7 +880,12 @@
   let tAjuste = 0;
   const alCambiar = () => { clearTimeout(tAjuste); tAjuste = setTimeout(() => { ajusta(); if (g && !(online && online.escribe())) todo(); }, 120); };
   window.addEventListener("resize", alCambiar);
-  if (window.visualViewport) window.visualViewport.addEventListener("resize", alCambiar);
+  if (window.visualViewport) {
+    // al salir el teclado, el navegador desplaza la vista: el juego la sigue al instante, para no quedar arriba y a medias
+    const sigueVista = () => { if (!jugando) return; ajusta(); const l = $("onLista"); if (l) l.scrollTop = l.scrollHeight; };
+    window.visualViewport.addEventListener("resize", () => { sigueVista(); alCambiar(); });
+    window.visualViewport.addEventListener("scroll", sigueVista);
+  }
 
   // con mala señal, una imagen que falla se vuelve a pedir una vez
   stage().addEventListener("error", (ev) => {
@@ -957,8 +963,6 @@
     // botón para girar la pantalla
     b.insertAdjacentHTML("afterend", '<button type="button" class="aj-redondo aj-pantalla aj-oculto" id="pantalla"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="13" rx="2"/><path d="M14 13h5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H8"/><path d="M14.5 4.5A6 6 0 0 1 20 9.5M20.2 6v3.6h-3.6"/></svg></button>');
     $("pantalla").addEventListener("click", () => { if (dedo) return; quiere = !quiere; ponGiro(quiere); pintaGiro(); suena("tap", 0.5); ga("ajedrez_gira", { a: deVertical() === quiere ? "horizontal" : "vertical" }); });
-    const campo = (x) => x && /^(INPUT|TEXTAREA)$/.test(x.tagName);
-    stage().addEventListener("focusin", (ev) => { if (giro && campo(ev.target)) ponGiro(false); });          // el teclado sale según el teléfono: se escribe derecho
   })();
   portada();
   if (!ESCUELA && !practica() && ["ron", "online", "amigo"].includes(CONSULTA.get("modo"))) { modo = CONSULTA.get("modo"); menu = false; elige(); }
@@ -966,11 +970,11 @@
   // ---------- partidas online (online.js): lo que puede hacer con el tablero ----------
   if (!ESCUELA) {
     const trae = (f) => new Promise((ok, no) => { const x = document.createElement("script"); x.src = f; x.onload = ok; x.onerror = no; document.head.appendChild(x); });
-    Promise.all([trae("emojis.js?v=1"), trae("narrador.js?v=2"), trae("online.js?v=3")]).then(() => {
+    Promise.all([trae("emojis.js?v=1"), trae("narrador.js?v=2"), trae("online.js?v=4")]).then(() => {
       online = Online.inicia({
         RUTA, ctx: () => ctx, carga, efecto, voz: () => voz, cambiaVoz, bajaMusica, subeMusica,
         CASAS, escudo, dialogo, avisa, suena, piedra, espera, ga, bt, iniciaAudio, portada, marcas, chip, casillas,
-        casa: () => casas.w, casaMia: (c) => { casas.w = c; }, jugadas: () => jugadas, juego: () => g, ocupado: () => ocupado, enPartida: () => jugando && modo === "online", regiro: () => { if (quiere && !giro) ponGiro(true); },
+        casa: () => casas.w, casaMia: (c) => { casas.w = c; }, jugadas: () => jugadas, juego: () => g, ocupado: () => ocupado, enPartida: () => jugando && modo === "online", girado: () => giro,
         cierraDialogo: () => oculta("velo", true),
         entra(blancas, negras, previas) { modo = "online"; casas = { w: blancas, b: negras }; arranca(previas); },
         async rival(j) { const mv = g.legales(j[0]).find((m) => m.hasta === j[1] && (m.corona || "") === j[2]); if (!mv) return false; if (dedo) { dedo.el.classList.remove("lleva"); coloca(dedo.el, dedo.sq); dedo = null; } await mueve(mv, false, true); return true; },

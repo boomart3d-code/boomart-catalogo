@@ -117,7 +117,7 @@
     }
     const casaDe = (l) => datosDe(l === "w" ? e.blancas : 3 - e.blancas).casa;
     function toca() {
-      if (hoja && !($("onTexto") && ($("onTexto").value || document.activeElement === $("onTexto")))) abreHoja("");
+      if (hoja && !($("onTexto") && ($("onTexto").value || document.activeElement === $("onTexto") || $("onHoja").classList.contains("escribe")))) abreHoja("");
       M.suena("pop", 0.6); try { navigator.vibrate && navigator.vibrate(60); } catch (_) {}
       titulo();
     }
@@ -198,6 +198,7 @@
       }
     }
     function sitio(p) {
+      campoChat();
       const a = $("onRival"), b = $("onYo"), h = $("onHoja");
       [a, b, h, $("onVuelo"), $("onGlobo")].forEach((x) => { x.style.cssText = ""; });
       [a, b].forEach((x) => x.classList.toggle("fina", p.ancha && p.x0 < 237));
@@ -225,6 +226,7 @@
       l.filter((m) => m.id > ultimo).forEach((m) => {
         ultimo = m.id;
         const propio = m.de === yo();
+        if (propio && historia.some((x) => x.id === m.id)) return;               // ya lo confirmó el envío
         if (propio) { const i = historia.findIndex((x) => x.id === 0 && x.tipo === m.tipo && x.texto === m.texto); if (i >= 0) { historia[i].id = m.id; return; } }
         historia.push(m);
         if (primera || propio || mudo) return;
@@ -263,10 +265,52 @@
       l.innerHTML = historia.length ? historia.slice(-80).map((m) => '<p class="' + (m.de === yo() ? "yo" : "") + (m.tipo === "emoji" ? " em" : "") + '">' + (m.tipo === "emoji" ? '<img src="' + EmojisAj.img(m.texto) + '" alt="' + esc((EmojisAj.lista.find((x) => x[0] === m.texto) || [])[1] || "") + '">' : esc(m.texto)) + (m.mal ? "<small>No se envió</small>" : "") + "</p>").join("") : '<p class="nada">Escríbele algo a ' + esc(rival().nombre) + ".</p>";
       l.scrollTop = l.scrollHeight;
     }
+    // Con la pantalla girada por el botón, el teclado del teléfono saldría de lado (una web no puede girarlo):
+    // se escribe con uno propio, que gira junto con el juego. Si no está girada, se usa el del teléfono.
+    let teclas = null;
+    const LETRAS = ["qwertyuiop", "asdfghjklñ", "⇧zxcvbnm´⌫", "#, .↵⌄"], SIGNOS = ["1234567890", "@+-*/()%&\"", "¿?¡!:;'_⌫", "a, .↵⌄"], ACENTO = { a: "á", e: "é", i: "í", o: "ó", u: "ú" };
+    const NOMBRES = { "⇧": "Mayúsculas", "⌫": "Borrar", "´": "Tilde", "#": "Números y signos", a: "Letras", " ": "Espacio", "↵": "Enviar", "⌄": "Cerrar teclado" };
+    const BORRA = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7zM12 9.5l5 5M17 9.5l-5 5"/></svg>';
+    function campoChat() {
+      const c = $("onTexto"), h = $("onHoja"); if (!c) return;
+      const propio = M.girado(); if (c.readOnly === propio) return;
+      c.readOnly = propio; c.inputMode = propio ? "none" : "text";
+      if (!propio) { h.classList.remove("escribe"); if (teclas) teclas.caja.remove(); teclas = null; return; }
+      const caja = document.createElement("div"); caja.className = "aj-teclas"; h.appendChild(caja);
+      let signos = false, mayus = !c.value, tilde = false, borra = 0;
+      const especial = (k, f) => f === 3 || "⇧⌫´".includes(k);
+      const pinta = () => {
+        if (!c.value && !signos) mayus = true;
+        caja.innerHTML = (signos ? SIGNOS : LETRAS).map((fila, f) => "<div>" + Array.from(fila).map((k) => {
+          const e2 = especial(k, f) && NOMBRES[k], ve = f === 3 && k === "#" ? "123" : f === 3 && k === "a" ? "ABC" : k === " " ? "espacio" : k === "↵" ? "Enviar" : k === "⌄" ? "▾" : !signos && mayus && !e2 ? k.toUpperCase() : k;
+          return '<button type="button" data-k="' + esc(k) + '" data-f="' + f + '"' + (e2 ? ' aria-label="' + e2 + '"' : "") + ' class="' + (k === " " ? "barra" : k === "↵" ? "envia" : e2 ? "otra" : "") + ((k === "⇧" && mayus) || (k === "´" && tilde) ? " puesta" : "") + '">' + (k === "⌫" ? BORRA : esc(ve)) + "</button>";
+        }).join("") + "</div>").join("");
+      };
+      const corre = () => { c.scrollLeft = c.scrollWidth; };
+      const quita = () => { c.value = Array.from(c.value).slice(0, -1).join(""); corre(); };
+      const suelta = () => { clearTimeout(borra); clearInterval(borra); };
+      caja.addEventListener("pointerdown", (ev) => {
+        const b = ev.target.closest("button"); if (!b) return; ev.preventDefault();
+        const k = b.dataset.k, f = +b.dataset.f;
+        if (f === 3 && k === "⌄") { h.classList.remove("escribe"); return; }
+        if (f === 3 && k === "↵") { $("onForma").requestSubmit(); return; }
+        if (f === 3 && (k === "#" || k === "a")) { signos = k === "#"; pinta(); return; }
+        if (k === "⇧") { mayus = !mayus; pinta(); return; }
+        if (k === "´" ) { tilde = !tilde; pinta(); return; }
+        if (k === "⌫") { quita(); suelta(); borra = setTimeout(() => { borra = setInterval(() => { if (!c.isConnected) suelta(); else quita(); }, 70); }, 420); return; }
+        if (c.value.length >= 120) return;
+        let x = tilde ? ACENTO[k] || k : k; if (mayus && !signos) x = x.toUpperCase();
+        c.value += x; corre(); b.classList.add("toca"); setTimeout(() => b.classList.remove("toca"), 110);
+        if (mayus || tilde) { mayus = tilde = false; pinta(); }
+      });
+      ["pointerup", "pointercancel", "pointerleave"].forEach((t) => caja.addEventListener(t, suelta));
+      c.addEventListener("click", () => { if (teclas) { h.classList.add("escribe"); $("onLista").scrollTop = 1e6; corre(); } });
+      teclas = { caja, pinta }; pinta();
+    }
     let grupo = "Cachita";
     function abreHoja(cual) {
       const h = $("onHoja"); hoja = cual; h.classList.toggle("aj-oculto", !cual);
-      if (!cual) { if (document.activeElement && h.contains(document.activeElement)) document.activeElement.blur(); h.textContent = ""; M.regiro(); return; }
+      if (!cual) { if (document.activeElement && h.contains(document.activeElement)) document.activeElement.blur(); h.textContent = ""; h.classList.remove("escribe"); return; }
       M.iniciaAudio();
       const cab = (t, x) => '<div class="aj-hoja-cab"><b>' + t + "</b>" + (x || "") + '<button type="button" class="aj-redondo" id="onCierra" aria-label="Cerrar">✕</button></div>';
       if (cual === "chat") {
@@ -274,7 +318,8 @@
           '</div><form class="aj-escribe" id="onForma"><input id="onTexto" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="Escribe un mensaje…" aria-label="Mensaje"><button type="submit" aria-label="Enviar">➤</button></form>';
         $("onMudo").addEventListener("click", () => { mudo = !mudo; abreHoja("chat"); M.avisa(mudo ? "Silenciado" : "Chat activo"); });
         h.querySelectorAll(".aj-frases button").forEach((b) => b.addEventListener("click", () => manda("texto", b.textContent)));
-        $("onForma").addEventListener("submit", (ev) => { ev.preventDefault(); const t = $("onTexto").value; if (t.trim()) { $("onTexto").value = ""; manda("texto", t); } });
+        $("onForma").addEventListener("submit", (ev) => { ev.preventDefault(); const t = $("onTexto").value; if (t.trim()) { $("onTexto").value = ""; manda("texto", t); } if (teclas) teclas.pinta(); });
+        campoChat();
         $("onGlobo").classList.add("aj-oculto"); pintaChat();
       } else {
         h.innerHTML = cab("Emojis") + '<div class="aj-grupos">' + ["Celebrar", "Emoción", "Cachita"].map((g) => '<button type="button" aria-pressed="' + (g === grupo) + '">' + g + "</button>").join("") + '</div><div class="aj-emojis">' +

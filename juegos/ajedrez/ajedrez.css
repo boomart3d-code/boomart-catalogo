@@ -1,6 +1,7 @@
 /* El ajedrez de las cuatro casas (boomart.pe/juegos/ajedrez). */
 .aj-oculto { display: none !important; }
-html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: none; }
+html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: none; background: #170f30; }
+html.aj-jugando body { visibility: hidden; } html.aj-jugando .aj-stage { visibility: visible; }   /* durante la partida, el resto de la página no se asoma nunca */
 
 .aj-stage { position: relative; overflow: hidden; isolation: isolate; height: calc(100svh - 64px); min-height: 600px; display: flex; flex-direction: column;
   align-items: center; gap: 6px; padding: 10px 4px 12px; color: #fff; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; background: #120d17; }
@@ -363,6 +364,14 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
 .aj-pantalla { padding: 0; display: flex; align-items: center; justify-content: center; } .aj-pantalla.aj-oculto { display: none; }
 .aj-stage.congiro .aj-top { gap: 6px; } .aj-stage.congiro .aj-chip { min-width: 0; font-size: 15px; } .aj-stage.congiro .aj-cambia { width: 40px; padding: 0; justify-content: center; } .aj-stage.congiro .aj-cambia span { display: none; }
 @media (max-width: 379px) { .aj-stage.congiro .aj-top { padding-left: 8px; padding-right: 8px; gap: 4px; } .aj-stage.congiro .aj-chip { padding-left: 8px; padding-right: 8px; gap: 5px; letter-spacing: .02em; } }
+/* escribir con la pantalla girada: teclado del juego */
+.aj-teclas { display: none; flex: none; flex-direction: column; gap: 5px; margin-top: 8px; touch-action: none; user-select: none; -webkit-user-select: none; } .aj-hoja.escribe .aj-teclas { display: flex; }
+.aj-teclas div { display: flex; gap: 4px; } .aj-teclas button { display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-width: 0; height: 38px; padding: 0; border: 0; border-radius: 8px; background: #4a3885; color: #fff; font: 600 18px/1 Inter, sans-serif; cursor: pointer; } .aj-teclas button.toca { background: #8a6fe0; }
+.aj-teclas .otra { background: #2b1f55; font-size: 15px; } .aj-teclas .puesta { background: #f2c96b; color: #1d1330; } .aj-teclas .barra { flex: 4; font-size: 13px; } .aj-teclas .envia { flex: 1.8; background: #f2c96b; color: #1d1330; font-size: 14px; font-weight: 800; }
+.aj-hoja.escribe { max-height: calc(100% - 16px); } .aj-hoja.escribe .aj-frases { display: none; } .aj-hoja.escribe .aj-lineas { flex: 1 1 auto; } .aj-stage.echado .aj-hoja.escribe { width: min(480px, calc(100% - 20px)) !important; }
+.aj-stage.echado .aj-hoja.escribe .aj-hoja-cab { margin-bottom: 4px; } .aj-stage.echado .aj-hoja.escribe .aj-escribe input, .aj-stage.echado .aj-hoja.escribe .aj-escribe button { height: 40px; } .aj-stage.echado .aj-hoja.escribe .aj-lineas { height: 90px; min-height: 30px; }
+/* celular echado con el teclado del teléfono: poco alto, el chat ocupa todo */
+.aj-stage.bajito .aj-hoja { left: 8px !important; right: 8px !important; top: 4px; bottom: 4px !important; width: auto !important; max-height: none; padding: 8px 10px; border-radius: 16px !important; } .aj-stage.bajito .aj-hoja-cab, .aj-stage.bajito .aj-frases { display: none; } .aj-stage.bajito .aj-lineas { flex: 1 1 0; height: auto !important; min-height: 0; } .aj-stage.bajito .aj-escribe input { height: 42px; }
 /* interruptores de sonido */
 .aj-sonidos { position: absolute; z-index: 80; right: 10px; top: calc(56px + env(safe-area-inset-top, 0px)); width: 232px; padding: 8px; border-radius: 18px; border: 2px solid #c9973f; background: #170f30; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
 .aj-sonidos button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 11px 8px; border: 0; background: none; color: #fff; font: 700 15px/1.2 Inter, sans-serif; text-align: left; cursor: pointer; }
