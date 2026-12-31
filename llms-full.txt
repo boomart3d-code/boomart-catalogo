@@ -12985,14 +12985,14 @@ Herramientas web gratuitas, sin registro, pensadas para usarse desde el celular 
 - Como funciona: mas de 100 personajes (protagonistas, familia Weasley, profesores, mortifagos, Orden del Fenix, Dursley, elfos, criaturas, mascotas, fantasmas y el Sombrero Seleccionador) marcados en unas 80 preguntas. Cada respuesta (si, no, probablemente si, probablemente no, no se) cambia la probabilidad de cada personaje y la siguiente pregunta es la que mas informacion da. Unas 12 preguntas en promedio; acierta al primer intento casi 9 de cada 10 veces en simulaciones con jugadores que se equivocan a veces.
 - Resultado: imagen vertical para historias, enlace para retar a los amigos y la figura del personaje si BoomArt la tiene en el catalogo.
 
-#### El ajedrez de las cuatro casas (ajedrez de Harry Potter)
+#### Ajedrez magico con Ron (ajedrez de Harry Potter)
 
 - Pagina: https://boomart.pe/juegos/ajedrez/
 - Para que sirve: ajedrez gratis de Harry Potter en el navegador del celular o la computadora, sin registro ni descargas.
-- Como funciona: se elige casa (Gryffindor, Hufflepuff, Ravenclaw o Slytherin) y se juega contra Ron en tres niveles (Aprendiz, Prefecto y Su mejor dia), con pista y deshacer, o entre dos personas en el mismo celular con el tablero que gira en cada turno. Reglas completas: enroque, captura al paso, coronacion, jaque mate y tablas. La partida se guarda en el telefono.
+- Como funciona: se elige casa (Gryffindor, Hufflepuff, Ravenclaw o Slytherin) y se juega contra Ron en tres niveles (Aprendiz, Prefecto y Su mejor dia), con pista y deshacer, online con un amigo (se crea una sala, se manda el enlace por WhatsApp y cada uno juega desde su celular, con reloj de 1 a 60 minutos, chat y emojis, sin pista ni deshacer) o entre dos personas en el mismo celular con el tablero que gira en cada turno. Hay 8 tableros y 6 estilos de fichas. Reglas completas: enroque, captura al paso, coronacion, jaque mate y tablas. La partida contra Ron se guarda en el telefono.
 - Cromos: al ganarle a Ron se consigue un cromo de bronce, plata u oro segun el nivel.
 
-#### Escuela de ajedrez con Ron (aprender ajedrez gratis)
+#### Ajedrez magico con Ron: clases (aprender ajedrez gratis)
 
 - Pagina: https://boomart.pe/juegos/ajedrez/aprender/
 - Para que sirve: aprender a jugar ajedrez gratis y en espanol, desde cero, en el navegador del celular o la computadora, sin registro ni descargas. Sirve para ninos y adultos.
@@ -13003,7 +13003,7 @@ Herramientas web gratuitas, sin registro, pensadas para usarse desde el celular 
 - Curso «Mates famosos»: [Mate del loco: el jaque mate más rápido (2 jugadas)](https://boomart.pe/juegos/ajedrez/aprender/mate-del-loco/), [Mate del pastor: cómo hacerlo y cómo defenderse](https://boomart.pe/juegos/ajedrez/aprender/mate-del-pastor/), [Mate de Legal: la trampa que entrega la reina](https://boomart.pe/juegos/ajedrez/aprender/mate-de-legal/), [Mate de la coz: el legado de Philidor](https://boomart.pe/juegos/ajedrez/aprender/mate-de-la-coz/), [La partida de la ópera de Paul Morphy (1858)](https://boomart.pe/juegos/ajedrez/aprender/partida-de-la-opera/).
 - Curso «El estilo de los maestros»: [Ajedrez romántico: Anderssen y la partida Inmortal](https://boomart.pe/juegos/ajedrez/aprender/estilo-romantico/), [Ajedrez posicional: pequeñas ventajas, como Capablanca](https://boomart.pe/juegos/ajedrez/aprender/estilo-posicional/), [Ajedrez hipermoderno: controlar el centro desde lejos](https://boomart.pe/juegos/ajedrez/aprender/estilo-hipermoderno/), [Jugar al ataque como Tal: el regalo griego](https://boomart.pe/juegos/ajedrez/aprender/estilo-de-ataque/), [Test: ¿qué estilo de ajedrez tienes?](https://boomart.pe/juegos/ajedrez/aprender/cual-es-tu-estilo/).
 
-#### Reto de ajedrez del dia y carnet de ajedrecista
+#### Ajedrez magico con Ron: reto del dia y carnet de ajedrecista
 
 - Pagina del reto: https://boomart.pe/juegos/ajedrez/reto/
 - Para que sirve: practicar mates de ajedrez con un problema nuevo cada dia, gratis, en el navegador del celular o la computadora, sin necesidad de registrarse.
