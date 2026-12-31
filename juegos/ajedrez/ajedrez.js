@@ -60,16 +60,19 @@
   const olvida = () => { if (modo === "online") return; try { localStorage.removeItem(CLAVE); } catch (_) {} };
 
   // ---------- sonido ----------
-  let sonido = true, ctx = null, gMus = null, musica = null;
+  // dos controles: la voz de Ron y, aparte, los efectos con la música
+  const CLAVE_EFECTOS = "bm_ajedrez_efectos", CLAVE_VOZ = "bm_ajedrez_voz", prendido = (k) => { try { return localStorage.getItem(k) !== "0"; } catch (_) { return true; } };
+  let sonido = prendido(CLAVE_EFECTOS), voz = prendido(CLAVE_VOZ), ctx = null, gMus = null, musica = null;
   const BUF = {};
   const carga = (url) => {
     if (!ctx) return Promise.reject("sin audio");
     if (!BUF[url]) BUF[url] = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status))).then((b) => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)));
     return BUF[url];
   };
-  function suena(nombre, vol) {
+  const efecto = (n) => RUTA + "efectos/" + n + ".mp3?v=1";          // los emojis y las capturas
+  function suena(nombre, vol, url) {
     if (!sonido || !ctx) return;
-    carga(AUDIO + nombre + ".mp3").then((b) => { const x = ctx.createBufferSource(), v = ctx.createGain(); x.buffer = b; v.gain.value = vol || 0.6; x.connect(v); v.connect(ctx.destination); x.start(); }).catch(() => {});
+    carga(url || AUDIO + nombre + ".mp3").then((b) => { const x = ctx.createBufferSource(), v = ctx.createGain(); x.buffer = b; v.gain.value = vol || 0.6; x.connect(v); v.connect(ctx.destination); x.start(); }).catch(() => {});
   }
   // golpe de piedra sobre el tablero (sintetizado): un impacto grave con un chasquido
   function piedra(vol, cuando, largo) {
@@ -91,6 +94,7 @@
       if (!ctx) return;
       if (ctx.state === "suspended") ctx.resume();
       ["tap", "pop", "brillo", "magia", "fanfarria", "redoble", "ovacion"].forEach((n) => carga(AUDIO + n + ".mp3").catch(() => {}));
+      ["cap_peon", "cap_pieza", "cap_reina"].forEach((n) => carga(efecto(n)).catch(() => {}));
       if (!gMus) { gMus = ctx.createGain(); gMus.gain.value = 0.2; gMus.connect(ctx.destination); }
       ponMusica();
     } catch (_) {}
@@ -108,7 +112,7 @@
   // ---------- contra Ron ----------
   const bajaMusica = () => { if (gMus && ctx) gMus.gain.setTargetAtTime(0.06, ctx.currentTime, 0.12); };
   const subeMusica = () => { if (gMus && ctx) gMus.gain.setTargetAtTime(0.2, ctx.currentTime, 0.4); };
-  Rival.inicia({ ctx: () => ctx, sonido: () => sonido, alHablar: bajaMusica, alCallar: subeMusica });
+  Rival.inicia({ ctx: () => ctx, sonido: () => voz, alHablar: bajaMusica, alCallar: subeMusica });
   Cromos.inicia({ datos: RAIZ + "juegos/datos/cromos-hp.json", arte: RAIZ + "assets/juegos/cromos/" });
   const casaDeRon = () => "gryffindor"; // Ron es de Gryffindor
 
@@ -180,13 +184,17 @@
     if (!jugando) { Sala.encuadra({ W, H, partida: false }); return true; }
     ["capRon", "capArriba", "capAbajo", "acciones", "lista", "ficha"].forEach((id) => { $(id).style.cssText = ""; });
     const seguro = parseFloat(getComputedStyle($("acciones")).bottom) || 10;
-    const barra = $("top").offsetHeight || 50, abajo = ancha ? 14 : $("acciones").offsetHeight + seguro + (aula ? 12 : red ? 66 : 40);
+    const barra = $("top").offsetHeight || 50, abajo = ancha ? 14 : $("acciones").offsetHeight + seguro + (aula ? 12 : red ? 64 : 40);
     const borde = MESA.top - TAB.oy;                        // lo que la mesa asoma por detrás del tablero
     const aire = ancha ? limita(H * (aula ? 0.25 : ron ? 0.215 : 0.16), 84, 290) : barra + (aula ? limita(H * 0.2, 104, 200) : ron ? limita(H * 0.12, 66, 150) : red ? 60 : 40);
     s = Math.min((W + (ancha ? -40 : 8)) / TAB.w, (H - abajo - aire) / (TAB.h + borde));
     const anchoT = TAB.w * s, altoT = TAB.h * s, x0 = (W - anchoT) / 2;
     let y0 = H - abajo - altoT;
     if (!ancha && !ron) y0 = Math.min(y0, Math.max(aire + (red ? 0 : borde * s), (barra + H - abajo - altoT) / 2 + 20));
+    if (red && !ancha) {                                   // el sitio libre va arriba, para Ron comentarista
+      const libre = H - abajo - altoT - barra - 60, franja = limita(libre, 0, 80);
+      y0 = barra + 60 + franja + Math.max(0, libre - franja) / 2;
+    }
     pon($("zona"), x0, y0, anchoT, altoT);
     const e = ancha ? s : s * 1.42, orilla = y0 - borde * s;
     pon($("mesa"), W / 2 - (MESA.w * e) / 2, orilla, MESA.w * e, MESA.h * e);
@@ -201,7 +209,7 @@
       if (aula) Rival.cabe(orilla - (ancha ? 16 : barra + 4) - 6);
     }
     acomodaLados(W, H, x0, y0, anchoT, altoT, ron, barra);
-    if (red) online.sitio({ ancha, W, H, x0, y0, anchoT, altoT });
+    if (red) online.sitio({ ancha, W, H, x0, y0, anchoT, altoT, barra });
     const f = $("fondoTab"), [, claro, oscuro, orla] = tablero === "casa" ? ["", "#d9dcdf", "#4d4a55", "#26222c"] : Aspecto.TABLEROS[tablero];   // tableros lisos, y respaldo si la imagen no carga
     f.innerHTML = '<rect x="0" y="0" width="100%" height="100%" rx="6" fill="' + orla + '"/>' + Array.from({ length: 64 }, (_, i) => '<polygon points="' + esquinas(i % 8, i >> 3, 0) + '" fill="' + ((i % 8 + (i >> 3)) % 2 ? claro : oscuro) + '"/>').join("");
     return true;
@@ -453,7 +461,9 @@
     fx.appendChild(tajo); setTimeout(() => tajo.remove(), 320);
     el.remove(); Sala.aviva(1);
     const t = $("tablero"); t.classList.remove("golpe"); void t.offsetWidth; t.classList.add("golpe");
-    piedra(0.55, 0, 0.22); piedra(0.3, 0.12); piedra(0.2, 0.22); suena("magia", 0.25);
+    // cada captura suena según la ficha: el peón cruje, las demás se quiebran y la reina se derrumba
+    const cual = nombre(el.dataset.p);
+    piedra(cual === "peon" ? 0.3 : 0.5, 0, 0.22); suena("", cual === "peon" ? 0.95 : 0.8, efecto(cual === "peon" ? "cap_peon" : cual === "reina" ? "cap_reina" : "cap_pieza"));
   }
 
   // ---------- jugar ----------
@@ -810,10 +820,28 @@
   if (window.PointerEvent) { tb.addEventListener("pointerdown", baja); tb.addEventListener("pointermove", arrastra); tb.addEventListener("pointerup", suelta); tb.addEventListener("pointercancel", suelta); }
   else tb.addEventListener("click", baja);
   al("salir", "click", () => { suena("tap", 0.5); if (clase) clase.sale(); else if (modo === "online") online.sale(); else portada(); });
-  al("sonido", "click", () => {
-    sonido = !sonido; $("sonido").textContent = sonido ? "🔊" : "🔇";
-    if (sonido) ponMusica(); else { quitaMusica(); Rival.calla(); }
-  });
+  // el botón de sonido abre dos interruptores: la voz de Ron y los efectos con la música
+  function pintaSonido() {
+    $("sonido").textContent = sonido && voz ? "🔊" : sonido || voz ? "🔉" : "🔇";
+    [["swVoz", voz], ["swEfectos", sonido]].forEach(([id, si]) => { const b = $(id); if (b) b.setAttribute("aria-checked", si); });
+    if (online) online.voz();
+  }
+  function cambiaVoz() { voz = !voz; try { localStorage.setItem(CLAVE_VOZ, voz ? "1" : "0"); } catch (_) {} if (!voz) Rival.calla(); pintaSonido(); }
+  function cambiaEfectos() {
+    sonido = !sonido; try { localStorage.setItem(CLAVE_EFECTOS, sonido ? "1" : "0"); } catch (_) {}
+    if (sonido) { ponMusica(); suena("brillo", 0.4); } else quitaMusica();
+    pintaSonido();
+  }
+  if ($("sonido")) {
+    const b = $("sonido"), abre = (si) => { oculta("sonidos", !si); b.setAttribute("aria-expanded", si); };
+    b.setAttribute("aria-label", "Sonido"); b.setAttribute("aria-expanded", "false");
+    stage().insertAdjacentHTML("beforeend", '<div class="aj-sonidos aj-oculto" id="sonidos"><button type="button" role="switch" id="swVoz">Voz de Ron<i></i></button><button type="button" role="switch" id="swEfectos">Efectos y música<i></i></button></div>');
+    b.addEventListener("click", () => { iniciaAudio(); abre($("sonidos").classList.contains("aj-oculto")); });
+    $("swVoz").addEventListener("click", cambiaVoz); $("swEfectos").addEventListener("click", cambiaEfectos);
+    document.addEventListener("pointerdown", (ev) => { if (ev.target !== b && !$("sonidos").contains(ev.target)) abre(false); }, true);
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") abre(false); });
+    pintaSonido();
+  }
   al("girar", "click", async () => {
     if (ocupado) return;
     girar = !girar; $("girar").setAttribute("aria-pressed", girar); guarda();
@@ -919,8 +947,9 @@
   // ---------- partidas online (online.js): lo que puede hacer con el tablero ----------
   if (!ESCUELA) {
     const trae = (f) => new Promise((ok, no) => { const x = document.createElement("script"); x.src = f; x.onload = ok; x.onerror = no; document.head.appendChild(x); });
-    Promise.all([trae("emojis.js?v=1"), trae("online.js?v=1")]).then(() => {
+    Promise.all([trae("emojis.js?v=1"), trae("narrador.js?v=1"), trae("online.js?v=2")]).then(() => {
       online = Online.inicia({
+        RUTA, ctx: () => ctx, carga, efecto, voz: () => voz, cambiaVoz, bajaMusica, subeMusica,
         CASAS, escudo, dialogo, avisa, suena, piedra, espera, ga, bt, iniciaAudio, portada, marcas, chip, casillas,
         casa: () => casas.w, casaMia: (c) => { casas.w = c; }, jugadas: () => jugadas, juego: () => g, ocupado: () => ocupado, enPartida: () => jugando && modo === "online",
         cierraDialogo: () => oculta("velo", true),

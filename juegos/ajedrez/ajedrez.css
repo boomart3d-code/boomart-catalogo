@@ -333,6 +333,26 @@ html.aj-jugando, html.aj-jugando body { overflow: hidden; overscroll-behavior: n
 .aj-dialogo .aj-on-espera { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 4px 0 8px; font-weight: 700; color: #ffe08a; } .aj-on-espera i { width: 11px; height: 11px; border-radius: 50%; background: #7dffb0; animation: ajTitila 1s ease-in-out infinite; }
 .aj-dialogo .j-boton:disabled { opacity: .55; } .aj-dialogo .aj-casas { margin-bottom: 12px; } .aj-dialogo .aj-casa { font-size: 12px; letter-spacing: 0; } .aj-dialogo .aj-campo { margin-bottom: 4px; }
 .aj-stage.ancha .aj-on { height: auto; min-height: 62px; } .aj-stage.ancha .aj-on time { min-width: 86px; font-size: 30px; } .aj-stage.ancha .aj-lineas { height: 230px; } .aj-stage.ancha .aj-hoja { border: 2px solid #c9973f; }
+/* Ron comentarista: carita y globo, fuera del tablero */
+.aj-narra { position: absolute; z-index: 6; display: flex; align-items: center; gap: 13px; }
+.aj-narra-ron { position: relative; flex: none; width: var(--n); height: var(--n); padding: 0; border: 2px solid #c9973f; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #6a4fb0, #2a1d52); cursor: pointer; }
+.aj-narra-ron span { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; } .aj-narra-ron img { display: block; width: 166%; max-width: none; height: auto; margin: -4% 0 0 -33%; }
+.aj-narra-ron i { display: none; position: absolute; right: -5px; bottom: -3px; width: 24px; height: 24px; border-radius: 50%; background: #a3202c; font: 400 13px/24px Inter, sans-serif; text-align: center; } .aj-narra.mudo .aj-narra-ron i { display: block; }
+.aj-narra-ron img.cambia { animation: ajCambia .45s cubic-bezier(.3, 1.7, .5, 1); }
+.aj-narra .aj-globo { flex: 0 1 auto; min-width: 0; padding: 7px 12px; text-align: left; visibility: hidden; pointer-events: none; } .aj-narra .aj-globo::before { top: 50%; } .aj-narra.habla .aj-globo { visibility: visible; }
+.aj-narra.sobre { z-index: 7; pointer-events: none; visibility: hidden; } .aj-narra.sobre.habla { visibility: visible; } .aj-narra.sobre .aj-globo { flex: 1; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); }
+.aj-narra.grande { flex-direction: column-reverse; justify-content: flex-start; align-items: center; gap: 14px; } .aj-narra.grande .aj-globo { max-width: 100%; text-align: center; } .aj-narra.grande .aj-globo::before { left: 50%; top: 100%; transform: translate(-50%, -50%) rotate(-45deg); background: #f2e2bd; }
+@media (max-width: 379px) { .aj-stage.online .aj-top { gap: 6px; } .aj-stage.online .aj-chip { min-width: 0; font-size: 15px; } .aj-stage.online .aj-cambia { width: 40px; padding: 0; justify-content: center; } .aj-stage.online .aj-cambia span { display: none; } }
+.aj-on.fina { flex-wrap: wrap; padding: 7px 8px; } .aj-on.fina time { flex: 1 0 100%; } .aj-stage.ancha .aj-on.fina ~ .aj-narra .aj-globo { font-size: 14px; padding: 6px 8px; }
+/* interruptores de sonido */
+.aj-sonidos { position: absolute; z-index: 80; right: 10px; top: calc(56px + env(safe-area-inset-top, 0px)); width: 232px; padding: 8px; border-radius: 18px; border: 2px solid #c9973f; background: #170f30; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
+.aj-sonidos button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 11px 8px; border: 0; background: none; color: #fff; font: 700 15px/1.2 Inter, sans-serif; text-align: left; cursor: pointer; }
+.aj-sonidos i { position: relative; flex: none; width: 46px; height: 26px; border-radius: 13px; background: #54496f; transition: background .2s; } .aj-sonidos i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.aj-sonidos [aria-checked="true"] i { background: #2f9e5f; } .aj-sonidos [aria-checked="true"] i::after { transform: translateX(20px); }
+/* marcador de la sala */
+.aj-on-pts { display: inline-block; min-width: 18px; margin-left: 3px; padding: 2px 4px; border-radius: 7px; background: #f2c96b; color: #1d1330; font: 800 12px/1 Inter, sans-serif; text-align: center; }
+.aj-dialogo .aj-on-marca { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0 10px; margin: 0 0 10px; padding: 9px 10px; border-radius: 14px; background: rgba(255, 255, 255, .08); font-weight: 700; color: #fff; } .aj-on-marca span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; } .aj-on-marca b + span { text-align: left; } .aj-on-marca b { font: 800 30px/1 "Barlow Condensed", sans-serif; color: #f2c96b; white-space: nowrap; } .aj-on-marca small { grid-column: 1 / -1; margin-top: 3px; font-size: 12px; color: #d3c8ef; }
+a.aj-opcion { box-sizing: border-box; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .aj-on-emoji { animation: ajQuieto 2.2s forwards; transform: translate(-50%, -50%); } .aj-on time.poco, .aj-on-espera i, .aj-on-globo { animation: none !important; } @keyframes ajQuieto { 0%, 80% { opacity: 1; } 100% { opacity: 0; } } }
 .aj-nuevo { top: -12px; right: 6px; }
 @media (max-width: 360px) { .aj-paso b { padding-right: 0; font-size: 15px; } }

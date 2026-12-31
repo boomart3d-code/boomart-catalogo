@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const BASE = "https://sasqusmvysbvqiggdmuj.supabase.co", LLAVE = "sb_publishable_ie_uGbcbwp7JE3Ss04ZDhw_G-tzKLU2";   // llave pública: el acceso lo controlan las reglas de la base
-  const CLAVE_SALA = "bm_ajedrez_sala", CLAVE_NOMBRE = "bm_ajedrez_nombre", CLAVE_APARATO = "bm_ajedrez_aparato", CLAVE_MIN = "bm_ajedrez_minutos";
+  const CLAVE_SALA = "bm_ajedrez_sala", CLAVE_NOMBRE = "bm_ajedrez_nombre", CLAVE_APARATO = "bm_ajedrez_aparato", CLAVE_MIN = "bm_ajedrez_minutos", CLAVE_PUNTOS = "bm_ajedrez_marcador";
   const $ = (id) => document.getElementById(id);
   const lee = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } };
   const pon = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
@@ -23,7 +23,7 @@
 
   window.Online = { inicia(M) {
     let sala = null, e = null, base = 0, ultimo = 0, sinLeer = 0, hoja = "", mudo = false, historia = [];
-    let ws = null, latido = 0, vivo = false, turnoRed = 0, ocupada = null, pendiente = false, terminada = 0, envio = null, minutos = lee(CLAVE_MIN) || 10, avisado = 0, tarde = 0, despues = 0, llegando = false, sinRed = 0;
+    let ws = null, latido = 0, vivo = false, turnoRed = 0, ocupada = null, pendiente = false, terminada = 0, envio = null, minutos = lee(CLAVE_MIN) || 10, avisado = 0, tarde = 0, despues = 0, llegando = false, sinRed = 0, ron = null, listos = false;
     const nombre = () => lee(CLAVE_NOMBRE) || "";
     const yo = () => (e ? e.yo : 1), miLado = () => (e && e.blancas === e.yo ? "w" : "b");
     const datosDe = (n) => { const j = e.jugadores[n - 1]; return { casa: j.casa, nombre: j.nombre || M.CASAS[j.casa].n, enlinea: j.enlinea }; };
@@ -103,13 +103,14 @@
     const igual = (a, b) => a[0] === b[0] && a[1] === b[1] && (a[2] || "") === (b[2] || "");
     async function jugadas() {
       const t = previas(), m = M.jugadas();
-      const mal = m.some((x, i) => t[i] && !igual(x, t[i])) || (m.length > t.length && !envio);
+      const mal = m.some((x, i) => t[i] && !igual(x, t[i])) || (m.length > t.length && !envio && !M.ocupado());      // si mi ficha aún va en el aire, todavía no se mandó: no es un error
       if (mal) { M.entra(casaDe("w"), casaDe("b"), t); return; }
       for (let i = 0; i < 40 && M.ocupado() && m.length < t.length; i++) await M.espera(60);      // que termine la ficha que va en el aire
       const faltan = t.length - M.jugadas().length;
       if (faltan > 2) { M.entra(casaDe("w"), casaDe("b"), t); return; }
       for (let k = M.jugadas().length; k < t.length; k++) {
         if (!(await M.rival(t[k]))) { M.entra(casaDe("w"), casaDe("b"), t); break; }
+        if (k === t.length - 1 && e.estado === "jugando") ron.jugada(false);
       }
       if (faltan > 0 && e.estado === "jugando" && e.turno === miLado()) toca();
       M.chip();
@@ -127,11 +128,14 @@
       M.cierraDialogo(); terminada = 0; envio = null;
       M.entra(casaDe("w"), casaDe("b"), previas());
       M.suena("magia", 0.5);
+      if (!e.n && e.estado === "jugando") ron.empieza(!!antes && antes.partida !== e.partida && antes.estado === "fin");
+      if (!listos) { listos = true; setTimeout(() => EmojisAj.lista.forEach((x) => M.carga(M.efecto(x[0])).catch(() => {})), 3500); }      // los sonidos de los emojis, sin apurar el inicio
       M.avisa(e.n ? "Seguimos" : miLado() === "w" ? "¡Empiezas tú!" : "¡A jugar!");
       if (!e.n && e.estado === "jugando") { M.ga("ajedrez_inicio", { modo: "online", minutos: e.minutos }); M.bt("juego_inicio", { o: "ajedrez", d: { modo: "online" } }); }
     }
     // mi jugada ya se ve en el tablero; se manda y, si la señal falla, se insiste
     async function jugada(n, mv) {
+      ron.jugada(true);
       const L = (x) => "abcdefgh"[x % 8] + ((x >> 3) + 1), d = { codigo: sala.codigo, llave: sala.llave, partida: e.partida, n: n - 1, jugada: L(mv.desde) + L(mv.hasta) + (mv.corona || "").toLowerCase() };
       // el reloj propio se detiene al mover, sin esperar la respuesta
       const q = quedan(miLado()); e.reloj[miLado()] = q; e.corre = e.n >= 1 ? otro(miLado()) : ""; e.turno = otro(miLado()); e.tablas_de = e.tablas_de === 3 - yo() ? 0 : e.tablas_de; base = performance.now(); barras();
@@ -155,6 +159,7 @@
       const barra = (id, cap, x) => '<div class="aj-on" id="' + id + '"><span class="aj-on-esc"></span><div><b></b><div class="aj-on-cap" id="' + cap + '"></div><small></small></div>' + x + "<time></time></div>";
       $("stage").insertAdjacentHTML("beforeend", '<div id="onTodo" class="aj-oculto">' + barra("onRival", "onCapRival", "") + barra("onYo", "onCapYo", "") + '<p class="aj-on-senal aj-oculto" id="onSenal">Buscando señal…</p><div class="aj-on-vuelo" id="onVuelo" aria-hidden="true"></div>' +
         '<button type="button" class="aj-on-globo aj-oculto" id="onGlobo"></button><div class="aj-hoja aj-oculto" id="onHoja" role="dialog" aria-label="Chat y emojis"></div></div>');
+      ron = NarradorAj.inicia({ M, padre: $("onTodo") });
       $("acciones").insertAdjacentHTML("beforeend", '<button type="button" class="aj-boton2 aj-on-b" id="onChat">💬 Chat<i class="aj-oculto" id="onNum"></i></button><button type="button" class="aj-boton2 aj-on-b" id="onEmoji">Emojis</button><button type="button" class="aj-boton2 aj-on-b" id="onMas">⚑ Opciones</button>');
       $("onEmoji").insertAdjacentHTML("afterbegin", '<img src="' + EmojisAj.img("carcajada") + '" alt="">');
       $("onChat").addEventListener("click", () => abreHoja(hoja === "chat" ? "" : "chat"));
@@ -170,6 +175,7 @@
       [["onRival", 3 - yo(), otro(miLado())], ["onYo", yo(), miLado()]].forEach(([id, n, l]) => {
         const b = $(id), d = datosDe(n), le = e.estado === "jugando" && e.turno === l;
         b.classList.toggle("ya", le); b.querySelector(".aj-on-esc").innerHTML = M.escudo(d.casa); b.querySelector("b").textContent = d.nombre;
+        const pts = puntos(), gan = id === "onYo" ? pts.yo : pts.el; if (pts.total) b.querySelector("b").insertAdjacentHTML("beforeend", ' <i class="aj-on-pts" title="Partidas ganadas en esta sala">' + gan + "</i>");
         b.querySelector("small").textContent = id === "onYo" ? (le ? "Te toca" : "Tú") : !d.enlinea ? "Sin señal" : le ? "Está pensando…" : "En línea";
         b.classList.toggle("lejos", id === "onRival" && !d.enlinea);
       });
@@ -184,6 +190,7 @@
         if (corre && l === mio && q < 10000 && q > 0) { const s = Math.ceil(q / 1000); if (s !== avisado) { avisado = s; M.piedra(0.25, 0, 0.07); } }
         if (corre && q <= 0 && performance.now() - tarde > 1500) { tarde = performance.now(); sincroniza(); }      // el tiempo agotado lo confirma el servidor
       });
+      if (e.estado === "jugando" && $("velo").classList.contains("aj-oculto")) ron.tiempo({ partida: e.partida, n: e.n, corre: !!e.corre, soy: e.turno === mio, mio: quedan(mio), rival: quedan(otro(mio)), total: e.minutos * 60000, enlinea: rival().enlinea });
       if (e.estado === "jugando" && e.primera !== null && e.primera !== undefined) {
         const s = Math.max(0, Math.round(e.primera - (performance.now() - base) / 1000)), le = e.turno === mio;
         const x = $(le ? "onYo" : "onRival").querySelector("small"); x.textContent = (le ? "Haz tu primera jugada · " : "Su primera jugada · ") + hora(s * 1000 + 1).replace(/^(\d+),.*/, "0:0$1");
@@ -193,11 +200,13 @@
     function sitio(p) {
       const a = $("onRival"), b = $("onYo"), h = $("onHoja");
       [a, b, h, $("onVuelo"), $("onGlobo")].forEach((x) => { x.style.cssText = ""; });
+      [a, b].forEach((x) => x.classList.toggle("fina", p.ancha && p.x0 < 237));
       if (p.ancha) {
-        const an = Math.min(300, Math.max(190, p.x0 - 34)), der = p.x0 + p.anchoT + 14, y = p.y0 + p.altoT * 0.1;
+        const an = Math.min(300, p.x0 - 22), der = p.x0 + p.anchoT + 14, y = p.y0 + p.altoT * (p.x0 < 237 ? 0.02 : 0.1), fina = an < 215;      // tableta echada: columna angosta, el reloj va debajo del nombre
+        ron.sitio({ ancha: true, izq: p.x0 - an - 14, ancho: an, techo: y + (fina ? 98 : 62), piso: p.H - 22 - p.altoT * 0.42 });
         a.style.cssText = "left:" + (p.x0 - an - 14) + "px;top:" + y + "px;width:" + an + "px"; b.style.cssText = "left:" + der + "px;top:" + y + "px;width:" + an + "px";
         const w = Math.min(380, p.W - der - 8 + 60); h.style.cssText = "left:auto;right:12px;width:" + Math.max(320, w) + "px;bottom:12px;border-radius:22px";
-      } else { a.style.cssText = "left:8px;right:8px;top:" + (p.y0 - 55) + "px"; b.style.cssText = "left:8px;right:8px;top:" + (p.y0 + p.altoT + 6) + "px"; }
+      } else { ron.sitio({ barra: p.barra, techo: p.y0 - 55 }); a.style.cssText = "left:8px;right:8px;top:" + (p.y0 - 55) + "px"; b.style.cssText = "left:8px;right:8px;top:" + (p.y0 + p.altoT + 6) + "px"; }
       $("onVuelo").style.cssText = "left:" + p.x0 + "px;top:" + p.y0 + "px;width:" + p.anchoT + "px;height:" + p.altoT + "px";
       $("onGlobo").style.cssText = p.ancha ? "left:" + (p.x0 - 20) + "px;top:" + (p.y0 + 8) + "px" : "left:14px;top:" + (p.y0 + 2) + "px";
     }
@@ -221,7 +230,7 @@
       const x = EmojisAj.lista.find((q) => q[0] === clave), v = $("onVuelo"); if (!x) return;
       const d = document.createElement("div"); d.className = "aj-on-emoji" + (propio ? " yo" : ""); d.innerHTML = '<img src="' + EmojisAj.img(clave) + '" alt=""><b>' + x[1] + "</b>";
       v.appendChild(d); setTimeout(() => d.remove(), 2300);
-      M.suena({ Celebrar: "ovacion", Emoción: "brillo", Cachita: "pop" }[x[2]], x[2] === "Celebrar" ? 0.35 : 0.6);
+      M.suena("", 0.7, M.efecto(clave));
     }
     async function manda(tipo, texto) {
       texto = texto.replace(/\s+/g, " ").trim().slice(0, 120);
@@ -280,24 +289,44 @@
     }
     function tablas(antes) {
       if (e.tablas_de === 3 - yo() && !(antes && antes.tablas_de === e.tablas_de && antes.partida === e.partida)) {
-        M.suena("brillo", 0.5);
+        M.suena("brillo", 0.5); ron.di("tablas_ofrece");
         M.dialogo("<h2>¿Tablas?</h2><p>" + esc(rival().nombre) + ' te ofrece terminar en empate.</p><button type="button" class="j-boton" data-a="si">Aceptar el empate</button><button type="button" class="aj-enlace" data-a="no">No, sigamos jugando</button>', { si: () => accion("tablas"), no: () => accion("sin_tablas") });
       } else if (antes && antes.tablas_de === yo() && !e.tablas_de && antes.partida === e.partida) M.avisa("Sigue la partida");
     }
     function fin() {
       barras();
       if (terminada === e.partida) { if ($("onRevancha")) revancha(); return; }
-      terminada = e.partida; abreHoja("");
+      terminada = e.partida; abreHoja(""); anota(); barras();
+      ron.fin(e.fin, e.ganador ? e.ganador === miLado() : null);
       M.ga("ajedrez_fin", { motivo: e.fin, jugadas: e.n, modo: "online", ganador: e.ganador }); M.bt("juego_fin", { o: "ajedrez", d: { r: e.fin, modo: "online" } });
       M.termina({ fin: e.fin, ganador: e.ganador || null });
+    }
+    // ---------- marcador de la sala: cada aparato anota el resultado de cada partida una sola vez ----------
+    function puntos() {
+      const g = lee(CLAVE_PUNTOS), v = g && sala && g.codigo === sala.codigo ? Object.values(g.p) : [], n = (x) => v.filter((y) => y === x).length;
+      return { yo: n("yo"), el: n("el"), tablas: n("tablas"), total: v.length };
+    }
+    function anota() {
+      const g = lee(CLAVE_PUNTOS), p = g && g.codigo === sala.codigo ? g.p : {};
+      p[e.partida] = e.ganador ? (e.ganador === miLado() ? "yo" : "el") : "tablas"; pon(CLAVE_PUNTOS, { codigo: sala.codigo, p });
+    }
+    // resumen para WhatsApp, con el enlace para que otro cree su sala
+    function resumen() {
+      const p = puntos(), r = rival().nombre, n = Math.max(1, Math.ceil(e.n / 2)), en = " en " + n + (n === 1 ? " jugada" : " jugadas"), van = p.total > 1 ? " Vamos " + p.yo + " a " + p.el + "." : "";
+      const t = !e.ganador ? "♟️ Empaté con " + r + " en el ajedrez mágico con Ron, después de " + n + (n === 1 ? " jugada." : " jugadas.")
+        : e.ganador === miLado() ? "🏆 ¡Le gané a " + r + " en el ajedrez mágico con Ron! " + { mate: "Jaque mate" + en + ".", tiempo: "Se le acabó el tiempo.", rendicion: "Se rindió" + en + "." }[e.fin]
+        : "♟️ " + r + " me ganó en el ajedrez mágico con Ron" + (e.fin === "mate" ? ": jaque mate" + en + "." : ".");
+      return t + van + " ¿Quién se anima a retarme? Crea tu sala gratis: https://boomart.pe/juegos/ajedrez/?modo=online";
     }
     function final() {
       const gane = e.ganador && e.ganador === miLado(), r = rival(), quien = e.ganador ? datosDe(e.ganador === "w" ? e.blancas : 3 - e.blancas) : null, casa = quien && M.CASAS[quien.casa].n;
       const como = { mate: gane ? "Jaque mate en " + Math.ceil(e.n / 2) + " jugadas." : "Te dieron jaque mate.", rendicion: gane ? r.nombre + " se rindió." : "Entregaste la partida.", tiempo: gane ? "A " + r.nombre + " se le acabó el tiempo." : "Se te acabó el tiempo.",
         tiempo_tablas: "Se acabó el tiempo, pero al otro no le quedaban fichas para dar mate.", acuerdo: "Los dos aceptaron el empate.", ahogado: "Rey ahogado: no queda ninguna jugada.", material: "No queda material para dar mate.", cincuenta: "Cincuenta jugadas sin capturas ni peones.", repeticion: "La misma posición se repitió tres veces." }[e.fin] || "";
-      M.suena(gane ? "fanfarria" : "pop", 0.6);
-      M.dialogo((quien ? M.escudo(quien.casa, "aj-escudo") : "") + "<h2>" + (e.ganador ? (gane ? "¡Ganaste!" : "Gana " + esc(quien.nombre)) : "Tablas") + "</h2><p>" + esc(como) + (casa && casa !== quien.nombre ? " Punto para " + casa + "." : "") + '</p><p id="onEstado" class="aj-on-estado"></p><button type="button" class="j-boton" id="onRevancha">Revancha</button>' +
-        '<button type="button" class="aj-enlace" data-a="sale">Volver al inicio</button><a class="aj-producto" href="../../producto/ajedrez-de-hogwarts-4-casas/?src=ajedrez">♟ ¿Quieres un ajedrez de verdad? Lo fabricamos en BoomArt →</a>', { sale: () => { rpc("accion", mia({ p_accion: "irse" })).catch(() => {}); cierra(); M.portada(); } });
+      const p = puntos();
+      M.suena(gane ? "fanfarria" : "pop", gane ? 0.35 : 0.6);
+      M.dialogo((quien ? M.escudo(quien.casa, "aj-escudo") : "") + "<h2>" + (e.ganador ? (gane ? "¡Ganaste!" : "Gana " + esc(quien.nombre)) : "Tablas") + "</h2><p>" + esc(como) + (casa && casa !== quien.nombre ? " Punto para " + casa + "." : "") + '</p><p class="aj-on-marca"><span>' + esc(datosDe(yo()).nombre) + "</span><b>" + p.yo + " – " + p.el + "</b><span>" + esc(r.nombre) + "</span>" + (p.tablas ? "<small>" + p.tablas + (p.tablas === 1 ? " empate" : " empates") + "</small>" : "") + '</p><p id="onEstado" class="aj-on-estado"></p><button type="button" class="j-boton" id="onRevancha">Revancha</button>' +
+        '<a class="aj-opcion" id="onComparte" href="https://wa.me/?text=' + encodeURIComponent(resumen()) + '" target="_blank" rel="noopener">Contarlo por WhatsApp</a><button type="button" class="aj-enlace" data-a="sale">Volver al inicio</button><a class="aj-producto" href="../../producto/ajedrez-de-hogwarts-4-casas/?src=ajedrez">♟ ¿Quieres un ajedrez de verdad? Lo fabricamos en BoomArt →</a>', { sale: () => { rpc("accion", mia({ p_accion: "irse" })).catch(() => {}); cierra(); M.portada(); } });
+      $("onComparte").addEventListener("click", () => M.ga("ajedrez_comparte", { motivo: e.fin }));
       $("onRevancha").addEventListener("click", async () => { M.iniciaAudio(); $("onRevancha").disabled = true; const r2 = await accion("revancha"); if (!r2.ok) { $("onRevancha").disabled = false; $("onEstado").textContent = r2.error === "llenas" ? "Las salas están llenas por hoy. Mañana será la revancha." : "No se pudo. Inténtalo otra vez."; } });
       revancha();
     }
@@ -399,7 +428,8 @@
     monta();
     return {
       crea, portada, sitio, sale, jugada, final, lado: miLado,
-      visible: (si) => { $("onTodo").classList.toggle("aj-oculto", !si); document.querySelectorAll(".aj-on-b").forEach((b) => b.classList.toggle("aj-oculto", !si)); },
+      visible: (si) => { $("onTodo").classList.toggle("aj-oculto", !si); document.querySelectorAll(".aj-on-b").forEach((b) => b.classList.toggle("aj-oculto", !si)); if (!si) ron.calla(); },
+      voz: () => { ron.pintaVoz(); if (!M.voz()) ron.callaVoz(); },
       puedo: () => !!e && e.estado === "jugando" && e.turno === miLado() && !envio,
       turno: () => (!e ? "" : e.estado !== "jugando" ? "Fin" : e.turno === miLado() ? "Te toca" : "Juega " + esc(rival().nombre)),
       escribe: () => !!$("onTexto") && document.activeElement === $("onTexto"),

@@ -8,7 +8,7 @@ import { RETO } from "./escuela/reto-textos.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), DEST = path.join(RAIZ, "juegos/ajedrez/aprender");
 const SITE = "https://boomart.pe", URL_ESCUELA = SITE + "/juegos/ajedrez/aprender/";
-const V = { css: 16, juegos: 2, estilos: 78, reglas: 3, ron: 5, sala: 2, ajedrez: 21, aspecto: 1, cromos: 1, track: 8, escuela: 2, clases: 1, foto: 1, nivel: 1, cuenta: 3, mate: 1, reto: 1, retos: 1 };
+const V = { css: 17, juegos: 2, estilos: 78, reglas: 3, ron: 5, sala: 2, ajedrez: 22, aspecto: 1, cromos: 1, track: 8, escuela: 2, clases: 1, foto: 1, nivel: 1, cuenta: 3, mate: 1, reto: 1, retos: 1 };
 const URL_RETO = SITE + "/juegos/ajedrez/reto/";
 const LISTA = CURSOS.flatMap((c, k) => c.lecciones.map((l, i) => ({ ...l, curso: c, nc: k + 1, num: i + 1 })));
 const e = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -92,7 +92,7 @@ function pagina(l, i) {
         <img class="aj-mesa" id="mesa" src="${r}assets/juegos/ajedrez/escena/mesa.webp?v=1" alt="" aria-hidden="true" draggable="false">
         <div class="aj-top aj-oculto" id="top">
           <span class="aj-chip" id="turno"></span>
-          <button type="button" class="aj-redondo" id="sonido" aria-label="Silenciar">🔊</button>
+          <button type="button" class="aj-redondo" id="sonido" aria-label="Sonido">🔊</button>
           <button type="button" class="aj-redondo" id="salir" aria-label="Salir de la clase">✕</button>
           <div class="cl-pasos" id="pasos" aria-hidden="true"></div>
         </div>
@@ -265,7 +265,7 @@ function paginaReto() {
         <img class="aj-mesa" id="mesa" src="${r}assets/juegos/ajedrez/escena/mesa.webp?v=1" alt="" aria-hidden="true" draggable="false">
         <div class="aj-top aj-oculto" id="top">
           <span class="aj-chip" id="turno"></span>
-          <button type="button" class="aj-redondo" id="sonido" aria-label="Silenciar">🔊</button>
+          <button type="button" class="aj-redondo" id="sonido" aria-label="Sonido">🔊</button>
           <button type="button" class="aj-redondo" id="salir" aria-label="Salir del reto">✕</button>
           <div class="cl-pasos" id="pasos" aria-hidden="true"></div>
         </div>
