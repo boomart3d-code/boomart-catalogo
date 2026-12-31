@@ -1,0 +1,214 @@
+/* Año Nuevo 2027 BoomArt (31-dic-2026, pedido de Adrián; reemplaza a la capa de Navidad)
+   Capa de TEMPORADA sobre tema-calido.css: bandas azul noche, guirnalda de foquitos, banderines
+   «FELIZ AÑO 2027», fuegos artificiales y Bum R1 felicitando. Trabaja junto con anio-nuevo.js. */
+:root {
+  --an-lino: #EDE4D3;
+  --an-lino-osc: #E2D2B6;
+  --an-noche: #14213D;
+  --an-noche-osc: #0B1530;
+  --an-crema: #FFF6E0;
+  --an-oro: #B8862F;
+  --an-oro-luz: #F2C94C;
+  --an-rojo: #E1132F;
+  --an-rojo-hondo: #B50F27;
+  --an-tinta: #1F1A16;
+}
+
+body, body.design-v2 { background: var(--an-lino); }
+
+/* ---------- Guirnalda de foquitos (la dibuja navidad.js) ---------- */
+.quick-nav, .site-header { overflow: visible; }
+.an-guirnalda {
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: 34px;
+  margin-top: -3px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+.an-guirnalda svg { display: block; }
+/* Al bajar, la guirnalda se recoge para no tapar el texto; vuelve al regresar arriba */
+.an-guirnalda { transition: opacity 0.35s ease, transform 0.35s ease; transform-origin: 50% 0; }
+.an-bajando .an-guirnalda { opacity: 0; transform: translateY(-8px) scaleY(0.6); }
+.an-foco path { filter: drop-shadow(0 0 3px var(--c)); animation: an-brilla 2.4s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes an-brilla {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px var(--c)) brightness(1.08); }
+  50% { opacity: 0.62; filter: drop-shadow(0 0 0 transparent) brightness(0.9); }
+}
+
+/* ---------- Portada: luz de hogar, banderines, escarcha y Bum ---------- */
+.v2-hero, .v2-hero[data-tone] {
+  background: radial-gradient(ellipse at 72% 45%, #FFF3DD 0, #F0DFC1 50%, #E2C9A3 100%);
+}
+#portada.v2-hero { padding-top: 104px; }
+#v2HeroKicker::before {
+  content: "2027";
+  display: inline-block;
+  margin-right: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--an-noche);
+  color: var(--an-crema);
+  letter-spacing: 0.12em;
+}
+
+.an-banderines {
+  position: absolute;
+  z-index: 2;
+  top: 30px;
+  left: max(5vw, 24px);
+  width: min(520px, 42vw);
+  pointer-events: none;
+}
+.an-banderines svg { display: block; width: 100%; height: auto; overflow: visible; }
+.an-banderines text { font: 800 22px/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: 0.02em; }
+.an-bandera-mueve { transform-box: fill-box; transform-origin: 50% 0; animation: an-mece 4.4s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes an-mece { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+
+.an-fuegos { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.an-fuego { position: absolute; height: auto; animation: an-estalla 3.2s ease-out infinite; }
+.an-fuego-1 { top: 8%; right: 4%; width: 112px; }
+.an-fuego-2 { top: 24%; right: 15%; width: 66px; animation-delay: -1.1s; }
+.an-fuego-3 { top: 6%; left: 46%; width: 58px; animation-delay: -2.1s; }
+.an-fuego-4 { bottom: 12%; right: 3%; width: 78px; animation-delay: -0.5s; }
+@keyframes an-estalla {
+  0% { transform: scale(0.35); opacity: 0; }
+  25% { opacity: 1; }
+  65% { transform: scale(1); opacity: 0.95; }
+  100% { transform: scale(1.08); opacity: 0; }
+}
+
+.an-escena {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 33%;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.an-escena-bum { width: 172px; height: auto; margin-bottom: -6px; transform-origin: 50% 100%; animation: an-respira 3.6s ease-in-out infinite; }
+.an-escena svg.an-bum-vivo { width: 188px; height: auto; margin-bottom: -16px; animation: none; overflow: visible; }
+@keyframes an-respira { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.018) translateY(-1px); } }
+.an-globo {
+  position: absolute;
+  left: calc(100% - 34px);
+  top: -6px;
+  width: max-content;
+  max-width: 210px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 2.5px solid #1b1b1b;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--an-tinta) !important;
+  font: 700 0.86rem/1.25 "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: 0.01em;
+  box-shadow: 3px 4px 0 rgba(31, 26, 22, 0.14);
+  opacity: 1 !important;
+}
+.an-globo::before {
+  content: "";
+  position: absolute;
+  left: 14px; bottom: -11px;
+  width: 16px; height: 16px;
+  background: #fff;
+  border: 2.5px solid #1b1b1b;
+  border-top: 0; border-left: 0;
+  transform: skewX(28deg) rotate(45deg);
+}
+
+/* ---------- Banda «Hecho a pedido»: Bum imprimiendo ---------- */
+.v2-craft, .social-section, .design-v2 .social-section { background: var(--an-noche); color: var(--an-crema); }
+.v2-craft *, .social-section h2, .design-v2 .social-section h2 { color: var(--an-crema); }
+.v2-craft strong { color: var(--an-oro-luz); }
+.v2-craft a { border-bottom-color: var(--an-oro-luz); }
+.social-section p, .design-v2 .social-section p { color: #E3D9C3; }
+.v2-craft { position: relative; padding-right: 280px; overflow: visible; }
+.v2-craft::after {
+  content: "";
+  position: absolute;
+  right: 150px;
+  bottom: 0;
+  width: 116px;
+  height: 154px;
+  background: url("../assets/bum/bum-imprime.svg") 50% 100% / contain no-repeat;
+  pointer-events: none;
+}
+.v2-craft > a { position: absolute; right: 38px; top: 50%; transform: translateY(-50%); }
+
+/* ---------- Redes: fuegos artificiales ---------- */
+.social-section, .design-v2 .social-section { position: relative; overflow: hidden; }
+.social-section::before, .social-section::after {
+  content: "";
+  position: absolute;
+  background: url("../assets/anio-nuevo/fuegos.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.social-section::before { top: 4px; left: max(2vw, 8px); width: 92px; height: 92px; }
+.social-section::after { bottom: 6px; right: max(3vw, 10px); width: 112px; height: 112px; transform: scaleX(-1); }
+.social-section .social-link { background: var(--an-crema); color: var(--an-noche); border-color: transparent; }
+.social-section .social-link:hover, .social-section .social-link:focus-visible { background: #fff; color: var(--an-rojo-hondo); border-color: var(--an-oro-luz); }
+
+/* ---------- Pie: tarjeta del Diario de una impresora 3D ---------- */
+.footer, .design-v2 .footer { background: var(--an-lino-osc); }
+.an-diario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 340px;
+  padding: 14px 18px 14px 10px;
+  border: 2px solid #1b1b1b;
+  border-radius: 14px;
+  background: var(--an-crema);
+  color: var(--an-tinta);
+  text-decoration: none;
+  box-shadow: 4px 5px 0 rgba(31, 26, 22, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.footer > .button { white-space: nowrap; }
+.an-diario:hover, .an-diario:focus-visible { transform: translateY(-2px) rotate(-0.6deg); box-shadow: 6px 8px 0 rgba(31, 26, 22, 0.18); }
+.an-diario:focus-visible { outline: 3px solid var(--an-rojo); outline-offset: 3px; }
+.an-diario img { width: 76px; height: auto; flex: none; }
+.an-diario-texto { display: grid; gap: 4px; }
+.an-diario-kicker { color: var(--an-rojo-hondo); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.an-diario strong { font: 700 1.12rem/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; color: var(--an-tinta); }
+.an-diario-cta { color: var(--an-noche); font-size: 0.8rem; font-weight: 800; }
+
+/* ---------- Carrito vacío: Bum curioso ---------- */
+.cart-empty { display: grid; justify-items: center; gap: 8px; padding: 26px 18px; text-align: center; color: var(--tc-piedra, #5E5850); }
+.cart-empty::before {
+  content: "";
+  width: 120px; height: 158px;
+  background: url("../assets/bum/bum-curioso.svg") 50% 100% / contain no-repeat;
+}
+.cart-empty::after {
+  content: "Bum ya calentó la cama de impresión para tu primera pieza del 2027.";
+  font: 700 1.05rem/1.2 "Barlow Condensed", "Arial Narrow", sans-serif;
+  color: var(--an-noche);
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  #portada.v2-hero { padding-top: 104px; }
+  .site-header { margin-bottom: 24px; }
+  .an-banderines { top: 40px; left: 18px; width: min(330px, calc(100vw - 36px)); }
+  .an-escena { left: auto; right: 10px; bottom: 62px; }
+  .an-globo { left: auto; right: 4px; top: auto; bottom: calc(100% + 4px); max-width: 132px; padding: 7px 10px; font-size: 0.78rem; text-align: center; }
+  .an-globo::before { left: auto; right: 28px; }
+  .an-fuego-1 { width: 66px; top: 2%; }
+  .an-fuego-2, .an-fuego-3 { display: none; }
+  .an-escena-bum { width: 84px; }
+  .an-escena svg.an-bum-vivo { width: 92px; margin-bottom: -8px; }
+  .v2-craft { padding-right: 24px; padding-bottom: 76px; }
+  .v2-craft::after { right: 14px; width: 92px; height: 122px; }
+  .v2-craft > a { position: static; transform: none; }
+  .social-section::before { width: 58px; height: 58px; }
+  .social-section::after { width: 70px; height: 70px; }
+  .an-diario { max-width: none; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .an-foco path, .an-bandera-mueve, .an-escena-bum, .an-fuego { animation: none; }
+}

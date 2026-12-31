@@ -32,15 +32,15 @@ import { radarHomeBlock, radarLlms, radarSitemap, readRadarPosts, renderRadar } 
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://boomart.pe";
-// Tema cálido (permanente) y Navidad (temporada) en fichas y categorías. Van al final del <head>
-// para ganar a los <style> en línea. En enero: NAVIDAD_ACTIVA = false y correr
-// `node scripts/apply-tema-navidad.mjs --quitar-navidad` para las páginas ya generadas.
-const NAVIDAD_ACTIVA = true;
+// Tema cálido (permanente) y Año Nuevo 2027 (temporada) en fichas y categorías. Van al final del <head>
+// para ganar a los <style> en línea. Para retirarla: TEMPORADA_ACTIVA = false y correr
+// `node scripts/apply-tema-temporada.mjs --quitar` para las páginas ya generadas.
+const TEMPORADA_ACTIVA = true;
 const temaHead = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=8">` +
-  (NAVIDAD_ACTIVA ? `\n    <link rel="stylesheet" href="${rel}src/navidad.css?v=2">` : "");
-const temaBody = (rel) => (NAVIDAD_ACTIVA ? `\n    <script src="${rel}src/navidad.js?v=3" defer></script>` : "");
+  (TEMPORADA_ACTIVA ? `\n    <link rel="stylesheet" href="${rel}src/anio-nuevo.css?v=1">` : "");
+const temaBody = (rel) => (TEMPORADA_ACTIVA ? `\n    <script src="${rel}src/anio-nuevo.js?v=1" defer></script>` : "");
 // Tema «mundo mágico» de Harry Potter (28-dic-2026, pedido de Adrián): la categoría y las fichas de Harry Potter
-// usan src/tema-hp.css, sin la decoración de Navidad (chocaría con el Gran Comedor).
+// usan src/tema-hp.css, sin la decoración de temporada (chocaría con el Gran Comedor).
 const esHarryPotter = (cat) => cat === "Harry Potter";
 const temaHeadHP = (rel) => `\n    <link rel="stylesheet" href="${rel}src/tema-calido.css?v=8">` +
   `\n    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cinzel+Decorative:wght@900&family=IM+Fell+English&display=swap" rel="stylesheet">` +
@@ -1699,13 +1699,11 @@ function buildProductPage(p, all, ratingLd) {
     .map((r) => {
       const pi = priceInfo(r);
       const lbl = pi.from != null ? `${r.signPicker ? "Desde " : ""}S/${pi.from}` : "";
-      return `<a href="../${esc(r.id)}/"><img src="${esc(toWebp(`${rel}${String((r.gallery && r.gallery[0]) || r.image).replace(/^\/+/, "")}`))}" alt="${esc(r.name)}" loading="lazy" decoding="async" width="128" height="160"><span class="n">${esc(stripEmoji(r.name))}</span>${lbl ? `<span class="pr">${esc(lbl)}</span>` : ""}</a>`;
+      return `<a href="../${esc(r.id)}/"><img src="${esc(toWebp(`${rel}${String((r.gallery && r.gallery[0]) || r.image).replace(/^\/+/, "")}`))}" alt="${esc(r.name)}" loading="lazy" decoding="async" width="128" height="160"><span class="n">${esc(stripEmoji(r.name))}</span>${lbl ? ` <span class="pr">${esc(lbl)}</span>` : ""}</a>`;
     })
     .join("\n          ");
   const CAT_TILE_ORDER = [
     ["saint-seiya", "tile-saint-seiya.webp"],
-    ["navidad", "tile-navidad.webp"],
-    ["halloween", "tile-halloween.webp?v=2"],
     ["marvel-dc", "tile-marvel-dc.webp?v=2"],
     ["harry-potter", "tile-harry-potter.webp?v=2"],
     ["soportes-de-mandos", "tile-soportes-mandos.webp"],
@@ -1713,6 +1711,8 @@ function buildProductPage(p, all, ratingLd) {
     ["figuras-coleccionables", "tile-figuras.webp"],
     ["macetas", "tile-macetas.webp"],
     ["mundial-de-futbol", "tile-mundial.webp"],
+    ["halloween", "tile-halloween.webp?v=2"],
+    ["navidad", "tile-navidad.webp"],
   ];
   const catBySlug = Object.fromEntries(Object.keys(CATEGORY_META).map((c) => [categorySlug(c), c]));
   const otherCats = CAT_TILE_ORDER
@@ -2440,7 +2440,7 @@ function buildCategoryPage(cat, list, all, ratingLd, options = {}) {
       const img = `${rel}${String((p.gallery && p.gallery[0]) || p.image).replace(/^\/+/, "")}`;
       return `        <a class="cat-card" href="${rel}producto/${esc(p.id)}/">
           <img src="${esc(toWebp(img))}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="240" height="240">
-          <span class="b"><span class="n">${esc(p.name)}</span><span class="p">${esc(pr)}</span></span>
+          <span class="b"><span class="n">${esc(p.name)}</span> <span class="p">${esc(pr)}</span></span>
         </a>`;
   };
   // Categorias con secciones internas (campo opcional "section"): DC, Marvel, etc.

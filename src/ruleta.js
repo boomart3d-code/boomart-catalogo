@@ -30,17 +30,17 @@
   const DEVICE_COOKIE = "boomart_disp";
 
   // Orden de los segmentos en la rueda (en sentido horario desde arriba).
-  // Estética navideña (pedido de Adrián, 2026-12-01): rojo, verde pino y crema.
+  // Estética de Año Nuevo 2027 (pedido de Adrián, 2026-12-31): rojo, azul noche y dorado.
   // Sin perdedores y con premio mayor (2026-12-01): 5, 10, 15, 20, 25 % y «Gira otra vez».
   // Los segmentos se ven iguales; las probabilidades reales las decide el servidor.
-  // Rojo y verde alternados; el dorado del 25 % es el único segmento especial.
+  // Rojo y azul alternados; el dorado del 25 % es el único segmento especial.
   const SEGMENTS = [
     { id: "pct10", lines: ["10%"], fill: "#C8102E", ink: "#FFF6E0" },
-    { id: "pct5", lines: ["5%"], fill: "#1B6B3A", ink: "#FFF6E0" },
+    { id: "pct5", lines: ["5%"], fill: "#1E3A6E", ink: "#FFF6E0" },
     { id: "pct20", lines: ["20%"], fill: "#C8102E", ink: "#FFF6E0" },
-    { id: "otra_vez", lines: ["Gira", "otra vez"], fill: "#1B6B3A", ink: "#FFF6E0", icon: "↻" },
+    { id: "otra_vez", lines: ["Gira", "otra vez"], fill: "#1E3A6E", ink: "#FFF6E0", icon: "↻" },
     { id: "pct25", lines: ["25%"], fill: "#E0AC3A", ink: "#7A0A18", major: true },
-    { id: "pct15", lines: ["15%"], fill: "#1B6B3A", ink: "#FFF6E0" }
+    { id: "pct15", lines: ["15%"], fill: "#1E3A6E", ink: "#FFF6E0" }
   ];
   // Índice del segmento de un resultado; si hay dos (5 %), uno al azar o el primero.
   function segmentIndex(id, random) {
@@ -254,10 +254,10 @@
       const text = big
         ? `<text x="0" y="-60" text-anchor="middle" font-size="22" font-weight="800" fill="${s.ink}">${s.lines[0]}</text>`
         : `<text text-anchor="middle" font-size="12.5" font-weight="800" fill="${s.ink}"><tspan x="0" y="-68">${s.lines[0]}</tspan><tspan x="0" y="-54">${s.lines[1]}</tspan></text>`;
-      // «Gira otra vez»: la flecha dorada ocupa el lugar del copo de nieve.
+      // «Gira otra vez»: la flecha dorada ocupa el lugar del destello.
       const flake = s.icon
         ? `<text x="0" y="-31" text-anchor="middle" font-size="17" font-weight="900" fill="#F2C94C">${s.icon}</text>`
-        : `<text x="0" y="-30" text-anchor="middle" font-size="11" fill="${s.ink}" opacity=".55">❄</text>`;
+        : `<text x="0" y="-30" text-anchor="middle" font-size="11" fill="${s.ink}" opacity=".55">✦</text>`;
       return `<g transform="rotate(${i * 60})"><path d="${slicePath}" fill="${s.fill}"/>${text}${flake}</g>`;
     }).join("");
     const dividers = SEGMENTS.map((_, i) => {
@@ -278,29 +278,29 @@
           <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
         <clipPath id="ruletaCorte25"><path d="${slicePath}"/></clipPath>
         <path id="ruletaArco25" d="M${pt(81, -24).join(" ")} A81 81 0 0 1 ${pt(81, 24).join(" ")}" fill="none"/></defs>
-      <circle r="101.5" fill="#0B2E1B"/>${slices}${dividers}${major}<circle r="100" fill="none" stroke="#D4A23A" stroke-width="3"/>${pegs}</svg>`;
+      <circle r="101.5" fill="#0B1530"/>${slices}${dividers}${major}<circle r="100" fill="none" stroke="#D4A23A" stroke-width="3"/>${pegs}</svg>`;
   }
 
-  // Aro fijo con luces navideñas alrededor del disco.
+  // Aro fijo con luces de fiesta alrededor del disco.
   function frameSvg() {
-    const colors = ["#E1132F", "#F2C94C", "#2E9E5B", "#FFF6E0"];
+    const colors = ["#E1132F", "#F2C94C", "#5B8DEF", "#FFF6E0"];
     const bulbs = Array.from({ length: 20 }, (_, i) => {
       const [bx, by] = pt(105, i * 18 + 9);
       return `<circle class="ruleta-foco" cx="${bx}" cy="${by}" r="3.4" fill="${colors[i % 4]}" style="animation-delay:${(i % 4) * 0.35}s"/>`;
     }).join("");
     return `<svg class="ruleta-frame" viewBox="-112 -112 224 224" aria-hidden="true" focusable="false">
       <defs><linearGradient id="ruletaAro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D77A"/><stop offset=".5" stop-color="#C8922E"/><stop offset="1" stop-color="#8A5A12"/></linearGradient></defs>
-      <circle r="111" fill="url(#ruletaAro)"/><circle r="99.5" fill="#0B2E1B"/>${bulbs}</svg>`;
+      <circle r="111" fill="url(#ruletaAro)"/><circle r="99.5" fill="#0B1530"/>${bulbs}</svg>`;
   }
 
-  // Paleta: indicador rojo con eje dorado y acebo; se levanta al chocar con cada varilla.
+  // Paleta: indicador rojo con eje dorado; se levanta al chocar con cada varilla.
   function flapperSvg() {
     return `<svg class="ruleta-paleta" viewBox="0 0 36 58" aria-hidden="true" focusable="false">
       <defs><radialGradient id="ruletaEje" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".6" stop-color="#E0AC3A"/><stop offset="1" stop-color="#8A5A12"/></radialGradient></defs>
       <path d="M18 7 C29 7 31 19 27 28 L18 55 L9 28 C5 19 7 7 18 7 Z" fill="#E1132F" stroke="#7A0A18" stroke-width="1.5" stroke-linejoin="round"/>
       <path d="M13.5 16 C12.8 22 13.8 27 15.6 32" stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <ellipse cx="10.5" cy="7" rx="6.6" ry="2.8" fill="#1F7A45" stroke="#0E4626" stroke-width=".8" transform="rotate(-28 10.5 7)"/>
-      <ellipse cx="25.5" cy="7" rx="6.6" ry="2.8" fill="#1F7A45" stroke="#0E4626" stroke-width=".8" transform="rotate(28 25.5 7)"/>
+      <ellipse cx="10.5" cy="7" rx="6.6" ry="2.8" fill="#F2C94C" stroke="#8A5A12" stroke-width=".8" transform="rotate(-28 10.5 7)"/>
+      <ellipse cx="25.5" cy="7" rx="6.6" ry="2.8" fill="#F2C94C" stroke="#8A5A12" stroke-width=".8" transform="rotate(28 25.5 7)"/>
       <circle cx="18" cy="13.5" r="6.4" fill="url(#ruletaEje)" stroke="#5A3B0A" stroke-width="1"/>
       <circle cx="15.6" cy="5.6" r="2.3" fill="#E1132F" stroke="#7A0A18" stroke-width=".6"/>
       <circle cx="20.4" cy="5" r="2.3" fill="#E1132F" stroke="#7A0A18" stroke-width=".6"/></svg>`;
@@ -335,7 +335,7 @@
         osc.start(t0 + at);
         osc.stop(t0 + at + dur + 0.05);
       });
-      // Campanitas navideñas encima del acorde.
+      // Campanitas de fiesta encima del acorde.
       [1567.98, 2093, 2637, 3135.96].forEach((freq, i) => {
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
@@ -382,7 +382,7 @@
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.scale(dpr, dpr);
-    const colors = ["#E1132F", "#F2C94C", "#2E9E5B", "#FFF6E0", "#FFFFFF", "#D4A23A"];
+    const colors = ["#E1132F", "#F2C94C", "#5B8DEF", "#FFF6E0", "#FFFFFF", "#D4A23A"];
     const pick = () => colors[Math.floor(Math.random() * colors.length)];
     const parts = [];
     // Lluvia de confeti desde la rueda hacia arriba y a los lados.
@@ -515,7 +515,7 @@
       const link = document.createElement("link");
       link.id = "ruleta-style";
       link.rel = "stylesheet";
-      link.href = "/src/ruleta.css?v=7";
+      link.href = "/src/ruleta.css?v=8";
       document.head.appendChild(link);
     }
     const section = document.createElement("section");
@@ -523,10 +523,10 @@
     section.setAttribute("aria-labelledby", "ruletaTitle");
     section.innerHTML = `
       <span class="ruleta-guirnalda" aria-hidden="true"></span>
-      <span class="ruleta-copo c1" aria-hidden="true">❄</span><span class="ruleta-copo c2" aria-hidden="true">❅</span>
-      <span class="ruleta-copo c3" aria-hidden="true">❆</span><span class="ruleta-copo c4" aria-hidden="true">❄</span>
+      <span class="ruleta-copo c1" aria-hidden="true">✦</span><span class="ruleta-copo c2" aria-hidden="true">✧</span>
+      <span class="ruleta-copo c3" aria-hidden="true">✶</span><span class="ruleta-copo c4" aria-hidden="true">✦</span>
       <button type="button" class="ruleta-sonido" aria-pressed="${muted}" aria-label="${muted ? "Activar sonido de la ruleta" : "Silenciar sonido de la ruleta"}">${soundIcon()}</button>
-      <p class="eyebrow">🎄 Ruleta navideña BoomArt</p>
+      <p class="eyebrow">🎆 ¡Feliz 2027! · Ruleta BoomArt</p>
       <h3 id="ruletaTitle">Gira y gana un cupón de descuento</h3>
       <p class="ruleta-hint">Elige arriba cómo pagar y luego toca el botón o el centro de la rueda para girar. Tu cupón se aplica automáticamente con el medio de pago que elegiste.</p>
       <div class="ruleta-stage">

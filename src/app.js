@@ -478,8 +478,8 @@ const SEASON_LABEL = "🎃 Halloween";
 // se agrega sola al final. CATEGORY_LABELS cambia solo el nombre que se ve (el valor
 // interno y los enlaces /categoria/<slug>/ no cambian).
 const CATEGORY_ORDER = [
-  "Saint Seiya", "Dragon Ball", "One Piece", "Tortugas Ninja", "Super Mario", "Pokémon", "Star Wars", "Superhéroes", "Harry Potter", "Marvel & DC", "Navidad", "🎃 Halloween", "Mundial de Fútbol",
-  "Macetas", "Soportes de Mandos", "Videojuegos", "Figuras Coleccionables", "Zelda",
+  "Saint Seiya", "Dragon Ball", "One Piece", "Tortugas Ninja", "Super Mario", "Pokémon", "Star Wars", "Superhéroes", "Harry Potter", "Marvel & DC", "Mundial de Fútbol",
+  "Macetas", "Soportes de Mandos", "Videojuegos", "Figuras Coleccionables", "Zelda", "🎃 Halloween", "Navidad",
 ];
 const CATEGORY_LABELS = { "🎃 Halloween": "Cascos, Máscaras y Cosplay" };
 const categoryLabel = (category) => window.BoomV2?.label(category) || CATEGORY_LABELS[category] || category;

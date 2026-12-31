@@ -6,7 +6,7 @@ en `D:/CLAUDE CODE/video-tools/boomart-videos/src/personaje/`.
 - `gen-bum.tsx`: SVG fijos (`assets/bum/bum-*.svg`).
 - `anim-bum.tsx`: animación en bucle de la portada (`assets/bum/bum-anim.json`): 8,4 s a 15 cuadros por segundo.
   Bum imprime una estrella, parpadea, saluda, señala la impresión, celebra al terminar y vuelve a empezar.
-  El JSON trae tramos con un SVG base y, por cuadro, solo los atributos que cambian; `src/navidad.js` lo reproduce.
+  El JSON trae tramos con un SVG base y, por cuadro, solo los atributos que cambian; `src/anio-nuevo.js` lo reproduce.
 
 Uso (desde esta carpeta):
 

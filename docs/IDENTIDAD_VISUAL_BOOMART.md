@@ -458,12 +458,13 @@ Primario rojo con texto blanco; secundario gris claro o blanco con borde carbón
 ## Temporadas y personaje Bum R1
 
 Las decoraciones de temporada van en una capa aparte que se retira sin tocar
-el resto. La Navidad 2026 (dirección «Hogar navideño», aprobada por Adrián el
-1 de diciembre de 2026) vive en `src/navidad.css` y `src/navidad.js`, con
-adornos en `assets/navidad/`. Usa verde pino `#1F5136` para bandas, con texto
-crema `#FFF6E0` (8,5:1). En enero se retira con
-`node scripts/apply-tema-navidad.mjs --quitar-navidad` y
-`NAVIDAD_ACTIVA = false` en `scripts/build-ai-catalog.mjs`.
+el resto. Vigente desde el 31 de diciembre de 2026 (pedido de Adrián): «Feliz
+año 2027», en `src/anio-nuevo.css` y `src/anio-nuevo.js`, con adornos en
+`assets/anio-nuevo/`. Azul noche `#14213D` para bandas, con texto crema
+`#FFF6E0`, dorado y rojo BoomArt. Bum R1 felicita sin accesorios nuevos.
+Se retira con `node scripts/apply-tema-temporada.mjs --quitar` y
+`TEMPORADA_ACTIVA = false` en `scripts/build-ai-catalog.mjs`.
+La capa de Navidad 2026 quedó retirada (está en el historial de Git).
 
 - Los adornos siguen el estilo de Bum: contorno grueso `#1b1b1b`, colores
   planos con un brillo, sin degradados realistas.
