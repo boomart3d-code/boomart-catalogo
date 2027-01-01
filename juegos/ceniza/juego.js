@@ -67,6 +67,9 @@
   [-6, 0, 6].forEach((x) => { pon("sarcofago", x, -269.3, 1.57, 0.95); circ.push([x, -269.9, 0.7], [x, -268.8, 0.7]); });
   const cajaPuerta2 = [-2, 2, -252.4, -251.6]; cajas.push(cajaPuerta2);
   const mundo = new T.Group(); esc.add(mundo);
+  // Claro donde posan los tres personajes al elegir: árboles y rocas se apartan con su choque
+  const EX = { x: -7, z: -2.4 };
+  for (const k in listas) if (/^(roble|hueco|tocon|roca)/.test(k)) listas[k].forEach((e) => { const dx = e[0] - EX.x, dz = e[1] - EX.z; let u = dx * cos(YAW) - dz * sin(YAW), v = dx * sin(YAW) + dz * cos(YAW); if (abs(u) > 4 || v < -2.5 || v > 4) return; const c = circ.find((q) => q[0] === e[0] && q[1] === e[1]); if (k.startsWith("roca")) u += Math.sign(u) * 2.2; else { u += Math.sign(u) * 1.6; v -= 2.6; } e[0] = EX.x + u * cos(YAW) + v * sin(YAW); e[1] = EX.z - u * sin(YAW) + v * cos(YAW); if (c) { c[0] = e[0]; c[1] = e[1]; } });
   for (const k in listas) { const n = k.split("|")[0]; mundo.add(F.siembra(n, listas[k], 5)); }
   const est = F.suelta("estatua"); est.position.set(ESTATUA.x, 0, ESTATUA.z); est.rotation.y = 0.5; mundo.add(est); circ.push([ESTATUA.x, ESTATUA.z, 1.1]);
   const post = F.suelta("poste"); post.position.set(POSTE.x, 0, POSTE.z); post.rotation.y = YAW; mundo.add(post); circ.push([POSTE.x, POSTE.z, 0.35]);
@@ -378,7 +381,6 @@
 
   // ---------- Elección ----------
   let elegida = lee1("ceniza1-ultima") || lee1("ceniza1")?.clase || "verdugo", expo = []; const VEST = { verdugo: { arma: { tipo: "hacha", nivel: 2, rareza: "raro" } }, hechicera: { arma: { tipo: "baculo", nivel: 1, rareza: "comun" }, capa: { tipo: "capa", rareza: "unico" } }, cazador: { arma: { tipo: "arco", nivel: 2, rareza: "comun" }, capa: { tipo: "capa", rareza: "comun" } } };
-  const EX = { x: -7, z: -2.4 };
   Object.keys(D.clases).forEach((c, i) => { const f = F.personaje(c, VEST[c], 1); f.clase = c; f.i = i - 1; esc.add(f.malla); expo.push(f); });
   const pasa = (codigo) => PASAR.abre(() => { elegida = lee1("ceniza1-ultima") || elegida; pintaElige(); }, codigo);
   function pintaElige() { const g = leer(elegida); $("#elige").innerHTML = `<div id="clases">${Object.entries(D.clases).map(([k, c]) => `<button data-c="${k}" class="${k === elegida ? "si" : ""}">${c.nombre}</button>`).join("")}</div><p>${D.clases[elegida].lema}</p><div class="fila">${g ? `<button class="grande" id="sigue">Continuar, nivel ${g.nivel}</button><button class="boton" id="entra">Empezar de cero</button>` : `<button class="grande" id="entra">Despertar</button>`}</div><button id="pasa">Pasar mi partida a otro aparato</button>`; $("#pasa").onclick = () => pasa(); $("#elige").querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { elegida = b.dataset.c; tono(140, 0.12, 0.1, "triangle", 210); pintaElige(); })); $("#entra").onclick = (e) => { const q = e.currentTarget; if (g && !q.dataset.seguro) { q.dataset.seguro = 1; q.textContent = `Borrar mi nivel ${g.nivel} y empezar`; return; } olvida(elegida); entra(nueva(elegida)); }; if (g) $("#sigue").onclick = () => entra(g); }
