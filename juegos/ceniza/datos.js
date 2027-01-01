@@ -2,16 +2,17 @@
 window.DATOS = {
   narrador: {
     inicio: "Despierta. Te enterraron sin terminar de morir.",
-    valdeluto: "Esto se llamaba Valdeluto. Ya no queda nadie que lo nombre.",
-    vecinos: "Eran tus vecinos. No les tengas lástima. Ellos no te la van a tener.",
+    mundo: "Las máquinas se alzaron. Quisimos apagarlas. Entonces soltaron la Ceniza.",
+    valdeluto: "Esto se llamaba Valdeluto. Las máquinas lo apagaron en una noche.",
+    vecinos: "Eran tus vecinos. El virus los levantó, y tiene sed.",
     botin: "Recógelo. Los muertos ya no discuten.",
     nivel: "¿Lo sientes? Cada uno que cae te devuelve algo que era tuyo.",
-    estatua: "Ella nos hizo a todos. Y cuando no le gustábamos, cavaba.",
+    estatua: "La llamaban la Hacedora. Era la máquina que iba a curarnos.",
     numero: "Llevas un número en la nuca. El dos. Todavía no preguntes.",
-    cautiva: "Una mujer viva. Qué raro. Su sangre te haría fuerte.",
+    cautiva: "Una mujer viva. El virus no puede con ella. Su sangre te haría fuerte.",
     liberar: "Compasión. Así empecé yo también.",
     beber: "Sin dudar. Así empecé yo también.",
-    abadia: "Aquí rezaban para que ella no volviera. Volvió.",
+    abadia: "Aquí rezaron para que se fuera la luz. Se fue. Ella siguió encendida.",
     jefe: "El Sepulturero. Él te echó la tierra encima. Devuélvesela.",
     tumbas: "Cavó dos tumbas iguales. Una era la tuya. Mira la otra.",
     final: "Está abierta. Está vacía. Es la mía.",
@@ -24,11 +25,11 @@ window.DATOS = {
     sangre2: "Esa sangre que bebiste salió de este horno. Por eso te supo a casa.",
     remendado: "El Remendado lleva las tijeras cosidas a la mano. Quítaselas.",
     costurera: "La Costurera. Ella te cerró la espalda. Por eso no alcanzas a ver la cicatriz.",
-    caida2: "La hicieron a mano, como a nosotros. Y le dolió, como a nosotros.",
+    caida2: "Fue persona antes de ser las manos de ella. Le dolió, como a nosotros.",
     eleccion: "Tu molde sigue tibio. Rómpelo, o acuéstate y sal más fuerte. Yo tuve que elegir lo mismo.",
     romper: "Bien. Que no salga nadie más con nuestra cara.",
     acostarse: "Te hizo mejor. Así es como empieza a gustarte.",
-    final2: "Hay una tercera cama, y está tibia. Ya no somos dos.",
+    final2: "Hay una tercera cama. Está tibia, y es enorme. No preguntes de quién.",
     muerte: "Otra vez abajo. Levántate. La tierra no te quiere.",
   },
   clases: {
@@ -60,7 +61,7 @@ window.DATOS = {
   },
   zonas: [
     { nombre: "El camposanto", hasta: -46, vida: 1.2, dano: 1.7, xp: 1, nivel: 0 },
-    { nombre: "Valdeluto, la aldea quemada", hasta: -97, vida: 3.4, dano: 4, xp: 1.8, nivel: 1 },
+    { nombre: "Valdeluto, la aldea apagada", hasta: -97, vida: 3.4, dano: 4, xp: 1.8, nivel: 1 },
     { nombre: "La abadía", hasta: -150, vida: 6, dano: 6.2, xp: 2.6, nivel: 2 },
     { nombre: "El osario", hasta: -226, vida: 15, dano: 15, xp: 3.4, nivel: 4 },
     { nombre: "El taller", hasta: -999, vida: 20, dano: 19, xp: 4.4, nivel: 5 },
@@ -90,7 +91,7 @@ window.DATOS = {
   // Nombres propios de una clase cuando su pieza se ve distinta (uno por nivel; null deja el nombre común)
   propios: { cazador: { arco: [null, null, null, "Arco de espinas"], yelmo: [null, null, "Máscara de ciervo", "Máscara de la montería"], armadura: [null, null, "Peto de montería", "Peto del rastreador"], guantes: [null, null, "Brazales de montería", "Brazales del rastreador"], pantalon: [null, null, "Faldón de montería", "Faldón del rastreador"], botas: [null, null, "Botas de montería", "Botas del rastreador"] }, hechicera: { baculo: [null, "Báculo de ámbar", "Báculo del cabrío", null], yelmo: [null, null, "Máscara de plata", "Máscara del ritual"], armadura: [null, null, "Corsé grabado", "Corsé del ritual"], guantes: [null, null, "Garras de acero", "Garras del ritual"], pantalon: [null, null, "Faldón de guerra", "Faldón del ritual"], botas: [null, null, "Grebas grabadas", "Grebas del ritual"] } },
   apellidos: { ataque: "de la Matanza", defensa: "del Muro", vida: "del Buey", mana: "del Pozo", magia: "de la Ceniza", robo: "de la Sanguijuela", velocidad: "del Apuro", critico: "del Carnicero" },
-  rarezas: { comun: { nombre: "Común", color: "#d6cfc2", n: 0, k: 1 }, magico: { nombre: "Mágico", color: "#7fa6ff", n: 1, k: 1.15 }, raro: { nombre: "Raro", color: "#ffd257", n: 3, k: 1.3 }, unico: { nombre: "Único", color: "#ff8a4a", n: 3, k: 1.65 } },
+  rarezas: { comun: { nombre: "Común", color: "#d6cfc2", n: 0, k: 1 }, magico: { nombre: "Alterado", color: "#6fd3c4", n: 1, k: 1.15 }, raro: { nombre: "Raro", color: "#b99bff", n: 3, k: 1.3 }, unico: { nombre: "Único", color: "#ff8a4a", n: 3, k: 1.65 } },
   unicos: {
     corona: { ranura: "yelmo", nivel: 2, especial: "clavos", nombre: "Corona de Clavos", dicho: "Quien la hizo también se la probó.", mas: { ataque: 12, critico: 8, defensa: 9 } },
     mortaja: { ranura: "capa", nivel: 3, nombre: "Capa de los Ahorcados", dicho: "Todavía pesa por el lado del cuello.", mas: { defensa: 14, velocidad: 12, vida: 45 } },
@@ -100,5 +101,5 @@ window.DATOS = {
     aguja: { ranura: "arma", nivel: 3, nombre: "La Aguja de la Costurera", dicho: "Entra sin dolor. El hilo, no.", mas: { ataque: 52, critico: 14, velocidad: 12, magia: 20 } },
     dedal: { ranura: "anillo", nivel: 3, nombre: "Dedal de Hueso", dicho: "Le quedaba grande. Era de un niño.", mas: { ataque: 16, critico: 10, vida: 60, defensa: 12 } },
   },
-  nombres: { ataque: "Ataque", defensa: "Defensa", vida: "Vida", mana: "Maná", magia: "Magia", robo: "Robo de vida", velocidad: "Velocidad de ataque", critico: "Golpe mortal" },
+  nombres: { ataque: "Ataque", defensa: "Defensa", vida: "Vida", mana: "Energía", magia: "Magia", robo: "Robo de vida", velocidad: "Velocidad de ataque", critico: "Golpe mortal" },
 };
