@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <script>
+      // El enlace para traer una partida llega en la dirección: se guarda aquí y se quita antes de medir la visita.
+      window.CENIZA = {};
+      (function () {
+        var m = /partida=(CENIZA[01]\.[A-Za-z0-9_-]+)/.exec(location.hash);
+        if (m) { window.CENIZA.codigo = m[1]; history.replaceState(null, "", location.pathname + location.search); }
+      })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HM5C8Q1394"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HM5C8Q1394');
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#07070a">
+    <title>Ceniza: juego de rol de acción oscuro, gratis y sin descargar | BoomArt</title>
+    <meta name="description" content="Demo gratis de Ceniza, un juego de rol de acción oscuro en 3D para el navegador: tres clases, hordas, botín, dos actos y dos jefes, en español. Desde 16 años.">
+    <link rel="canonical" href="https://boomart.pe/juegos/ceniza/">
+    <link rel="icon" type="image/svg+xml" href="../../assets/boomart-mark.svg?v=8">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/app-icon-180.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BoomArt">
+    <meta property="og:title" content="Ceniza · Te enterraron sin terminar de morir">
+    <meta property="og:description" content="Juego de rol de acción oscuro, gratis y en el navegador. Elige Verdugo, Hechicera o Cazador y baja al taller donde te hicieron. Desde 16 años.">
+    <meta property="og:url" content="https://boomart.pe/juegos/ceniza/">
+    <meta property="og:image" content="https://boomart.pe/assets/juegos/og-ceniza.jpg?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="es_PE">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://boomart.pe/assets/juegos/og-ceniza.jpg?v=1">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["VideoGame", "WebApplication"],
+      "name": "Ceniza",
+      "url": "https://boomart.pe/juegos/ceniza/",
+      "image": "https://boomart.pe/assets/juegos/og-ceniza.jpg",
+      "description": "Demo gratuita de un juego de rol de acción oscuro en 3D para el navegador, con tres clases, botín, dos actos y dos jefes.",
+      "genre": ["Rol de acción", "Fantasía oscura"],
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Navegador web",
+      "gamePlatform": "Navegador web",
+      "playMode": "SinglePlayer",
+      "inLanguage": "es",
+      "typicalAgeRange": "16-",
+      "isAccessibleForFree": true,
+      "publisher": { "@type": "Organization", "name": "BoomArt", "url": "https://boomart.pe/" }
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze+Gotisch:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="portada.css?v=9e911c3c">
+    <link rel="stylesheet" href="estilo.css?v=ea10697d" media="not all" id="estiloJuego">
+  </head>
+  <body>
+    <div id="portada">
+      <header class="p-barra">
+        <a href="../../index.html" aria-label="BoomArt, ir a la tienda"><img src="../../assets/boomart-logo.svg" alt="BoomArt" width="52" height="52"></a>
+        <a href="../">Más juegos</a>
+      </header>
+      <main>
+        <section class="p-entrada">
+          <picture>
+            <source media="(orientation: portrait)" srcset="../../assets/juegos/ceniza/portada-alta.webp?v=1" width="900" height="1600">
+            <img src="../../assets/juegos/ceniza/portada.webp?v=1" alt="El Verdugo, la Hechicera de ceniza y el Cazador de pie en un cementerio de noche" width="1600" height="900" fetchpriority="high">
+          </picture>
+          <div class="p-texto">
+            <h1>Ceniza</h1>
+            <p class="p-lema">Te enterraron sin terminar de morir.</p>
+            <div class="p-accion">
+              <button id="entrar" type="button">Tengo 16 años o más: entrar</button>
+              <div id="avance" hidden><div role="progressbar" aria-label="Carga del juego" aria-valuemin="0" aria-valuemax="100"><i></i></div><p aria-live="polite"></p></div>
+              <p class="p-aviso">Demo gratuita. Contiene sangre y violencia. La primera carga pesa unos 15 MB: mejor con wifi.</p>
+            </div>
+          </div>
+        </section>
+        <section class="p-mas">
+          <img src="../../assets/juegos/ceniza/sepulturero.webp?v=1" alt="Un Verdugo con armadura pelea contra el Sepulturero, rodeado de esqueletos" width="1200" height="675" loading="lazy">
+          <h2>Un juego de rol de acción para el navegador</h2>
+          <p>Ceniza es un juego de fantasía oscura. Despiertas dentro de tu propia tumba, en un pueblo donde los vecinos se levantaron antes que tú. Peleas contra hordas, recoges lo que sueltan y subes de nivel mientras una voz cuenta la historia.</p>
+          <p>La demo trae dos actos completos y dos jefes. Hay dos decisiones que cambian tu personaje, y no se deshacen.</p>
+          <h3>Las tres clases</h3>
+          <dl>
+            <dt>Verdugo</dt><dd>Hacha en mano, en medio de la horda.</dd>
+            <dt>Hechicera de ceniza</dt><dd>Quema de lejos, desaparece de cerca.</dd>
+            <dt>Cazador</dt><dd>Dispara sin dejar de moverse.</dd>
+          </dl>
+          <h3>Cómo se juega</h3>
+          <p><b>En el celular:</b> desliza el dedo en cualquier parte para moverte. El ataque es automático y los poderes están a la derecha.</p>
+          <p><b>En la computadora:</b> muévete con el ratón o las flechas. Los poderes van con A, S y D, la poción con F y tu equipo con I.</p>
+          <h3>¿Se guarda mi partida?</h3>
+          <p>Sí, en tu propio aparato y sin registrarte, una por cada clase. Con «Pasar mi partida» la llevas a otro celular o computadora.</p>
+          <p class="p-pie">Ceniza es un juego original de <a href="../../index.html">BoomArt</a>.</p>
+        </section>
+      </main>
+    </div>
+
+    <div id="juego" hidden>
+<canvas id="lienzo"></canvas>
+<div id="vineta"></div><div id="velo"></div><div id="dolor"></div>
+<div id="flota" aria-hidden="true"></div>
+<div id="hud" hidden>
+  <div class="orbe vida" id="orbeVida"><i></i><b></b></div>
+  <div class="orbe mana" id="orbeMana"><i></i><b></b></div>
+  <div id="estado"><div id="nivel"><i></i><b></b></div><span id="fuerza"></span></div>
+  <div id="blanco" hidden><b></b><div><i></i></div></div>
+  <div id="derecha"><canvas id="mapa" width="132" height="132"></canvas><p id="mision"></p></div>
+  <div id="botones"><button id="btnBolsa" aria-label="Abrir equipo"><i class="pinta" style="--n:10"></i>Equipo<em hidden></em></button><button id="btnSonido" aria-label="Silenciar">Sonido</button></div>
+  <div id="lugar"></div>
+  <p id="voz" aria-live="polite"></p>
+  <div id="avisos"></div>
+  <div id="decide" hidden></div>
+  <div id="palanca" hidden><i></i></div>
+  <div id="poderes"></div>
+  <div id="xp"><u></u><i></i><span></span></div>
+  <div id="sube" hidden></div>
+</div>
+<section id="bolsa" hidden></section><div id="arrastra" hidden></div>
+<section id="inicio">
+  <header><div class="titulo">Ceniza</div><p>Dos actos: el camposanto y el taller</p></header>
+  <div id="elige"></div>
+</section>
+<section id="fin" hidden></section>
+<p id="carga">Cavando…</p>
+    </div>
+    <script>window.CENIZA.archivos = [["sonidos.js",135234,"ce301f63"],["datos.js",11793,"51f57d0c"],["pasar.js",6644,"79e41bf5"],["figuras.js",48508,"6d9e366d"],["modelo-verdugo.js",608895,"4772d1ef"],["modelo-cadaver.js",641071,"ffd22862"],["modelo-hechicera.js",673494,"84f1790e"],["modelo-cazador.js",758055,"2dc4704b"],["modelo-costurera.js",729613,"1dd341f7"],["modelo-esqueleto.js",744184,"f2b72ca2"],["modelo-desollado.js",604147,"144bf0f7"],["modelo-acolito.js",578114,"e1c9cc9a"],["modelo-bruto.js",656871,"14dcefba"],["modelo-sepulturero.js",786015,"013909de"],["modelo-cautiva.js",583296,"2fabb84c"],["modelo-armas-enemigos.js",345564,"1d4d9650"],["modelo-equipo.js",2944079,"190db701"],["modelo-ropa-hechicera.js",2285869,"f902a48b"],["modelo-ropa-cazador.js",2296830,"01b8e176"],["modelo-escenario.js",2488790,"46b4a798"],["cuerpos.js",27743,"b9bdca78"],["juego.js",117837,"3bbcb099"]];</script>
+    <script src="entrada.js?v=1b33ebb1"></script>
+    <script src="../../src/track.js?v=8" defer></script>
+  </body>
+</html>

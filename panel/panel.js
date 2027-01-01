@@ -175,6 +175,7 @@
     if (land.startsWith("/juegos/ajedrez/aprender")) return { t: "Escuela de ajedrez", s: land };
     if (land.startsWith("/juegos/ajedrez")) return { t: "Juego: Ajedrez de las casas", s: land };
     if (land.startsWith("/juegos/album")) return { t: "Álbum de cromos", s: land };
+    if (land.startsWith("/juegos/ceniza")) return { t: "Juego: Ceniza (demo)", s: land };
     if (land.startsWith("/juegos")) return { t: "Sala de juegos", s: land };
     return { t: land, s: "" };
   };

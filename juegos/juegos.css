@@ -97,3 +97,9 @@ body { background: #0c0918; }
 .j-ajedrez-ops b { display: block; font: 800 15px/1.2 Inter, sans-serif; } .j-ajedrez-ops small { display: block; margin-top: 3px; font: 500 12px/1.25 Inter, sans-serif; color: #e6def5; }
 @media (min-width: 760px) { .j-ajedrez { grid-column: 1 / -1; } .j-ajedrez-ops { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .j-ajedrez .j-nuevo { top: -26px; right: 0; }
+
+/* Ceniza: juego propio, aparte de los de Hogwarts */
+.j-otro { max-width: 980px; margin: 40px auto 20px; font: 900 24px/1.2 Cinzel, serif; color: var(--j-oro); }
+.j-ceniza { max-width: 980px; margin: 0 auto; background: linear-gradient(135deg, #2a1410, #0b0908); border-color: #8c3a22; }
+.j-ceniza img { object-fit: cover; border-radius: 12px; filter: none; }
+.j-ceniza h2 { color: #ffb27d; }
