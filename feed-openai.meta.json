@@ -19,9 +19,9 @@
     "unknown": 1
   },
   "filasElegiblesParaAnuncios": 524,
-  "sha256Jsonl": "e289e38d1e9ddfb9d55d1eb025bfdfd9b7ce1ccbd98791ce45afccbfad19f527",
-  "sha256Csv": "c1a177669aef6bc3ff72f02a121d0bc7efa80ad3bc1a43e5e718a44bae0ffb5a",
-  "sha256Txt": "ed711412b9331d3f9fe2b8f5d0e2be8959e170f1b552a7c40c571de63329bb92",
+  "sha256Jsonl": "855226f6edf04abc3bc39955c6108f181a7c67cd210363b36019ab12ca00ad78",
+  "sha256Csv": "23bb88ac9b050e3aad8a0b6c21631063d525cf69dfa2cc51aecd5fa6acd6ff7f",
+  "sha256Txt": "fe7ca51bad6208e4ae7340a0ddb754e54e1b21928605c4c79c7bbb13168d93bb",
   "archivos": {
     "csv": "https://boomart.pe/feed-openai.csv",
     "txt": "https://boomart.pe/feed-openai.txt",
