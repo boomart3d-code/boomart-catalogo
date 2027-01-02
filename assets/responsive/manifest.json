@@ -2613,6 +2613,29 @@
       ]
     ]
   },
+  "assets/products/casco-de-wolverine-con-garras-medidas.webp": {
+    "w": 1440,
+    "h": 1800,
+    "src": "assets/products/casco-de-wolverine-con-garras-medidas.webp",
+    "v": [
+      [
+        120,
+        "assets/responsive/products/casco-de-wolverine-con-garras-medidas-b9d84d13b8d5-120w.webp"
+      ],
+      [
+        360,
+        "assets/responsive/products/casco-de-wolverine-con-garras-medidas-b9d84d13b8d5-360w.webp"
+      ],
+      [
+        720,
+        "assets/responsive/products/casco-de-wolverine-con-garras-medidas-b9d84d13b8d5-720w.webp"
+      ],
+      [
+        1200,
+        "assets/responsive/products/casco-de-wolverine-con-garras-medidas-b9d84d13b8d5-1200w.webp"
+      ]
+    ]
+  },
   "assets/products/casco-de-wolverine-con-garras.webp": {
     "w": 1080,
     "h": 1080,

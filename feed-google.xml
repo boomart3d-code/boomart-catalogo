@@ -3,7 +3,7 @@
   <channel>
     <title>BoomArt - Catalogo de productos</title>
     <link>https://boomart.pe/</link>
-    <description>Figuras coleccionables y decoracion impresa en 3D, hechas a pedido en Peru. Actualizado 2027-01-01.</description>
+    <description>Figuras coleccionables y decoracion impresa en 3D, hechas a pedido en Peru. Actualizado 2027-01-02.</description>
     <item>
       <g:id>skins-zelda-nintendo-switch-2</g:id>
       <g:title>Skins 3D Zelda para base de carga Nintendo Switch 2 · Colección Hyrule</g:title>
@@ -1091,10 +1091,11 @@
     <item>
       <g:id>casco-de-wolverine-con-garras</g:id>
       <g:title>Casco de Wolverine + Garras · Marvel</g:title>
-      <g:description>Edición Halloween. Casco de Wolverine (Marvel) con su set de garras, pensado para cosplay y disfraz. Tamaño real 1:1. Fabricado en PLA+ para mayor resistencia y durabilidad. Hecho a pedido, con envíos a todo el Perú. Tema: Marvel &amp; DC. Fabricado bajo pedido en impresión 3D (PLA+). Fabricacion: 3 a 5 días. Envíos a todo el Perú.</g:description>
+      <g:description>Edición Halloween. Casco de Wolverine (Marvel) con su set de garras, pensado para cosplay y disfraz. Tamaño real 1:1: el casco armado mide aproximadamente 25.5 cm de alto × 27.6 cm de ancho × 26.2 cm de fondo y es para un contorno de cabeza de hasta 60 cm; cada juego de garras mide 26.3 cm de alto × 11.3 cm de ancho. Fabricado en PLA+ para mayor resistencia y durabilidad. Hecho a pedido, con envíos a todo el Perú. Tema: Marvel &amp; DC. Fabricado bajo pedido en impresión 3D (PLA+). Fabricacion: 3 a 5 días. Envíos a todo el Perú.</g:description>
       <g:link>https://boomart.pe/producto/casco-de-wolverine-con-garras/</g:link>
       <g:image_link>https://boomart.pe/assets/products/casco-de-wolverine-con-garras-hero-v4.jpg</g:image_link>
       <g:additional_image_link>https://boomart.pe/assets/products/casco-de-wolverine-con-garras-hero-v3.jpg</g:additional_image_link>
+      <g:additional_image_link>https://boomart.pe/assets/products/casco-de-wolverine-con-garras-medidas.jpg</g:additional_image_link>
       <g:additional_image_link>https://boomart.pe/assets/products/casco-de-wolverine-con-garras-2.jpg</g:additional_image_link>
       <g:additional_image_link>https://boomart.pe/assets/products/casco-de-wolverine-con-garras-3.jpg</g:additional_image_link>
       <g:additional_image_link>https://boomart.pe/assets/products/casco-de-wolverine-con-garras-5.jpg</g:additional_image_link>
@@ -1109,10 +1110,12 @@
       <g:google_product_category>Arts &amp; Entertainment &gt; Hobbies &amp; Creative Arts &gt; Collectibles</g:google_product_category>
       <g:product_type>Marvel &amp; DC</g:product_type>
       <g:product_highlight>Hecho a pedido en impresión 3D (PLA+)</g:product_highlight>
+      <g:product_highlight>Mide 25,5 cm de alto</g:product_highlight>
       <g:product_highlight>Fabricación: 3 a 5 días</g:product_highlight>
       <g:product_highlight>Envíos a todo el Perú</g:product_highlight>
       <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Tema</g:attribute_name><g:attribute_value>Marvel &amp; DC</g:attribute_value></g:product_detail>
       <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Material</g:attribute_name><g:attribute_value>PLA+</g:attribute_value></g:product_detail>
+      <g:product_detail><g:section_name>General</g:section_name><g:attribute_name>Altura</g:attribute_name><g:attribute_value>25,5 cm</g:attribute_value></g:product_detail>
     </item>
     <item>
       <g:id>casco-daredevil</g:id>
